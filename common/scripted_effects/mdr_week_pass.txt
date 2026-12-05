@@ -1,0 +1,52 @@
+# Per-country weekly pass, spread over the week. Each country keeps its own 7-day countdown (mdr_week_cd), started at a bucket
+# from 0 to 6 handed out in turn, so about a seventh of the world runs each day instead of every country on the same day.
+# Every country still runs exactly once per seven days, so the weekly flows (ammunition, food, exhaustion) keep their numbers.
+
+# Country scope, daily (mdr_on_actions.txt).
+mdr_week_tick = {
+	if = { limit = { NOT = { has_variable = mdr_week_cd } }
+		add_to_variable = { global.mdr_week_bucket_next = 1 }
+		set_temp_variable = { mdr_week_b = global.mdr_week_bucket_next }
+		modulo_temp_variable = { mdr_week_b = 7 }
+		set_variable = { mdr_week_cd = mdr_week_b }
+	}
+	else = {
+		subtract_from_variable = { mdr_week_cd = 1 }
+		if = { limit = { check_variable = { mdr_week_cd < 0 } }
+			set_variable = { mdr_week_cd = 6 }
+			mdr_country_weekly = yes
+		}
+	}
+}
+
+# Country scope, once every seven days (was the body of on_weekly).
+mdr_country_weekly = {
+	# A tag created after the start is set up before its first pass.
+	if = { limit = { NOT = { has_country_flag = mdr_country_init } }
+		mdr_country_init = yes
+	}
+	# Media law, military checks, capitulation, radiation, pandemic relief, buildings and the panels: the ones SETTINGS.txt sets to weekly (mdr_cadence.txt).
+	mdr_cad_weekly = yes
+	if = { limit = { is_ai = yes } mdr_factions_weekly = yes }
+	if = { limit = { mdr_split_locked = yes } mdr_partition_weekly = yes }
+	mdr_civil_laws_weekly = yes
+	mdr_strategic_laws_weekly = yes
+	mdr_economy_weekly = yes
+	if = { limit = { mdr_food_on = yes } mdr_food_weekly = yes }
+	if = { limit = { mdr_ammo_on = yes } mdr_ammo_weekly = yes }
+	mdr_uranium_weekly = yes
+	mdr_rare_earths_weekly = yes
+	# Players run the buildings pass on the calendar SETTINGS.txt sets (mdr_cadence.txt); the AI runs it every fourth week, the heaviest state loops.
+	if = { limit = { is_ai = yes } mdr_buildings_ai_tick = yes }
+	if = { limit = { mdr_climate_on = yes } mdr_climate_weekly = yes }
+	mdr_war_exhaustion_weekly = yes
+	mdr_desertion_weekly = yes
+	mdr_pow_weekly = yes
+	if = { limit = { mdr_ships_on = yes } mdr_sale_weekly_ai = yes }
+	mdr_space_weekly = yes
+	mdr_hist_wars_weekly = yes
+	mdr_hist_wot_push = yes
+	mdr_hist_war_sweep = yes
+	# The player's automatic counter-terror mode (herramientas/ct_auto.py).
+	if = { limit = { is_ai = no has_country_flag = mdr_ct_auto } mdr_ct_auto_weekly = yes }
+}

@@ -1,0 +1,11 @@
+# Guide buttons (bottom left of the focus tree). Each one scrolls the tree to a focus.
+shortcut("P", "P1", "Política y Estado", "Politics and State")
+shortcut("PA", "P7A", "Camino democrático", "The Democratic Path")
+shortcut("PB", "P7B", "Hegemonía del partido", "Party Hegemony")
+shortcut("PC", "P7C", "El hombre fuerte", "The Strongman")
+shortcut("E", "E1", "Minería y economía", "Mining and Economy")
+shortcut("S", "S1", "La estepa", "The Steppe")
+shortcut("X", "X1", "El tercer vecino", "The Third Neighbour")
+shortcut("M", "M1", "Fuerzas armadas", "Armed Forces")
+shortcut("I", "I1", "Identidad nacional", "National Identity")
+shortcut("G", "G1", "El mundo mongol", "The Mongol World")

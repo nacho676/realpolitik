@@ -1,0 +1,54 @@
+add_namespace = mdr_ai
+
+# An AI country lifted its embargo on the player because it needs our resources (mdr_ai_lift_embargo in mdr_ai.txt).
+country_event = {
+	id = mdr_ai.1
+	title = mdr_ai.1.t
+	desc = mdr_ai.1.d
+	picture = GFX_politics_negotiations
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_ai.1.a
+	}
+}
+
+# A losing AI asks the player for a white peace (mdr_ai_peace_monthly in mdr_ai.txt).
+country_event = {
+	id = mdr_ai.2
+	title = mdr_ai.2.t
+	desc = mdr_ai.2.d
+	picture = GFX_politics_negotiations
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_ai.2.a
+		log = "[GetDateText]: [This.GetName]: MDR AI el jugador acepta la paz con [mdr_ai_peace_asker.GetName]"
+		white_peace = { tag = event_target:mdr_ai_peace_asker message = mdr_ai_peace_msg }
+	}
+	option = {
+		name = mdr_ai.2.b
+		log = "[GetDateText]: [This.GetName]: MDR AI el jugador rechaza la paz con [mdr_ai_peace_asker.GetName]"
+	}
+}
+
+# The party that really governs wins the vote of an AI country listed in mdr_ai_elections.txt (the others are left to MD; mdr_ai_election_hold in mdr_ai.txt). Fired by on_new_term_election.
+# elections_in_progress is MD's own flag for a campaign that is running; countries with their own election flow do not set it.
+country_event = {
+	id = mdr_ai.3
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = yes
+		date < 2030.1.1
+		mdr_ai_election_listed = yes
+		has_country_flag = elections_in_progress
+		has_variable = ruling_party
+		NOT = { has_country_leader_with_trait = western_technocrat }
+	}
+
+	immediate = {
+		mdr_ai_election_hold = yes
+	}
+}

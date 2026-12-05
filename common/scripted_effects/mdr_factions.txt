@@ -1,0 +1,76 @@
+# Factions: weekly pass for AI countries (see mdr_factions.txt triggers). Humans are never touched.
+
+# Everyone in THIS country's faction leaves, the others first.
+mdr_dissolve_my_faction = {
+	log = "[GetDateText]: [Root.GetName]: MDR factions: AI faction dissolved (not real or not yet)"
+	every_other_country = {
+		limit = { is_in_faction_with = PREV }
+		leave_faction = yes
+	}
+	leave_faction = yes
+}
+
+# THIS is an AI faction leader whose faction should not exist: no human is in it.
+mdr_faction_check_leader = {
+	if = {
+		limit = {
+			is_ai = yes
+			is_faction_leader = yes
+			mdr_faction_banned_now = yes
+			NOT = {
+				any_country = {
+					is_ai = no
+					is_in_faction_with = PREV
+				}
+			}
+		}
+		mdr_dissolve_my_faction = yes
+	}
+}
+
+# Runs for every AI country each week.
+mdr_factions_weekly = {
+	mdr_faction_check_leader = yes
+
+	# CSTO: only the real members, whatever focus or event tried to add the others.
+	if = {
+		limit = {
+			has_idea = CSTO_member
+			NOT = { mdr_csto_ai_ok = yes }
+			NOT = { mdr_csto_leader_human = yes }
+		}
+		CSTO_leave = yes
+	}
+
+	# NATO: an AI member that never really joined (Faroe, Greenland, Austria, Ireland, Cyprus, Finland and Sweden before their dates...) leaves.
+	# A human-led NATO keeps whoever it admitted.
+	if = {
+		limit = {
+			has_idea = NATO_member
+			NOT = { mdr_nato_ai_ok = yes }
+			NOT = { mdr_nato_leader_human = yes }
+		}
+		log = "[GetDateText]: [Root.GetName]: MDR factions: AI NATO member without a real accession leaves"
+		NATO_leave = yes
+	}
+
+	# NATO: on the real accession date the country joins by itself if it still fits.
+	if = {
+		limit = {
+			has_game_rule = { rule = mdr_rule_world_events option = historical }
+			mdr_nato_join_due = yes
+		}
+		log = "[GetDateText]: [Root.GetName]: MDR factions: historical NATO accession"
+		NATO_join = yes
+	}
+
+	# CSTO: Uzbekistan in 2006, and any real member that a government change took out.
+	if = {
+		limit = {
+			has_game_rule = { rule = mdr_rule_world_events option = historical }
+			mdr_csto_join_due = yes
+		}
+		log = "[GetDateText]: [Root.GetName]: MDR factions: CSTO member (re)joins"
+		CSTO_join = yes
+	}
+}

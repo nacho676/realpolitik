@@ -1,0 +1,18 @@
+# Guides: the shortcut buttons at the bottom left of the tree (one per branch and per political path).
+# Targets are real focus ids; the generator adds the mdr_arg_ prefix and writes mdr_arg_sc_<key>.
+shortcut("P", "P1", "Política: La Alianza", "Politics: The Alliance")
+shortcut("KIRCHNER", "P11A", "Camino kirchnerista", "Kirchnerist path")
+shortcut("MACRI", "P25A", "Camino de Cambiemos", "Cambiemos path")
+shortcut("MILEI", "P35A", "Camino libertario", "Libertarian path")
+shortcut("UCR", "P60", "Camino radical", "Radical path")
+shortcut("IZQ", "P63", "Camino de la izquierda", "Left path")
+shortcut("JUNTA", "P7M", "Camino de la junta", "Junta path")
+shortcut("E", "E1", "Economía y deuda", "Economy and debt")
+shortcut("A", "A1", "Campo y soja", "Farmland and soy")
+shortcut("N", "N1", "Energía y Vaca Muerta", "Energy and Vaca Muerta")
+shortcut("M", "M1", "Fuerzas armadas", "Armed forces")
+shortcut("F", "F1", "Malvinas", "Malvinas")
+shortcut("T", "T1", "Patagonia y Antártida", "Patagonia and Antarctica")
+shortcut("X", "X1", "Mundo y Mercosur", "World and Mercosur")
+shortcut("S", "S1", "Sociedad y derechos", "Society and rights")
+shortcut("I", "I1", "Identidad nacional", "National identity")

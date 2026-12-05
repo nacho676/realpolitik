@@ -1,0 +1,991 @@
+guiTypes = {
+	# Treaties tab button, in the title row of Millennium Dawn's International Systems window, left of its close button.
+	containerWindowType = {
+		name = "mdr_treaties_tab_window"
+		position = { x = 458 y = 10 }
+		size = { width = 44 height = 30 }
+
+		buttonType = {
+			name = "mdr_treaties_tab_off"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_mdr_treaties_tab_off"
+			pdx_tooltip = "MDR_TREATIES_TAB_TT"
+			pdx_tooltip_delayed = "MDR_TREATIES_TAB_TT_DELAYED"
+			clicksound = click_checkbox
+		}
+
+		buttonType = {
+			name = "mdr_treaties_tab_on"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_mdr_treaties_tab_on"
+			pdx_tooltip = "MDR_TREATIES_TAB_TT"
+			pdx_tooltip_delayed = "MDR_TREATIES_TAB_TT_DELAYED"
+		}
+	}
+
+	# Treaties panel, where Millennium Dawn draws its own tabs (like MD_antarctica_system_window).
+	containerWindowType = {
+		name = "mdr_treaties_window"
+		position = { x = 20 y = 100 }
+		size = { width = 510 height = 690 }
+
+		instantTextboxType = {
+			name = "mdr_treaties_title"
+			position = { x = 0 y = 0 }
+			font = "hoi_20b"
+			text = "MDR_TREATIES_PANEL_TITLE"
+			maxWidth = 510
+			maxHeight = 26
+			format = centre
+		}
+
+		instantTextboxType = {
+			name = "mdr_treaties_intro"
+			position = { x = 0 y = 32 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATIES_PANEL_INTRO"
+			maxWidth = 505
+			maxHeight = 90
+			fixedsize = yes
+			format = left
+		}
+
+		iconType = {
+			name = "mdr_tr_divider_1"
+			spriteType = "GFX_divider"
+			position = { x = 0 y = 181 }
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_name_1"
+			position = { x = 46 y = 153 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NAME_1"
+			maxWidth = 182
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_member_1"
+			position = { x = 232 y = 155 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_MEMBER"
+			maxWidth = 146
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_out_1"
+			position = { x = 232 y = 155 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_OUT"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_na_1"
+			position = { x = 232 y = 155 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_NA"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		buttonType = {
+			name = "mdr_tr_join_1"
+			position = { x = 380 y = 147 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_JOIN"
+			pdx_tooltip = "mdr_treaty_join_1"
+			pdx_tooltip_delayed = "mdr_treaty_join_1_desc"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "mdr_tr_leave_1"
+			position = { x = 380 y = 147 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_LEAVE"
+			pdx_tooltip = "mdr_treaty_leave_1"
+			pdx_tooltip_delayed = "mdr_treaty_leave_1_desc"
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "mdr_tr_divider_2"
+			spriteType = "GFX_divider"
+			position = { x = 0 y = 221 }
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_name_2"
+			position = { x = 46 y = 193 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NAME_2"
+			maxWidth = 182
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_member_2"
+			position = { x = 232 y = 195 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_MEMBER"
+			maxWidth = 146
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_out_2"
+			position = { x = 232 y = 195 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_OUT"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_na_2"
+			position = { x = 232 y = 195 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_NA"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		buttonType = {
+			name = "mdr_tr_join_2"
+			position = { x = 380 y = 187 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_JOIN"
+			pdx_tooltip = "mdr_treaty_join_2"
+			pdx_tooltip_delayed = "mdr_treaty_join_2_desc"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "mdr_tr_leave_2"
+			position = { x = 380 y = 187 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_LEAVE"
+			pdx_tooltip = "mdr_treaty_leave_2"
+			pdx_tooltip_delayed = "mdr_treaty_leave_2_desc"
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "mdr_tr_divider_3"
+			spriteType = "GFX_divider"
+			position = { x = 0 y = 261 }
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_name_3"
+			position = { x = 46 y = 233 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NAME_3"
+			maxWidth = 182
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_member_3"
+			position = { x = 232 y = 235 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_MEMBER"
+			maxWidth = 146
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_out_3"
+			position = { x = 232 y = 235 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_OUT"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_na_3"
+			position = { x = 232 y = 235 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NA_3"
+			maxWidth = 150
+			maxHeight = 20
+			format = left
+		}
+
+		buttonType = {
+			name = "mdr_tr_propose_3"
+			position = { x = 380 y = 227 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_PROPOSE_50"
+			pdx_tooltip = "mdr_treaty_propose_3"
+			pdx_tooltip_delayed = "mdr_treaty_propose_3_desc"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "mdr_tr_leave_3"
+			position = { x = 380 y = 227 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_LEAVE"
+			pdx_tooltip = "mdr_treaty_leave_3"
+			pdx_tooltip_delayed = "mdr_treaty_leave_3_desc"
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "mdr_tr_divider_4"
+			spriteType = "GFX_divider"
+			position = { x = 0 y = 301 }
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_name_4"
+			position = { x = 46 y = 273 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NAME_4"
+			maxWidth = 182
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_member_4"
+			position = { x = 232 y = 275 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_MEMBER"
+			maxWidth = 146
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_out_4"
+			position = { x = 232 y = 275 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_OUT"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_na_4"
+			position = { x = 232 y = 275 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NA_4"
+			maxWidth = 150
+			maxHeight = 20
+			format = left
+		}
+
+		buttonType = {
+			name = "mdr_tr_propose_4"
+			position = { x = 380 y = 267 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_PROPOSE_50"
+			pdx_tooltip = "mdr_treaty_propose_4"
+			pdx_tooltip_delayed = "mdr_treaty_propose_4_desc"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "mdr_tr_leave_4"
+			position = { x = 380 y = 267 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_LEAVE"
+			pdx_tooltip = "mdr_treaty_leave_4"
+			pdx_tooltip_delayed = "mdr_treaty_leave_4_desc"
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "mdr_tr_divider_5"
+			spriteType = "GFX_divider"
+			position = { x = 0 y = 341 }
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_name_5"
+			position = { x = 46 y = 313 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NAME_5"
+			maxWidth = 182
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_member_5"
+			position = { x = 232 y = 315 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_MEMBER"
+			maxWidth = 146
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_out_5"
+			position = { x = 232 y = 315 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_OUT"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_na_5"
+			position = { x = 232 y = 315 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NA_5"
+			maxWidth = 150
+			maxHeight = 20
+			format = left
+		}
+
+		buttonType = {
+			name = "mdr_tr_propose_5"
+			position = { x = 380 y = 307 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_PROPOSE_50"
+			pdx_tooltip = "mdr_treaty_propose_5"
+			pdx_tooltip_delayed = "mdr_treaty_propose_5_desc"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "mdr_tr_leave_5"
+			position = { x = 380 y = 307 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_LEAVE"
+			pdx_tooltip = "mdr_treaty_leave_5"
+			pdx_tooltip_delayed = "mdr_treaty_leave_5_desc"
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "mdr_tr_divider_6"
+			spriteType = "GFX_divider"
+			position = { x = 0 y = 447 }
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_name_6"
+			position = { x = 46 y = 419 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NAME_6"
+			maxWidth = 182
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_member_6"
+			position = { x = 232 y = 421 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_MEMBER"
+			maxWidth = 146
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_out_6"
+			position = { x = 232 y = 421 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_OUT"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_na_6"
+			position = { x = 232 y = 421 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NA_6"
+			maxWidth = 150
+			maxHeight = 20
+			format = left
+		}
+
+		buttonType = {
+			name = "mdr_tr_join_6"
+			position = { x = 380 y = 413 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_JOIN"
+			pdx_tooltip = "mdr_treaty_join_6"
+			pdx_tooltip_delayed = "mdr_treaty_join_6_desc"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "mdr_tr_leave_6"
+			position = { x = 380 y = 413 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_LEAVE"
+			pdx_tooltip = "mdr_treaty_leave_6"
+			pdx_tooltip_delayed = "mdr_treaty_leave_6_desc"
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "mdr_tr_divider_7"
+			spriteType = "GFX_divider"
+			position = { x = 0 y = 487 }
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_name_7"
+			position = { x = 46 y = 459 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NAME_7"
+			maxWidth = 182
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_member_7"
+			position = { x = 232 y = 461 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_MEMBER"
+			maxWidth = 146
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_out_7"
+			position = { x = 232 y = 461 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_OUT"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_na_7"
+			position = { x = 232 y = 461 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NA_7"
+			maxWidth = 150
+			maxHeight = 20
+			format = left
+		}
+
+		buttonType = {
+			name = "mdr_tr_join_7"
+			position = { x = 380 y = 453 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_JOIN"
+			pdx_tooltip = "mdr_treaty_join_7"
+			pdx_tooltip_delayed = "mdr_treaty_join_7_desc"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "mdr_tr_leave_7"
+			position = { x = 380 y = 453 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_LEAVE"
+			pdx_tooltip = "mdr_treaty_leave_7"
+			pdx_tooltip_delayed = "mdr_treaty_leave_7_desc"
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "mdr_tr_divider_8"
+			spriteType = "GFX_divider"
+			position = { x = 0 y = 527 }
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_name_8"
+			position = { x = 46 y = 499 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NAME_8"
+			maxWidth = 182
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_member_8"
+			position = { x = 232 y = 501 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_MEMBER"
+			maxWidth = 146
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_out_8"
+			position = { x = 232 y = 501 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_OUT"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_na_8"
+			position = { x = 232 y = 501 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_NA"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		buttonType = {
+			name = "mdr_tr_join_8"
+			position = { x = 380 y = 493 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_JOIN"
+			pdx_tooltip = "mdr_treaty_join_8"
+			pdx_tooltip_delayed = "mdr_treaty_join_8_desc"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "mdr_tr_leave_8"
+			position = { x = 380 y = 493 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_LEAVE"
+			pdx_tooltip = "mdr_treaty_leave_8"
+			pdx_tooltip_delayed = "mdr_treaty_leave_8_desc"
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "mdr_tr_divider_9"
+			spriteType = "GFX_divider"
+			position = { x = 0 y = 567 }
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_name_9"
+			position = { x = 46 y = 539 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NAME_9"
+			maxWidth = 182
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_member_9"
+			position = { x = 232 y = 541 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_MEMBER"
+			maxWidth = 146
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_out_9"
+			position = { x = 232 y = 541 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_OUT"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_na_9"
+			position = { x = 232 y = 541 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_NA"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		buttonType = {
+			name = "mdr_tr_join_9"
+			position = { x = 380 y = 533 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_JOIN"
+			pdx_tooltip = "mdr_treaty_join_9"
+			pdx_tooltip_delayed = "mdr_treaty_join_9_desc"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "mdr_tr_leave_9"
+			position = { x = 380 y = 533 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_LEAVE"
+			pdx_tooltip = "mdr_treaty_leave_9"
+			pdx_tooltip_delayed = "mdr_treaty_leave_9_desc"
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "mdr_tr_divider_10"
+			spriteType = "GFX_divider"
+			position = { x = 0 y = 381 }
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_name_10"
+			position = { x = 46 y = 353 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NAME_10"
+			maxWidth = 182
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_member_10"
+			position = { x = 232 y = 355 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_MEMBER"
+			maxWidth = 146
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_out_10"
+			position = { x = 232 y = 355 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_OUT"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_na_10"
+			position = { x = 232 y = 355 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NA_10"
+			maxWidth = 150
+			maxHeight = 20
+			format = left
+		}
+
+		buttonType = {
+			name = "mdr_tr_propose_10"
+			position = { x = 380 y = 347 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_PROPOSE_75"
+			pdx_tooltip = "mdr_treaty_propose_10"
+			pdx_tooltip_delayed = "mdr_treaty_propose_10_desc"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "mdr_tr_leave_10"
+			position = { x = 380 y = 347 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_LEAVE"
+			pdx_tooltip = "mdr_treaty_leave_10"
+			pdx_tooltip_delayed = "mdr_treaty_leave_10_desc"
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "mdr_tr_divider_11"
+			spriteType = "GFX_divider"
+			position = { x = 0 y = 633 }
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_name_11"
+			position = { x = 46 y = 605 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NAME_11"
+			maxWidth = 182
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_member_11"
+			position = { x = 232 y = 607 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_MEMBER"
+			maxWidth = 146
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_out_11"
+			position = { x = 232 y = 607 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_OUT"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_na_11"
+			position = { x = 232 y = 607 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NA_11"
+			maxWidth = 150
+			maxHeight = 20
+			format = left
+		}
+
+		buttonType = {
+			name = "mdr_tr_join_11"
+			position = { x = 380 y = 599 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_JOIN"
+			pdx_tooltip = "mdr_treaty_join_11"
+			pdx_tooltip_delayed = "mdr_treaty_join_11_desc"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "mdr_tr_leave_11"
+			position = { x = 380 y = 599 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_LEAVE"
+			pdx_tooltip = "mdr_treaty_leave_11"
+			pdx_tooltip_delayed = "mdr_treaty_leave_11_desc"
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "mdr_tr_divider_12"
+			spriteType = "GFX_divider"
+			position = { x = 0 y = 673 }
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_name_12"
+			position = { x = 46 y = 645 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NAME_12"
+			maxWidth = 182
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_member_12"
+			position = { x = 232 y = 647 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_MEMBER"
+			maxWidth = 146
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_out_12"
+			position = { x = 232 y = 647 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_STATUS_OUT"
+			maxWidth = 140
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_na_12"
+			position = { x = 232 y = 647 }
+			font = "hoi_16mbs"
+			text = "MDR_TREATY_NA_12"
+			maxWidth = 150
+			maxHeight = 20
+			format = left
+		}
+
+		buttonType = {
+			name = "mdr_tr_join_12"
+			position = { x = 380 y = 639 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_JOIN"
+			pdx_tooltip = "mdr_treaty_join_12"
+			pdx_tooltip_delayed = "mdr_treaty_join_12_desc"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "mdr_tr_leave_12"
+			position = { x = 380 y = 639 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MDR_TREATY_BTN_LEAVE"
+			pdx_tooltip = "mdr_treaty_leave_12"
+			pdx_tooltip_delayed = "mdr_treaty_leave_12_desc"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "mdr_tr_icon_1"
+			spriteType = "GFX_mdr_treaty_icon_1"
+			position = { x = 5 y = 144 }
+		}
+
+		iconType = {
+			name = "mdr_tr_icon_2"
+			spriteType = "GFX_mdr_treaty_icon_2"
+			position = { x = 5 y = 184 }
+		}
+
+		iconType = {
+			name = "mdr_tr_icon_3"
+			spriteType = "GFX_mdr_treaty_icon_3"
+			position = { x = 5 y = 224 }
+		}
+
+		iconType = {
+			name = "mdr_tr_icon_4"
+			spriteType = "GFX_mdr_treaty_icon_4"
+			position = { x = 5 y = 264 }
+		}
+
+		iconType = {
+			name = "mdr_tr_icon_5"
+			spriteType = "GFX_mdr_treaty_icon_5"
+			position = { x = 5 y = 304 }
+		}
+
+		iconType = {
+			name = "mdr_tr_icon_10"
+			spriteType = "GFX_mdr_treaty_icon_10"
+			position = { x = 5 y = 344 }
+		}
+
+		iconType = {
+			name = "mdr_tr_icon_6"
+			spriteType = "GFX_mdr_treaty_icon_6"
+			position = { x = 5 y = 410 }
+		}
+
+		iconType = {
+			name = "mdr_tr_icon_7"
+			spriteType = "GFX_mdr_treaty_icon_7"
+			position = { x = 5 y = 450 }
+		}
+
+		iconType = {
+			name = "mdr_tr_icon_8"
+			spriteType = "GFX_mdr_treaty_icon_8"
+			position = { x = 5 y = 490 }
+		}
+
+		iconType = {
+			name = "mdr_tr_icon_9"
+			spriteType = "GFX_mdr_treaty_icon_9"
+			position = { x = 5 y = 530 }
+		}
+
+		iconType = {
+			name = "mdr_tr_icon_11"
+			spriteType = "GFX_mdr_treaty_icon_11"
+			position = { x = 5 y = 596 }
+		}
+
+		iconType = {
+			name = "mdr_tr_icon_12"
+			spriteType = "GFX_mdr_treaty_icon_12"
+			position = { x = 5 y = 636 }
+		}
+
+		iconType = {
+			name = "mdr_tr_group_icon_arms"
+			spriteType = "GFX_mdr_treaty_group_arms"
+			position = { x = 5 y = 118 }
+			scale = 0.6
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_group_arms"
+			position = { x = 34 y = 121 }
+			font = "hoi_18mbs"
+			text = "MDR_TREATY_GROUP_ARMS"
+			maxWidth = 300
+			maxHeight = 22
+			format = left
+		}
+
+		iconType = {
+			name = "mdr_tr_group_icon_conv"
+			spriteType = "GFX_mdr_treaty_group_arms"
+			position = { x = 5 y = 384 }
+			scale = 0.6
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_group_conv"
+			position = { x = 34 y = 387 }
+			font = "hoi_18mbs"
+			text = "MDR_TREATY_GROUP_CONV"
+			maxWidth = 300
+			maxHeight = 22
+			format = left
+		}
+
+		iconType = {
+			name = "mdr_tr_group_icon_climate"
+			spriteType = "GFX_mdr_treaty_group_climate"
+			position = { x = 5 y = 570 }
+			scale = 0.6
+		}
+
+		instantTextboxType = {
+			name = "mdr_tr_group_climate"
+			position = { x = 34 y = 573 }
+			font = "hoi_18mbs"
+			text = "MDR_TREATY_GROUP_CLIMATE"
+			maxWidth = 300
+			maxHeight = 22
+			format = left
+		}
+	}
+}

@@ -1,0 +1,182 @@
+[
+{
+"id": "MD_better_protests::expected_edu_spending_tt",
+"en": "Citizens expect a level of §YEducation Spending§! set by your laws, national spirits, technology, and GDP per capita. Each whole number is one level, capped by the laws available in this category.\\n\\n§YExpected level:§! §Y[expected_education_spending_law_name]§! (currently [?expected_edu_spending|0Y])\\n\\n§YBreakdown§!\\nLaws, spirits, tech: [?ROOT.modifier@expected_education_modifier]\\nGDP per capita: [calculate_gdp_c_modifier_education_spending]\\n"
+},
+{
+"id": "MD_better_protests::expected_police_spending_tt",
+"en": "Citizens expect a level of §YPolice Spending§! set by your laws, national spirits, technology, and GDP per capita. Each whole number is one level, capped by the laws available in this category.\\n\\n§YExpected level:§! §Y[expected_police_spending_law_name]§! (currently [?expected_police_spending|0Y])\\n\\n§YBreakdown§!\\nLaws, spirits, tech: [?ROOT.modifier@expected_police_modifier]\\nGDP per capita: [calculate_gdp_c_modifier_police_spending]\\n"
+},
+{
+"id": "MD_better_protests::expected_defence_spending_tt",
+"en": "Citizens expect a level of §YMilitary Spending§! set by your laws, national spirits, technology, and GDP per capita. Each whole number is one level, capped by the laws available in this category.\\n\\n§YExpected level:§! §Y[expected_mil_spending_law_name]§! (currently [?expected_military_sp|0Y])\\n\\n§YBreakdown§!\\nLaws, spirits, tech: [?ROOT.modifier@expected_mil_modifier]\\nGDP per capita: [calculate_gdp_c_modifier_military_spending]\\n"
+},
+{
+"id": "MD_better_protests::MD_protests_state_calm_text",
+"en": "§GCalm§!: no unrest mission active."
+},
+{
+"id": "MD_better_protests::MD_protests_state_calm_tt",
+"en": "No warning or revolt mission is active. This panel stays visible while §YProtest Strength§! is above 20. Act on rising drift before a crisis triggers."
+},
+{
+"id": "MD_better_protests::MD_protests_state_warning_text",
+"en": "§YWarning§!: protest movement forming."
+},
+{
+"id": "MD_better_protests::MD_protests_state_warning_tt",
+"en": "The §YIncoming Protests§! mission is active. If it times out, unrest begins in an eligible non-capital core state. Resolve it by stabilising the economy and political conditions that triggered the warning, or use §YAppease Protesters§! and §YPreemptive Reform§! to buy time and lower Strength."
+},
+{
+"id": "MD_better_protests::MD_protests_state_revolt_text",
+"en": "§RRevolt§!: resistance in core states."
+},
+{
+"id": "MD_better_protests::MD_protests_state_revolt_tt",
+"en": "The §YIncoming Revolt§! mission is active. New non-capital regions can join each month, with a chance equal to current §YProtest Strength§! minus §YProtest Exhaustion§!, capped at §Y75%§!. Exhaustion rises by §G5§! points each active month. Affected states clear at §Y50% Compliance§! and below §Y40% Resistance§!. Holding Protest Strength at §G0§! for §Y60 days§! ends the revolt. If the main mission expires first with Strength above 0, the civil war takes between §Y10%§! and §Y50%§! of the country based on unresolved states and Radicalisation."
+},
+{
+"id": "MD_better_protests::MD_protests_state_cooldown_text",
+"en": "§BCooldown§!: recovering from crisis."
+},
+{
+"id": "MD_better_protests::MD_protests_state_cooldown_tt",
+"en": "Recovery period after a protest crisis. No new protest mission can fire for §Y1000§! days. Use the breathing room to rebalance spending and rebuild stability before pressure starts climbing again."
+},
+{
+"id": "MD_better_protests::MD_top_resistant_state_active",
+"en": "§YWorst state:§! [event_target:MD_top_resistant_state_scope.GetName] (§R[?MD_top_resistant_state_value|0]%§!)"
+},
+{
+"id": "MD_better_protests::MD_top_resistant_state_none",
+"en": "§YWorst state:§! §Gnone§!"
+},
+{
+"id": "MD_better_protests::MD_drift_diagnosed_tt",
+"en": "The unresolved non-capital core state with the highest §YResistance§!. Use revolt decisions and a sufficient garrison to push it below §Y40% Resistance§! while raising Compliance to §Y50%§!.\\n\\nShows §Gnone§! when every affected state is pacified."
+},
+{
+"id": "MD_better_protests::MD_drift_header_text",
+"en": "§YMonthly drift sources§! (last tick)"
+},
+{
+"id": "MD_better_protests::MD_protests_strength_readout_tt",
+"en": "Two gauges drive the protest lifecycle.\\n\\n§YProtest Strength§! (currently [?protest_strength|0] / 100) tracks how close the country is to crisis. Above §Y50§!, the Warning mission can fire. During an active revolt, Strength controls only the chance of unrest spreading. Holding it at §G0§! for §Y60 days§! ends the revolt.\\n\\nStrength rises monthly from the drift sources shown above. It falls through passive cooling, §YPreemptive Reform§!, and successful Promise missions.\\n\\n§YProtest Radicalisation§! (currently [?protest_radicalisation|0] / 10) has a §Y20%§! monthly chance to rise while Strength is at least 50 or a protest mission is active. Otherwise it has a §Y10%§! chance to fall. Higher Radicalisation increases the size of a failed revolt's civil war."
+},
+{
+"id": "MD_better_protests::MD_drift_total_tt",
+"en": "The sum of all active drift sources plus passive cooling. Positive means Protest Strength is climbing; negative means it is falling.\\n\\nTo flip the net negative, target the largest driver shown above. §YPreemptive Reform§! and §YAppease Protesters§! buy time while structural fixes land.\\n\\nThree §YPromise§! decisions commit to a 200 to 350 day goal. Succeed and the Revolt mission gets more time; fail and the broken promise adds a small penalty. §YPromise: Emergency Police Funding§! runs 200 days and asks you to drop Protest Strength by §G10§!, paying §G+75§! days on the Revolt mission. §YPromise: Tax Relief§! runs 300 days and asks you to raise Stability by §G5%§!, paying §G+100§! days. §YPromise: Jobs Program§! runs 350 days and asks you to drop unemployment by §G1.5%§!, paying §G+120§! days."
+},
+{
+"id": "MD_bookmarks::USA_MODERN_DAY_DESC",
+"en": "The United States, the world's sole superpower, faces a gradual decline in international power. Bogged down in Middle Eastern wars, government debt and the economic rise of China and other BRICS nations, American hegemony is not what it once was. However, due to its unique geographic position offering it total safety with no natural enemies, it can remain engaged overseas in force to defend both the US and its allies' vital interests. At home, a wave of nationalist sentiment against both elitism and globalization has left it with its most unlikely president ever - Donald Trump.\\nWith European and Asian allies fearing both American unilateralism and a withdrawal from Western liberal institutions, can the US strike a balance that will make the Western world order prevail?"
+},
+{
+"id": "MD_bookmarks::ENG_MODERN_DAY_DESC",
+"en": "The United Kingdom sits in a position that no country has ever been in before. The 2016 Brexit referendum passed with a nearly fifty-two percent majority and it has become the first and only country to invoke Article 50 of the European Union. It will stand in the history books as either the greatest decision for the British people or the worst possible choice.\\nDeal or no deal is the greatest question."
+},
+{
+"id": "MD_bookmarks::JAP_MODERN_DAY_DESC",
+"en": "Japan is one of the world's largest economies. It continues to outproduce many countries in Europe, and it also maintains one of the world's most unique cultures. However, this large economy is plagued by incredible amounts of debt. The government debt of Japan is trending to around two hundred and forty-nine percent of its GDP. Furthermore, it is also one of few countries that is affected by an inverted population pyramid where the majority of its population is well over their forties.\\nWill Japan collapse under its financial debt and population crisis or will it stand the test of time and become one of the strongest countries in the world?"
+},
+{
+"id": "MD_bookmarks::SOV_MODERN_DAY_DESC",
+"en": "The fall of the Soviet Union reversed 300 years of Russian expansionism and left the new federation with its 17th Century borders. The expansion of NATO into Eastern Europe and post-Soviet states has left it vulnerable, as its heartland lies on the European plain - which is indefensible. Thus, gaining indirect control over post-Soviet states such as Ukraine, Georgia and the Baltics via initiatives such as the Eurasian Union is paramount if Russia is to ever again amount to anything more than a regional power with a decent military. Economically, she must overcome the dual shocks of low oil prices and western sanctions, and somehow tackle the rampant corruption in Russia's highly centralized bureaucracy."
+},
+{
+"id": "MD_bookmarks::CHI_MODERN_DAY_DESC",
+"en": "China's geography - surrounded by mountains and jungles - protects it, but also isolates it from the rest of the world. As a multi-ethnic empire with large minorities, just maintaining its territorial integrity takes considerable effort, as it needs to provide massive investments in its hinterlands and disputed territories in order to maintain control. Perhaps its largest vulnerability, however, is its dependence on exports and trade on the open ocean - which is controlled by the United States and its Asian-Pacific allies. For China to become a true superpower, it needs to compete with the US Navy in size and quality and to turn current Asian rivals into allies. China's diplomacy is hampered by its lack of an attractive political model. However, it is boosted by its massive foreign reserves and its willingness to use them to invest abroad."
+},
+{
+"id": "MD_bookmarks::BRA_MODERN_DAY_DESC",
+"en": "Brazil is slowly on the rise at the turn of the century. The country has the potential for greatness. It is one of the world's largest emerging economies and its growth has continued to accelerate. However, in recent years Brazil's economic current is reeling back from a harsh recession due to the Asian Financial Crisis of 1997 and a crippled currency. Now a new party contender has arrived on the scene. The PT has swapped in and is quickly gaining traction.\\n\\nWill you be able to kickstart the country's once great economy or will the PT and its socialist policies seize hold?"
+},
+{
+"id": "MD_bookmarks::TUR_MODERN_DAY_DESC",
+"en": "Recent years haven't been forgiving. Although PKK threat has been nearly eliminated, we couldn't come up with a solution to end it fully. It has been mere months since the coup attempt has been repelled and although some people are even starting to forget it, some perpetrators are still at large, few of them still inside our country, some have been hiding abroad or being sheltered by our enemies, including, the head of the snake, Fethullah Gülen. And all the while some circles have been circulating rumors that Erdogan himself orchestrated the coup and made it fail on purpose to get rid of opposition and seize more power. Nonetheless, a portion of people that got purged have turned out to be innocent and these mistaken convictions are proven."
+},
+{
+"id": "MD_bookmarks::ISR_MODERN_DAY_DESC",
+"en": "Once the land from which Isaiah prophesized of the day mankind would 'Beat their swords into plowshares, and spears into pruning hooks', the Land of Israel has seen too much blood shed upon it ever since the Jewish People reestablished independence for the first time in two thousand years. The optimism of the 1990s Oslo Accords process has died with the Assassination of Prime Minister Rabin in November 1995, and despite Prime Minister Barak's optimism - a Second Intifada is inevitable. But what Israel would rise from it - A shell of its former self or a rising regional power, capable of negotiating on its own terms? And how will it address the delicate balance between Jewish and Democratic aspects of its existence that has so thoroughly been avoided until now?"
+},
+{
+"id": "MD_bookmarks::SYR_MODERN_DAY_DESC",
+"en": "With divided loyalties in the Syrian Armed Forces and staggering losses from 6 years of fighting a brutal civil war, the regular Army is a spent force. Its place on the Syrian battlefield has been taken by a wide array of militias, private military companies, Hezbollah and the Iranian Revolutionary Guard, who together have begun to reverse Assad's losses. However, with its economy destroyed, and most of Syria's territory under the control of terrorists, rebels and Kurds, the prospect of a united Syria looks certain to be a long struggle ahead."
+},
+{
+"id": "MD_bookmarks::FSA_MODERN_DAY_DESC",
+"en": "Initially the Free Syrian Army was an umbrella organization of anti-Assad rebel groups and a true government in parallel. However, radicalization of Syrian militants led to mass defections to both Al-Qaeda ally Al-Nusra and ISIS, contributing to the eradication of the FSA in the north of Syria. As a result, the Free Syrian Army was dismantled as an organization. However, a wide array of Muslim Brotherhood linked rebel groups together with smatterings of Salafists and secular groups still retain the label. In the South of Syria, FSA-affiliated groups have been successful in desert warfare against ISIS, and still defend most of Dara'a from Assad's forces. In the north, the Turkish Army intervention has been successful in creating a wedge between the two Kurdish cantons."
+},
+{
+"id": "MD_bookmarks::ROJ_MODERN_DAY_DESC",
+"en": "As the Syrian Civil War began, Assad's forces withdrew from the Kurdish areas to defend its heartland. This allowed the long repressed Kurdish people, through the left-wing Democratic Union Party and its militia, the YPG, to take control and establish Rojava, based on democratic socialism and gender equality. As ISIS entered the Syrian battlefield, they targeted the Kurds with force, taking over large swaths of Rojava, culminating in the failed assault on Kobane. With reinforcements from the Peshmerga, the Turkish PKK and US air support, the Kurds were able to turn the tide and send ISIS on the run. Since then, it has incorporated parts of the old FSA under the banner of the \\\"SDF\\\". However, its future challenges remain numerous, with Turkey repeatedly threatening war and fears looming that the tacit alliance with Assad might break down into conflict."
+},
+{
+"id": "MD_bookmarks::NRY_MODERN_DAY_DESC",
+"en": "Norway voted against joining the European Union in 1994 and has subsequently stayed distant from Europe to a certain extent. Nonetheless, the country remains a NATO member and shares a short but critical border with the Russian Federation, a powerful neighbor that it must necessarily be wary of."
+},
+{
+"id": "MD_bookmarks::BRM_MODERN_DAY_DESC",
+"en": "Aung San Suu Kyi, once the darling of the international community, has seen a dramatic reversal of fortunes in terms of international public opinion. No longer the charismatic and eloquent human rights campaigner, the Rohingya Crisis has transformed Myanmar's de facto leader into a vilified war criminal in the eyes of many. Within the country's territorial boundaries, rebel groups and still powerful military generals watch for signs of weakness. These twin dilemmas, international and domestic, present the government of Myanmar with important choices. Permit or halt the violence against the Muslims of Rakhine. Attempt to restore relations with the West, or fall back on the military junta's old ally, China. The answer is far from clear."
+},
+{
+"id": "MD_bookmarks::NIG_MODERN_DAY_DESC",
+"en": "Nigeria's last ten years have shown the true colors of the Islamic State as it supports the major uprising of Boko Haram and the Salafist rebels in the North East of Nigeria. The military of Nigeria proved incredibly ineffective at fighting in the new kind of guerilla warfare. It has slowly grown into a major regional conflict as the Nigerian government is slowly losing more and more control over the state of Borno.\\n Will you end the insurgency or join the global jihad?"
+},
+{
+"id": "MD_bookmarks::QAT_MODERN_DAY_DESC",
+"en": "Since 1996 Qatar has charted an independent course within the Gulf Cooperation Council. The country's natural gas reserves have allowed Qatar to operate outside of the Saudi-dominated oil market, and for decades the emirs of Qatar have enjoyed a close relationship to the populist Muslim Brotherhood, an organization that the Saudis and Emiratis have increasingly come to see as a threat to their authority. As the home of Al-Jazeera, Qatar is partially blamed by the other Arab autocracies for the spread of the Arab uprisings collectively known as the Arab Spring. Worst of all in the eyes of the Saudis and their Emirati allies is Qatar's close relationship with Iran, a state that they view as an existential threat. It is only a matter of time before the hostility of Qatar's neighbors to its unique foreign policy reaches boiling point."
+},
+{
+"id": "MD_bookmarks::BOT_MODERN_DAY_DESC",
+"en": "Botswana is one of the most highly developed countries in Africa with a stable democracy, high human development index and low corruption. Botswana gained its wealth after large amounts of diamonds were found, which led to one of the highest GDP per capita in Africa. However, it is not without its problems; the politics are dominated by the BDP party, whom many see as autocratic and exclusive. In addition, poaching is rampant in the country's many game reserves. Diamonds are also not going to last forever, and a solution needs to be found to find alternatives for the economy."
+},
+{
+"id": "MD_bookmarks::AFG_MODERN_DAY_DESC",
+"en": "With the help of coalition forces, the Northern Alliance successfully toppled the Taliban regime. Instead of being annihilated, the Taliban have since fragmented and begun waging an insurgency in various parts of Afghanistan, they still pose a significant threat to coalition and government forces. While some actions of the coalition forces are reasons for the Taliban's growth, the inefficiency and corruption of the central government and Afghanistan's unique pre-modern tribal culture are the main reasons why the Taliban are difficult to annihilate, not to mention the fact that Taliban militants can hide and regroup in parts of Pakistan and return to the fight in Afghanistan. Will government forces end the Taliban insurgency? Or will there be a peace deal to convince the Taliban to peacefully lay down their arms and join the government?"
+},
+{
+"id": "MD_bookmarks::LIC_MODERN_DAY_DESC",
+"en": "Liechtenstein is a small and unassuming but well developed nation in the heart of Europe. With a population of only about thirty-eight thousand and one of the only two double-landlocked nations in the world, it's safe to say that nobody expects much from Liechtenstein. Heavily dependant on its neighbors in the alps for both its economy and security, Liechtenstein has many difficult choices ahead of it. Should it be a bastion of international cooperation, or a haven for ill-intentioned international corporations? Should it accept refugees from around the world in an attempt to become a real military power, or close its borders and focus only on itself. Only time will tell."
+},
+{
+"id": "MD_bookmarks::COM_MODERN_DAY_DESC",
+"en": "Comoros has seen its fair share of action. In 2008 the invasion to take back control of Anjouan was a success. Many citizens regrettably live poor lives with many fleeing to Mayotte in search for a better life. There's some good prospects for a membership in the East African Community. This can greatly improve investment opportunities to come to Comoros and raise the living standards for thousands. Most likely this country will live life with business as usual."
+},
+{
+"id": "MD_bookmarks::ENG_MILLENNIUM_DAWN_DESC",
+"en": "With Hong Kong handed over to China in 1997, the United Kingdom has bid farewell to its last great colonial possession. The once mightiest nation on Earth is desperately trying to redefine itself and find a new path to greatness and glory. A two party system divides the political sphere into two, Tory or Labour. With growing disagreements over how the country shall be run from the National Health Service to the policies of the military.\\n\\nWill that path lie in continued cooperation with the United States? Should Britain draw closer to its European brethren? Or shall Britannia, on her own, rule the waves once more?"
+},
+{
+"id": "MD_bookmarks::IRQ_MILLENNIUM_DAWN_DESC",
+"en": "Iraq is no stranger to hardships, having recently just fought an 8 year war with the Iranians, Iraq gained nothing but debt and economic hardship. Being unable to pay back the debts owed to the Gulf states, Saddam Hussein launched an invasion of Kuwait in 1990. Enduring a humiliating defeat at the hands of the coalition forces shortly after the war began, Iraq is still struggling to recover and rebuild. With sanctions crippling the Iraqi economy, and an ever more authoritarian stance taken by Saddam Hussein and the Ba'athist regime, large portions of Iraqi society find themselves at odds with the current ruling order. Only time will tell if Iraq will fall into turmoil, or bring about the millennia long golden age."
+},
+{
+"id": "MD_bookmarks::QAT_MILLENNIUM_DAWN_DESC",
+"en": "Since 1996 Qatar has charted an independent course within the Gulf Cooperation Council. The country's natural gas reserves have allowed Qatar to operate outside of the Saudi-dominated oil market, and for decades the emirs of Qatar have enjoyed a close relationship to the populist Muslim Brotherhood, an organization that the Saudis and Emiratis have increasingly come to see as a threat to their authority. Worst of all in the eyes of the Saudis and their Emirati allies is Qatar's close relationship with Iran, a state that they view as an existential threat. It is only a matter of time before the hostility of Qatar's neighbors to its unique foreign policy reaches boiling point."
+},
+{
+"id": "MD_bookmarks::SIN_MILLENNIUM_DAWN_DESC",
+"en": "Singapore at the turn of the century held at most regional authority amongst the nations of Asia and abroad. The Asian financial crisis also did no favors to the small nation at the mouth of the Malay peninsula. Outside of the financial crisis and its small stature it has shown its strength in the entrepot, banking and foreign investment. The Singaporean people and her government have shown truly what it is like to be dubbed \\\"The Lion City\\\"\\n"
+},
+{
+"id": "MD_bookmarks::PHI_MILLENNIUM_DAWN_DESC",
+"en": "The recent election of 1998, has seen a massive change in rhetoric within the Filipino political spectrum. Estrada and his coalition, Laban ng Makabayang Masang Pilipino (Struggle of the Patriotic Filipino Masses), saw resounding success against his opposition. Underneath Estrada the Philippines saw a resounding growth rate of 3.4% and is set on track to maintain the quick-paced growth. Furthermore, Estrada has begun mobilizing the AFP to prepare a declaration of all-out-war on the Moro Islamic Liberation Front. Hidden amongst this almost picturesque presidency lurks the monster of corruption and a subsequent trial."
+},
+{
+"id": "MD_bookmarks::AZE_MILLENNIUM_DAWN_DESC",
+"en": "Azerbaijan, now headed by the authoritarian former communist Heydar Aliyev, is at a crossroads. The lost war in Artsakh, an unstable society and the growing ambitions of the people, put the government of Azerbaijan in front of an uncertain future. Will it be able to become the pearl of the Caucasus, or will it slide into political instability?"
+},
+{
+"id": "MD_bookmarks::COM_MILLENNIUM_DAWN_DESC",
+"en": "The Comoros island chain has an idyllic countryside. Jungles cover the mountains and the volcano Karthala. It's on the coast where most people live simple lives as fishermen, the country's single greatest revenue. Not always is it peaceful on these islands. Coups are a common occurrence and unruly governors try their best for more autonomy. Comoros does share a lot with its cultural neighbour Tanzania, except it's majority Muslim and all exclusively speak a dialect of Kiswahili.\\n\\nThe country has an interesting view on the french overseas department of Mayotte. Irredentists claim it as part of the nation though the people in Mayotte don't seem to share that view."
+},
+{
+"id": "MD_bookmarks::FIJ_MILLENNIUM_DAWN_DESC",
+"en": "Fiji, also known as the Republic of Fiji, is a Pacific island nation which has had a strikingly volatile history. Gaining independence in the 1970s, Fiji has had 2 coups and several changes of both government and constitutions which have only been enhanced through the growing ethnic divide between the Ethnic Fijians and the Ethnic Indo-Fijian peoples. But with the new millennium come new problems, only time will tell if Fiji can truly become the island paradise that she sells herself as."
+},
+{
+"id": "MD_bookmarks::HEZ_MILLENNIUM_DAWN_DESC",
+"en": "Since the start of the Lebanese Civil War and the occurrence of the Islamic Revolution in Iran, an orthodox organization which was originally a part of the Islamic Amal movement of Lebanon, and its ideals was and is based on the doctrine of the \\\"Islamic Resistance\\\", was formed. The Hezbollah, the most powerful political and military entity in Lebanon, was formed. From those times, Hezbollah adjusted itself to be a leverage against the state of Israel and its allies in the Levant region. Although at the same time, it tries to have a dominance over the state of Lebanon itself. With  tensions in the middle east growing up since the Persian Gulf War, Hezbollah has tried to increase its base of operations beyond the Middle East. And now, with  the rise of tensions on the region once again, Hezbollah has to adjust its new plans, would the doctrine of the Resistance, and the political dominance of Hezbollah in Lebanon succeed? Only time and the changes of the world would tell... "
+}
+]

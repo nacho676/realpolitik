@@ -1,0 +1,9 @@
+# Argentina focus tree helpers (herramientas/make_argentina.py).
+# One-off wheat bonus per flag: the farm focuses stack the fertiliser bonus only once each.
+mdr_arg_wheat_plus = {
+	if = {
+		limit = { NOT = { has_country_flag = $F$ } }
+		set_country_flag = $F$
+		mdr_fertilizer_wheat = yes
+	}
+}

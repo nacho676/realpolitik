@@ -1,0 +1,8 @@
+# EU sweep, monthly, for AI countries that are members without the right to be (a focus, an event or a copy of MD let them in)
+# and the Brexit of 31 January 2020 for an AI United Kingdom. leaving_EU is Millennium Dawn's own exit (3-year rejoin cooldown).
+mdr_eu_ai_monthly = {
+	if = { limit = { is_ai = yes has_idea = EU_member NOT = { mdr_eu_ai_ok = yes } }
+		log = "[GetDateText]: [Root.GetName]: MDR EU: AI member without a real accession, leaves"
+		leaving_EU = yes
+	}
+}

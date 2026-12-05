@@ -1,0 +1,104 @@
+# EU and euro: the AI follows the real calendar of memberships, a human can do anything.
+# Scope = the country. MD's own tags: SLO = Slovakia, SLV = Slovenia, ENG = United Kingdom.
+
+# Real EU members on the current date (15 at the start of 2000).
+mdr_eu_real_member = {
+	OR = {
+		original_tag = AUS
+		original_tag = BEL
+		original_tag = DEN
+		original_tag = FIN
+		original_tag = FRA
+		original_tag = GER
+		original_tag = GRE
+		original_tag = HOL
+		original_tag = IRE
+		original_tag = ITA
+		original_tag = LUX
+		original_tag = POR
+		original_tag = SPR
+		original_tag = SWE
+		# The United Kingdom leaves on 31 January 2020; with the dynamic world-events rule it is not forced out.
+		AND = {
+			original_tag = ENG
+			OR = {
+				date < 2020.2.1
+				NOT = { has_game_rule = { rule = mdr_rule_world_events option = historical } }
+			}
+		}
+		AND = {
+			date > 2004.5.1
+			OR = {
+				original_tag = CYP
+				original_tag = CZE
+				original_tag = EST
+				original_tag = HUN
+				original_tag = LAT
+				original_tag = LIT
+				original_tag = MLT
+				original_tag = POL
+				original_tag = SLO
+				original_tag = SLV
+			}
+		}
+		AND = {
+			date > 2007.1.1
+			OR = {
+				original_tag = BUL
+				original_tag = ROM
+			}
+		}
+		AND = {
+			date > 2013.7.1
+			original_tag = CRO
+		}
+	}
+}
+
+# Official candidates at the end of 2026 with active talks: free from 2027 (Turkey and Georgia are frozen, Iceland withdrew).
+mdr_eu_candidate_free = {
+	date > 2027.1.1
+	OR = {
+		original_tag = ALB
+		original_tag = BOS
+		original_tag = FYR
+		original_tag = MNT
+		original_tag = MLV
+		original_tag = SER
+		original_tag = UKR
+	}
+}
+
+mdr_eu_ai_ok = {
+	OR = {
+		mdr_eu_real_member = yes
+		mdr_eu_candidate_free = yes
+	}
+}
+
+# Used by the EU_apply_for_membership decision (herramientas/actualizar_decisiones.py) and the monthly sweep.
+mdr_eu_ai_blocked = {
+	is_ai = yes
+	NOT = { mdr_eu_ai_ok = yes }
+}
+
+# Euro adoption: the 2000 members already have it. Others from their real date; any member from 2027.
+mdr_euro_ai_ok = {
+	OR = {
+		AND = { date > 2001.1.1 original_tag = GRE }
+		AND = { date > 2007.1.1 original_tag = SLV }
+		AND = { date > 2008.1.1 OR = { original_tag = MLT original_tag = CYP } }
+		AND = { date > 2009.1.1 original_tag = SLO }
+		AND = { date > 2011.1.1 original_tag = EST }
+		AND = { date > 2014.1.1 original_tag = LAT }
+		AND = { date > 2015.1.1 original_tag = LIT }
+		AND = { date > 2023.1.1 original_tag = CRO }
+		AND = { date > 2026.1.1 original_tag = BUL }
+		AND = { date > 2027.1.1 has_idea = EU_member }
+	}
+}
+
+mdr_euro_ai_blocked = {
+	is_ai = yes
+	NOT = { mdr_euro_ai_ok = yes }
+}

@@ -1,0 +1,161 @@
+# Buying ships from another country. Same window as the sale (mdr_ship_sale.gui, mode 5), opened by the diplomatic action
+# mdr_buy_ship; the offer is sent with mdr_buy_ship_offer (native acceptance). ROOT is the player who buys (the window's
+# country), mdr_sale_target the seller. The seller's stock and the price come from running the sale calculation on the seller
+# with the buyer's choices, then copying the results back; the seller's own menu values are saved and restored around it.
+# A human seller with its sale window open can see its numbers flicker for that moment; the choices are restored.
+
+# Seller scope (THIS the seller, ROOT the buyer). Saves the sale menu values the calculation overwrites.
+mdr_buy_bk_save = {
+	set_variable = { mdr_buy_bk_type = mdr_sale_type }
+	set_variable = { mdr_buy_bk_gen = mdr_sale_gen }
+	set_variable = { mdr_buy_bk_qty = mdr_sale_qty }
+	set_variable = { mdr_buy_bk_pct = mdr_sale_pct }
+	set_variable = { mdr_buy_bk_mode = mdr_sale_mode }
+	set_variable = { mdr_buy_bk_target = mdr_sale_target }
+}
+
+mdr_buy_bk_load = {
+	set_variable = { mdr_sale_type = mdr_buy_bk_type }
+	set_variable = { mdr_sale_gen = mdr_buy_bk_gen }
+	set_variable = { mdr_sale_qty = mdr_buy_bk_qty }
+	set_variable = { mdr_sale_pct = mdr_buy_bk_pct }
+	set_variable = { mdr_sale_mode = mdr_buy_bk_mode }
+	set_variable = { mdr_sale_target = mdr_buy_bk_target }
+}
+
+# Seller scope. The buyer's type, hull year, quantity and price go into the seller's variables.
+mdr_buy_load_choice = {
+	set_variable = { mdr_sale_type = ROOT.mdr_sale_type }
+	set_variable = { mdr_sale_gen = ROOT.mdr_sale_gen }
+	set_variable = { mdr_sale_qty = ROOT.mdr_sale_qty }
+	set_variable = { mdr_sale_pct = ROOT.mdr_sale_pct }
+	set_variable = { mdr_sale_mode = 0 }
+}
+
+# Buyer scope (ROOT). Steps the hull year through the hulls the seller really has. Input variable mdr_buy_dir, 1 or -1.
+mdr_buy_gen_step = {
+	var:mdr_sale_target = {
+		mdr_buy_bk_save = yes
+		mdr_buy_load_choice = yes
+		set_temp_variable = { mdr_sale_dir = ROOT.mdr_buy_dir }
+		mdr_sale_gen_step = yes
+		ROOT = { set_variable = { mdr_sale_gen = PREV.mdr_sale_gen } }
+		mdr_buy_bk_load = yes
+	}
+}
+
+# Buyer scope (ROOT). Recalculates everything the window shows while buying.
+mdr_buy_refresh = {
+	var:mdr_sale_target = { mdr_buy_mirror = yes }
+	set_variable = { mdr_sale_left = mdr_sale_target }
+	set_variable = { mdr_sale_right = ROOT.id }
+	set_variable = { mdr_sale_buyer_money = treasury }
+}
+
+# Seller scope. Stock, price, chance and the seller's side of the window, written into ROOT (the buyer).
+mdr_buy_mirror = {
+	mdr_buy_bk_save = yes
+	mdr_buy_load_choice = yes
+	mdr_sale_price_calc = yes
+	# Hull the seller does not have: the calculation falls back to any hull.
+	# The seller keeps at least 3 ships.
+	if = { limit = { check_variable = { mdr_sale_valid = 1 } }
+		set_temp_variable = { mdr_buy_left = num_ships }
+		subtract_from_temp_variable = { mdr_buy_left = mdr_sale_qty }
+		if = { limit = { check_variable = { mdr_buy_left < 3 } } set_variable = { mdr_sale_valid = 0 } set_variable = { mdr_sale_reason = 11 } }
+	}
+	if = { limit = { check_variable = { mdr_sale_reason = 2 } } set_variable = { mdr_sale_reason = 13 } }
+	# Chance that the seller accepts: the price offered against its value (a low offer is refused), plus how it sees the buyer.
+	set_temp_variable = { mdr_buy_p = 40 }
+	set_temp_variable = { mdr_buy_x = ROOT.mdr_sale_pct }
+	if = { limit = { check_variable = { mdr_buy_x < 50.01 } } add_to_temp_variable = { mdr_buy_p = -35 } }
+	else_if = { limit = { check_variable = { mdr_buy_x < 100.01 } }
+		subtract_from_temp_variable = { mdr_buy_x = 50 }
+		multiply_temp_variable = { mdr_buy_x = 0.7 }
+		add_to_temp_variable = { mdr_buy_x = -35 }
+		add_to_temp_variable = { mdr_buy_p = mdr_buy_x }
+	}
+	else_if = { limit = { check_variable = { mdr_buy_x < 150.01 } }
+		subtract_from_temp_variable = { mdr_buy_x = 100 }
+		multiply_temp_variable = { mdr_buy_x = 0.5 }
+		add_to_temp_variable = { mdr_buy_p = mdr_buy_x }
+	}
+	else_if = { limit = { check_variable = { mdr_buy_x < 200.01 } }
+		subtract_from_temp_variable = { mdr_buy_x = 150 }
+		multiply_temp_variable = { mdr_buy_x = 0.3 }
+		add_to_temp_variable = { mdr_buy_x = 25 }
+		add_to_temp_variable = { mdr_buy_p = mdr_buy_x }
+	}
+	else = {
+		subtract_from_temp_variable = { mdr_buy_x = 200 }
+		multiply_temp_variable = { mdr_buy_x = 0.05 }
+		add_to_temp_variable = { mdr_buy_x = 40 }
+		add_to_temp_variable = { mdr_buy_p = mdr_buy_x }
+	}
+	if = { limit = { has_opinion = { target = ROOT value > 49 } } add_to_temp_variable = { mdr_buy_p = 20 } }
+	else_if = { limit = { has_opinion = { target = ROOT value > 0 } } add_to_temp_variable = { mdr_buy_p = 8 } }
+	else_if = { limit = { has_opinion = { target = ROOT value < -49 } } add_to_temp_variable = { mdr_buy_p = -30 } }
+	else = { add_to_temp_variable = { mdr_buy_p = -8 } }
+	if = { limit = { has_government = ROOT } add_to_temp_variable = { mdr_buy_p = 10 } }
+	# A country at war holds on to its ships; a rich one with a big navy lets some go.
+	if = { limit = { has_war = yes } add_to_temp_variable = { mdr_buy_p = -12 } }
+	if = { limit = { check_variable = { num_ships > 25 } } add_to_temp_variable = { mdr_buy_p = 7 } }
+	clamp_temp_variable = { var = mdr_buy_p min = 1 max = 99 }
+	# Cannot sell at all.
+	if = { limit = { OR = { tag = ROOT has_war_with = ROOT mdr_sale_is_rival = yes NOT = { mdr_sale_has_port = yes } } }
+		set_temp_variable = { mdr_buy_p = 0 }
+		set_variable = { mdr_sale_valid = 0 }
+		set_variable = { mdr_sale_reason = 12 }
+	}
+	if = { limit = { ROOT = { check_variable = { treasury < PREV.mdr_sale_total } } }
+		set_temp_variable = { mdr_buy_p = 0 }
+		set_variable = { mdr_sale_reason = 1 }
+	}
+	if = { limit = { check_variable = { mdr_sale_valid = 0 } } set_temp_variable = { mdr_buy_p = 0 } }
+	if = { limit = { ROOT = { has_country_flag = mdr_buy_cd@PREV } } set_temp_variable = { mdr_buy_p = 0 } set_variable = { mdr_sale_reason = 8 } }
+	round_temp_variable = mdr_buy_p
+	# The seller's facts for the left column.
+	set_temp_variable = { mdr_buy_rel = 4 }
+	if = { limit = { has_opinion = { target = ROOT value > 49 } } set_temp_variable = { mdr_buy_rel = 1 } }
+	else_if = { limit = { has_opinion = { target = ROOT value > 0 } } set_temp_variable = { mdr_buy_rel = 2 } }
+	else_if = { limit = { has_opinion = { target = ROOT value > -50 } } set_temp_variable = { mdr_buy_rel = 3 } }
+	set_temp_variable = { mdr_buy_sanc = 0 }
+	if = { limit = { mdr_is_under_western_sanctions = yes } set_temp_variable = { mdr_buy_sanc = 1 } }
+	set_temp_variable = { mdr_buy_port = 0 }
+	if = { limit = { mdr_sale_has_port = yes } set_temp_variable = { mdr_buy_port = 1 } }
+	ROOT = {
+		set_variable = { mdr_sale_have = PREV.mdr_sale_have }
+		set_variable = { mdr_sale_base = PREV.mdr_sale_base }
+		set_variable = { mdr_sale_tv = PREV.mdr_sale_tv }
+		set_variable = { mdr_sale_year = PREV.mdr_sale_year }
+		set_variable = { mdr_sale_ref = PREV.mdr_sale_ref }
+		set_variable = { mdr_sale_unit = PREV.mdr_sale_unit }
+		set_variable = { mdr_sale_total = PREV.mdr_sale_total }
+		set_variable = { mdr_sale_gen = PREV.mdr_sale_gen }
+		set_variable = { mdr_sale_valid = PREV.mdr_sale_valid }
+		set_variable = { mdr_sale_reason = PREV.mdr_sale_reason }
+		set_variable = { mdr_sale_cost = 0 }
+		set_variable = { mdr_sale_days = 0 }
+		set_variable = { mdr_sale_prob = mdr_buy_p }
+		set_variable = { mdr_sale_prob_frame = mdr_buy_p }
+		divide_variable = { mdr_sale_prob_frame = 2 }
+		add_to_variable = { mdr_sale_prob_frame = 1 }
+		round_variable = mdr_sale_prob_frame
+		set_variable = { mdr_sale_rel = mdr_buy_rel }
+		set_variable = { mdr_sale_sanctioned = mdr_buy_sanc }
+		set_variable = { mdr_sale_port = mdr_buy_port }
+	}
+	mdr_buy_bk_load = yes
+}
+
+# Seller scope (the base scope of the accepted action), ROOT the buyer. Opens the order and charges both sides.
+mdr_buy_execute = {
+	mdr_buy_bk_save = yes
+	mdr_buy_load_choice = yes
+	set_variable = { mdr_sale_target = ROOT.id }
+	mdr_sale_price_calc = yes
+	if = { limit = { check_variable = { mdr_sale_valid = 1 } NOT = { ROOT = { check_variable = { treasury < PREV.mdr_sale_total } } } }
+		mdr_sale_accept = yes
+	}
+	mdr_buy_bk_load = yes
+}

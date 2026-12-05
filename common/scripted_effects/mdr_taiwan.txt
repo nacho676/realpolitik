@@ -1,0 +1,26 @@
+# Taiwan tree: big status moves (called only from focuses; the AI is gated before 2030).
+mdr_twn_declare_independence = {
+	if = {
+		limit = { NOT = { has_global_flag = mdr_twn_independence_done } }
+		set_global_flag = mdr_twn_independence_done
+		CHI = { add_opinion_modifier = { target = TAI modifier = mdr_twn_rel_neg_50 } }
+		add_stability = -0.07
+		add_war_support = 0.1
+	}
+}
+mdr_twn_cross_strait_accord = {
+	if = {
+		limit = { NOT = { has_global_flag = mdr_twn_accord_done } }
+		set_global_flag = mdr_twn_accord_done
+		CHI = { add_opinion_modifier = { target = TAI modifier = mdr_twn_rel_50 } }
+		add_stability = -0.03
+	}
+}
+mdr_twn_retake_mainland = {
+	if = {
+		limit = { NOT = { has_global_flag = mdr_twn_retake_done } }
+		set_global_flag = mdr_twn_retake_done
+		add_war_support = 0.1
+		add_stability = -0.05
+	}
+}

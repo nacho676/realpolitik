@@ -1,0 +1,13 @@
+# Formable nations (MD's formable_nation_decisions.txt): none of them happened between 2000 and 2026, so the AI forms none before 2030.
+# A human can form any of them. Add a tag or a date here to allow a credible formation to the AI.
+
+# Formations the AI is allowed (empty on purpose; there is no credible one yet).
+mdr_formable_ai_whitelist = {
+	always = no
+}
+
+mdr_formable_ai_blocked = {
+	is_ai = yes
+	date < 2030.1.1
+	NOT = { mdr_formable_ai_whitelist = yes }
+}

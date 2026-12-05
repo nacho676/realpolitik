@@ -1,0 +1,130 @@
+# Splinters that did not exist: the AI parent takes them back (Millennium Dawn's own missions end the same way).
+# Two entries: a weekly pass for splits that are not civil wars (releases, transfers) and the civil-war hook (mdr_partition_civil_war).
+# Nothing here runs for a human parent, a human splinter, or a parent a human is at war with.
+
+# THIS = parent. Annexes the splinter when it exists, is AI and no human fights the parent.
+# Written out per tag (a scripted effect cannot take a tag as an argument).
+mdr_partition_weekly = {
+	if = { limit = { mdr_split_locked = yes NOT = { mdr_split_human_involved = yes } }
+		# Fallback for the on_declare_war hook: a civil war that survived (Libya 2000-2019, Iran 2020 in a 30-year run) is ended here.
+		# THIS = parent (D0X tag), the rebels carry the real tag.
+		every_enemy_country = {
+			limit = { mdr_split_rebel = yes has_civil_war = yes is_ai = yes }
+			log = "[GetDateText]: MDR partition: weekly fallback, [Root.GetTag] annexes rebels [This.GetTag]"
+			ROOT = { annex_country = { target = PREV } }
+		}
+		# Iran never breaks up: Arabistan, Baluchistan, Luristan, South Azerbaijan, Iranian Kurdistan.
+		if = { limit = { original_tag = PER }
+			if = { limit = { country_exists = SAZ SAZ = { is_ai = yes } } log = "[GetDateText]: MDR partition: PER takes back SAZ" annex_country = { target = SAZ } }
+			if = { limit = { country_exists = BLC BLC = { is_ai = yes } } log = "[GetDateText]: MDR partition: PER takes back BLC" annex_country = { target = BLC } }
+			if = { limit = { country_exists = LOR LOR = { is_ai = yes } } log = "[GetDateText]: MDR partition: PER takes back LOR" annex_country = { target = LOR } }
+			if = { limit = { country_exists = IKR IKR = { is_ai = yes } } log = "[GetDateText]: MDR partition: PER takes back IKR" annex_country = { target = IKR } }
+			if = { limit = { country_exists = ARA ARA = { is_ai = yes } } log = "[GetDateText]: MDR partition: PER takes back ARA" annex_country = { target = ARA } }
+		}
+		# Turkey keeps its Kurdish provinces, Pakistan its tribal areas, Greece Crete.
+		if = { limit = { original_tag = TUR country_exists = PKK PKK = { is_ai = yes } }
+			log = "[GetDateText]: MDR partition: TUR takes back PKK" annex_country = { target = PKK } }
+		if = { limit = { original_tag = PAK country_exists = TTP TTP = { is_ai = yes } }
+			log = "[GetDateText]: MDR partition: PAK takes back TTP" annex_country = { target = TTP } }
+		if = { limit = { original_tag = GRE country_exists = CRE CRE = { is_ai = yes } }
+			log = "[GetDateText]: MDR partition: GRE takes back CRE" annex_country = { target = CRE } }
+		# Libya splits in 2011, not before (the lock ends on 2011.2.15).
+		if = { limit = { original_tag = LBA country_exists = CYR CYR = { is_ai = yes } }
+			log = "[GetDateText]: MDR partition: LBA takes back CYR" annex_country = { target = CYR } }
+		# The Maoists of Nepal join the government after the 2006 peace; Nepal has no real civil war after that.
+		if = { limit = { original_tag = NEP date > 2007.1.1 country_exists = NPM NPM = { is_ai = yes } }
+			log = "[GetDateText]: MDR partition: NEP takes back NPM" annex_country = { target = NPM } }
+	}
+}
+
+# on_declare_war: ROOT = the country declaring, FROM = the target. In a civil war the two sides are the parent and the rebels, but which one keeps
+# the real tag is not known (a human-made civil war in Argentina left the human on ARG and the original government on D08).
+# So both orders are handled: the side that still carries a locked original_tag is the parent, the other side is annexed into it.
+# A human on either side, or at war with the parent, keeps the civil war.
+mdr_partition_civil_war = {
+	# Always logged when a civil war involves a locked tag on either side: shows in the next run which side carries the tag.
+	if = {
+		limit = {
+			ROOT = { has_civil_war = yes }
+			FROM = { has_civil_war = yes }
+			OR = { ROOT = { mdr_split_locked = yes } FROM = { mdr_split_locked = yes } }
+		}
+		log = "[GetDateText]: MDR partition: civil war [Root.GetTag] vs [From.GetTag] (original_tag of either side is locked)"
+	}
+	# Parent (original government, now a D0X tag) is the one declaring; the rebels hold the real tag.
+	if = {
+		limit = {
+			ROOT = { has_civil_war = yes mdr_split_parent = yes NOT = { mdr_split_human_involved = yes } }
+			FROM = { has_civil_war = yes mdr_split_rebel = yes }
+		}
+		log = "[GetDateText]: MDR partition: civil war in [Root.GetTag] ended at birth (rebels [From.GetTag] annexed)"
+		annex_country = { target = FROM }
+	}
+	# Parent is the target.
+	else_if = {
+		limit = {
+			FROM = { has_civil_war = yes mdr_split_parent = yes NOT = { mdr_split_human_involved = yes } }
+			ROOT = { has_civil_war = yes mdr_split_rebel = yes }
+		}
+		log = "[GetDateText]: MDR partition: civil war in [From.GetTag] ended at birth (rebels [Root.GetTag] annexed)"
+		FROM = { annex_country = { target = ROOT } }
+	}
+}
+
+# Once per week for the world (called from mdr_weekly_global). Only AI countries, and never while a human fights either side.
+mdr_partition_world = {
+	# Chechnya is part of Russia after the second war (not a puppet).
+	if = {
+		limit = {
+			date > 2003.1.1
+			country_exists = CHE
+			country_exists = SOV
+			CHE = { is_ai = yes is_subject_of = SOV }
+			SOV = { is_ai = yes }
+		}
+		log = "[GetDateText]: MDR partition: SOV integrates CHE"
+		SOV = { annex_country = { target = CHE } }
+	}
+	if = {
+		limit = {
+			date > 2003.1.1
+			date < 2030.1.1
+			country_exists = CHE
+			country_exists = SOV
+			CHE = { is_ai = yes is_subject = no NOT = { has_war_with = SOV } }
+			SOV = { is_ai = yes }
+		}
+		log = "[GetDateText]: MDR partition: SOV takes back CHE"
+		SOV = { annex_country = { target = CHE } }
+	}
+	# Afghanistan: after the 2001 invasion there is one state until the Taliban return in August 2021.
+	if = {
+		limit = {
+			date > 2002.1.15
+			date < 2021.8.1
+			USA = { has_country_flag = USA_wot_enduring_freedom }
+			country_exists = AFG
+			country_exists = TAL
+			AFG = { is_ai = yes }
+			TAL = { is_ai = yes }
+			NOT = { any_country = { is_ai = no OR = { has_war_with = AFG has_war_with = TAL } } }
+		}
+		log = "[GetDateText]: MDR partition: AFG takes back TAL"
+		AFG = { annex_country = { target = TAL } }
+	}
+	# Iraqi Kurdistan is an autonomous region of Iraq, not an independent state (from 2005).
+	if = {
+		limit = {
+			date > 2005.1.1
+			date < 2030.1.1
+			country_exists = KUR
+			KUR = { is_ai = yes is_subject = no }
+			any_country = { original_tag = IRQ is_ai = yes is_subject = no NOT = { has_war_with = KUR } }
+		}
+		random_country = {
+			limit = { original_tag = IRQ is_ai = yes is_subject = no NOT = { has_war_with = KUR } }
+			log = "[GetDateText]: MDR partition: [This.GetTag] puppets KUR"
+			puppet = KUR
+		}
+	}
+}

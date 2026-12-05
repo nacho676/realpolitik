@@ -1,0 +1,40 @@
+# Guide buttons (bottom left of the focus tree). Each one scrolls the tree to a focus.
+shortcut("P", "P1", "Política y Estado", "Politics and State")
+shortcut("PA", "P15A", "Camino democrático", "The Democratic Path")
+shortcut("PB", "P15B", "El Establishment", "The Establishment")
+shortcut("PC", "P15C", "Ley marcial", "Martial Law")
+
+# Opinion modifiers (common/opinion_modifiers/mdr_pakistan_opinion.txt)
+loc("mdr_pak_rel_15", "Buenas relaciones con Pakistán", "Good relations with Pakistan")
+loc("mdr_pak_rel_25", "Relación estrecha con Pakistán", "Close relations with Pakistan")
+loc("mdr_pak_rel_50", "Socio clave de Pakistán", "Key partner of Pakistan")
+loc("mdr_pak_rel_neg_15", "Roces con Pakistán", "Friction with Pakistan")
+loc("mdr_pak_rel_neg_25", "Tensión con Pakistán", "Tension with Pakistan")
+loc("mdr_pak_rel_neg_50", "Enemistad con Pakistán", "Enmity with Pakistan")
+
+shortcut("N", "N1", "Programa nuclear", "Nuclear Programme")
+shortcut("NK", "N6A", "Red de Khan y TNP", "Khan Network and NPT")
+
+shortcut("K", "K1", "Cachemira e India", "Kashmir and India")
+shortcut("KD", "K2A", "Diálogo con India", "Dialogue with India")
+shortcut("KW", "K40", "Guerra con India", "War with India")
+
+shortcut("A", "A1", "Afganistán y terrorismo", "Afghanistan and Terrorism")
+shortcut("AU", "A4A", "Guerra contra el terror", "War on Terror")
+
+shortcut("C", "C1", "Economía y CPEC", "Economy and CPEC")
+shortcut("CC", "C32", "Corredor con China", "China Corridor")
+
+shortcut("B", "B1", "Provincias y Baluchistán", "Provinces and Balochistan")
+shortcut("BK", "B22A", "Karachi", "Karachi")
+shortcut("M", "M1", "Fuerzas armadas", "Armed Forces")
+shortcut("MA", "M20", "Fuerza aérea", "Air Force")
+shortcut("MN", "M30", "Armada", "Navy")
+shortcut("I", "I1", "Identidad y religión", "Identity and Religion")
+shortcut("E", "E1", "Agua y energía", "Water and Energy")
+shortcut("D", "D1", "Diplomacia y diáspora", "Diplomacy and Diaspora")
+shortcut("PP", "P32", "Partido: PPP", "Party: PPP")
+shortcut("PN", "P34", "Partido: PML-N", "Party: PML-N")
+shortcut("PT", "P36", "Partido: PTI", "Party: PTI")
+shortcut("PM", "P38", "Partidos religiosos", "Religious Parties")
+shortcut("PQ", "P42", "Partido: PML-Q", "Party: PML-Q")

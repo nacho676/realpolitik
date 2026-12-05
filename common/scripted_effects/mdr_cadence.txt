@@ -1,0 +1,62 @@
+# How often each checking system runs. SETTINGS.txt (name=daily|weekly|monthly) -> herramientas/settings_apply.ps1 writes
+# common/scripted_triggers/mdr_settings_gen.txt, which holds mdr_run_<name>_daily / _weekly / _monthly: exactly one is true.
+# Only systems that refresh or check something are here: what they set does not depend on how often they run. Systems that
+# add up a flow per week (food, ammunition, economy, war exhaustion...) keep their fixed calendar.
+# Daily runs for players only. A system chosen daily that also runs for the AI gives the AI countries a weekly pass.
+
+# Country scope, players only (on_daily).
+mdr_cad_daily = {
+	if = { limit = { mdr_run_gui_refresh_daily = yes } mdr_refresh_md_guis = yes }
+	if = { limit = { mdr_run_gdp_repair_daily = yes }
+		mdr_gdp_graph_heal = yes
+		mdr_gdp_scale_heal = yes
+	}
+	if = { limit = { mdr_food_on = yes mdr_run_food_display_daily = yes } mdr_food_daily_player = yes }
+	if = { limit = { mdr_run_desalination_daily = yes } mdr_buildings_monthly = yes }
+	if = { limit = { mdr_run_buildings_daily = yes } mdr_buildings_weekly = yes }
+	if = { limit = { mdr_run_treaties_tab_daily = yes } mdr_treaties_gui_daily = yes }
+	if = { limit = { mdr_run_alerts_daily = yes } mdr_alerts_update = yes }
+	if = { limit = { mdr_run_capitulation_daily = yes } mdr_capitulation_update = yes }
+	if = { limit = { mdr_run_military_daily = yes } mdr_military_weekly = yes }
+	if = { limit = { mdr_run_media_law_daily = yes } mdr_media_realign = yes }
+	if = { limit = { mdr_run_radiation_daily = yes } mdr_radiation_country_weekly = yes }
+	if = { limit = { mdr_run_pandemic_relief_daily = yes } mdr_pandemic_relief_weekly = yes }
+}
+
+# Country scope, every country (on_weekly).
+mdr_cad_weekly = {
+	if = { limit = { mdr_run_gui_refresh_weekly = yes } mdr_refresh_md_guis = yes }
+	if = { limit = { mdr_run_gdp_repair_weekly = yes }
+		mdr_gdp_graph_heal = yes
+		mdr_gdp_scale_heal = yes
+	}
+	if = { limit = { mdr_food_on = yes mdr_run_food_display_weekly = yes } mdr_food_daily_player = yes }
+	if = { limit = { mdr_run_desalination_weekly = yes } mdr_buildings_monthly = yes }
+	if = { limit = { mdr_run_buildings_weekly = yes } mdr_buildings_weekly = yes }
+	if = { limit = { mdr_run_treaties_tab_weekly = yes } mdr_treaties_gui_daily = yes }
+	if = { limit = { mdr_run_alerts_weekly = yes } mdr_alerts_update = yes }
+	if = { limit = { mdr_run_capitulation_weekly = yes } mdr_capitulation_update = yes }
+	if = { limit = { mdr_run_military_weekly = yes } mdr_military_weekly = yes }
+	if = { limit = { mdr_run_media_law_weekly = yes } mdr_media_realign = yes }
+	if = { limit = { mdr_run_radiation_weekly = yes } mdr_radiation_country_weekly = yes }
+	if = { limit = { mdr_run_pandemic_relief_weekly = yes } mdr_pandemic_relief_weekly = yes }
+}
+
+# Country scope, every country (on_monthly).
+mdr_cad_monthly = {
+	if = { limit = { mdr_run_gui_refresh_monthly = yes } mdr_refresh_md_guis = yes }
+	if = { limit = { mdr_run_gdp_repair_monthly = yes }
+		mdr_gdp_graph_heal = yes
+		mdr_gdp_scale_heal = yes
+	}
+	if = { limit = { mdr_food_on = yes mdr_run_food_display_monthly = yes } mdr_food_daily_player = yes }
+	if = { limit = { mdr_run_desalination_monthly = yes } mdr_buildings_monthly = yes }
+	if = { limit = { mdr_run_buildings_monthly = yes } mdr_buildings_weekly = yes }
+	if = { limit = { mdr_run_treaties_tab_monthly = yes } mdr_treaties_gui_daily = yes }
+	if = { limit = { mdr_run_alerts_monthly = yes } mdr_alerts_update = yes }
+	if = { limit = { mdr_run_capitulation_monthly = yes } mdr_capitulation_update = yes }
+	if = { limit = { mdr_run_military_monthly = yes } mdr_military_weekly = yes }
+	if = { limit = { mdr_run_media_law_monthly = yes } mdr_media_realign = yes }
+	if = { limit = { mdr_run_radiation_monthly = yes } mdr_radiation_country_weekly = yes }
+	if = { limit = { mdr_run_pandemic_relief_monthly = yes } mdr_pandemic_relief_weekly = yes }
+}

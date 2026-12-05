@@ -1,0 +1,154 @@
+# Historical wars of the AI (herramientas/make_war_calendar.py). The mod never declares or ends a war: the AI's own
+# strategies (common/ai_strategy/mdr_hist_wars_ai.txt) do that. This file only gives the national spirit of the real
+# loser (and a small one for the real winner) while both sides are at war and the real dates have not passed.
+# Everything is AI only and gone for good once the real end date of the war has passed.
+
+mdr_hist_wars_weekly = {
+	if = { limit = { is_ai = yes mdr_hist_wars_on = yes has_war = yes } mdr_hist_wars_roles = yes }
+	else = { set_temp_variable = { hw_role = 0 } }
+
+	if = {
+		limit = { check_variable = { hw_role = 1 } }
+		# Loser: the penalty grows week by week up to a cap.
+		add_to_variable = { mdr_hist_atk = -0.017 }
+		if = { limit = { check_variable = { mdr_hist_atk < -0.37 } } set_variable = { mdr_hist_atk = -0.37 } }
+		add_to_variable = { mdr_hist_org = -0.011 }
+		if = { limit = { check_variable = { mdr_hist_org < -0.23 } } set_variable = { mdr_hist_org = -0.23 } }
+		set_variable = { mdr_hist_buf = 0 }
+		set_variable = { mdr_hist_buf_org = 0 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = mdr_hist_loser } } }
+			add_dynamic_modifier = { modifier = mdr_hist_loser }
+		}
+		if = { limit = { has_dynamic_modifier = { modifier = mdr_hist_winner } }
+			remove_dynamic_modifier = { modifier = mdr_hist_winner }
+		}
+		force_update_dynamic_modifier = yes
+		set_country_flag = mdr_hist_spirit
+	}
+	else_if = {
+		limit = { check_variable = { hw_role = 2 } }
+		add_to_variable = { mdr_hist_buf = 0.009 }
+		if = { limit = { check_variable = { mdr_hist_buf > 0.11 } } set_variable = { mdr_hist_buf = 0.11 } }
+		add_to_variable = { mdr_hist_buf_org = 0.006 }
+		if = { limit = { check_variable = { mdr_hist_buf_org > 0.07 } } set_variable = { mdr_hist_buf_org = 0.07 } }
+		set_variable = { mdr_hist_atk = 0 }
+		set_variable = { mdr_hist_org = 0 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = mdr_hist_winner } } }
+			add_dynamic_modifier = { modifier = mdr_hist_winner }
+		}
+		if = { limit = { has_dynamic_modifier = { modifier = mdr_hist_loser } }
+			remove_dynamic_modifier = { modifier = mdr_hist_loser }
+		}
+		force_update_dynamic_modifier = yes
+		set_country_flag = mdr_hist_spirit
+	}
+	else_if = {
+		# No role this week (peace, or the real end date passed): drop both for good.
+		limit = { has_country_flag = mdr_hist_spirit }
+		set_variable = { mdr_hist_atk = 0 }
+		set_variable = { mdr_hist_org = 0 }
+		set_variable = { mdr_hist_buf = 0 }
+		set_variable = { mdr_hist_buf_org = 0 }
+		if = { limit = { has_dynamic_modifier = { modifier = mdr_hist_loser } }
+			remove_dynamic_modifier = { modifier = mdr_hist_loser }
+		}
+		if = { limit = { has_dynamic_modifier = { modifier = mdr_hist_winner } }
+			remove_dynamic_modifier = { modifier = mdr_hist_winner }
+		}
+		clr_country_flag = mdr_hist_spirit
+	}
+}
+
+# on_declare_war backstop: ROOT = the country that declared, FROM = the target. If two AI countries start a war that is not on the real
+# calendar (mdr_hist_pair_allowed, generated) before the cutoff, the war is ended at once with a white peace. The strategies in
+# mdr_hist_wars_ai.txt already make the AI avoid these wars; this catches the ones that still start (focus trees, events, decisions of MD).
+# Not touched: wars with a human on either side or fighting either country, civil wars, and everything after the cutoff or with the
+# rule "free" (mdr_hist_wars_on).
+mdr_hist_war_guard = {
+	if = {
+		limit = {
+			is_ai = yes
+			mdr_hist_wars_on = yes
+			date < 2028.1.1
+			has_civil_war = no
+			FROM = { is_ai = yes has_civil_war = no }
+			NOT = { mdr_hist_pair_allowed = yes }
+			NOT = {
+				any_country = {
+					is_ai = no
+					OR = { has_war_with = ROOT has_war_with = FROM }
+				}
+			}
+		}
+		if = { limit = { mdr_diag_on = yes }
+			log = "[GetDateText]: MDR HISTWAR white peace: [Root.GetTag] vs [From.GetTag] is not a real war"
+		}
+		white_peace = FROM
+	}
+}
+
+# Millennium Dawn runs the invasions of Afghanistan and Iraq as player decisions with 150-200 political power each, and the
+# American AI never took them (a 2003 save had the Taliban still ruling and no Iraq war). On the real dates the AI USA
+# simply declares them. The flags MD checks afterwards are set so its own chain does not start a second time.
+mdr_hist_wot_push = {
+	if = {
+		limit = {
+			original_tag = USA
+			is_ai = yes
+			mdr_hist_wars_on = yes
+			date > 2001.10.6
+			date < 2002.12.1
+			country_exists = TAL
+			NOT = { has_war_with = TAL }
+			NOT = { has_country_flag = USA_wot_enduring_freedom }
+		}
+		log = "[GetDateText]: MDR HISTWAR: USA invades Afghanistan"
+		set_country_flag = USA_wot_enduring_freedom
+		declare_war_on = { target = TAL type = topple_government }
+	}
+	if = {
+		limit = {
+			original_tag = USA
+			is_ai = yes
+			mdr_hist_wars_on = yes
+			date > 2003.3.19
+			date < 2003.12.1
+			country_exists = IRQ
+			NOT = { has_war_with = IRQ }
+			NOT = { has_country_flag = USA_wot_iraqi_freedom }
+			IRQ = { has_country_leader = { name = "Saddam Hussein" ruling_only = yes } }
+		}
+		log = "[GetDateText]: MDR HISTWAR: USA invades Iraq"
+		set_country_flag = USA_wot_iraqi_freedom
+		# Same set-up as Millennium Dawn's own chain (decision usa_operation_iraqi_freedom + event iraq_war.2.b): without
+		# IRQ_war_with_america the "Iraqi forces scatter" hook never fires and Iraq is never turned into a US puppet.
+		IRQ = {
+			set_country_flag = IRQ_war_with_america
+			set_country_flag = IRQ_iraq_war_ongoing
+		}
+		declare_war_on = { target = IRQ type = puppet_wargoal_focus }
+		hidden_effect = { IRQ_MNF_setup = yes }
+		if = { limit = { country_exists = KUR } KUR = { country_event = iraq_md.91 } }
+		if = { limit = { country_exists = PUK } PUK = { country_event = { id = iraq_md.91 days = 25 } } }
+	}
+}
+
+# Wars that outlived their real end date (Ethiopia-Eritrea was still fighting in 2008): the AI ends them with a white peace.
+# Only pairs that are in the calendar, so wars Millennium Dawn sets up on its own (rebels, warlords) are left alone.
+mdr_hist_war_sweep = {
+	if = {
+		limit = { is_ai = yes mdr_hist_wars_on = yes date < 2028.1.1 has_war = yes has_civil_war = no }
+		every_enemy_country = {
+			limit = {
+				is_ai = yes
+				has_civil_war = no
+				mdr_hist_pair_expired = yes
+				NOT = { any_country = { is_ai = no OR = { has_war_with = ROOT has_war_with = THIS } } }
+			}
+			if = { limit = { mdr_diag_on = yes }
+				log = "[GetDateText]: MDR HISTWAR sweep: [Root.GetTag] vs [This.GetTag] ended"
+			}
+			ROOT = { white_peace = PREV }
+		}
+	}
+}

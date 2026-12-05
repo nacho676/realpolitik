@@ -1,0 +1,220 @@
+on_actions = {
+	# on_startup has no scope of its own: scripted effects need a country, so the world-level setup runs inside one.
+	on_startup = {
+		effect = {
+			random_country = {
+				# Guarded so the one-time slot bonus can never be added twice.
+				if = { limit = { NOT = { has_global_flag = mdr_core_init } }
+					mdr_init_constants = yes
+				}
+				if = { limit = { NOT = { has_global_flag = mdr_state_slots_added } }
+					mdr_add_state_slots = yes
+				}
+				mdr_uranium_start = yes
+				mdr_disaster_buildings_start = yes
+				mdr_disaster_zones_start = yes
+				mdr_cropland_start = yes
+				mdr_rare_earths_start = yes
+				mdr_mnc_start = yes
+				if = { limit = { mdr_climate_on = yes } mdr_climate_start = yes }
+				# Marks the historical events dated before the start as done, so a later start date does not fire them all at once.
+				set_temp_variable = { mdr_dis_mute = 1 }
+				mdr_disasters_historical = yes
+				mdr_history_mark_past = yes
+				set_temp_variable = { mdr_dis_mute = 0 }
+			}
+			every_country = {
+				limit = { NOT = { has_country_flag = mdr_country_init } }
+				mdr_country_init = yes
+			}
+			# Real 2000 GDP and public debt (after the start-up buildings, which count in GDP).
+			random_country = { mdr_real_economy_start = yes }
+			# Fill the world markets on day one, so food and uranium show real numbers from the start.
+			random_country = {
+				if = { limit = { mdr_food_on = yes } mdr_food_world_market = yes }
+				mdr_uranium_world_market = yes
+				mdr_rare_earths_world_market = yes
+				mdr_refresh_md_guis = yes
+				mdr_gdp_graph_heal = yes
+				mdr_space_sites_refresh = yes
+			}
+		}
+	}
+
+	# Players only: redraw Millennium Dawn's panels every day, so they never stay on raw text after loading a game.
+	on_daily = {
+		effect = {
+			# Every country, every day: just a countdown; the weekly pass runs when it reaches zero (mdr_week_pass.txt).
+			mdr_week_tick = yes
+			if = { limit = { is_ai = no }
+				add_to_variable = { global.mdr_diag_days = 1 }
+				# Starter designs of every tank role (production only lists the MBT hull); flags make it a no-op once done.
+				# mdr_tank_role_designs = yes  # off: role hulls are automatic now (MD_tank_chassis_roles.txt)
+				if = { limit = { has_game_rule = { rule = mdr_rule_diagnostics option = yes } } mdr_diag_auto_daily = yes }
+				# GUI refreshes, alerts, checks: the ones SETTINGS.txt sets to daily (mdr_cadence.txt).
+				mdr_cad_daily = yes
+				# Captured generals: operations count days and resistance drifts per call, so this stays daily (not a SETTINGS.txt option).
+				mdr_pow_slots_update = yes
+				if = { limit = { mdr_ammo_on = yes } mdr_ammo_daily_player = yes }
+				if = { limit = { mdr_ships_on = yes } mdr_sale_daily = yes }
+			}
+		}
+	}
+
+	# Fallback for saves started before the submod was enabled and for tags created later (civil wars, releases).
+	on_weekly = {
+		effect = {
+			if = { limit = { NOT = { has_global_flag = mdr_core_init } }
+				mdr_init_constants = yes
+			}
+			if = { limit = { NOT = { has_global_flag = mdr_state_slots_added } }
+				mdr_add_state_slots = yes
+			}
+			if = { limit = { NOT = { has_global_flag = mdr_uranium_deposits_added } }
+				mdr_uranium_start = yes
+			}
+			if = { limit = { NOT = { has_global_flag = mdr_disaster_buildings_added } }
+				mdr_disaster_buildings_start = yes
+			}
+			if = { limit = { NOT = { has_global_flag = mdr_disaster_zones_added } }
+				mdr_disaster_zones_start = yes
+			}
+			if = { limit = { NOT = { has_global_flag = mdr_cropland_added } }
+				mdr_cropland_start = yes
+			}
+			if = { limit = { NOT = { has_global_flag = mdr_rare_earths_added } }
+				mdr_rare_earths_start = yes
+			}
+			if = { limit = { NOT = { has_global_flag = mdr_mnc_started } }
+				mdr_mnc_start = yes
+			}
+			if = { limit = { mdr_climate_on = yes NOT = { has_global_flag = mdr_climate_started } }
+				mdr_climate_start = yes
+			}
+			if = { limit = { NOT = { has_country_flag = mdr_country_init } }
+				mdr_country_init = yes
+			}
+			# The per-country systems (media law ... counter-terror) moved to mdr_country_weekly (mdr_week_pass.txt), run by each
+			# country's own 7-day countdown from on_daily, so the world is spread over the week instead of all on one day.
+
+			# World-level checks, once per week for the whole game.
+			if = { limit = { NOT = { has_global_flag = mdr_weekly_global } }
+				set_global_flag = { flag = mdr_weekly_global days = 6 value = 1 }
+				add_to_variable = { global.mdr_diag_weeks = 1 }
+				mdr_weekly_global = yes
+			}
+		}
+	}
+
+	# AI only, until 2030: the party that really governs wins (mdr_ai_election_hold in mdr_ai.txt). MD counts the vote 14 days after the campaign starts.
+	on_new_term_election = {
+		effect = {
+			if = { limit = { is_ai = yes date < 2030.1.1 } country_event = { id = mdr_ai.3 days = 12 } }
+		}
+	}
+
+	# Diagnostic only: every war the AI starts, to see which ones the historical list let through.
+	on_declare_war = {
+		effect = {
+			mdr_hist_war_guard = yes
+			mdr_partition_civil_war = yes
+			if = { limit = { mdr_diag_on = yes is_ai = yes }
+				log = "[GetDateText]: MDR HISTWAR [Root.GetTag] declares war on [From.GetTag]"
+			}
+		}
+	}
+
+	# ROOT is the new controller, FROM the old one, FROM.FROM the state. Only the owner's territory share changes, so
+	# a paradrop on a capital is counted the same day instead of at the next weekly check.
+	on_state_control_changed = {
+		effect = {
+			FROM.FROM = {
+				owner = { mdr_capitulation_update = yes }
+			}
+			# A capital or a big state falling can bring in one of the enemy's best generals.
+			if = {
+				limit = {
+					has_war_with = FROM
+					FROM.FROM = {
+						is_owned_by = FROM
+						OR = {
+							is_capital = yes
+							check_variable = { state_population_k > 1200 }
+						}
+					}
+				}
+				random = {
+					chance = 25
+					FROM = { mdr_pow_take_territory = yes }
+				}
+			}
+		}
+	}
+
+	# ROOT annexes FROM, which still has its generals when this fires.
+	on_annex = {
+		effect = {
+			FROM = { mdr_pow_take_annexation = yes }
+		}
+	}
+
+	# ROOT capitulated to FROM.
+	on_capitulation = {
+		effect = {
+			set_country_flag = { flag = mdr_pow_lost_war days = 60 value = 1 }
+			FROM = { country_event = { id = mdr_prisoners.2 } }
+		}
+	}
+
+	# ROOT is the general, FROM the country that beat his division. Millennium Dawn's 00_on_actions.txt replaces the base game's, which
+	# captured him here, so captured generals only exist with this.
+	on_deployed_leader_defeated = {
+		effect = {
+			mdr_pow_take_in_battle = yes
+		}
+	}
+
+	# ROOT launches, FROM is the state hit.
+	on_nuke_drop = {
+		effect = {
+			mdr_nuclear_strike = yes
+		}
+	}
+
+	on_monthly = {
+		effect = {
+			# The checking systems SETTINGS.txt sets to monthly (mdr_cadence.txt).
+			mdr_cad_monthly = yes
+			mdr_disasters_monthly = yes
+			mdr_treaties_monthly = yes
+			mdr_reserves_monthly = yes
+			mdr_oil_dependency_monthly = yes
+			mdr_wounded_monthly = yes
+			if = { limit = { original_tag = MON } mdr_mon_monthly = yes }
+			if = { limit = { original_tag = SAF } mdr_saf_monthly = yes }
+			if = { limit = { mdr_ships_on = yes } mdr_sale_monthly = yes }
+			if = { limit = { mdr_diag_on = yes } mdr_ai_log_monthly = yes }
+			if = { limit = { NOT = { has_variable = mdr_ai_start_states } } mdr_ai_track_states = yes }
+			if = { limit = { is_ai = yes } mdr_ai_monthly = yes }
+			if = { limit = { is_ai = yes has_idea = EU_member } mdr_eu_ai_monthly = yes }
+
+			# Natural disasters roll by region, once a month for the whole world.
+			if = { limit = { NOT = { has_global_flag = mdr_monthly_global } }
+				set_global_flag = { flag = mdr_monthly_global days = 25 value = 1 }
+				add_to_variable = { global.mdr_diag_months = 1 }
+				mdr_disasters_world_monthly = yes
+				mdr_radiation_world_monthly = yes
+				mdr_mnc_world_monthly = yes
+				if = { limit = { mdr_climate_on = yes } mdr_climate_world_monthly = yes }
+				if = { limit = { mdr_ai_expert = yes } mdr_ai_world_monthly = yes }
+			}
+		}
+	}
+
+	# ROOT is the creator. An AI cannot found a faction that does not exist in the real world yet.
+	on_create_faction = {
+		effect = {
+			mdr_faction_check_leader = yes
+		}
+	}
+}

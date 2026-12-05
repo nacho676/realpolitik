@@ -1,0 +1,42 @@
+# Partitions that never happened: an AI country is not torn apart before the real date, a human can do anything.
+# Scope of every trigger = the parent country.
+
+# The parent is protected from AI civil wars and AI-driven splits right now.
+mdr_split_locked = {
+	is_ai = yes
+	OR = {
+		original_tag = PER
+		original_tag = PAK
+		original_tag = TUR
+		original_tag = GRE
+		AND = { original_tag = LBA date < 2011.2.15 }
+		AND = { original_tag = BRM date < 2021.2.1 }
+		AND = { original_tag = SYR date < 2011.3.15 }
+		original_tag = NEP
+	}
+}
+
+# A human country fights the parent: it may be the one behind the split, so the mod does not undo it.
+mdr_split_human_involved = {
+	any_country = {
+		is_ai = no
+		has_war_with = PREV
+	}
+}
+
+# In a civil war the REBELS take the real tag and the original government moves to a D0X tag (confirmed in a 2002 Libya save: LBA = rebels, D01 = government).
+# Both sides count as original_tag LBA, so the parent is told apart by NOT carrying the real tag.
+mdr_split_literal_tag = {
+	OR = {
+		tag = PER
+		tag = PAK
+		tag = TUR
+		tag = GRE
+		tag = LBA
+		tag = BRM
+		tag = NEP
+		tag = SYR
+	}
+}
+mdr_split_parent = { mdr_split_locked = yes NOT = { mdr_split_literal_tag = yes } }
+mdr_split_rebel = { mdr_split_locked = yes mdr_split_literal_tag = yes }

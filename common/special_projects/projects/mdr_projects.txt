@@ -1,0 +1,126 @@
+# Rare earth laboratories: the special project behind the first rare earth technology, as Microchip Production Laboratories is
+# for the microchip plant. Completing it unlocks mdr_rare_main_1 (common/technologies/mdr_rare_techs.txt).
+sp_mdr_rare_earth_labs = {
+	allowed = { always = yes }
+	specialization = specialization_nuclear
+
+	project_tags = sp_tag_telecommunications
+
+	prototype_time = sp_time.prototype.long
+
+	complexity = sp_complexity.insane
+
+	icon = GFX_sp_mdr_rare_earth_labs
+
+	resource_cost = {
+		resources = {
+			chromium = 6
+			tungsten = 8
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 1
+	}
+
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {
+				tooltip = tech_effect|mdr_rare_main_1
+				set_technology = {
+					mdr_rare_main_1 = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_civilian_generic_reward_scientist_xp_1
+		sp_civilian_generic_reward_scientist_xp_2
+		sp_civilian_generic_reward_scientist_xp_3
+		sp_civilian_generic_reward_major_progress_1
+		sp_civilian_generic_reward_major_progress_2
+		sp_civilian_generic_reward_major_progress_3
+		sp_civilian_generic_reward_test_failure_1
+		sp_civilian_generic_reward_test_failure_2
+		sp_civilian_generic_reward_test_failure_3
+		sp_civilian_generic_reward_resource_scarcity
+		sp_civilian_generic_reward_critical_failure
+	}
+
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 5
+			ROOT = { check_variable = { resource@rare_earths < 0 } }
+		}
+		modifier = {
+			factor = 3
+			ROOT = { num_of_factories > 25 }
+		}
+	}
+}
+
+# Uranium mining laboratories: the project behind the first uranium technology (the mine needs it, as the microchip plant does).
+sp_mdr_uranium_labs = {
+	allowed = { always = yes }
+	specialization = specialization_nuclear
+
+	project_tags = sp_tag_telecommunications
+
+	prototype_time = sp_time.prototype.long
+
+	complexity = sp_complexity.insane
+
+	icon = GFX_sp_mdr_uranium_labs
+
+	resource_cost = {
+		resources = {
+			chromium = 4
+			tungsten = 6
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 1
+	}
+
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {
+				tooltip = tech_effect|mdr_uranium_tech_1
+				set_technology = {
+					mdr_uranium_tech_1 = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_civilian_generic_reward_scientist_xp_1
+		sp_civilian_generic_reward_scientist_xp_2
+		sp_civilian_generic_reward_scientist_xp_3
+		sp_civilian_generic_reward_major_progress_1
+		sp_civilian_generic_reward_major_progress_2
+		sp_civilian_generic_reward_major_progress_3
+		sp_civilian_generic_reward_test_failure_1
+		sp_civilian_generic_reward_test_failure_2
+		sp_civilian_generic_reward_test_failure_3
+		sp_civilian_generic_reward_resource_scarcity
+		sp_civilian_generic_reward_critical_failure
+	}
+
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 5
+			ROOT = { check_variable = { resource@uranium < 0 } }
+		}
+		modifier = {
+			factor = 3
+			ROOT = { num_of_factories > 25 }
+		}
+	}
+}

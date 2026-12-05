@@ -1,0 +1,443 @@
+add_namespace = mdr_saf
+
+# Focus mdr_saf_E13: Marikana, 16 August 2012.
+country_event = {
+	id = mdr_saf.1
+	title = mdr_saf.1.t
+	desc = mdr_saf.1.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.1.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.1.a executed"
+		add_political_power = 31
+		add_timed_idea = { idea = mdr_saf_marikana days = 540 }
+		ai_chance = { base = 4 }
+	}
+	option = {
+		name = mdr_saf.1.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.1.b executed"
+		add_political_power = -27
+		add_stability = 0.03
+		ai_chance = { base = 6 }
+	}
+}
+
+# Focus mdr_saf_P18A: Nenegate, December 2015.
+country_event = {
+	id = mdr_saf.2
+	title = mdr_saf.2.t
+	desc = mdr_saf.2.d
+	picture = GFX_eth_famine_strikes
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.2.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.2.a executed"
+		add_timed_idea = { idea = mdr_saf_rand_crash days = 730 }
+		add_stability = -0.03
+	}
+}
+
+# Focus mdr_saf_S33: gender-based violence.
+country_event = {
+	id = mdr_saf.3
+	title = mdr_saf.3.t
+	desc = mdr_saf.3.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.3.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.3.a executed"
+		add_political_power = -33
+		add_timed_idea = { idea = mdr_saf_gbv_emergency days = 730 }
+		ai_chance = { base = 7 }
+	}
+	option = {
+		name = mdr_saf.3.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.3.b executed"
+		add_stability = -0.03
+		ai_chance = { base = 3 }
+	}
+}
+
+# Focus mdr_saf_S60: the July 2021 unrest.
+country_event = {
+	id = mdr_saf.4
+	title = mdr_saf.4.t
+	desc = mdr_saf.4.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.4.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.4.a executed"
+		add_timed_idea = { idea = mdr_saf_july_unrest days = 365 }
+		add_political_power = 21
+		ai_chance = { base = 6 }
+	}
+	option = {
+		name = mdr_saf.4.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.4.b executed"
+		add_timed_idea = { idea = mdr_saf_july_unrest days = 180 }
+		add_political_power = -25
+		ai_chance = { base = 4 }
+	}
+}
+
+# Focus mdr_saf_P30: the ANC loses its majority (29 May 2024).
+country_event = {
+	id = mdr_saf.5
+	title = mdr_saf.5.t
+	desc = mdr_saf.5.d
+	picture = GFX_senegal_elections
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.5.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.5.a executed"
+		add_stability = -0.03
+		set_temp_variable = { party_index = 5 }
+		set_temp_variable = { party_popularity_increase = -0.05 }
+		set_temp_variable = { temp_outlook_increase = -0.05 }
+		change_relative_party_popularity = yes
+		ai_chance = { base = 10 }
+	}
+}
+
+# Focus mdr_saf_S2A.
+country_event = {
+	id = mdr_saf.6
+	title = mdr_saf.6.t
+	desc = mdr_saf.6.d
+	picture = GFX_eth_famine_strikes
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.6.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.6.a executed"
+		add_timed_idea = { idea = mdr_saf_aids_epidemic days = 730 }
+		add_stability = -0.03
+		set_country_flag = mdr_saf_ev_denial_held
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = mdr_saf.6.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.6.b executed"
+		add_political_power = -21
+		add_stability = 0.02
+		set_country_flag = mdr_saf_ev_denial_dropped
+		ai_chance = { base = 8 }
+	}
+}
+
+# Focus mdr_saf_P9.
+country_event = {
+	id = mdr_saf.7
+	title = mdr_saf.7.t
+	desc = mdr_saf.7.d
+	picture = GFX_eth_famine_strikes
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.7.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.7.a executed"
+		add_political_power = 17
+		add_stability = -0.03
+		set_temp_variable = { party_index = 5 }
+		set_temp_variable = { party_popularity_increase = -0.02 }
+		set_temp_variable = { temp_outlook_increase = -0.02 }
+		change_relative_party_popularity = yes
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = mdr_saf.7.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.7.b executed"
+		add_political_power = -13
+		add_stability = 0.01
+		ai_chance = { base = 7 }
+	}
+}
+
+# Focus mdr_saf_P11.
+country_event = {
+	id = mdr_saf.8
+	title = mdr_saf.8.t
+	desc = mdr_saf.8.d
+	picture = GFX_senegal_elections
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.8.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.8.a executed"
+		add_stability = 0.02
+		set_temp_variable = { party_index = 5 }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = mdr_saf.8.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.8.b executed"
+		add_stability = -0.04
+		add_political_power = 19
+		ai_chance = { base = 3 }
+	}
+}
+
+# Focus mdr_saf_S50.
+country_event = {
+	id = mdr_saf.9
+	title = mdr_saf.9.t
+	desc = mdr_saf.9.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.9.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.9.a executed"
+		add_political_power = -15
+		add_stability = 0.03
+		add_timed_idea = { idea = mdr_saf_xenophobia days = 180 }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = mdr_saf.9.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.9.b executed"
+		add_stability = -0.04
+		add_timed_idea = { idea = mdr_saf_xenophobia days = 540 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Focus mdr_saf_P16A.
+country_event = {
+	id = mdr_saf.10
+	title = mdr_saf.10.t
+	desc = mdr_saf.10.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.10.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.10.a executed"
+		add_political_power = 23
+		add_stability = -0.03
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = mdr_saf.10.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.10.b executed"
+		add_political_power = -19
+		add_stability = 0.02
+		ai_chance = { base = 4 }
+	}
+}
+
+# Focus mdr_saf_S23A.
+country_event = {
+	id = mdr_saf.11
+	title = mdr_saf.11.t
+	desc = mdr_saf.11.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.11.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.11.a executed"
+		add_stability = 0.02
+		add_political_power = -17
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = mdr_saf.11.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.11.b executed"
+		add_timed_idea = { idea = mdr_saf_fees_must_fall days = 365 }
+		add_stability = -0.02
+		ai_chance = { base = 4 }
+	}
+}
+
+# Focus mdr_saf_P21.
+country_event = {
+	id = mdr_saf.12
+	title = mdr_saf.12.t
+	desc = mdr_saf.12.d
+	picture = GFX_senegal_elections
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.12.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.12.a executed"
+		add_stability = 0.02
+		add_political_power = 21
+		set_temp_variable = { party_index = 5 }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = mdr_saf.12.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.12.b executed"
+		add_stability = -0.02
+		add_political_power = 29
+		ai_chance = { base = 3 }
+	}
+}
+
+# Focus mdr_saf_P22R.
+country_event = {
+	id = mdr_saf.13
+	title = mdr_saf.13.t
+	desc = mdr_saf.13.d
+	picture = GFX_senegal_elections
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.13.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.13.a executed"
+		add_stability = 0.04
+		add_political_power = 25
+		set_temp_variable = { party_index = 5 }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = mdr_saf.13.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.13.b executed"
+		add_stability = 0.01
+		add_political_power = -11
+		ai_chance = { base = 2 }
+	}
+}
+
+# Focus mdr_saf_P24R.
+country_event = {
+	id = mdr_saf.14
+	title = mdr_saf.14.t
+	desc = mdr_saf.14.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.14.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.14.a executed"
+		add_political_power = 17
+		add_stability = -0.02
+		set_temp_variable = { party_index = 5 }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = mdr_saf.14.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.14.b executed"
+		add_stability = -0.05
+		add_political_power = -33
+		ai_chance = { base = 3 }
+	}
+}
+
+# Focus mdr_saf_X14.
+country_event = {
+	id = mdr_saf.15
+	title = mdr_saf.15.t
+	desc = mdr_saf.15.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.15.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.15.a executed"
+		add_political_power = 15
+		add_opinion_modifier = { target = USA modifier = mdr_saf_rel_neg_15 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = mdr_saf.15.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.15.b executed"
+		add_political_power = -13
+		add_opinion_modifier = { target = USA modifier = mdr_saf_rel_15 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Focus mdr_saf_X32.
+country_event = {
+	id = mdr_saf.16
+	title = mdr_saf.16.t
+	desc = mdr_saf.16.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.16.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.16.a executed"
+		add_political_power = -19
+		add_opinion_modifier = { target = USA modifier = mdr_saf_rel_15 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = mdr_saf.16.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.16.b executed"
+		add_political_power = 13
+		add_opinion_modifier = { target = USA modifier = mdr_saf_rel_neg_15 }
+		add_opinion_modifier = { target = CHI modifier = mdr_saf_rel_15 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Focus mdr_saf_S41A.
+country_event = {
+	id = mdr_saf.17
+	title = mdr_saf.17.t
+	desc = mdr_saf.17.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_saf.17.a
+		log = "[GetDateText]: [This.GetName]: mdr_saf.17.a executed"
+		add_political_power = -11
+		add_stability = 0.01
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = mdr_saf.17.b
+		log = "[GetDateText]: [This.GetName]: mdr_saf.17.b executed"
+		add_political_power = 21
+		add_stability = -0.03
+		set_temp_variable = { party_index = 19 }
+		set_temp_variable = { party_popularity_increase = 0.03 }
+		set_temp_variable = { temp_outlook_increase = 0.03 }
+		change_relative_party_popularity = yes
+		ai_chance = { base = 3 }
+	}
+}

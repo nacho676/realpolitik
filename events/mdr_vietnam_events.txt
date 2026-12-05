@@ -1,0 +1,384 @@
+add_namespace = mdr_vnm
+
+# Fired by focus mdr_vnm_P9.
+country_event = {
+	id = mdr_vnm.1
+	title = mdr_vnm.1.t
+	desc = mdr_vnm.1.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.1.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.1.a executed"
+		add_political_power = -17
+		add_stability = 0.02
+		set_temp_variable = { treasury_change = -0.11 }
+		modify_treasury_effect = yes
+		decrease_corruption = yes
+		ai_chance = { base = 7 }
+	}
+	option = {
+		name = mdr_vnm.1.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.1.b executed"
+		add_political_power = 23
+		add_stability = -0.03
+		ai_chance = { base = 3 }
+	}
+}
+
+# Fired by focus mdr_vnm_I36.
+country_event = {
+	id = mdr_vnm.2
+	title = mdr_vnm.2.t
+	desc = mdr_vnm.2.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.2.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.2.a executed"
+		add_stability = -0.025
+		add_political_power = 13
+		army_experience = 7
+		ai_chance = { base = 6 }
+	}
+	option = {
+		name = mdr_vnm.2.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.2.b executed"
+		add_stability = 0.02
+		add_political_power = -19
+		set_temp_variable = { treasury_change = -0.07 }
+		modify_treasury_effect = yes
+		ai_chance = { base = 4 }
+	}
+}
+
+# Fired by focus mdr_vnm_E52.
+country_event = {
+	id = mdr_vnm.3
+	title = mdr_vnm.3.t
+	desc = mdr_vnm.3.d
+	picture = GFX_Tank_factory
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.3.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.3.a executed"
+		add_stability = -0.015
+		set_temp_variable = { treasury_change = 0.12 }
+		modify_treasury_effect = yes
+		add_war_support = -0.02
+		ai_chance = { base = 6 }
+	}
+	option = {
+		name = mdr_vnm.3.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.3.b executed"
+		add_stability = 0.015
+		add_political_power = 11
+		set_temp_variable = { treasury_change = -0.05 }
+		modify_treasury_effect = yes
+		ai_chance = { base = 4 }
+	}
+}
+
+# Fired by focus mdr_vnm_E53.
+country_event = {
+	id = mdr_vnm.4
+	title = mdr_vnm.4.t
+	desc = mdr_vnm.4.d
+	picture = GFX_CAN_cptpp_trade_agreement
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.4.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.4.a executed"
+		add_stability = 0.015
+		add_political_power = 17
+		set_temp_variable = { treasury_change = 0.09 }
+		modify_treasury_effect = yes
+		ai_chance = { base = 6 }
+	}
+	option = {
+		name = mdr_vnm.4.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.4.b executed"
+		add_stability = -0.01
+		increase_economic_growth = yes
+		increase_corruption = yes
+		ai_chance = { base = 4 }
+	}
+}
+
+# Fired by focus mdr_vnm_D38.
+country_event = {
+	id = mdr_vnm.5
+	title = mdr_vnm.5.t
+	desc = mdr_vnm.5.d
+	picture = GFX_CHI_event_chinese_ship
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.5.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.5.a executed"
+		add_war_support = 0.03
+		add_stability = -0.02
+		add_political_power = 21
+		if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_vnm_rel_neg_15 } } }
+		ai_chance = { base = 4 }
+	}
+	option = {
+		name = mdr_vnm.5.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.5.b executed"
+		add_stability = 0.01
+		add_war_support = -0.025
+		add_political_power = -9
+		if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_vnm_rel_15 } } }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Fired by focus mdr_vnm_A40.
+country_event = {
+	id = mdr_vnm.6
+	title = mdr_vnm.6.t
+	desc = mdr_vnm.6.d
+	picture = GFX_ENG_prince_charles_environment
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.6.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.6.a executed"
+		add_stability = 0.015
+		add_political_power = -14
+		set_temp_variable = { treasury_change = 0.05 }
+		modify_treasury_effect = yes
+		decrease_corruption = yes
+		ai_chance = { base = 7 }
+	}
+	option = {
+		name = mdr_vnm.6.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.6.b executed"
+		add_stability = -0.025
+		add_political_power = 15
+		increase_corruption = yes
+		ai_chance = { base = 3 }
+	}
+}
+
+# Fired by focus mdr_vnm_E54.
+country_event = {
+	id = mdr_vnm.7
+	title = mdr_vnm.7.t
+	desc = mdr_vnm.7.d
+	picture = GFX_CAN_cptpp_trade_agreement
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.7.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.7.a executed"
+		add_stability = 0.01
+		increase_economic_growth = yes
+		add_political_power = -11
+		ai_chance = { base = 5 }
+	}
+	option = {
+		name = mdr_vnm.7.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.7.b executed"
+		add_political_power = 13
+		set_temp_variable = { treasury_change = 0.06 }
+		modify_treasury_effect = yes
+		ai_chance = { base = 5 }
+	}
+}
+
+# Fired by focus mdr_vnm_D39.
+country_event = {
+	id = mdr_vnm.8
+	title = mdr_vnm.8.t
+	desc = mdr_vnm.8.d
+	picture = GFX_SIN_y2018_wm_trump_kim_summit_in_singapore
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.8.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.8.a executed"
+		add_political_power = 23
+		add_stability = 0.015
+		if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_vnm_rel_15 } } }
+		ai_chance = { base = 7 }
+	}
+	option = {
+		name = mdr_vnm.8.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.8.b executed"
+		add_political_power = 7
+		add_stability = 0.01
+		ai_chance = { base = 3 }
+	}
+}
+
+# Fired by focus mdr_vnm_I37.
+country_event = {
+	id = mdr_vnm.9
+	title = mdr_vnm.9.t
+	desc = mdr_vnm.9.d
+	picture = GFX_UN_emergency_meeting_event
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.9.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.9.a executed"
+		add_stability = 0.015
+		add_political_power = -13
+		set_temp_variable = { treasury_change = -0.14 }
+		modify_treasury_effect = yes
+		ai_chance = { base = 5 }
+	}
+	option = {
+		name = mdr_vnm.9.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.9.b executed"
+		add_stability = -0.02
+		increase_economic_growth = yes
+		add_political_power = 11
+		ai_chance = { base = 5 }
+	}
+}
+
+# Fired by focus mdr_vnm_P21.
+country_event = {
+	id = mdr_vnm.10
+	title = mdr_vnm.10.t
+	desc = mdr_vnm.10.d
+	picture = GFX_CHI_event_national_congress_started
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.10.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.10.a executed"
+		add_political_power = 21
+		add_stability = 0.015
+		set_temp_variable = { party_index = 19 }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+		ai_chance = { base = 7 }
+	}
+	option = {
+		name = mdr_vnm.10.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.10.b executed"
+		add_political_power = 11
+		add_stability = 0.02
+		ai_chance = { base = 3 }
+	}
+}
+
+# Fired by focus mdr_vnm_P22.
+country_event = {
+	id = mdr_vnm.11
+	title = mdr_vnm.11.t
+	desc = mdr_vnm.11.d
+	picture = GFX_CHI_event_national_congress_started
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.11.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.11.a executed"
+		add_political_power = 27
+		add_stability = 0.01
+		set_temp_variable = { party_index = 4 }
+		set_temp_variable = { party_popularity_increase = 0.025 }
+		set_temp_variable = { temp_outlook_increase = 0.025 }
+		change_relative_party_popularity = yes
+		ai_chance = { base = 6 }
+	}
+	option = {
+		name = mdr_vnm.11.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.11.b executed"
+		add_political_power = 9
+		add_stability = 0.01
+		set_temp_variable = { party_index = 19 }
+		set_temp_variable = { party_popularity_increase = 0.025 }
+		set_temp_variable = { temp_outlook_increase = 0.025 }
+		change_relative_party_popularity = yes
+		ai_chance = { base = 4 }
+	}
+}
+
+# Fired by focus mdr_vnm_P23.
+country_event = {
+	id = mdr_vnm.12
+	title = mdr_vnm.12.t
+	desc = mdr_vnm.12.d
+	picture = GFX_CHI_event_national_congress_started
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.12.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.12.a executed"
+		add_political_power = 31
+		add_stability = 0.02
+		ai_chance = { base = 7 }
+	}
+	option = {
+		name = mdr_vnm.12.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.12.b executed"
+		add_political_power = 7
+		add_stability = 0.01
+		set_temp_variable = { party_index = 19 }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+		ai_chance = { base = 3 }
+	}
+}
+
+# Fired by focus mdr_vnm_R20.
+country_event = {
+	id = mdr_vnm.13
+	title = mdr_vnm.13.t
+	desc = mdr_vnm.13.d
+	picture = GFX_african_meeting
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.13.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.13.a executed"
+		add_political_power = 13
+		add_stability = 0.01
+		if = { limit = { country_exists = CBD } CBD = { add_opinion_modifier = { target = ROOT modifier = mdr_vnm_rel_15 } } }
+		ai_chance = { base = 6 }
+	}
+	option = {
+		name = mdr_vnm.13.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.13.b executed"
+		add_political_power = 5
+		add_stability = 0.015
+		ai_chance = { base = 4 }
+	}
+}
+
+# Fired by focus mdr_vnm_S34.
+country_event = {
+	id = mdr_vnm.14
+	title = mdr_vnm.14.t
+	desc = mdr_vnm.14.d
+	picture = GFX_CHI_pla_navy
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_vnm.14.a
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.14.a executed"
+		add_war_support = 0.025
+		add_political_power = 17
+		add_stability = -0.01
+		if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_vnm_rel_neg_15 } } }
+		ai_chance = { base = 6 }
+	}
+	option = {
+		name = mdr_vnm.14.b
+		log = "[GetDateText]: [This.GetName]: mdr_vnm.14.b executed"
+		add_war_support = -0.02
+		add_political_power = -7
+		add_stability = 0.01
+		ai_chance = { base = 4 }
+	}
+}

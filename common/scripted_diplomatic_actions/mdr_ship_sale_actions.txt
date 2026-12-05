@@ -1,0 +1,254 @@
+scripted_diplomatic_actions = {
+	# Opens the naval sales window on this country. ROOT is the player, THIS the buyer.
+	# Window and offers: common/scripted_guis/mdr_ship_sale_gui.txt and common/scripted_effects/mdr_ship_sale.txt.
+	mdr_sell_ship = {
+		allowed = {
+			has_game_rule = { rule = mdr_rule_ships option = enabled }
+		}
+
+		visible = {
+			NOT = { tag = ROOT }
+			ROOT = { is_ai = no }
+		}
+
+		selectable = {
+			NOT = { has_war_with = ROOT }
+			custom_trigger_tooltip = {
+				tooltip = mdr_arms_export_tt
+				mdr_arms_export_ok = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = mdr_sale_rival_tt
+				mdr_sale_is_rival = no
+			}
+			custom_trigger_tooltip = {
+				tooltip = mdr_sale_port_tt
+				mdr_sale_has_port = yes
+			}
+		}
+
+		requires_acceptance = no
+		show_acceptance_on_action_button = no
+		cost = 0
+		icon = 1
+
+		complete_effect = {
+			mdr_sale_open_for = yes
+		}
+
+		send_description = MDR_SELL_SHIP_ACTION_DESC
+		receive_description = MDR_SELL_SHIP_ACTION_DESC
+
+		ai_desire = {
+			base = -1
+		}
+	}
+
+	# Opens the same window on the buying page. ROOT is the player, THIS the seller.
+	mdr_buy_ship = {
+		allowed = {
+			has_game_rule = { rule = mdr_rule_ships option = enabled }
+		}
+
+		visible = {
+			NOT = { tag = ROOT }
+			ROOT = { is_ai = no }
+		}
+
+		selectable = {
+			NOT = { has_war_with = ROOT }
+			custom_trigger_tooltip = {
+				tooltip = mdr_sale_rival_tt
+				mdr_sale_is_rival = no
+			}
+			custom_trigger_tooltip = {
+				tooltip = mdr_sale_port_tt
+				mdr_sale_has_port = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = mdr_buy_stock_tt
+				check_variable = { num_ships > 3 }
+			}
+		}
+
+		requires_acceptance = no
+		show_acceptance_on_action_button = no
+		cost = 0
+		icon = 1
+
+		complete_effect = {
+			mdr_buy_open_for = yes
+		}
+
+		send_description = MDR_BUY_SHIP_ACTION_DESC
+		receive_description = MDR_BUY_SHIP_ACTION_DESC
+
+		ai_desire = {
+			base = -1
+		}
+	}
+
+	# Sends the purchase prepared in the window. Native acceptance: the seller answers with the chance shown in the window.
+	# ROOT is the player, THIS the seller (the base scope of the effects).
+	mdr_buy_ship_offer = {
+		allowed = {
+			has_game_rule = { rule = mdr_rule_ships option = enabled }
+		}
+
+		visible = {
+			NOT = { tag = ROOT }
+			ROOT = {
+				is_ai = no
+				check_variable = { mdr_sale_buying = 1 }
+				has_variable = mdr_sale_target
+				check_variable = { mdr_sale_target = PREV.id }
+			}
+		}
+
+		selectable = {
+			custom_trigger_tooltip = {
+				tooltip = mdr_buy_offer_ready_tt
+				ROOT = {
+					check_variable = { mdr_sale_valid = 1 }
+					check_variable = { mdr_sale_prob > 0 }
+				}
+			}
+		}
+
+		requires_acceptance = yes
+		show_acceptance_on_action_button = yes
+		cost = 0
+		icon = 1
+
+		complete_effect = {
+			mdr_buy_execute = yes
+			ROOT = { mdr_sale_ui_refresh = yes }
+		}
+		reject_effect = {
+			ROOT = {
+				set_country_flag = { flag = mdr_buy_cd@PREV days = 30 value = 1 }
+				mdr_sale_ui_refresh = yes
+			}
+		}
+
+		send_description = MDR_BUY_SHIP_OFFER_ACTION_DESC
+		receive_description = MDR_BUY_SHIP_OFFER_ACTION_DESC
+		accept_title = MDR_BUY_SHIP_OFFER_ACCEPT_T
+		accept_description = MDR_BUY_SHIP_OFFER_ACCEPT_D
+		reject_title = MDR_BUY_SHIP_OFFER_REJECT_T
+		reject_description = MDR_BUY_SHIP_OFFER_REJECT_D
+
+		ai_desire = {
+			base = -1
+		}
+
+		ai_acceptance = {
+			base_desire = {
+				base = -50
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 2 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 7 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 12 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 17 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 22 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 27 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 32 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 37 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 42 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 47 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 52 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 57 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 62 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 67 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 72 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 77 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 82 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 87 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 92 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 97 } } }
+			}
+		}
+	}
+
+	# Sends the offer prepared in the window. Native acceptance: the buyer answers in the diplomacy panel with the score shown
+	# in the tooltip (the chance of the window, as a score: accepted from 50). ROOT is the player, THIS the buyer.
+	mdr_sell_ship_offer = {
+		allowed = {
+			has_game_rule = { rule = mdr_rule_ships option = enabled }
+		}
+
+		visible = {
+			NOT = { tag = ROOT }
+			ROOT = {
+				is_ai = no
+				NOT = { check_variable = { mdr_sale_buying = 1 } }
+				has_variable = mdr_sale_target
+				check_variable = { mdr_sale_target = PREV.id }
+			}
+		}
+
+		selectable = {
+			custom_trigger_tooltip = {
+				tooltip = mdr_sale_offer_ready_tt
+				ROOT = {
+					check_variable = { mdr_sale_valid = 1 }
+					check_variable = { mdr_sale_prob > 0 }
+				}
+			}
+		}
+
+		requires_acceptance = yes
+		show_acceptance_on_action_button = yes
+		cost = 0
+		icon = 1
+
+		complete_effect = {
+			ROOT = {
+				mdr_sale_accept = yes
+				mdr_sale_ui_refresh = yes
+			}
+		}
+		reject_effect = {
+			ROOT = {
+				set_country_flag = { flag = mdr_sale_cd@PREV days = 30 value = 1 }
+				mdr_sale_ui_refresh = yes
+			}
+		}
+
+		send_description = MDR_SELL_SHIP_OFFER_ACTION_DESC
+		receive_description = MDR_SELL_SHIP_OFFER_ACTION_DESC
+		accept_title = MDR_SELL_SHIP_OFFER_ACCEPT_T
+		accept_description = MDR_SELL_SHIP_OFFER_ACCEPT_D
+		reject_title = MDR_SELL_SHIP_OFFER_REJECT_T
+		reject_description = MDR_SELL_SHIP_OFFER_REJECT_D
+
+		ai_desire = {
+			base = -1
+		}
+
+		ai_acceptance = {
+			base_desire = {
+				base = -50
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 2 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 7 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 12 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 17 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 22 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 27 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 32 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 37 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 42 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 47 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 52 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 57 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 62 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 67 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 72 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 77 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 82 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 87 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 92 } } }
+				modifier = { add = 5 ROOT = { check_variable = { mdr_sale_prob > 97 } } }
+			}
+		}
+	}
+}
