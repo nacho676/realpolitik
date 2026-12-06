@@ -113,6 +113,19 @@ $e .= ($_->[0] eq 'Millennium Dawn' ? \&warn_check : \&check)->($_->[0],$_->[1],
 $e .= "\tset_temp_variable = { mdr_w_pol = 0 }\n\tset_temp_variable = { mdr_w_a = 0 }\n\tevery_state = {\n\t\tif = { limit = { OR = { check_variable = { mdr_pollution < 0 } check_variable = { mdr_pollution > 100 } } } add_to_temp_variable = { mdr_w_pol = 1 } }\n\t\tif = { limit = { has_state_flag = mdr_arable_land } add_to_temp_variable = { mdr_w_a = 1 } }\n\t}\n";
 $e .= check('Clima','estados con contaminacion fuera de rango','check_variable = { mdr_w_pol = 0 }','mdr_w_pol');
 $e .= check('Comida','hay estados con suelo cultivable','check_variable = { mdr_w_a > 0 }','mdr_w_a');
+# Land area: the countries' totals must add up to the states' (a transfer can lag a day or a week, so it is only a warning).
+$e .= "	set_temp_variable = { mdr_w_ac = 0 }
+	set_temp_variable = { mdr_w_as = 0 }
+	every_country = {
+		limit = { exists = yes }
+		add_to_temp_variable = { mdr_w_ac = mdr_area_total_k }
+	}
+	every_state = { add_to_temp_variable = { mdr_w_as = mdr_area_k } }
+	set_temp_variable = { mdr_w_ad = mdr_w_ac }
+	subtract_from_temp_variable = { mdr_w_ad = mdr_w_as }
+";
+$e .= check('Superficie','estados con superficie cargada','check_variable = { mdr_w_as > 100000 }','mdr_w_as');
+$e .= warn_check('Superficie','la suma de los paises iguala la de los estados (diferencia en miles de km2)','NOT = { OR = { check_variable = { mdr_w_ad < -0.5 } check_variable = { mdr_w_ad > 0.5 } } }','mdr_w_ad');
 $e .= "}\n\n";
 
 # Prisoner slots of this country.

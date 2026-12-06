@@ -2,15 +2,15 @@
 # Millennium Dawn's economy update (common/scripted_effects/00_money_system.txt), next to the cropland, and share one
 # worker pool: workers (millions), GDP and taxes (billions) per level below.
 #                       workers  GDP    tax
-# desalination plant    0.0035   0.42   0.044
-# recycling plant       0.0062   0.47   0.049   (plus the resource sector's GDP for its steel and light metals)
-# regional university   0.0118   0.97   0.1
-# electric arc furnace  0.009    3.9    0.41    (plus the resource sector's GDP for its steel)
-# data center           0.0093   23.5   1.27
-# smart grid center     0.0041   0.78   0.081
-# fishing port          0.0029   0.21   0.022
-# uranium mine          0.0042   0.5    0.052
-# rare earth complex    0.0068   1.0    0.104
+# desalination plant    0.00042  0.42   0.044
+# recycling plant       0.00074  0.47   0.049   (plus the resource sector's GDP for its steel and light metals)
+# regional university   0.00084  0.97   0.1
+# electric arc furnace  0.00092  3.9    0.41    (plus the resource sector's GDP for its steel)
+# data center           0.00072  23.5   1.27
+# smart grid center     0.00048  0.78   0.081
+# fishing port          0.00035  0.21   0.022
+# uranium mine          0.00051  0.5    0.052
+# rare earth complex    0.00082  1.0    0.104
 
 # Inside the hidden_effect of Millennium Dawn's building count, with its controlled_states_collection.
 mdr_buildings_totals = {
@@ -34,10 +34,27 @@ mdr_buildings_totals = {
 				add = { value = building_level@anti_air_building multiply = 0.2 }
 				add = { value = building_level@fuel_silo multiply = 0.4 }
 				add = { value = building_level@rocket_site multiply = 0.3 }
-				add = { value = building_level@mdr_spaceport multiply = 1.1 }
+				add = { value = building_level@mdr_spaceport multiply = 0.13 }
 				add = { value = building_level@enrichment_facility multiply = 2.2 }
-				add = { value = building_level@mdr_early_warning_center multiply = 0.25 }
+				add = { value = building_level@mdr_early_warning_center multiply = 0.03 }
 				add = { value = building_level@stronghold_network multiply = 0.5 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 			}
 		}
 	}
@@ -50,15 +67,15 @@ mdr_buildings_employment = {
 	set_temp_variable = {
 		max_workers_in_mdr_buildings = {
 			value = 0
-			add = { value = mdr_desal_total multiply = 0.0035 }
-			add = { value = mdr_recycling_total multiply = 0.0062 }
-			add = { value = mdr_university_total multiply = 0.0118 }
-			add = { value = mdr_arc_furnace_total multiply = 0.009 }
-			add = { value = mdr_data_center_total multiply = 0.0093 }
-			add = { value = mdr_smart_grid_total multiply = 0.0041 }
-			add = { value = mdr_fishing_total multiply = 0.0029 }
-			add = { value = mdr_uranium_mine_total multiply = 0.0042 }
-			add = { value = mdr_ree_complex_total multiply = 0.0068 }
+			add = { value = mdr_desal_total multiply = 0.00042 }
+			add = { value = mdr_recycling_total multiply = 0.00074 }
+			add = { value = mdr_university_total multiply = 0.00084 }
+			add = { value = mdr_arc_furnace_total multiply = 0.00092 }
+			add = { value = mdr_data_center_total multiply = 0.00072 }
+			add = { value = mdr_smart_grid_total multiply = 0.00048 }
+			add = { value = mdr_fishing_total multiply = 0.00035 }
+			add = { value = mdr_uranium_mine_total multiply = 0.00051 }
+			add = { value = mdr_ree_complex_total multiply = 0.00082 }
 			add = { value = mdr_support_workers_k divide = 1000 }
 			add = { value = modifier@mdr_province_workers_k divide = 1000 }
 			multiply = worker_requirement_gdp_multiplier

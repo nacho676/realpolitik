@@ -56,7 +56,7 @@ def text(name, x, y, w, h, font, key, fmt="left", tip=None):
 
 
 def panel_box(name, x, y, w, h):
-    return f'\t\tcontainerWindowType = {{\n\t\t\tname = "{name}"\n\t\t\tposition = {{ x = {x} y = {y} }}\n\t\t\tsize = {{ width = {w} height = {h} }}\n\t\t\talwaystransparent = yes\n\t\t\tbackground = {{\n\t\t\t\tname = "Background"\n\t\t\t\tquadTextureSprite = "GFX_mdr_space_panel"\n\t\t\t}}\n\t\t}}\n'
+    return f'\t\tcontainerWindowType = {{\n\t\t\tname = "{name}"\n\t\t\tposition = {{ x = {x} y = {y} }}\n\t\t\tsize = {{ width = {w} height = {h} }}\n\t\t\tbackground = {{\n\t\t\t\tname = "Background"\n\t\t\t\tquadTextureSprite = "GFX_mdr_space_panel"\n\t\t\t}}\n\t\t}}\n'
 
 
 def section_box(name, x, y, key):

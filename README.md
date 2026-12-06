@@ -1,6 +1,6 @@
 # Millennium Dawn: Realpolitik
 
-A realism submod for **Millennium Dawn (Developer Version)** for Hearts of Iron IV. It works with the current versions of Millennium Dawn.
+A realism submod for **Millennium Dawn (Developer Version)** for Hearts of Iron IV. Tested against **Millennium Dawn 2.0.3** (Developer Version). Other versions may need the replaced files to be updated (see COMPATIBILIDAD.md).
 
 It adds real-world 2000 economics, ammunition, food, uranium, rare earths, climate, disasters, multinational companies, straits, a space program, ship sales, captured generals, a Mongolia focus tree, and much more. Everything is designed to work alongside Millennium Dawn without breaking its systems.
 
@@ -13,16 +13,16 @@ You need one of these mods installed and enabled:
 
 ## Installation
 
-1. Download the latest version from the **Releases** section of this repository. Unzip it, so you have the `MD_Realismo` folder and the `MD_Realismo.mod` file next to each other.
+1. Download the latest version from the **Releases** section of this repository. Unzip it, so you have the `Millennium Dawn Realpolitik` folder and the `Millennium Dawn Realpolitik.mod` file next to each other.
 2. Move **both** into your HOI4 mod folder:
    `Documents\Paradox Interactive\Hearts of Iron IV\mod\`
-   The result must be `mod\MD_Realismo.mod` and `mod\MD_Realismo\` (the folder with `descriptor.mod` inside).
-3. Open `mod\MD_Realismo.mod` with Notepad and change the `path=` line to the real path of your `MD_Realismo` folder, for example:
-   `path="C:/Users/YOUR_USER/Documents/Paradox Interactive/Hearts of Iron IV/mod/MD_Realismo"`
+   The result must be `mod\Millennium Dawn Realpolitik.mod` and `mod\Millennium Dawn Realpolitik\` (the folder with `descriptor.mod` inside).
+3. Open `mod\Millennium Dawn Realpolitik.mod` with Notepad and replace `YOUR-USER` in the `path=` line with your Windows user name, or write the real path of the folder:
+   `path="C:/Users/YOUR-USER/Documents/Paradox Interactive/Hearts of Iron IV/mod/Millennium Dawn Realpolitik"`
    Use forward slashes `/`, and keep the quotes.
 4. Open the Paradox Launcher, enable **Millennium Dawn: Realpolitik** together with Millennium Dawn, and start a game.
 
-If the mod does not appear in the launcher, check that the `MD_Realismo.mod` file is directly inside `mod\` (not inside the folder) and that its `path=` line points to the `MD_Realismo` folder.
+If the mod does not appear in the launcher, check that the `Millennium Dawn Realpolitik.mod` file is directly inside `mod\` (not inside the folder) and that its `path=` line points to the `Millennium Dawn Realpolitik` folder.
 
 ## Game rules
 
@@ -48,9 +48,9 @@ Under the **Realpolitik** rule group you can choose:
 | **Rare earths** | An eleventh resource. Microchip plants, and weapons and electronics in the military factories, consume it. Complexes in any state, up to 20 levels. Historical context: China's 2010 export quotas, Mountain Pass, Mount Weld. China starts with about 58% of production |
 | **New buildings** | See the building table below |
 | **Economy** | Situation in 2000, a stabilization fund, fuel subsidies, capital controls, price freezes, industrial subsidies, and oil booms and crises (Dutch disease). GDP and debt are calibrated to real 2000 data for about 180 countries |
-| **Multinationals** | 28 real companies from 2000 (ExxonMobil, Shell, BP, Rio Tinto, Nestlé, Toyota, Intel, Foxconn…) with headquarters and presence levels in other countries. Host countries get royalties and taxes. Decisions let you nationalize or invite companies. The AI nationalizes extractive firms under communist or nationalist governments |
+| **Multinationals** | 61 real companies (28 from 2000, such as ExxonMobil, Shell, BP, Rio Tinto, Nestlé, Toyota, Intel and Foxconn, plus 33 that appear later or from other regions) with headquarters and presence levels in other countries. Host countries get royalties and taxes. A dedicated tab in International systems lets you nationalize or invite companies. The AI nationalizes extractive firms under communist or nationalist governments |
 | **Market shocks** | Oil, grain, uranium, and rare earths with price multipliers that rise and fall. Historical (2007, 2008, 2010…) or dynamic |
-| **Trade laws** | Isolated Economy and Bloc Economy. Economic protectionism (renamed from MD's "Closed Economy") |
+| **Trade laws** | Isolated Economy. Protectionism (renamed from MD's "Closed Economy") |
 | **Straits** | Bab el-Mandeb, Suez, Bosphorus, Malacca, Panama, Gibraltar, and Hormuz. Whoever controls their states can close them during war (up to 120 days). Closures reroute trade and raise oil prices |
 | **Media law** | Five levels, from free press to total control. Starting level per country |
 | **Civil laws** | Assembly, civil society, unions, and surveillance. They move protests and can trigger hidden discontent |
@@ -71,8 +71,8 @@ Under the **Realpolitik** rule group you can choose:
 | **Alerts** | Six alerts in MD's system: ammunition, food, discontent, straits, uranium, and rare earths |
 | **Building slots** | Each state gets half its base slots once (×1.5), and the cap rises from 80 to 104 |
 | **Arctic map** | Map expanded to 85° N and to Antarctica, with 30 new polar states and Arctic terrain |
-| **Globe (in development)** | Zooming far out curves the map into a sphere. Turned off with `MDR_GLOBE_ON = 0` in `constants.fxh` |
-| **Mongolia** | Its own focus tree with 123 focuses in 7 branches: politics, mining economy, steppe and dzud, the third neighbor, armed forces, national identity, and a Pan-Mongol path |
+| **Globe (in development)** | Zooming far out curves the map into a sphere. Turn it off with `globe=off` in `SETTINGS.txt`, then run `SETTINGS_APPLY.bat` with the game closed |
+| **Mongolia** | Its own focus tree with 463 focuses in 9 branches: politics, mining economy, steppe and dzud, the third neighbor, armed forces, national identity, the Mongol world, infrastructure and cities, and culture, faith and sport |
 | **AI** | Normal, Improved (default), and Expert difficulty, with no cheats. Improved AI adapts its stance to enemy strength, avoids attacking without ammunition, and asks for peace when losing |
 
 ## Buildings

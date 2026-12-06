@@ -79,7 +79,7 @@ def gen_gui():
         y = 96 + ((pid - 1) // 3) * 34
         for sel in ("", "_sel"):
             o += ["\t\tbuttonType = {", f'\t\t\tname = "mdr_mn_pg_{pid}{sel}"', f"\t\t\tposition = {{ x = {x} y = {y} }}",
-                  '\t\t\tquadTextureSprite = "GFX_button_123x34"', "\t\t\tsize = { width = 162 height = 30 }",
+                  '\t\t\tquadTextureSprite = "GFX_button_123x34"',
                   '\t\t\tbuttonFont = "hoi_16mbs"', f'\t\t\tbuttonText = "MDR_MNC_PG_{pid}{sel.upper()}"',
                   "\t\t\tclicksound = click_default", "\t\t}", ""]
     # decoration icons (sheet cut by mnc_deco_desde_png.py): one per page button, handshake and income beside the title
@@ -106,7 +106,6 @@ def gen_gui():
                   "\t\t\tformat = left", "\t\t}", ""]
         for kind, txt in (("nat", "MDR_MNC_BTN_NAT"), ("inv", "MDR_MNC_BTN_INV")):
             o += ["\t\tbuttonType = {", f'\t\t\tname = "mdr_mn_{kind}_{cid}"', f"\t\t\tposition = {{ x = 370 y = {y + 3} }}",
-                  "			size = { width = 104 height = 30 }",
                   '\t\t\tquadTextureSprite = "GFX_button_123x34"', '\t\t\tbuttonFont = "hoi_16mbs"',
                   f'\t\t\tbuttonText = "{txt}"', f'\t\t\tpdx_tooltip = "mdr_mnc_{kind}_{cid}"',
                   f'\t\t\tpdx_tooltip_delayed = "mdr_mnc_{kind}_{cid}_desc"', "\t\t\tclicksound = click_default", "\t\t}", ""]

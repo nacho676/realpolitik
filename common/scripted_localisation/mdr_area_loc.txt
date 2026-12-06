@@ -1,0 +1,47 @@
+# Area texts: millions of km2 from one million up, thousands of km2 from one thousand up, whole km2 below that.
+# mdr_area_text is read in country scope (GDP window, intelligence ledger); mdr_area_state_text in state scope (state view).
+defined_text = {
+	name = mdr_area_text
+	text = {
+		trigger = { check_variable = { mdr_area_total_k > 999.999 } }
+		localization_key = MDR_AREA_TXT_M
+	}
+	text = {
+		trigger = { check_variable = { mdr_area_total_k > 0.999 } }
+		localization_key = MDR_AREA_TXT_K
+	}
+	text = {
+		localization_key = MDR_AREA_TXT_KM2
+	}
+}
+
+defined_text = {
+	name = mdr_area_state_text
+	text = {
+		trigger = { check_variable = { mdr_area_k > 999.999 } }
+		localization_key = MDR_AREA_S_M
+	}
+	text = {
+		trigger = { check_variable = { mdr_area_k > 0.999 } }
+		localization_key = MDR_AREA_S_K
+	}
+	text = {
+		localization_key = MDR_AREA_S_KM2
+	}
+}
+
+# Short variant for the narrow box in the diplomacy header.
+defined_text = {
+	name = mdr_area_short_text
+	text = {
+		trigger = { check_variable = { mdr_area_total_k > 999.999 } }
+		localization_key = MDR_AREA_SH_M
+	}
+	text = {
+		trigger = { check_variable = { mdr_area_total_k > 0.999 } }
+		localization_key = MDR_AREA_SH_K
+	}
+	text = {
+		localization_key = MDR_AREA_TXT_KM2
+	}
+}

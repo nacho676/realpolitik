@@ -35,6 +35,7 @@ mdr_sale_price_calc = {
 		set_variable = { mdr_sale_total = mdr_sale_unit }
 		multiply_variable = { mdr_sale_total = mdr_sale_qty }
 		if = { limit = { check_variable = { mdr_sale_have < 1 } } set_variable = { mdr_sale_valid = 0 } set_variable = { mdr_sale_reason = 2 } }
+		else_if = { limit = { check_variable = { mdr_sale_have < mdr_sale_qty } } set_variable = { mdr_sale_valid = 0 } set_variable = { mdr_sale_reason = 14 } }
 	}
 	else_if = { limit = { check_variable = { mdr_sale_mode = 2 } }
 		mdr_sale_batch_calc = yes

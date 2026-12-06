@@ -383,7 +383,7 @@ def text(name, x, y, w, key, font="hoi_16mbs", tip=None, fmt="left", h=20):
 
 
 def panel(name, x, y, w, h):
-    return f'{T * 2}containerWindowType = {{\n{T * 3}name = "{name}"\n{T * 3}position = {{ x = {x} y = {y} }}\n{T * 3}size = {{ width = {w} height = {h} }}\n{T * 3}alwaystransparent = yes\n{T * 3}background = {{\n{T * 4}name = "Background"\n{T * 4}quadTextureSprite = "GFX_mdr_space_panel"\n{T * 3}}}\n{T * 2}}}\n'
+    return f'{T * 2}containerWindowType = {{\n{T * 3}name = "{name}"\n{T * 3}position = {{ x = {x} y = {y} }}\n{T * 3}size = {{ width = {w} height = {h} }}\n{T * 3}background = {{\n{T * 4}name = "Background"\n{T * 4}quadTextureSprite = "GFX_mdr_space_panel"\n{T * 3}}}\n{T * 2}}}\n'
 
 
 def icon(name, sprite, x, y):

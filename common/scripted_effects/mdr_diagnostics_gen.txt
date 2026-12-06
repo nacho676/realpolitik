@@ -657,6 +657,30 @@ mdr_diag_run_world = {
 		log = "MDR DIAG FALLA Comida: hay estados con suelo cultivable (valor [?mdr_w_a]) [Root.GetName] [GetDateText]"
 		add_to_variable = { global.mdr_diag_bad = 1 }
 	}
+	set_temp_variable = { mdr_w_ac = 0 }
+	set_temp_variable = { mdr_w_as = 0 }
+	every_country = {
+		limit = { exists = yes }
+		add_to_temp_variable = { mdr_w_ac = mdr_area_total_k }
+	}
+	every_state = { add_to_temp_variable = { mdr_w_as = mdr_area_k } }
+	set_temp_variable = { mdr_w_ad = mdr_w_ac }
+	subtract_from_temp_variable = { mdr_w_ad = mdr_w_as }
+	if = { limit = { check_variable = { mdr_w_as > 100000 } }
+		log = "MDR DIAG OK Superficie: estados con superficie cargada"
+		add_to_variable = { global.mdr_diag_ok = 1 }
+	}
+	else = {
+		log = "MDR DIAG FALLA Superficie: estados con superficie cargada (valor [?mdr_w_as]) [Root.GetName] [GetDateText]"
+		add_to_variable = { global.mdr_diag_bad = 1 }
+	}
+	if = { limit = { NOT = { OR = { check_variable = { mdr_w_ad < -0.5 } check_variable = { mdr_w_ad > 0.5 } } } }
+		log = "MDR DIAG OK Superficie: la suma de los paises iguala la de los estados (diferencia en miles de km2)"
+		add_to_variable = { global.mdr_diag_ok = 1 }
+	}
+	else = {
+		log = "MDR DIAG AVISO Superficie: la suma de los paises iguala la de los estados (diferencia en miles de km2) (valor [?mdr_w_ad]) [Root.GetName] [GetDateText]"
+	}
 }
 
 mdr_diag_run_slots = {

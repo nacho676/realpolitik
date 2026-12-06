@@ -707,7 +707,7 @@ def scripted_loc():
     s += defined("mdr_sale_rel_text", [(f"check_variable = {{ mdr_sale_rel = {k} }}", f"MDR_SALE_REL_{k}") for k in (1, 2, 3, 4)])
     s += defined("mdr_sale_sanction_text", [("check_variable = { mdr_sale_sanctioned = 1 }", "MDR_SALE_SANCTION_YES")], "MDR_SALE_SANCTION_NO")
     s += defined("mdr_sale_port_text", [("check_variable = { mdr_sale_port = 1 }", "MDR_SALE_PORT_YES")], "MDR_SALE_PORT_NO")
-    s += defined("mdr_sale_reason_text", [(f"check_variable = {{ mdr_sale_reason = {k} }}", f"MDR_SALE_REASON_{k}") for k in range(1, 14)], "MDR_SALE_REASON_0")
+    s += defined("mdr_sale_reason_text", [(f"check_variable = {{ mdr_sale_reason = {k} }}", f"MDR_SALE_REASON_{k}") for k in range(1, 16)], "MDR_SALE_REASON_0")
     s += defined("mdr_sale_build_title_text", [("check_variable = { mdr_sale_mode = 3 }", "MDR_SALE_REFIT_TITLE_T")], "MDR_SALE_BUILD_TITLE_T")
     s += defined("mdr_sale_build_note_text", [("check_variable = { mdr_sale_mode = 3 }", "MDR_SALE_REFIT_NOTE_T")], "MDR_SALE_BUILD_NOTE_T")
     s += defined("mdr_sale_design_text", [(f"check_variable = {{ mdr_sd_design = {r} }}", f"MDR_SD_ROLE_{r}") for r in range(1, NR + 1)], "MDR_SALE_DESIGN_CUSTOM")
@@ -898,6 +898,8 @@ ES = r'''
  MDR_SALE_REASON_11: "§REse país no puede quedarse con menos de 3 barcos.§!"
  MDR_SALE_REASON_12: "§RNo vende: es un rival, está en guerra con nosotros o no tiene puerto.§!"
  MDR_SALE_REASON_13: "§REse país no tiene barcos de este tipo.§!"
+ MDR_SALE_REASON_14: "§RNo tenés tantos barcos de este tipo.§!"
+ MDR_SALE_REASON_15: "§REse país no tiene tantos barcos de este tipo.§!"
  MDR_SALE_TAB_BUY: "[ROOT.mdr_sale_tab_buy_text]"
  MDR_SALE_TAB_BUY_ON: "§YComprar de su flota§!"
  MDR_SALE_TAB_BUY_OFF: "Comprar de su flota"
@@ -1084,6 +1086,8 @@ EN = r'''
  MDR_SALE_REASON_11: "§RThat country cannot keep fewer than 3 ships.§!"
  MDR_SALE_REASON_12: "§RIt will not sell: a rival, at war with us or without a port.§!"
  MDR_SALE_REASON_13: "§RThat country has no ships of this type.§!"
+ MDR_SALE_REASON_14: "§RYou do not have that many ships of this type.§!"
+ MDR_SALE_REASON_15: "§RThat country does not have that many ships of this type.§!"
  MDR_SALE_TAB_BUY: "[ROOT.mdr_sale_tab_buy_text]"
  MDR_SALE_TAB_BUY_ON: "§YBuy From Their Fleet§!"
  MDR_SALE_TAB_BUY_OFF: "Buy From Their Fleet"

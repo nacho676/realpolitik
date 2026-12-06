@@ -52,6 +52,15 @@ mdr_buy_refresh = {
 	set_variable = { mdr_sale_buyer_money = treasury }
 }
 
+# Seller scope. Marks the offer invalid if the seller would keep fewer than 3 ships.
+mdr_buy_min_fleet = {
+	if = { limit = { check_variable = { mdr_sale_valid = 1 } }
+		set_temp_variable = { mdr_buy_left = num_ships }
+		subtract_from_temp_variable = { mdr_buy_left = mdr_sale_qty }
+		if = { limit = { check_variable = { mdr_buy_left < 3 } } set_variable = { mdr_sale_valid = 0 } set_variable = { mdr_sale_reason = 11 } }
+	}
+}
+
 # Seller scope. Stock, price, chance and the seller's side of the window, written into ROOT (the buyer).
 mdr_buy_mirror = {
 	mdr_buy_bk_save = yes
@@ -59,12 +68,9 @@ mdr_buy_mirror = {
 	mdr_sale_price_calc = yes
 	# Hull the seller does not have: the calculation falls back to any hull.
 	# The seller keeps at least 3 ships.
-	if = { limit = { check_variable = { mdr_sale_valid = 1 } }
-		set_temp_variable = { mdr_buy_left = num_ships }
-		subtract_from_temp_variable = { mdr_buy_left = mdr_sale_qty }
-		if = { limit = { check_variable = { mdr_buy_left < 3 } } set_variable = { mdr_sale_valid = 0 } set_variable = { mdr_sale_reason = 11 } }
-	}
+	mdr_buy_min_fleet = yes
 	if = { limit = { check_variable = { mdr_sale_reason = 2 } } set_variable = { mdr_sale_reason = 13 } }
+	if = { limit = { check_variable = { mdr_sale_reason = 14 } } set_variable = { mdr_sale_reason = 15 } }
 	# Chance that the seller accepts: the price offered against its value (a low offer is refused), plus how it sees the buyer.
 	set_temp_variable = { mdr_buy_p = 40 }
 	set_temp_variable = { mdr_buy_x = ROOT.mdr_sale_pct }
@@ -154,6 +160,8 @@ mdr_buy_execute = {
 	mdr_buy_load_choice = yes
 	set_variable = { mdr_sale_target = ROOT.id }
 	mdr_sale_price_calc = yes
+	# Stock and the 3-ship reserve are checked again now: the fleet may have changed since the offer was sent.
+	mdr_buy_min_fleet = yes
 	if = { limit = { check_variable = { mdr_sale_valid = 1 } NOT = { ROOT = { check_variable = { treasury < PREV.mdr_sale_total } } } }
 		mdr_sale_accept = yes
 	}

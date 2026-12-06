@@ -956,7 +956,7 @@ def pages(text, panel, picture, button, section, tile, carrier):
             for pos, j in enumerate(order):
                 count = len([a for a in table if a[1] == j])
                 if pos == 0:
-                    c += text("mdr_space_cat_label_1", 56, y + 14, 600, 22, "hoi_18mbs", f"MDR_SPACE_CAT_{short.upper()}{j}")
+                    c += text("mdr_space_cat_label_open", 56, y + 14, 600, 22, "hoi_18mbs", f"MDR_SPACE_CAT_{short.upper()}{j}")
                     c += text(f"mdr_space_cat_count_{j}", 793, y + 18, 88, 18, "hoi_16mbs", f"MDR_SPACE_CAT_COUNT_OPEN_{count}", "center")
                     rc, re_, rt = action_rows(rows, text, panel, button, picture, cats[k - 1][0], top=100)
                     c, eff, trig = c + rc, eff + re_, trig + rt

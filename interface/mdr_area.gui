@@ -1,0 +1,67 @@
+guiTypes = {
+	# Land area of the country shown in the diplomacy window: header, to the right of the country and faction names
+	# (empty space before the stability boxes). Attached by the scripted GUI mdr_area_intel (common/scripted_guis/mdr_area_gui.txt),
+	# country scope = the country shown. Short text so a huge country still fits.
+	containerWindowType = {
+		name = "mdr_area_intel_window"
+		position = { x = 335 y = -7 }
+		size = { width = 108 height = 46 }
+
+		instantTextBoxType = {
+			name = "mdr_area_intel_title"
+			position = { x = 0 y = 2 }
+			font = "hoi_16mbs"
+			format = center
+			maxWidth = 108
+			maxHeight = 18
+			fixedsize = yes
+			text = "MDR_AREA_INTEL_TITLE"
+			pdx_tooltip = "MDR_AREA_INTEL_TT"
+		}
+
+		iconType = {
+			name = "mdr_area_intel_bg"
+			quadTextureSprite = "GFX_generic_text_bg_108"
+			position = { x = 0 y = 20 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "mdr_area_intel_value"
+			position = { x = 0 y = 24 }
+			font = "hoi_16mbs"
+			format = center
+			maxWidth = 108
+			maxHeight = 20
+			fixedsize = yes
+			text = "MDR_AREA_INTEL_VAL"
+			pdx_tooltip = "MDR_AREA_INTEL_TT"
+		}
+	}
+
+	# Land area of the selected state: left column of the state view, in the empty dark box under the line below population and productivity.
+	containerWindowType = {
+		name = "mdr_area_state_window"
+		position = { x = 20 y = 323 }
+		size = { width = 110 height = 28 }
+
+		iconType = {
+			name = "mdr_area_state_bg"
+			quadTextureSprite = "GFX_generic_text_bg_108"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "mdr_area_state_value"
+			position = { x = 0 y = 4 }
+			font = "hoi_16mbs"
+			format = center
+			maxWidth = 108
+			maxHeight = 20
+			fixedsize = yes
+			text = "MDR_AREA_STATE_VAL"
+			pdx_tooltip = "MDR_AREA_STATE_TT"
+		}
+	}
+}

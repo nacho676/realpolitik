@@ -14,6 +14,7 @@ on_actions = {
 				mdr_disaster_buildings_start = yes
 				mdr_disaster_zones_start = yes
 				mdr_cropland_start = yes
+				mdr_area_start = yes
 				mdr_rare_earths_start = yes
 				mdr_mnc_start = yes
 				if = { limit = { mdr_climate_on = yes } mdr_climate_start = yes }
@@ -48,6 +49,8 @@ on_actions = {
 			mdr_week_tick = yes
 			if = { limit = { is_ai = no }
 				add_to_variable = { global.mdr_diag_days = 1 }
+				# Own land area, rebuilt from the states owned: a few dozen additions, so the GDP window is never stale.
+				mdr_area_recalc = yes
 				# Starter designs of every tank role (production only lists the MBT hull); flags make it a no-op once done.
 				# mdr_tank_role_designs = yes  # off: role hulls are automatic now (MD_tank_chassis_roles.txt)
 				if = { limit = { has_game_rule = { rule = mdr_rule_diagnostics option = yes } } mdr_diag_auto_daily = yes }
@@ -81,6 +84,7 @@ on_actions = {
 			}
 			if = { limit = { NOT = { has_global_flag = mdr_cropland_added } }
 				mdr_cropland_start = yes
+				mdr_area_start = yes
 			}
 			if = { limit = { NOT = { has_global_flag = mdr_rare_earths_added } }
 				mdr_rare_earths_start = yes
@@ -131,6 +135,7 @@ on_actions = {
 			FROM.FROM = {
 				owner = { mdr_capitulation_update = yes }
 			}
+			mdr_area_state_changed = yes
 			# A capital or a big state falling can bring in one of the enemy's best generals.
 			if = {
 				limit = {
@@ -155,6 +160,8 @@ on_actions = {
 	on_annex = {
 		effect = {
 			FROM = { mdr_pow_take_annexation = yes }
+			mdr_area_recalc = yes
+			FROM = { mdr_area_recalc = yes }
 		}
 	}
 
