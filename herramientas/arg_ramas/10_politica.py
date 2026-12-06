@@ -82,7 +82,7 @@ h("P11A", [["P10"]], "focus_ARG_juan_peron_elected", [POL], [party(P_FPV, 0.11),
   "Néstor Kirchner, el candidato de Duhalde", "Néstor Kirchner, Duhalde's Candidate", "El gobernador de Santa Cruz pasa al balotaje cuando Menem renuncia a competir.",
   "The Santa Cruz governor reaches the runoff when Menem withdraws from the race.", mutex=("P11B", "P11C", "P11D", "P11E"), avail="date > 2003.4.1",
   ai=aim(8, (6, rp(6)), (0.5, BLK)))
-h("P11B", [["P10"]], "Generic_Political_Killing", [POL], [party(P_PJ, 0.11), idea("mdr_arg_la_grieta"), pp(-17)],
+h("P11B", [["P10"]], "Generic_Political_Killing", [POL], [party(P_PJ, 0.11), idea("mdr_arg_menem_vuelve"), pp(-17)],
   "El regreso de Menem", "Menem Returns", "Menem no se retira del balotaje y el riojano vuelve a la Casa Rosada.",
   "Menem stays in the runoff and the man from La Rioja returns to the Casa Rosada.", mutex=("P11A", "P11C", "P11D", "P11E"), avail="date > 2003.4.1",
   ai=aim(2, (0, BLK)))
@@ -90,7 +90,7 @@ h("P11C", [["P10"]], "focus_generic_commission", [POL, ECO], [party(P_AR_PRO, 0.
   "López Murphy y el ajuste", "López Murphy and the Cutbacks", "Un economista liberal que pide recortar el gasto gana el tercer puesto y la presidencia.",
   "A liberal economist who wants spending cut wins the presidency.", mutex=("P11A", "P11B", "P11D", "P11E"), avail="date > 2003.4.1",
   ai=aim(2, (0, BLK)))
-h("P12", [["P11A", "P11B", "P11C", "P11D", "P11E"]], "focus_generic_improve_the_administration", [POL], [pp(57), stab(0.05)],
+h("P12", [["P11A"]], "focus_generic_improve_the_administration", [POL], [pp(57), stab(0.05)],
   "El 25 de mayo de 2003", "25 May 2003", "Un presidente con el 22% de los votos y el desafío de construir poder desde cero.",
   "A president with 22% of the vote and the task of building power from scratch.", avail="date > 2003.5.24", ai=40)
 h("P13", [["P12"]], "judiciary_reform", [POL, COR], [corr_down(), idea("mdr_arg_nueva_corte")],
@@ -108,7 +108,7 @@ h("P16", [["P15", "P13"]], "focus_ARG_the_second_argentine_republic", [POL], [pa
 h("P17", [["P16"]], "SOV_tv_propaganda", [POL], [idea("mdr_arg_ley_medios"), pp(23)],
   "Ley de Servicios de Comunicación Audiovisual", "Audiovisual Communication Services Law", "La ley de 2009 limita las licencias y abre el frente con el Grupo Clarín.",
   "The 2009 law caps licences and opens a front with the Clarín Group.", avail="date > 2009.10.9", ai=25)
-h("P18", [["P16"]], "Election_graphics", [POL], [party(P_FPV, -0.05), party(P_AR_PRO, 0.05), pp(-17)],
+h("P18", [["P16"]], "Election_graphics", [POL], [party(P_FPV, -0.05), party(P_AR_PRO, 0.05), pp(-17), idea("mdr_arg_la_grieta")],
   "La derrota de 2009", "The 2009 Defeat", "Néstor pierde en Buenos Aires con De Narváez y el oficialismo ya no tiene mayoría propia.",
   "Néstor loses in Buenos Aires to De Narváez and the ruling bloc loses its own majority.", avail="date > 2009.6.28", ai=25)
 h("P19", [["P18"]], "Generic_Bell_Tolls", [POL, STA], ["country_event = { id = mdr_arg.4 }"],
@@ -131,15 +131,15 @@ h("P24", [["P20"]], "Election", [POL], [idea("mdr_arg_voto_16"), pp(17)],
   "Optional voting from age 16 (2012) and open primaries for every party (2009).", avail="date > 2012.10.31", ai=15)
 
 # 2015: real fork (Macri / Scioli / Massa)
-h("P25A", [["P22"]], "focus_ARG_the_clean_election", [POL], [party(P_AR_PRO, 0.11), idea("mdr_arg_cambiemos"), pp(57)],
+h("P25A", [["P22", "P76", "P85", "P95", "P105"]], "focus_ARG_the_clean_election", [POL], [party(P_AR_PRO, 0.11), idea("mdr_arg_cambiemos"), pp(57)],
   "Mauricio Macri y Cambiemos", "Mauricio Macri and Cambiemos", "Gana el balotaje de noviembre de 2015 con el 51,3% y termina con doce años de kirchnerismo.",
   "Wins the November 2015 runoff with 51.3% and ends twelve years of Kirchnerism.", mutex=("P25B", "P25C", "P25D", "P25E"), avail="date > 2015.12.9",
   ai=aim(2, (20, rp(1))))
-h("P25B", [["P22"]], "focus_ARG_peronism", [POL], [party(P_FPV, 0.11), pp(43), stab(0.03)],
+h("P25B", [["P22", "P76", "P85", "P95", "P105"]], "focus_ARG_peronism", [POL], [party(P_FPV, 0.11), pp(43), stab(0.03)],
   "Daniel Scioli y la continuidad", "Daniel Scioli and Continuity", "El gobernador bonaerense gana el balotaje y el modelo sigue, con más diálogo con los mercados.",
   "The Buenos Aires governor wins the runoff and the model continues, with more dialogue with the markets.", mutex=("P25A", "P25C", "P25D", "P25E"), avail="date > 2015.12.9",
   ai=aim(1, (0, BLK)))
-h("P25C", [["P22"]], "Generic_Conservatism", [POL], [party(P_PJ, 0.11), pp(37)],
+h("P25C", [["P22", "P76", "P85", "P95", "P105"]], "Generic_Conservatism", [POL], [party(P_PJ, 0.11), pp(37)],
   "Sergio Massa y el peronismo renovado", "Sergio Massa and Renewed Peronism", "Un peronismo de centro, sin Cristina, gana la presidencia.",
   "A centrist Peronism, without Cristina, wins the presidency.", mutex=("P25A", "P25B", "P25D", "P25E"), avail="date > 2015.12.9",
   ai=aim(1, (0, BLK)))

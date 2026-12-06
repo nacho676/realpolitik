@@ -1,4 +1,4 @@
-version="0.1.2"
+version="1.2.1"
 tags={
 	"Gameplay"
 	"Balance"
@@ -8,5 +8,5 @@ dependencies={
 	"Millennium Dawn: Developer Version"
 	"Millennium Dawn: A Modern Day Mod"
 }
-supported_version="*"
-path="C:/Users/YOUR_USER/Documents/Paradox Interactive/Hearts of Iron IV/mod/Millennium Dawn Realpolitik"
+supported_version="1.19.*"
+path="C:/Users/YOUR-USER/Documents/Paradox Interactive/Hearts of Iron IV/mod/Millennium Dawn Realpolitik"

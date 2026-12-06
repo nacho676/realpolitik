@@ -8,11 +8,11 @@ h("P11E", [["P10"]], "election2", [POL], [party(P_PJ, 0.11), pp(29), idea("mdr_a
   "Rodríguez Saá, el presidente de una semana", "Rodríguez Saá, the One-Week President", "El gobernador de San Luis había declarado el default el 23 de diciembre de 2001; en 2003 saca 14,1% y en este camino vuelve al poder.",
   "The San Luis governor had declared default on 23 December 2001; in 2003 he takes 14.1% and on this path returns to power.",
   mutex=("P11A", "P11B", "P11C", "P11D"), avail="date > 2003.4.1", ai=aim(1, (0, BLK)))
-h("P25D", [["P22"]], "elections_banned", [POL], [party(P_PJ, 0.11), pp(37)],
+h("P25D", [["P22", "P76", "P85", "P95", "P105"]], "elections_banned", [POL], [party(P_PJ, 0.11), pp(37)],
   "Massa y el Frente Renovador", "Massa and the Frente Renovador", "El intendente de Tigre rompió con el kirchnerismo en 2013 y saca 21,3% en 2015; en este camino gana el balotaje.",
   "The Tigre mayor broke with Kirchnerism in 2013 and takes 21.3% in 2015; on this path he wins the runoff.",
   mutex=("P25A", "P25B", "P25C", "P25E"), avail="date > 2015.12.9", ai=aim(1, (0, BLK)))
-h("P25E", [["P22"]], "Leftist_Stuff_IV", [POL], [party(P_LEFT, 0.11), pp(23), civil("union", 1)],
+h("P25E", [["P22", "P76", "P85", "P95", "P105"]], "Leftist_Stuff_IV", [POL], [party(P_LEFT, 0.11), pp(23), civil("union", 1)],
   "Del Caño y el Frente de Izquierda", "Del Caño and the Left Front", "El FIT saca 3,3% en las PASO de 2015; en este camino la izquierda trotskista llega a la Casa Rosada.",
   "The FIT takes 3.3% in the 2015 primaries; on this path the Trotskyist left reaches the Casa Rosada.",
   mutex=("P25A", "P25B", "P25C", "P25D"), avail="date > 2015.12.9", ai=aim(1, (0, BLK)))
@@ -36,7 +36,7 @@ h("P62", [["P61"]], "left_Propaganda", [POL, DIP], [party(P_UCR, 0.04), pp(17)],
   "La Convención de Gualeguaychú", "The Gualeguaychú Convention", "El 14 de marzo de 2015 la UCR vota aliarse con el PRO y Carrió y arma Cambiemos.",
   "On 14 March 2015 the UCR votes to ally with PRO and Carrió and forms Cambiemos.",
   avail="date > 2015.3.14", ai=aim(25, (1.4, rp(2))))
-h("P63", [["P12"]], "Leftist_Stuff_II", [POL], [party(P_LEFT, 0.05), civil("assembly", 1)],
+h("P63", [["P12", "P76", "P85", "P95", "P105"]], "Leftist_Stuff_II", [POL], [party(P_LEFT, 0.05), civil("assembly", 1)],
   "El Frente de Izquierda y de los Trabajadores", "The Left and Workers' Front", "En 2011 el PO, el PTS e IS firman la alianza que dos años después gana bancas en Diputados.",
   "In 2011 PO, PTS and IS sign the alliance that two years later wins seats in the Chamber.",
   avail="date > 2011.7.1", ai=20)
@@ -44,7 +44,7 @@ h("P64", [["P63"]], "Leftist_Stuff_V", [POL], [party(P_LEFT, 0.04), pp(11)],
   "Bancas en el Congreso", "Seats in Congress", "En 2013 Pitrola, Del Caño y Ramal ocupan bancas y entre 2019 y 2021 el FIT-U supera 5% de los votos.",
   "In 2013 Pitrola, Del Caño and Ramal take seats and between 2019 and 2021 the FIT-U tops 5% of the vote.",
   avail="date > 2013.10.27", ai=20)
-h("P65", [["P12"]], "elections_bos", [POL], [party(P_PJ, 0.05), pp(17)],
+h("P65", [["P12", "P76", "P85", "P95", "P105"]], "elections_bos", [POL], [party(P_PJ, 0.05), pp(17)],
   "Alternativa Federal", "Federal Alternative", "En 2019 Pichetto, Urtubey, Massa y Schiaretti buscan una tercera vía peronista; se disuelve antes de las PASO.",
   "In 2019 Pichetto, Urtubey, Massa and Schiaretti seek a Peronist third way; it dissolves before the primaries.",
   avail="date > 2019.5.1", ai=20)

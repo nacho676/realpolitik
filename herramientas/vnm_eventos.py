@@ -11,14 +11,14 @@ def ev(n, pic, tes, ten, des, den, opts, why):
     EV.append(dict(n=n, pic=pic, tes=tes, ten=ten, des=des, den=den, opts=opts, why=why))
 
 # opts: (text_es, text_en, [effect lines], ai_chance)
-ev(1, "GFX_ENG_riot", "Vinashin se hunde", "Vinashin Collapses",
+ev(1, "GFX_politics_protest", "Vinashin se hunde", "Vinashin Collapses",
    "La mayor empresa naviera del Estado quiebra con más de 4.000 millones de dólares de deuda. La Asamblea pide cuentas y el primer ministro está en la mira.",
    "The biggest state shipbuilder goes bankrupt with more than four billion dollars of debt. The Assembly demands answers and the prime minister is in the line of fire.",
    [("Un proceso público y pagar la deuda con el presupuesto.", "A public trial, and the debt is paid from the budget.",
      ["add_political_power = -17", "add_stability = 0.02", "set_temp_variable = { treasury_change = -0.11 }", "modify_treasury_effect = yes", "decrease_corruption = yes"], 7),
     ("Defender al primer ministro y proteger el aparato.", "Defend the prime minister and protect the apparatus.",
      ["add_political_power = 23", "add_stability = -0.03"], 3)], "P9")
-ev(2, "GFX_ENG_riot", "Febrero de 2001 en las tierras altas", "February 2001 in the Highlands",
+ev(2, "GFX_politics_protest", "Febrero de 2001 en las tierras altas", "February 2001 in the Highlands",
    "Miles de montañeses, sobre todo ede y jarai, se manifiestan en Gia Lai y Dak Lak por la tierra tomada para el café y por sus iglesias sin registro. Hanói habla de 'fuerzas hostiles' y cierra la región a los extranjeros.",
    "Thousands of Montagnards, mostly Ede and Jarai, march in Gia Lai and Dak Lak over land taken for coffee and unregistered house churches. Hanoi speaks of 'hostile forces' and closes the region to foreigners.",
    [("Enviar tropas y arrestar a los líderes.", "Send troops and arrest the leaders.",

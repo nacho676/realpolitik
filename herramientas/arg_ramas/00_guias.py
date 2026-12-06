@@ -2,6 +2,10 @@
 # Targets are real focus ids; the generator adds the mdr_arg_ prefix and writes mdr_arg_sc_<key>.
 shortcut("P", "P1", "Política: La Alianza", "Politics: The Alliance")
 shortcut("KIRCHNER", "P11A", "Camino kirchnerista", "Kirchnerist path")
+shortcut("MENEM", "P11B", "Camino menemista", "Menemist path")
+shortcut("LMURPHY", "P11C", "Camino liberal de López Murphy", "López Murphy liberal path")
+shortcut("CARRIO", "P11D", "Camino de Carrió", "Carrió path")
+shortcut("RSAA", "P11E", "Camino de Rodríguez Saá", "Rodríguez Saá path")
 shortcut("MACRI", "P25A", "Camino de Cambiemos", "Cambiemos path")
 shortcut("MILEI", "P35A", "Camino libertario", "Libertarian path")
 shortcut("UCR", "P60", "Camino radical", "Radical path")

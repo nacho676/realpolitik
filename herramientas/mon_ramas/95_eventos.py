@@ -60,7 +60,7 @@ EVENTS = [
   [("Firmar con 34% para el Estado.", "Sign with 34% for the state.", [_m(0.13), "add_political_power = 23", "add_timed_idea = { idea = mdr_mon_open_mining days = 1095 }", 'XOPIN_CAN_mdr_mon_rel_15', 'XOPIN_ENG_mdr_mon_rel_15'], True),
    ("Exigir 51% o no hay mina.", "Demand 51% or no mine.", ["XPARTY_NAT_0.05", "add_stability = 0.02", "add_timed_idea = { idea = mdr_mon_resource_nationalism days = 730 }", 'XOPIN_CAN_mdr_mon_rel_neg_15'], False)]),
 
- (11, "E27", "GFX_world_stockmarket",
+ (11, "E27", "GFX_politics_negotiations",
   ("La subasta de Tavan Tolgoi", "The Tavan Tolgoi Tender"),
   ("Tavan Tolgoi guarda unos 6.400 millones de toneladas de carbón, buena parte coquizable. En 2011 el Gran Jural preseleccionó a Peabody, la rusa-china ENRC y consorcios con Shenhua y Mitsui, y en diciembre se anunció el reparto. El concurso se hundió en 2012: los rusos y los chinos no aceptaron las condiciones, los nacionalistas pedían quedarse con todo y los inversores occidentales se retiraron. Hay que decidir quién saca el carbón del Gobi.",
    "Tavan Tolgoi holds about 6.4 billion tonnes of coal, much of it coking coal. In 2011 the Great Khural shortlisted Peabody, the Russian-Chinese ENRC and consortia with Shenhua and Mitsui, and in December the split was announced. The tender fell apart in 2012: the bidders would not accept the terms, nationalists wanted to keep everything and Western investors pulled out. Someone must decide who digs the coal out of the Gobi."),
@@ -68,7 +68,7 @@ EVENTS = [
    ("Entregarla a un consorcio chino.", "Hand it to a Chinese consortium.", [_m(0.17), "add_timed_idea = { idea = mdr_mon_china_dependence days = 1095 }", 'XOPIN_CHI_mdr_mon_rel_25', "add_stability = -0.02"], False),
    ("Entregarla a Peabody y Mitsui.", "Hand it to Peabody and Mitsui.", [_m(0.13), 'XOPIN_USA_mdr_mon_rel_15', 'XOPIN_JAP_mdr_mon_rel_15', "XPARTY_DP_0.03"], False)]),
 
- (12, "E24", "GFX_world_stockmarket",
+ (12, "E24", "GFX_politics_negotiations",
   ("La inversión extranjera se desploma", "Foreign Investment Collapses"),
   ("La Ley de inversión extranjera en sectores estratégicos de mayo de 2012 obliga a pedir permiso al parlamento para que una empresa con capital estatal extranjero compre más de 33% de un sector estratégico. El golpe fue inmediato: la inversión extranjera directa cayó de 4.600 millones de dólares en 2011 a una fracción en 2013 y 2014, y el tugrik perdió valor. Las minas se frenaron, los bancos se asustaron y el crecimiento bajó de 17% a menos de 8% en dos años. Los ministros discuten si cambiar de rumbo.",
    "The May 2012 Law on Foreign Investment in Strategic Sectors forces parliament to approve any foreign state-owned company buying more than 33% of a strategic sector. The blow was immediate: foreign direct investment fell from 4.6 billion dollars in 2011 to a fraction in 2013 and 2014, and the togrog lost value. Mines stalled, banks took fright and growth dropped from 17% to under 8% in two years. Ministers argue about changing course."),
@@ -82,7 +82,7 @@ EVENTS = [
   [("Un acuerdo al estilo de Dubái.", "A Dubai-style agreement.", [_m(0.09), "add_stability = 0.02", "set_country_flag = mdr_mon_ev_ot_dubai"], True),
    ("Ir al arbitraje en Londres.", "Go to arbitration in London.", ["XPARTY_NAT_0.04", "add_stability = -0.03", 'XOPIN_ENG_mdr_mon_rel_neg_15', _m(-0.05)], False)]),
 
- (14, "E20", "GFX_world_stockmarket",
+ (14, "E20", "GFX_politics_negotiations",
   ("La crisis de la deuda de 2017", "The 2017 Debt Crisis"),
   ("El precio del carbón se hundió en 2015 y 2016 y las exportaciones a China cayeron a la mitad de lo previsto. La deuda pública llegó a casi 90% del PIB y los bonos Chinggis y Samurai se acercaban al vencimiento mientras el tugrik perdía un tercio de su valor. El 24 de mayo de 2017 el FMI aprobó un programa de tres años por 440 millones de dólares, parte de un paquete de 5.500 millones con China, Japón y Corea del Sur. A cambio hay recortes de gasto y subas de impuestos.",
    "Coal prices collapsed in 2015 and 2016 and exports to China fell to half the forecast. Public debt reached almost 90% of GDP and the Chinggis and Samurai bonds were nearing maturity as the togrog lost a third of its value. On 24 May 2017 the IMF approved a three-year programme of 440 million dollars, part of a 5.5-billion package with China, Japan and South Korea. In return come spending cuts and tax rises."),

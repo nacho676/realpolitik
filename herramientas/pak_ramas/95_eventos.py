@@ -1,5 +1,5 @@
 # Events of the Pakistan tree. event(num, picture, es title, en title, es desc, en desc, options)
-event(1, "GFX_ENG_riot", "La crisis de los jueces", "The Judges' Crisis",
+event(1, "GFX_politics_protest", "La crisis de los jueces", "The Judges' Crisis",
       "El presidente de la Corte Suprema, Iftikhar Chaudhry, fue suspendido por Musharraf. Miles de abogados de traje negro marchan por todo el país. ¿Cómo responde el gobierno?",
       "Chief Justice Iftikhar Chaudhry has been suspended by Musharraf. Thousands of black-suited lawyers march across the country. How does the government respond?",
       [dict(es="Mantener la suspensión.", en="Keep the suspension.", eff=["add_political_power = 19", "add_stability = -0.05", "add_timed_idea = { idea = mdr_pak_judges_crisis days = 240 }"], ai=4),

@@ -22,6 +22,26 @@ focus_tree = {
 		scroll_wheel_factor = 0.80
 	}
 	shortcut = {
+		name = mdr_arg_sc_MENEM
+		target = mdr_arg_P11B
+		scroll_wheel_factor = 0.80
+	}
+	shortcut = {
+		name = mdr_arg_sc_LMURPHY
+		target = mdr_arg_P11C
+		scroll_wheel_factor = 0.80
+	}
+	shortcut = {
+		name = mdr_arg_sc_CARRIO
+		target = mdr_arg_P11D
+		scroll_wheel_factor = 0.80
+	}
+	shortcut = {
+		name = mdr_arg_sc_RSAA
+		target = mdr_arg_P11E
+		scroll_wheel_factor = 0.80
+	}
+	shortcut = {
 		name = mdr_arg_sc_MACRI
 		target = mdr_arg_P25A
 		scroll_wheel_factor = 0.80
@@ -95,7 +115,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P1
 		icon = focus_generic_election
-		x = 55
+		x = 52
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -114,7 +134,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P2
 		icon = champagne_bribes
-		x = 54
+		x = 51
 		y = 1
 		cost = 10
 		prerequisite = { focus = mdr_arg_P1 }
@@ -135,7 +155,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P3
 		icon = Generic_Enough
-		x = 52
+		x = 50
 		y = 2
 		cost = 10
 		prerequisite = { focus = mdr_arg_P2 }
@@ -155,7 +175,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P4
 		icon = focus_generic_commission
-		x = 53
+		x = 51
 		y = 3
 		cost = 10
 		prerequisite = { focus = mdr_arg_P3 }
@@ -172,7 +192,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P5
 		icon = Election_graphics
-		x = 54
+		x = 52
 		y = 4
 		cost = 10
 		prerequisite = { focus = mdr_arg_P4 }
@@ -196,7 +216,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P6
 		icon = FRA_riot
-		x = 54
+		x = 53
 		y = 5
 		cost = 10
 		prerequisite = { focus = mdr_arg_P5 }
@@ -213,7 +233,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P7
 		icon = focus_generic_court
-		x = 52
+		x = 51
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_arg_P6 }
@@ -253,7 +273,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P9
 		icon = Generic_Religious_Unity
-		x = 52
+		x = 51
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_arg_P8 }
@@ -270,7 +290,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P10
 		icon = Generic_Barricade
-		x = 50
+		x = 53
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_arg_P8 }
@@ -288,7 +308,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P11A
 		icon = focus_ARG_juan_peron_elected
-		x = 38
+		x = 46
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_arg_P10 }
@@ -316,7 +336,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P11B
 		icon = Generic_Political_Killing
-		x = 43
+		x = 51
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_arg_P10 }
@@ -329,7 +349,7 @@ focus_tree = {
 			set_temp_variable = { party_popularity_increase = 0.11 }
 			set_temp_variable = { temp_outlook_increase = 0.11 }
 			change_relative_party_popularity = yes
-			add_ideas = mdr_arg_la_grieta
+			add_ideas = mdr_arg_menem_vuelve
 			add_political_power = -17
 		}
 		ai_will_do = {
@@ -342,7 +362,7 @@ focus_tree = {
 		id = mdr_arg_P11C
 		icon = focus_generic_commission
 		x = 48
-		y = 9
+		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_arg_P10 }
 		mutually_exclusive = { focus = mdr_arg_P11A focus = mdr_arg_P11B focus = mdr_arg_P11D focus = mdr_arg_P11E }
@@ -365,10 +385,10 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P12
 		icon = focus_generic_improve_the_administration
-		x = 48
+		x = 44
 		y = 10
 		cost = 10
-		prerequisite = { focus = mdr_arg_P11A focus = mdr_arg_P11B focus = mdr_arg_P11C focus = mdr_arg_P11D focus = mdr_arg_P11E }
+		prerequisite = { focus = mdr_arg_P11A }
 		available = { date > 2003.5.24 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -382,7 +402,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P13
 		icon = judiciary_reform
-		x = 44
+		x = 41
 		y = 12
 		cost = 10
 		prerequisite = { focus = mdr_arg_P12 }
@@ -399,7 +419,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P14
 		icon = Generic_Factionalism
-		x = 45
+		x = 42
 		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_arg_P12 }
@@ -418,7 +438,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P15
 		icon = Election
-		x = 46
+		x = 43
 		y = 12
 		cost = 10
 		prerequisite = { focus = mdr_arg_P14 }
@@ -442,7 +462,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P16
 		icon = focus_ARG_the_second_argentine_republic
-		x = 45
+		x = 43
 		y = 13
 		cost = 10
 		prerequisite = { focus = mdr_arg_P15 focus = mdr_arg_P13 }
@@ -463,7 +483,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P17
 		icon = SOV_tv_propaganda
-		x = 44
+		x = 41
 		y = 14
 		cost = 10
 		prerequisite = { focus = mdr_arg_P16 }
@@ -480,7 +500,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P18
 		icon = Election_graphics
-		x = 46
+		x = 43
 		y = 14
 		cost = 10
 		prerequisite = { focus = mdr_arg_P16 }
@@ -497,6 +517,7 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.05 }
 			change_relative_party_popularity = yes
 			add_political_power = -17
+			add_ideas = mdr_arg_la_grieta
 		}
 		ai_will_do = { base = 25 }
 	}
@@ -504,7 +525,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P19
 		icon = Generic_Bell_Tolls
-		x = 47
+		x = 44
 		y = 15
 		cost = 10
 		prerequisite = { focus = mdr_arg_P18 }
@@ -520,7 +541,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P20
 		icon = election2
-		x = 48
+		x = 45
 		y = 16
 		cost = 10
 		prerequisite = { focus = mdr_arg_P19 }
@@ -541,7 +562,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P21
 		icon = judiciary
-		x = 46
+		x = 45
 		y = 17
 		cost = 10
 		prerequisite = { focus = mdr_arg_P20 }
@@ -559,7 +580,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P22
 		icon = Generic_Espionage04
-		x = 45
+		x = 47
 		y = 18
 		cost = 10
 		prerequisite = { focus = mdr_arg_P21 }
@@ -575,7 +596,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P23
 		icon = focus_generic_commission
-		x = 48
+		x = 43
 		y = 17
 		cost = 10
 		prerequisite = { focus = mdr_arg_P20 }
@@ -592,7 +613,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P24
 		icon = Election
-		x = 50
+		x = 47
 		y = 17
 		cost = 10
 		prerequisite = { focus = mdr_arg_P20 }
@@ -609,10 +630,10 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P25A
 		icon = focus_ARG_the_clean_election
-		x = 35
+		x = 38
 		y = 19
 		cost = 10
-		prerequisite = { focus = mdr_arg_P22 }
+		prerequisite = { focus = mdr_arg_P22 focus = mdr_arg_P76 focus = mdr_arg_P85 focus = mdr_arg_P95 focus = mdr_arg_P105 }
 		mutually_exclusive = { focus = mdr_arg_P25B focus = mdr_arg_P25C focus = mdr_arg_P25D focus = mdr_arg_P25E }
 		available = { date > 2015.12.9 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -634,10 +655,10 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P25B
 		icon = focus_ARG_peronism
-		x = 40
+		x = 43
 		y = 19
 		cost = 10
-		prerequisite = { focus = mdr_arg_P22 }
+		prerequisite = { focus = mdr_arg_P22 focus = mdr_arg_P76 focus = mdr_arg_P85 focus = mdr_arg_P95 focus = mdr_arg_P105 }
 		mutually_exclusive = { focus = mdr_arg_P25A focus = mdr_arg_P25C focus = mdr_arg_P25D focus = mdr_arg_P25E }
 		available = { date > 2015.12.9 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -659,10 +680,10 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P25C
 		icon = Generic_Conservatism
-		x = 45
+		x = 48
 		y = 19
 		cost = 10
-		prerequisite = { focus = mdr_arg_P22 }
+		prerequisite = { focus = mdr_arg_P22 focus = mdr_arg_P76 focus = mdr_arg_P85 focus = mdr_arg_P95 focus = mdr_arg_P105 }
 		mutually_exclusive = { focus = mdr_arg_P25A focus = mdr_arg_P25B focus = mdr_arg_P25D focus = mdr_arg_P25E }
 		available = { date > 2015.12.9 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -683,7 +704,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P26A
 		icon = Generic_Liberalism
-		x = 37
+		x = 38
 		y = 20
 		cost = 10
 		prerequisite = { focus = mdr_arg_P25A }
@@ -699,7 +720,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P27A
 		icon = Generic_African_Soldier
-		x = 36
+		x = 38
 		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_arg_P26A }
@@ -716,7 +737,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P28A
 		icon = FRA_riot
-		x = 39
+		x = 41
 		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_arg_P26A }
@@ -732,7 +753,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P29A
 		icon = Generic_Public_Works
-		x = 37
+		x = 39
 		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_arg_P27A }
@@ -750,7 +771,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P30A
 		icon = Election_graphics
-		x = 42
+		x = 43
 		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_arg_P28A }
@@ -799,7 +820,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P31B
 		icon = Generic_Liberalism
-		x = 43
+		x = 44
 		y = 25
 		cost = 10
 		prerequisite = { focus = mdr_arg_P22 focus = mdr_arg_P30A }
@@ -823,7 +844,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P32A
 		icon = Generic_Red_Cross
-		x = 45
+		x = 44
 		y = 24
 		cost = 10
 		prerequisite = { focus = mdr_arg_P31A }
@@ -840,7 +861,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P33A
 		icon = Generic_American_Soldier2
-		x = 45
+		x = 42
 		y = 25
 		cost = 10
 		prerequisite = { focus = mdr_arg_P32A }
@@ -860,7 +881,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P34A
 		icon = Generic_Gunslinger
-		x = 54
+		x = 32
 		y = 26
 		cost = 10
 		prerequisite = { focus = mdr_arg_P33A }
@@ -876,7 +897,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P35A
 		icon = focus_ARG_argentina_first
-		x = 32
+		x = 34
 		y = 26
 		cost = 10
 		prerequisite = { focus = mdr_arg_P33A focus = mdr_arg_P31B }
@@ -901,7 +922,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P35B
 		icon = focus_ARG_our_own_path
-		x = 37
+		x = 39
 		y = 26
 		cost = 10
 		prerequisite = { focus = mdr_arg_P33A focus = mdr_arg_P31B }
@@ -925,7 +946,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P35C
 		icon = focus_ARG_consolidating_power
-		x = 42
+		x = 44
 		y = 26
 		cost = 10
 		prerequisite = { focus = mdr_arg_P33A focus = mdr_arg_P31B }
@@ -966,7 +987,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P37A
 		icon = constitution
-		x = 32
+		x = 31
 		y = 28
 		cost = 10
 		prerequisite = { focus = mdr_arg_P36A }
@@ -983,7 +1004,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P38A
 		icon = focus_ARG_the_buenos_aires_conference
-		x = 34
+		x = 33
 		y = 28
 		cost = 10
 		prerequisite = { focus = mdr_arg_P36A }
@@ -1007,7 +1028,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P39A
 		icon = Election
-		x = 33
+		x = 32
 		y = 29
 		cost = 10
 		prerequisite = { focus = mdr_arg_P37A }
@@ -1027,7 +1048,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P40A
 		icon = Generic_Arabia
-		x = 34
+		x = 33
 		y = 30
 		cost = 10
 		prerequisite = { focus = mdr_arg_P39A }
@@ -1045,7 +1066,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P7M
 		icon = militaryjunta_revolut
-		x = 57
+		x = 56
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_arg_P6 }
@@ -1070,7 +1091,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P8M
 		icon = secret_police
-		x = 58
+		x = 57
 		y = 7
 		cost = 10
 		prerequisite = { focus = mdr_arg_P7M }
@@ -1091,7 +1112,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P9M
 		icon = CIS_military_army
-		x = 59
+		x = 58
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_arg_P8M }
@@ -1112,7 +1133,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P10M
 		icon = focus_generic_military_dictatorship
-		x = 60
+		x = 59
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_arg_P9M }
@@ -1132,7 +1153,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P11M
 		icon = Generic_Political_Killing
-		x = 59
+		x = 60
 		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_arg_P10M }
@@ -1151,7 +1172,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P12M
 		icon = focus_generic_election
-		x = 58
+		x = 59
 		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_arg_P11M }
@@ -1170,7 +1191,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P41
 		icon = Generic_Factionalism
-		x = 62
+		x = 53
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_arg_P10 }
@@ -1189,7 +1210,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P42
 		icon = Generic_Religious_Unity
-		x = 56
+		x = 53
 		y = 1
 		cost = 10
 		prerequisite = { focus = mdr_arg_P1 }
@@ -1208,7 +1229,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P43
 		icon = Generic_Political_Killing
-		x = 54
+		x = 52
 		y = 2
 		cost = 10
 		prerequisite = { focus = mdr_arg_P42 }
@@ -1228,7 +1249,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P44
 		icon = focus_ARG_strengthening_the_concordancia
-		x = 56
+		x = 54
 		y = 2
 		cost = 10
 		prerequisite = { focus = mdr_arg_P42 }
@@ -1251,7 +1272,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P45
 		icon = Generic_Army_Focus_Red02
-		x = 58
+		x = 56
 		y = 2
 		cost = 10
 		prerequisite = { focus = mdr_arg_P42 }
@@ -1271,7 +1292,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P46
 		icon = Generic_Factionalism
-		x = 48
+		x = 45
 		y = 14
 		cost = 10
 		prerequisite = { focus = mdr_arg_P16 }
@@ -1292,7 +1313,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P47
 		icon = Generic_Artillery_Barrel
-		x = 35
+		x = 40
 		y = 20
 		cost = 10
 		prerequisite = { focus = mdr_arg_P25A }
@@ -1309,7 +1330,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P48
 		icon = Generic_Attack_Helicopter
-		x = 35
+		x = 36
 		y = 27
 		cost = 10
 		prerequisite = { focus = mdr_arg_P35A }
@@ -1326,7 +1347,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P49
 		icon = focus_ARG_balancing_act
-		x = 36
+		x = 35
 		y = 28
 		cost = 10
 		prerequisite = { focus = mdr_arg_P36A }
@@ -1346,7 +1367,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P50
 		icon = election3
-		x = 38
+		x = 37
 		y = 28
 		cost = 10
 		prerequisite = { focus = mdr_arg_P48 }
@@ -1360,10 +1381,588 @@ focus_tree = {
 	}
 
 	focus = {
+		id = mdr_arg_P70
+		icon = Generic_Loadsamoney
+		x = 46
+		y = 10
+		cost = 10
+		prerequisite = { focus = mdr_arg_P11B }
+		available = { date > 2003.5.24 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P70"
+			add_ideas = mdr_arg_menem_dolar
+			set_temp_variable = { party_index = 13 }
+			set_temp_variable = { party_popularity_increase = 0.03 }
+			set_temp_variable = { temp_outlook_increase = 0.03 }
+			change_relative_party_popularity = yes
+			add_political_power = 23
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P71
+		icon = Generic_Policeman
+		x = 46
+		y = 11
+		cost = 10
+		prerequisite = { focus = mdr_arg_P70 }
+		available = { date > 2004.4.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P71"
+			add_ideas = mdr_arg_menem_mano_dura
+			set_temp_variable = { mdr_civil_target = 2 }
+			mdr_surveillance_set = yes
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P72
+		icon = Generic_Public_Works
+		x = 48
+		y = 11
+		cost = 10
+		prerequisite = { focus = mdr_arg_P70 }
+		available = { date > 2004.6.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P72"
+			increase_economic_growth = yes
+			set_temp_variable = { treasury_change = 0.5 }
+			modify_treasury_effect = yes
+			set_temp_variable = { party_index = 13 }
+			set_temp_variable = { party_popularity_increase = 0.03 }
+			set_temp_variable = { temp_outlook_increase = 0.03 }
+			change_relative_party_popularity = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P73
+		icon = Election_graphics
+		x = 47
+		y = 12
+		cost = 10
+		prerequisite = { focus = mdr_arg_P71 focus = mdr_arg_P72 }
+		available = { date > 2005.10.23 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P73"
+			set_temp_variable = { party_index = 13 }
+			set_temp_variable = { party_popularity_increase = 0.05 }
+			set_temp_variable = { temp_outlook_increase = 0.05 }
+			change_relative_party_popularity = yes
+			set_temp_variable = { party_index = 6 }
+			set_temp_variable = { party_popularity_increase = -0.03 }
+			set_temp_variable = { temp_outlook_increase = -0.03 }
+			change_relative_party_popularity = yes
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P74
+		icon = election2
+		x = 47
+		y = 13
+		cost = 10
+		prerequisite = { focus = mdr_arg_P73 }
+		available = { date > 2007.10.28 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P74"
+			set_temp_variable = { party_index = 13 }
+			set_temp_variable = { party_popularity_increase = 0.07 }
+			set_temp_variable = { temp_outlook_increase = 0.07 }
+			change_relative_party_popularity = yes
+			add_political_power = 43
+			add_stability = 0.03
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P75
+		icon = Generic_Factionalism
+		x = 47
+		y = 14
+		cost = 10
+		prerequisite = { focus = mdr_arg_P74 }
+		available = { date > 2011.10.23 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P75"
+			set_temp_variable = { party_index = 13 }
+			set_temp_variable = { party_popularity_increase = -0.04 }
+			set_temp_variable = { temp_outlook_increase = -0.04 }
+			change_relative_party_popularity = yes
+			add_political_power = -17
+			add_stability = -0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P76
+		icon = Generic_Ripping_Papers
+		x = 46
+		y = 15
+		cost = 10
+		prerequisite = { focus = mdr_arg_P75 }
+		available = { date > 2015.8.9 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P76"
+			add_stability = -0.03
+			add_political_power = 23
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P80
+		icon = focus_generic_commission
+		x = 50
+		y = 11
+		cost = 10
+		prerequisite = { focus = mdr_arg_P11C }
+		available = { date > 2003.5.24 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P80"
+			add_ideas = mdr_arg_lm_deficit_cero
+			set_temp_variable = { treasury_change = 1.2 }
+			modify_treasury_effect = yes
+			add_political_power = 23
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P81
+		icon = Generic_Maritime
+		x = 49
+		y = 12
+		cost = 10
+		prerequisite = { focus = mdr_arg_P80 }
+		available = { date > 2003.9.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P81"
+			add_ideas = mdr_arg_lm_apertura
+			set_temp_variable = { party_index = 1 }
+			set_temp_variable = { party_popularity_increase = 0.03 }
+			set_temp_variable = { temp_outlook_increase = 0.03 }
+			change_relative_party_popularity = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P82
+		icon = judiciary_reform
+		x = 51
+		y = 12
+		cost = 10
+		prerequisite = { focus = mdr_arg_P80 }
+		available = { date > 2004.3.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P82"
+			decrease_corruption = yes
+			add_political_power = 29
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P83
+		icon = elections_01
+		x = 50
+		y = 13
+		cost = 10
+		prerequisite = { focus = mdr_arg_P81 focus = mdr_arg_P82 }
+		available = { date > 2005.10.23 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P83"
+			set_temp_variable = { party_index = 1 }
+			set_temp_variable = { party_popularity_increase = 0.07 }
+			set_temp_variable = { temp_outlook_increase = 0.07 }
+			change_relative_party_popularity = yes
+			set_temp_variable = { party_index = 13 }
+			set_temp_variable = { party_popularity_increase = -0.04 }
+			set_temp_variable = { temp_outlook_increase = -0.04 }
+			change_relative_party_popularity = yes
+			add_political_power = 23
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P84
+		icon = elections_banned
+		x = 49
+		y = 14
+		cost = 10
+		prerequisite = { focus = mdr_arg_P83 }
+		available = { date > 2007.10.28 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P84"
+			set_temp_variable = { party_index = 1 }
+			set_temp_variable = { party_popularity_increase = 0.05 }
+			set_temp_variable = { temp_outlook_increase = 0.05 }
+			change_relative_party_popularity = yes
+			add_political_power = 43
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P85
+		icon = focus_generic_conference
+		x = 48
+		y = 15
+		cost = 10
+		prerequisite = { focus = mdr_arg_P84 }
+		available = { date > 2015.8.9 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P85"
+			add_stability = -0.03
+			add_political_power = 23
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P90
+		icon = BLR_Anti_Corruption
+		x = 54
+		y = 11
+		cost = 10
+		prerequisite = { focus = mdr_arg_P11D }
+		available = { date > 2003.5.24 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P90"
+			add_ideas = mdr_arg_carrio_etica
+			decrease_corruption = yes
+			add_political_power = 23
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P91
+		icon = judiciary
+		x = 53
+		y = 12
+		cost = 10
+		prerequisite = { focus = mdr_arg_P90 }
+		available = { date > 2004.3.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P91"
+			decrease_corruption = yes
+			add_political_power = 29
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P92
+		icon = Generic_Political_Killing
+		x = 55
+		y = 12
+		cost = 10
+		prerequisite = { focus = mdr_arg_P90 }
+		available = { date > 2004.6.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P92"
+			set_temp_variable = { party_index = 13 }
+			set_temp_variable = { party_popularity_increase = -0.05 }
+			set_temp_variable = { temp_outlook_increase = -0.05 }
+			change_relative_party_popularity = yes
+			add_stability = -0.02
+			add_political_power = 17
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P93
+		icon = elections_bos
+		x = 53
+		y = 13
+		cost = 10
+		prerequisite = { focus = mdr_arg_P91 focus = mdr_arg_P92 }
+		available = { date > 2005.10.23 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P93"
+			set_temp_variable = { party_index = 3 }
+			set_temp_variable = { party_popularity_increase = 0.05 }
+			set_temp_variable = { temp_outlook_increase = 0.05 }
+			change_relative_party_popularity = yes
+			set_temp_variable = { party_index = 13 }
+			set_temp_variable = { party_popularity_increase = -0.03 }
+			set_temp_variable = { temp_outlook_increase = -0.03 }
+			change_relative_party_popularity = yes
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P94
+		icon = Leftist_Stuff_IV
+		x = 52
+		y = 14
+		cost = 10
+		prerequisite = { focus = mdr_arg_P93 }
+		available = { date > 2007.10.28 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P94"
+			set_temp_variable = { party_index = 3 }
+			set_temp_variable = { party_popularity_increase = 0.07 }
+			set_temp_variable = { temp_outlook_increase = 0.07 }
+			change_relative_party_popularity = yes
+			add_political_power = 37
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P95
+		icon = Generic_Secret_Meeting
+		x = 50
+		y = 15
+		cost = 10
+		prerequisite = { focus = mdr_arg_P94 }
+		available = { date > 2015.8.9 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P95"
+			add_stability = -0.02
+			add_political_power = 23
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P100
+		icon = Generic_Loadsamoney
+		x = 57
+		y = 11
+		cost = 10
+		prerequisite = { focus = mdr_arg_P11E }
+		available = { date > 2003.5.24 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P100"
+			add_ideas = mdr_arg_rsaa_argentino
+			add_political_power = 29
+			set_temp_variable = { treasury_change = 0.5 }
+			modify_treasury_effect = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P101
+		icon = Generic_Public_Works
+		x = 57
+		y = 12
+		cost = 10
+		prerequisite = { focus = mdr_arg_P100 }
+		available = { date > 2004.3.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P101"
+			add_ideas = mdr_arg_rsaa_san_luis
+			increase_economic_growth = yes
+			add_political_power = 17
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P102
+		icon = Generic_Factionalism
+		x = 59
+		y = 12
+		cost = 10
+		prerequisite = { focus = mdr_arg_P100 }
+		available = { date > 2004.6.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P102"
+			set_temp_variable = { party_index = 13 }
+			set_temp_variable = { party_popularity_increase = 0.04 }
+			set_temp_variable = { temp_outlook_increase = 0.04 }
+			change_relative_party_popularity = yes
+			add_political_power = 23
+			add_stability = -0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P103
+		icon = elections_rigged
+		x = 57
+		y = 13
+		cost = 10
+		prerequisite = { focus = mdr_arg_P101 focus = mdr_arg_P102 }
+		available = { date > 2005.10.23 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P103"
+			set_temp_variable = { party_index = 13 }
+			set_temp_variable = { party_popularity_increase = 0.05 }
+			set_temp_variable = { temp_outlook_increase = 0.05 }
+			change_relative_party_popularity = yes
+			set_temp_variable = { party_index = 6 }
+			set_temp_variable = { party_popularity_increase = -0.03 }
+			set_temp_variable = { temp_outlook_increase = -0.03 }
+			change_relative_party_popularity = yes
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P104
+		icon = Generic_Political_Killing
+		x = 54
+		y = 14
+		cost = 10
+		prerequisite = { focus = mdr_arg_P103 }
+		available = { date > 2007.10.28 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P104"
+			set_temp_variable = { party_index = 13 }
+			set_temp_variable = { party_popularity_increase = 0.07 }
+			set_temp_variable = { temp_outlook_increase = 0.07 }
+			change_relative_party_popularity = yes
+			add_political_power = 37
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_arg_P105
+		icon = Generic_Red_Cross
+		x = 52
+		y = 15
+		cost = 10
+		prerequisite = { focus = mdr_arg_P104 }
+		available = { date > 2015.8.9 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_arg_P105"
+			add_stability = -0.03
+			add_political_power = 23
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
 		id = mdr_arg_P11D
 		icon = elections_01
 		x = 53
-		y = 9
+		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_arg_P10 }
 		mutually_exclusive = { focus = mdr_arg_P11A focus = mdr_arg_P11B focus = mdr_arg_P11C focus = mdr_arg_P11E }
@@ -1387,7 +1986,7 @@ focus_tree = {
 		id = mdr_arg_P11E
 		icon = election2
 		x = 58
-		y = 9
+		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_arg_P10 }
 		mutually_exclusive = { focus = mdr_arg_P11A focus = mdr_arg_P11B focus = mdr_arg_P11C focus = mdr_arg_P11D }
@@ -1410,10 +2009,10 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P25D
 		icon = elections_banned
-		x = 50
+		x = 53
 		y = 19
 		cost = 10
-		prerequisite = { focus = mdr_arg_P22 }
+		prerequisite = { focus = mdr_arg_P22 focus = mdr_arg_P76 focus = mdr_arg_P85 focus = mdr_arg_P95 focus = mdr_arg_P105 }
 		mutually_exclusive = { focus = mdr_arg_P25A focus = mdr_arg_P25B focus = mdr_arg_P25C focus = mdr_arg_P25E }
 		available = { date > 2015.12.9 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1434,10 +2033,10 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P25E
 		icon = Leftist_Stuff_IV
-		x = 55
+		x = 58
 		y = 19
 		cost = 10
-		prerequisite = { focus = mdr_arg_P22 }
+		prerequisite = { focus = mdr_arg_P22 focus = mdr_arg_P76 focus = mdr_arg_P85 focus = mdr_arg_P95 focus = mdr_arg_P105 }
 		mutually_exclusive = { focus = mdr_arg_P25A focus = mdr_arg_P25B focus = mdr_arg_P25C focus = mdr_arg_P25D }
 		available = { date > 2015.12.9 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1460,7 +2059,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P35D
 		icon = elections_rigged
-		x = 47
+		x = 49
 		y = 26
 		cost = 10
 		prerequisite = { focus = mdr_arg_P33A focus = mdr_arg_P31B }
@@ -1484,7 +2083,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P35E
 		icon = Leftist_Stuff_VII
-		x = 52
+		x = 54
 		y = 26
 		cost = 10
 		prerequisite = { focus = mdr_arg_P33A focus = mdr_arg_P31B }
@@ -1508,7 +2107,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P60
 		icon = BRA_psdb_funding
-		x = 47
+		x = 44
 		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_arg_P12 }
@@ -1531,7 +2130,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P61
 		icon = Generic_Attack_Helicopter_Upgrade
-		x = 48
+		x = 45
 		y = 12
 		cost = 10
 		prerequisite = { focus = mdr_arg_P60 }
@@ -1551,7 +2150,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P62
 		icon = left_Propaganda
-		x = 47
+		x = 45
 		y = 13
 		cost = 10
 		prerequisite = { focus = mdr_arg_P61 }
@@ -1574,10 +2173,10 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P63
 		icon = Leftist_Stuff_II
-		x = 49
-		y = 11
+		x = 47
+		y = 16
 		cost = 10
-		prerequisite = { focus = mdr_arg_P12 }
+		prerequisite = { focus = mdr_arg_P12 focus = mdr_arg_P76 focus = mdr_arg_P85 focus = mdr_arg_P95 focus = mdr_arg_P105 }
 		available = { date > 2011.7.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -1595,8 +2194,8 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P64
 		icon = Leftist_Stuff_V
-		x = 50
-		y = 12
+		x = 49
+		y = 17
 		cost = 10
 		prerequisite = { focus = mdr_arg_P63 }
 		available = { date > 2013.10.27 }
@@ -1615,10 +2214,10 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_P65
 		icon = elections_bos
-		x = 51
-		y = 11
+		x = 49
+		y = 16
 		cost = 10
-		prerequisite = { focus = mdr_arg_P12 }
+		prerequisite = { focus = mdr_arg_P12 focus = mdr_arg_P76 focus = mdr_arg_P85 focus = mdr_arg_P95 focus = mdr_arg_P105 }
 		available = { date > 2019.5.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -1635,7 +2234,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E1
 		icon = focus_generic_currency_reforms
-		x = 62
+		x = 59
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_ECONOMY }
@@ -1651,7 +2250,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E2
 		icon = imf
-		x = 61
+		x = 58
 		y = 1
 		cost = 10
 		prerequisite = { focus = mdr_arg_E1 }
@@ -1669,7 +2268,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E3
 		icon = focus_generic_financial_agreement
-		x = 61
+		x = 58
 		y = 2
 		cost = 10
 		prerequisite = { focus = mdr_arg_E2 }
@@ -1687,7 +2286,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E4
 		icon = GENERIC_austerity_measures
-		x = 61
+		x = 59
 		y = 3
 		cost = 10
 		prerequisite = { focus = mdr_arg_E3 }
@@ -1705,7 +2304,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E5
 		icon = economic_collapse_plain
-		x = 61
+		x = 59
 		y = 4
 		cost = 10
 		prerequisite = { focus = mdr_arg_E4 }
@@ -1722,7 +2321,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E6
 		icon = economic_crisis
-		x = 62
+		x = 60
 		y = 5
 		cost = 10
 		prerequisite = { focus = mdr_arg_E5 }
@@ -1740,7 +2339,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E7A
 		icon = focus_generic_stockpile_currency
-		x = 59
+		x = 58
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_arg_E6 }
@@ -1761,7 +2360,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E7B
 		icon = dollars_money
-		x = 64
+		x = 63
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_arg_E6 }
@@ -1801,7 +2400,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E9
 		icon = economic_comitee
-		x = 65
+		x = 66
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_arg_E8 }
@@ -1818,7 +2417,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E10
 		icon = economic_prosperity
-		x = 64
+		x = 65
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_arg_E9 }
@@ -1835,7 +2434,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E11
 		icon = focus_generic_financial_agreement
-		x = 61
+		x = 62
 		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_arg_E10 }
@@ -1854,7 +2453,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E12
 		icon = IMFC
-		x = 60
+		x = 61
 		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_arg_E11 }
@@ -1873,7 +2472,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E13
 		icon = Trade_with_the_east
-		x = 62
+		x = 63
 		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_arg_E11 }
@@ -1891,7 +2490,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E14
 		icon = generic_bank
-		x = 63
+		x = 64
 		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_arg_E10 }
@@ -1910,7 +2509,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E15
 		icon = economic_nationalisation
-		x = 59
+		x = 61
 		y = 12
 		cost = 10
 		prerequisite = { focus = mdr_arg_E12 }
@@ -1927,7 +2526,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E16
 		icon = complete_nationalization
-		x = 61
+		x = 63
 		y = 12
 		cost = 10
 		prerequisite = { focus = mdr_arg_E12 }
@@ -1949,7 +2548,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E17
 		icon = focus_generic_financial_agreement
-		x = 62
+		x = 64
 		y = 13
 		cost = 10
 		prerequisite = { focus = mdr_arg_E16 }
@@ -1967,7 +2566,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E18
 		icon = better_money
-		x = 60
+		x = 62
 		y = 14
 		cost = 10
 		prerequisite = { focus = mdr_arg_E17 }
@@ -1985,7 +2584,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E19
 		icon = economic_banks
-		x = 62
+		x = 64
 		y = 14
 		cost = 10
 		prerequisite = { focus = mdr_arg_E17 }
@@ -2002,7 +2601,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E20
 		icon = black_market
-		x = 62
+		x = 63
 		y = 15
 		cost = 10
 		prerequisite = { focus = mdr_arg_E19 }
@@ -2023,7 +2622,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E20B
 		icon = classic_liberal_economy
-		x = 64
+		x = 66
 		y = 14
 		cost = 10
 		prerequisite = { focus = mdr_arg_E17 }
@@ -2044,7 +2643,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E21
 		icon = economic_blue_print
-		x = 60
+		x = 62
 		y = 16
 		cost = 10
 		prerequisite = { focus = mdr_arg_E20 }
@@ -2061,7 +2660,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E22
 		icon = federal_reserve
-		x = 63
+		x = 64
 		y = 16
 		cost = 10
 		prerequisite = { focus = mdr_arg_E20 }
@@ -2078,7 +2677,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E23
 		icon = free_economic_zone
-		x = 59
+		x = 60
 		y = 17
 		cost = 10
 		prerequisite = { focus = mdr_arg_E21 }
@@ -2096,7 +2695,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E24A
 		icon = arm_free_market
-		x = 61
+		x = 62
 		y = 17
 		cost = 10
 		prerequisite = { focus = mdr_arg_E22 }
@@ -2120,7 +2719,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E24B
 		icon = central_planned_economy
-		x = 66
+		x = 67
 		y = 17
 		cost = 10
 		prerequisite = { focus = mdr_arg_E22 }
@@ -2141,7 +2740,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E25
 		icon = Generic_Bakuninist_Collectivism
-		x = 62
+		x = 63
 		y = 18
 		cost = 10
 		prerequisite = { focus = mdr_arg_E24A }
@@ -2159,7 +2758,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E26
 		icon = ExpandTrade
-		x = 61
+		x = 62
 		y = 19
 		cost = 10
 		prerequisite = { focus = mdr_arg_E25 }
@@ -2177,7 +2776,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E27
 		icon = enviroment_tax
-		x = 63
+		x = 64
 		y = 19
 		cost = 10
 		prerequisite = { focus = mdr_arg_E25 }
@@ -2249,7 +2848,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E31
 		icon = black_market
-		x = 63
+		x = 62
 		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_arg_E30 }
@@ -2266,7 +2865,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E32
 		icon = Generic_Big_Ben02
-		x = 62
+		x = 61
 		y = 23
 		cost = 10
 		prerequisite = { focus = mdr_arg_E31 }
@@ -2285,7 +2884,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E33
 		icon = Generic_Loadsamoney
-		x = 64
+		x = 63
 		y = 23
 		cost = 10
 		prerequisite = { focus = mdr_arg_E31 }
@@ -2303,7 +2902,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E34
 		icon = federal_reserve
-		x = 62
+		x = 61
 		y = 24
 		cost = 10
 		prerequisite = { focus = mdr_arg_E32 }
@@ -2321,7 +2920,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E35
 		icon = economic_crisis
-		x = 62
+		x = 61
 		y = 25
 		cost = 10
 		prerequisite = { focus = mdr_arg_E34 }
@@ -2338,7 +2937,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E36A
 		icon = Generic_British_Soldier_Flag
-		x = 57
+		x = 56
 		y = 26
 		cost = 10
 		prerequisite = { focus = mdr_arg_E35 }
@@ -2362,7 +2961,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E36B
 		icon = dollars_money
-		x = 62
+		x = 61
 		y = 26
 		cost = 10
 		prerequisite = { focus = mdr_arg_E35 }
@@ -2383,7 +2982,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E36C
 		icon = Generic_Loadsamoney
-		x = 67
+		x = 66
 		y = 26
 		cost = 10
 		prerequisite = { focus = mdr_arg_E35 }
@@ -2405,7 +3004,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E37
 		icon = classic_liberal_economy
-		x = 57
+		x = 55
 		y = 27
 		cost = 10
 		prerequisite = { focus = mdr_arg_E36A }
@@ -2423,7 +3022,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E38
 		icon = free_economic_zones
-		x = 58
+		x = 56
 		y = 28
 		cost = 10
 		prerequisite = { focus = mdr_arg_E37 }
@@ -2440,7 +3039,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E39
 		icon = ExpandTrade
-		x = 58
+		x = 56
 		y = 29
 		cost = 10
 		prerequisite = { focus = mdr_arg_E38 }
@@ -2457,7 +3056,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E40
 		icon = focus_generic_industry_investment
-		x = 69
+		x = 70
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_arg_E9 }
@@ -2473,7 +3072,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E41
 		icon = industrialization
-		x = 67
+		x = 68
 		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_arg_E40 }
@@ -2490,7 +3089,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E42
 		icon = industry_civilian
-		x = 69
+		x = 70
 		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_arg_E40 }
@@ -2505,7 +3104,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E43
 		icon = economic_tech
-		x = 68
+		x = 69
 		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_arg_E41 }
@@ -2522,7 +3121,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E44
 		icon = economic_it
-		x = 68
+		x = 69
 		y = 12
 		cost = 10
 		prerequisite = { focus = mdr_arg_E43 }
@@ -2539,7 +3138,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E45
 		icon = economic_roads_new
-		x = 71
+		x = 72
 		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_arg_E40 }
@@ -2555,7 +3154,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E46
 		icon = economic_railroads
-		x = 71
+		x = 72
 		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_arg_E45 }
@@ -2572,7 +3171,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E47
 		icon = economic_nationalisation
-		x = 73
+		x = 74
 		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_arg_E40 }
@@ -2590,7 +3189,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E48
 		icon = economic_privatisation
-		x = 59
+		x = 57
 		y = 27
 		cost = 10
 		prerequisite = { focus = mdr_arg_E36A }
@@ -2608,7 +3207,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E49
 		icon = free_economic_zone
-		x = 60
+		x = 58
 		y = 28
 		cost = 10
 		prerequisite = { focus = mdr_arg_E48 }
@@ -2626,7 +3225,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E50
 		icon = expand_finance_ministry
-		x = 65
+		x = 66
 		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_arg_E10 }
@@ -2643,7 +3242,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E51
 		icon = integrated_economies
-		x = 66
+		x = 67
 		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_arg_E50 }
@@ -2661,7 +3260,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E52
 		icon = anarchist_economy
-		x = 64
+		x = 65
 		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_arg_E14 }
@@ -2678,7 +3277,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E53
 		icon = arm_shadow_economy
-		x = 63
+		x = 60
 		y = 1
 		cost = 10
 		prerequisite = { focus = mdr_arg_E1 }
@@ -2694,7 +3293,7 @@ focus_tree = {
 	focus = {
 		id = mdr_arg_E54
 		icon = focus_generic_industrialists
-		x = 63
+		x = 60
 		y = 2
 		cost = 10
 		prerequisite = { focus = mdr_arg_E53 }
