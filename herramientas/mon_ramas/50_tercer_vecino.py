@@ -33,7 +33,7 @@ f("X25", [["X15"]], 10, "focus_generic_democratic_europe", [FOR, POL], [pp(23), 
 f("X26", [["X25"]], 10, "Generic_Liberty_Calling", [FOR, POL], [stab(0.03), pp(17)],
   "Cumbre de democracias", "Democracies Summit", "Gobiernos de cuatro continentes visitan Ulán Bator.", "Governments from four continents visit Ulaanbaatar.")
 f("X27", [["X3"]], 10, "focus_generic_conference", [FOR], [idea("mdr_mon_peace_hub")],
-  "Mediación entre Pyongyang y Tokio", "Mediating Between Pyongyang and Tokyo", "Ulán Bator reúne a dos gobiernos que no se hablan.", "Ulaanbaatar gathers two governments that do not talk.", avail="date > 2012.1.1")
+  "Mediación entre Pionyang y Tokio", "Mediating Between Pyongyang and Tokyo", "Ulán Bator reúne a dos gobiernos que no se hablan.", "Ulaanbaatar gathers two governments that do not talk.", avail="date > 2012.1.1")
 f("X28", [["X2"]], 10, "Generic_Naval_Treaty", [FOR, MLAW], [stab(0.03), pp(23)],
   "Garantías de las potencias nucleares", "Nuclear Powers' Guarantees", "Las cinco potencias firman una declaración sobre la seguridad de Mongolia.", "The five powers sign a declaration on Mongolia's security.", avail="date > 2012.1.1")
 f("X29", [["X8"]], 10, "European_Society", [FOR, ECO], [money(0.07), opin("GER", "mdr_mon_rel_15")],
