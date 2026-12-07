@@ -122,6 +122,12 @@ on_actions = {
 		effect = {
 			mdr_hist_war_guard = yes
 			mdr_partition_civil_war = yes
+			# Overseas war: the attacker does not border its enemy, so its forces had to be sent abroad.
+			if = {
+				limit = { NOT = { is_neighbor_of = FROM } }
+				country_event = { id = mdr_exp.1 }
+				FROM = { country_event = { id = mdr_exp.2 } }
+			}
 			if = { limit = { mdr_diag_on = yes is_ai = yes }
 				log = "[GetDateText]: MDR HISTWAR [Root.GetTag] declares war on [From.GetTag]"
 			}
