@@ -217,10 +217,7 @@ Los textos en español de MD que se completan en Realpolitik están en `localisa
 
 - **Textos de investigación del juego base:** MD reemplaza `research_l_english.yml` y `research_l_spanish.yml` por versiones más cortas y se pierden 69 claves de interfaz (por ejemplo `RESEARCH_FOLDER_TAB_KEY_TOOLTIP`, el tooltip de las pestañas de investigación). Están copiadas del juego base en `localisation/<idioma>/mdr_research_fix_l_<idioma>.yml`. Después de cada actualización de MD o del juego, volver a comparar.
 
-## Compatibilidad con "MD: Semiconductor Industry Expanded" (Workshop 3849743730)
+## Semiconductor Industry Expanded (incompatible desde el 7 de diciembre de 2026)
 
-Ese mod reemplaza `interface/countrytechtreeview.gui` (carpeta de semiconductores) y `interface/MD_countrymissilesview.gui` (botones de pestaña más angostos). Los dos mods reemplazan el mismo archivo y gana el que carga último, así que nuestra copia de `countrytechtreeview.gui` lleva también sus 232 líneas (contenedor `sci_semiconductor_folder`, moldes `techtree_sci_semiconductor_folder_item` y `_small_item`, y el botón `sci_semiconductor_folder_tab`, movido a x = 1110 porque x = 1025 es el de Programa espacial). Su mod está en `dependencies` de `descriptor.mod` para que Realpolitik cargue después; si no está instalado, el lanzador solo avisa, como ya pasa con "A Modern Day Mod" o "Developer Version", y la carpeta de semiconductores queda sin usar.
+Realpolitik no es compatible con "MD: Semiconductor Industry Expanded" (Workshop 3849743730). Se quitó la pestaña de semiconductores, la copia del árbol que la sostenía (`interface/countrytechtreeview.gui` vuelve a la versión de 1.2.2) y la dependencia en `descriptor.mod`. Para que sea compatible haría falta copiar el mod entero (sus tecnologías y textos), y eso no se hace. Con los dos activados, nuestro árbol de investigaciones reemplaza al suyo; no se probó qué pasa con sus otras pestañas. Quien lo tenga instalado debe desactivarlo.
 
-Pestañas de Sistemas internacionales: su pestaña usa `var_open_sci_gui` y no mira las nuestras. Nuestras pestañas de Tratados y Multinacionales la borran al abrirse y no cuentan como abiertas mientras valga 2 (`mdr_treaties_tab_open`, `mdr_mnc_tab_open`).
-
-Después de cada actualización de MD o de ese mod: rehacer la copia de `countrytechtreeview.gui` (nuestra más las 4 inserciones del otro mod; comprobar que `diff` contra su archivo difiera solo en lo nuestro). Sin probar en el juego.

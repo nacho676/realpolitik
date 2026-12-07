@@ -9,7 +9,7 @@ mdr_sale_read_type = {
 	if = { limit = { check_variable = { mdr_sale_type = 5 } } set_variable = { mdr_sale_base = 1.47 } set_variable = { mdr_sale_have = num_ships_with_type@cruiser } set_variable = { mdr_sale_days_base = 1621 } set_variable = { mdr_sale_tv = 5 } }
 	if = { limit = { check_variable = { mdr_sale_type = 6 } } set_variable = { mdr_sale_base = 1.6 } set_variable = { mdr_sale_have = num_ships_with_type@stealth_destroyer } set_variable = { mdr_sale_days_base = 1443 } set_variable = { mdr_sale_tv = 6 } }
 	if = { limit = { check_variable = { mdr_sale_type = 7 } } set_variable = { mdr_sale_base = 1.14 } set_variable = { mdr_sale_have = num_ships_with_type@destroyer } set_variable = { mdr_sale_days_base = 1262 } set_variable = { mdr_sale_tv = 7 } }
-	if = { limit = { check_variable = { mdr_sale_type = 8 } } set_variable = { mdr_sale_base = 0.88 } set_variable = { mdr_sale_have = num_ships_with_type@screen_destroyer } set_variable = { mdr_sale_days_base = 1083 } set_variable = { mdr_sale_tv = 7 } }
+	if = { limit = { check_variable = { mdr_sale_type = 8 } } set_variable = { mdr_sale_base = 0.88 } set_variable = { mdr_sale_have = num_ships_with_type@screen_ship } set_variable = { mdr_sale_days_base = 1083 } set_variable = { mdr_sale_tv = 7 } }
 	if = { limit = { check_variable = { mdr_sale_type = 9 } } set_variable = { mdr_sale_base = 0.6 } set_variable = { mdr_sale_have = num_ships_with_type@stealth_frigate } set_variable = { mdr_sale_days_base = 1079 } set_variable = { mdr_sale_tv = 7 } }
 	if = { limit = { check_variable = { mdr_sale_type = 10 } } set_variable = { mdr_sale_base = 0.43 } set_variable = { mdr_sale_have = num_ships_with_type@frigate } set_variable = { mdr_sale_days_base = 903 } set_variable = { mdr_sale_tv = 7 } }
 	if = { limit = { check_variable = { mdr_sale_type = 11 } } set_variable = { mdr_sale_base = 0.62 } set_variable = { mdr_sale_have = num_ships_with_type@heavy_frigate } set_variable = { mdr_sale_days_base = 997 } set_variable = { mdr_sale_tv = 7 } }
@@ -32,7 +32,7 @@ mdr_sale_count_type = {
 	if = { limit = { check_variable = { mdr_sale_cur_type = 5 } } set_temp_variable = { mdr_sale_count = num_ships_with_type@cruiser } set_temp_variable = { mdr_sale_cur_base = 1.47 } }
 	if = { limit = { check_variable = { mdr_sale_cur_type = 6 } } set_temp_variable = { mdr_sale_count = num_ships_with_type@stealth_destroyer } set_temp_variable = { mdr_sale_cur_base = 1.6 } }
 	if = { limit = { check_variable = { mdr_sale_cur_type = 7 } } set_temp_variable = { mdr_sale_count = num_ships_with_type@destroyer } set_temp_variable = { mdr_sale_cur_base = 1.14 } }
-	if = { limit = { check_variable = { mdr_sale_cur_type = 8 } } set_temp_variable = { mdr_sale_count = num_ships_with_type@screen_destroyer } set_temp_variable = { mdr_sale_cur_base = 0.88 } }
+	if = { limit = { check_variable = { mdr_sale_cur_type = 8 } } set_temp_variable = { mdr_sale_count = num_ships_with_type@screen_ship } set_temp_variable = { mdr_sale_cur_base = 0.88 } }
 	if = { limit = { check_variable = { mdr_sale_cur_type = 9 } } set_temp_variable = { mdr_sale_count = num_ships_with_type@stealth_frigate } set_temp_variable = { mdr_sale_cur_base = 0.6 } }
 	if = { limit = { check_variable = { mdr_sale_cur_type = 10 } } set_temp_variable = { mdr_sale_count = num_ships_with_type@frigate } set_temp_variable = { mdr_sale_cur_base = 0.43 } }
 	if = { limit = { check_variable = { mdr_sale_cur_type = 11 } } set_temp_variable = { mdr_sale_count = num_ships_with_type@heavy_frigate } set_temp_variable = { mdr_sale_cur_base = 0.62 } }
@@ -54,7 +54,7 @@ mdr_sale_take_one = {
 	if = { limit = { check_variable = { mdr_sale_cur_type = 5 } } destroy_ships = { type = cruiser count = 1 } }
 	if = { limit = { check_variable = { mdr_sale_cur_type = 6 } } destroy_ships = { type = stealth_destroyer count = 1 } }
 	if = { limit = { check_variable = { mdr_sale_cur_type = 7 } } destroy_ships = { type = destroyer count = 1 } }
-	if = { limit = { check_variable = { mdr_sale_cur_type = 8 } } destroy_ships = { type = screen_destroyer count = 1 } }
+	if = { limit = { check_variable = { mdr_sale_cur_type = 8 } } destroy_ships = { type = screen_ship count = 1 } }
 	if = { limit = { check_variable = { mdr_sale_cur_type = 9 } } destroy_ships = { type = stealth_frigate count = 1 } }
 	if = { limit = { check_variable = { mdr_sale_cur_type = 10 } } destroy_ships = { type = frigate count = 1 } }
 	if = { limit = { check_variable = { mdr_sale_cur_type = 11 } } destroy_ships = { type = heavy_frigate count = 1 } }
@@ -509,7 +509,7 @@ mdr_sale_try_send = {
 				transfer_ship = { prefer_name = "Vender" type = destroyer_hull_7 exclude_refitting = yes target = PREV }
 				if = { limit = { check_variable = { num_ships = mdr_sale_was } has_navy_size = { archetype = destroyer_hull_7 size > 0 } } transfer_ship = { prefer_name = "Vender" type = destroyer exclude_refitting = yes target = PREV } }
 			}
-			if = { limit = { check_variable = { mdr_sale_cur_type = 8 } check_variable = { mdr_sale_cur_gen = 0 } } transfer_ship = { prefer_name = "Vender" type = screen_destroyer exclude_refitting = yes target = PREV } }
+			if = { limit = { check_variable = { mdr_sale_cur_type = 8 } check_variable = { mdr_sale_cur_gen = 0 } } transfer_ship = { prefer_name = "Vender" type = screen_ship exclude_refitting = yes target = PREV } }
 			if = { limit = { check_variable = { mdr_sale_cur_type = 9 } check_variable = { mdr_sale_cur_gen = 0 } } transfer_ship = { prefer_name = "Vender" type = stealth_frigate exclude_refitting = yes target = PREV } }
 			if = { limit = { check_variable = { mdr_sale_cur_type = 9 } check_variable = { mdr_sale_cur_gen = 1 } }
 				set_temp_variable = { mdr_sale_was = num_ships }

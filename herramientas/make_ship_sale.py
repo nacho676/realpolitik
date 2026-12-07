@@ -36,7 +36,7 @@ TYPES = [
     ("cruiser", 1.47, 1621, "cruiser", "Crucero", "Cruiser"),
     ("stealth_destroyer", 1.6, 1443, "stealth_destroyer", "Destructor furtivo", "Stealth Destroyer"),
     ("destroyer", 1.14, 1262, "destroyer", "Destructor", "Destroyer"),
-    ("screen_destroyer", 0.88, 1083, "destroyer", "Destructor de escolta", "Escort Destroyer"),
+    ("screen_ship", 0.88, 1083, "destroyer", "Destructor de escolta", "Escort Destroyer"),
     ("stealth_frigate", 0.6, 1079, "destroyer", "Fragata furtiva", "Stealth Frigate"),
     ("frigate", 0.43, 903, "destroyer", "Fragata", "Frigate"),
     ("heavy_frigate", 0.62, 997, "destroyer", "Fragata pesada", "Heavy Frigate"),
