@@ -24,19 +24,19 @@ idea_def("mdr_twn_hanji", "national_unity", {"stability_factor": 0.02, "politica
          "Patrimonio cultural", "Cultural Heritage", "El Museo del Palacio Nacional y sus sedes del sur guardan tesoros imperiales.", "The National Palace Museum and its southern branch keep imperial treasures.")
 
 # ---- politics ----
-f("P40", [["P4"]], 10, "Generic_Ripping_Papers", [POL, COR], [corr_down(), pp(17)],
+f("P40", [['P2']], 10, "Generic_Ripping_Papers", [POL, COR], [corr_down(), pp(17)],
   "Ley de donaciones políticas", "Political Donations Act",
   "Desde 2004 se limitan y publican las donaciones a campañas.", "From 2004 campaign donations are capped and published.", avail="date > 2004.3.1", ai=18)
 f("P41", [["P37"]], 10, "focus_generic_election", [POL], [stab(0.02), party(P_PFP, 0.03)],
   "Votar a los 18", "Voting at 18",
   "La reforma constitucional para bajar la edad de voto se debate desde 2020 y se rechaza en 2022.", "The amendment to lower the voting age is debated from 2020 and fails in 2022.", avail="date > 2020.1.1", ai=15)
-f("P42", [["P31"]], 10, "Generic_Barricade", [POL, STA], [stab(0.02), pp(23)],
+f("P42", [['P23', 'P24']], 10, "Generic_Barricade", [POL, STA], [stab(0.02), pp(23)],
   "Bluebirds y el Yuan Legislativo", "Bluebirds and the Legislative Yuan",
   "En 2024 los ciudadanos rodean el legislativo contra las leyes de ampliación de poderes.", "In 2024 citizens surround the legislature against the power-expansion bills.", avail="date > 2024.5.20", ai=18)
-f("P43", [["P18"]], 10, "TAI_kmt", [POL], [party(P_KMT, 0.03), stab(0.02)],
+f("P43", [['P16']], 10, "TAI_kmt", [POL], [party(P_KMT, 0.03), stab(0.02)],
   "Un Kuomintang renovado", "A Renewed Kuomintang",
   "Después de 2016 el partido elige jefes jóvenes y discute cuánto acercarse a Pekín.", "After 2016 the party chooses younger chiefs and debates how close to get to Beijing.", avail="date > 2016.1.1", ai=18)
-f("P44", [["P27"]], 10, "TAI_dpp", [POL], [party(P_DPP, 0.03), pp(19)],
+f("P44", [['P23', 'P24']], 10, "TAI_dpp", [POL], [party(P_DPP, 0.03), pp(19)],
   "El DPP de Lai", "Lai's DPP",
   "Lai Ching-te, vicepresidente de Tsai, hereda un partido con la independencia en el programa pero no en la acción.", "Lai Ching-te, Tsai's vice-president, inherits a party with independence in the platform but not in action.", avail="date > 2023.1.1", ai=18)
 # ---- strait ----
@@ -143,9 +143,7 @@ f("S42", [["S32"]], 10, "Generic_Working_Women", [STA, ECO], [man(7000), stab(0.
   "Cuidadores migrantes", "Migrant Carers",
   "Más de 200.000 cuidadoras de Indonesia, Filipinas y Vietnam sostienen a los mayores.", "Over 200,000 carers from Indonesia, the Philippines and Vietnam support the elderly.", ai=20)
 # ---- identity ----
-f("I25", [["I12"]], 10, "Generic_Public_Works", [STA, DIP], [pp(11), stab(0.01)],
-  "El referendo del nombre olímpico", "The Olympic Name Referendum",
-  "En noviembre de 2018 los votantes rechazan competir como «Taiwán»; Pekín cancela unos juegos juveniles.", "In November 2018 voters reject competing as «Taiwan»; Beijing cancels a youth games.", avail="date > 2018.11.1", ai=15)
+# I25 moved to events/mdr_taiwan_events.txt
 f("I26", [["I8"]], 10, "free_higher_education", [STA, RES], [idea("mdr_twn_hanji"), stab(0.01)],
   "Museo del Palacio Nacional", "The National Palace Museum",
   "Los tesoros de Pekín llegados en 1949 se exhiben también en el sur desde 2015.", "The treasures brought from Beijing in 1949 are also shown in the south since 2015.", avail="date > 2015.12.1", ai=15)

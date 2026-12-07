@@ -450,7 +450,24 @@ def topbar_background():
     x0, x1, grow, y0 = 700, 900, 55, 36
     out[y0:, x0 + grow:x1 + grow] = src[y0:, x0:x1]
     out[y0:, x0:x0 + grow] = src[y0:, x0 - grow:x0]
-    return Image.fromarray(out, "RGBA")
+    # Widen the strip to the right so it reaches the edge on ultrawide and 4K screens. The right-hand panels are
+    # anchored to the right edge, so the bar must be at least that wide. The last 24 px hold the end cap; the gap
+    # before it is filled with mirrored copies of the 400 px plain block that sits just before the cap.
+    cap, block, width = 24, 400, 5760
+    w = out.shape[1]
+    plain = out[:, w - cap - block:w - cap]
+    gap = width - w
+    parts = [out[:, :w - cap]]
+    flipped = False
+    left = gap
+    while left > 0:
+        piece = plain[:, ::-1] if flipped else plain
+        piece = piece[:, :min(block, left)]
+        parts.append(piece)
+        left -= piece.shape[1]
+        flipped = not flipped
+    parts.append(out[:, w - cap:])
+    return Image.fromarray(np.concatenate(parts, axis=1), "RGBA")
 
 
 def main():

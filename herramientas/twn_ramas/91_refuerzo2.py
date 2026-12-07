@@ -38,6 +38,6 @@ f("S43", [["S40"]], 10, "focus_generic_electrification", [STA, ENV], [stab(0.01)
 f("S44", [["S39"]], 10, "Generic_Red_Cross", [STA], [stab(0.01), man(5000)],
   "Seguro de salud universal", "Universal Health Insurance",
   "Desde 1995, el seguro nacional cubre a casi toda la población con cuotas bajas.", "Since 1995 national insurance covers nearly everyone at low premiums.", avail="date > 2000.6.1", ai=18)
-f("I27", [["I25"]], 10, "free_higher_education", [STA, RES], [stab(0.01), pp(11)],
+f("I27", [['I12']], 10, "free_higher_education", [STA, RES], [stab(0.01), pp(11)],
   "Nuevos planes de historia", "New History Curricula",
   "Los libros escolares tratan primero la historia de Taiwán, y luego la de China.", "School books treat Taiwan's history first, and then China's.", avail="date > 2019.8.1", ai=aim(16, (1.4, GREEN)))

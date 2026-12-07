@@ -201,7 +201,7 @@ def gen_tree(icons):
            "\tshared_focus = mdr_demo_root # Realpolitik: hidden demography branch (common/national_focus/mdr_demography.txt)",
            "\tcountry = {", "\t\tbase = 0", "\t\tmodifier = { add = 10 original_tag = TAI }", "\t}",
            "\tdefault = no", "\treset_on_civilwar = no",
-           "\tinitial_show_position = { focus = mdr_twn_P1 }",
+           "\tinitial_show_position = { focus = mdr_twn_P100A }",
            f"\tcontinuous_focus_position = {{ x = 50 y = 1700 }}", ""]
     for key, target, _es, _en in SHORTCUTS:
         out += ["\tshortcut = {", f"\t\tname = mdr_twn_sc_{key}", f"\t\ttarget = {target}", "\t\tscroll_wheel_factor = 0.80", "\t}"]

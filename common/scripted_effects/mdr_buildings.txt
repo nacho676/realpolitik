@@ -2,6 +2,7 @@
 # Millennium Dawn's economy update (common/scripted_effects/00_money_system.txt), next to the cropland, and share one
 # worker pool: workers (millions), GDP and taxes (billions) per level below.
 #                       workers  GDP    tax
+# (infrastructure and bunkers no longer need workers; total capped at 7% of the workforce)
 # desalination plant    0.00042  0.42   0.044
 # recycling plant       0.00074  0.47   0.049   (plus the resource sector's GDP for its steel and light metals)
 # regional university   0.00084  0.97   0.1
@@ -28,14 +29,13 @@ mdr_buildings_totals = {
 			value = 0
 			every_collection = {
 				named_collection = controlled_states_collection
-				add = { value = building_level@infrastructure multiply = 0.1 }
 				add = { value = building_level@air_base multiply = 0.2 }
 				add = { value = building_level@radar_station multiply = 0.15 }
 				add = { value = building_level@anti_air_building multiply = 0.2 }
 				add = { value = building_level@fuel_silo multiply = 0.4 }
 				add = { value = building_level@rocket_site multiply = 0.3 }
 				add = { value = building_level@mdr_spaceport multiply = 0.13 }
-				add = { value = building_level@enrichment_facility multiply = 2.2 }
+				add = { value = building_level@enrichment_facility multiply = 1.9 }
 				add = { value = building_level@mdr_early_warning_center multiply = 0.03 }
 				add = { value = building_level@stronghold_network multiply = 0.5 }
 
@@ -91,12 +91,16 @@ mdr_buildings_employment = {
 		set_variable = { workers_in_mdr_buildings = 0 }
 	}
 	else = {
+		# Cap: these buildings never take more than 7% of the whole workforce (workforce_total_display is the pool before any building).
+		set_temp_variable = { mdr_bld_cap = workforce_total_display }
+		multiply_temp_variable = { mdr_bld_cap = 0.07 }
 		set_variable = {
 			workers_in_mdr_buildings = {
 				value = max_workers_in_mdr_buildings
 				clamp = { min = 0 max = workforce_total }
 			}
 		}
+		clamp_variable = { var = workers_in_mdr_buildings min = 0 max = mdr_bld_cap }
 		set_variable = {
 			mdr_buildings_manpower_fulfillment = {
 				value = workers_in_mdr_buildings

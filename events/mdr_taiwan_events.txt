@@ -1,80 +1,149 @@
 add_namespace = mdr_twn
 
 # Focus mdr_twn_P8: the 319 shooting of 2004.
+# Focus outcome moved to a dated event.
 country_event = {
 	id = mdr_twn.1
 	title = mdr_twn.1.t
 	desc = mdr_twn.1.d
 	picture = GFX_ENG_riot
 	is_triggered_only = yes
-
+	fire_only_once = yes
 	option = {
 		name = mdr_twn.1.a
 		log = "[GetDateText]: [This.GetName]: mdr_twn.1.a executed"
 		add_political_power = 21
 		add_stability = -0.04
-		ai_chance = { base = 6 }
+		set_variable = { ruling_party = 2 }
+		set_temp_variable = { outlook_party_index = 2 }
+		set_outlook_from_party_index = yes
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^2 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^2 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^2 > 0.40 } }
+		}
 	}
 	option = {
 		name = mdr_twn.1.b
 		log = "[GetDateText]: [This.GetName]: mdr_twn.1.b executed"
 		add_political_power = -17
 		add_stability = 0.03
-		ai_chance = { base = 4 }
+		add_stability = -0.02
+		add_political_power = 17
+		set_variable = { ruling_party = 1 }
+		set_temp_variable = { outlook_party_index = 1 }
+		set_outlook_from_party_index = yes
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^1 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^1 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^1 > 0.40 } }
+		}
 	}
 }
 
+
 # Focus mdr_twn_P20: the Sunflower Movement of 2014.
+# Focus outcome moved to a dated event.
 country_event = {
 	id = mdr_twn.2
 	title = mdr_twn.2.t
 	desc = mdr_twn.2.d
 	picture = GFX_ENG_riot
 	is_triggered_only = yes
-
+	fire_only_once = yes
 	option = {
 		name = mdr_twn.2.a
 		log = "[GetDateText]: [This.GetName]: mdr_twn.2.a executed"
 		add_political_power = 19
 		add_stability = 0.02
 		add_war_support = -0.03
-		ai_chance = { base = 7 }
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+		}
 	}
 	option = {
 		name = mdr_twn.2.b
 		log = "[GetDateText]: [This.GetName]: mdr_twn.2.b executed"
 		add_political_power = -13
 		add_stability = -0.04
-		ai_chance = { base = 3 }
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
 	}
 }
 
+
+# Focus outcome moved to a dated event.
 country_event = {
 	id = mdr_twn.3
 	title = mdr_twn.3.t
 	desc = mdr_twn.3.d
 	picture = GFX_ENG_riot
 	is_triggered_only = yes
-
+	fire_only_once = yes
 	option = {
 		name = mdr_twn.3.a
 		log = "[GetDateText]: [This.GetName]: mdr_twn.3.a executed"
 		add_stability = 0.03
+		add_stability = 0.05
+		add_political_power = 41
 		CHI = { add_opinion_modifier = { target = TAI modifier = mdr_twn_rel_15 } }
-		ai_chance = { base = 7 }
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.03 }
+		set_temp_variable = { temp_outlook_increase = 0.03 }
+		change_relative_party_popularity = yes
+		set_variable = { ruling_party = 2 }
+		set_temp_variable = { outlook_party_index = 2 }
+		set_outlook_from_party_index = yes
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^2 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^2 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^2 > 0.40 } }
+		}
 	}
-
 	option = {
 		name = mdr_twn.3.b
 		log = "[GetDateText]: [This.GetName]: mdr_twn.3.b executed"
-		set_temp_variable = { party_index = 1 }
-		set_temp_variable = { party_popularity_increase = 0.02 }
-		set_temp_variable = { temp_outlook_increase = 0.02 }
-		change_relative_party_popularity = yes
 		add_political_power = 23
-		ai_chance = { base = 3 }
+		add_stability = -0.02
+		add_political_power = 17
+		set_variable = { ruling_party = 1 }
+		set_temp_variable = { outlook_party_index = 1 }
+		set_outlook_from_party_index = yes
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^1 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^1 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^1 > 0.40 } }
+		}
 	}
 }
+
 
 country_event = {
 	id = mdr_twn.4
@@ -190,32 +259,63 @@ country_event = {
 	}
 }
 
+# Focus outcome moved to a dated event.
 country_event = {
 	id = mdr_twn.8
 	title = mdr_twn.8.t
 	desc = mdr_twn.8.d
 	picture = GFX_ENG_riot
 	is_triggered_only = yes
-
+	fire_only_once = yes
 	option = {
 		name = mdr_twn.8.a
 		log = "[GetDateText]: [This.GetName]: mdr_twn.8.a executed"
 		add_stability = 0.03
 		USA = { add_opinion_modifier = { target = TAI modifier = mdr_twn_rel_15 } }
-		ai_chance = { base = 7 }
+		add_ideas = mdr_twn_green_mandate
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.11 }
+		set_temp_variable = { temp_outlook_increase = 0.11 }
+		change_relative_party_popularity = yes
+		add_political_power = 43
+		set_variable = { ruling_party = 2 }
+		set_temp_variable = { outlook_party_index = 2 }
+		set_outlook_from_party_index = yes
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^2 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^2 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^2 > 0.40 } }
+		}
 	}
-
 	option = {
 		name = mdr_twn.8.b
 		log = "[GetDateText]: [This.GetName]: mdr_twn.8.b executed"
-		set_temp_variable = { party_index = 1 }
-		set_temp_variable = { party_popularity_increase = 0.02 }
-		set_temp_variable = { temp_outlook_increase = 0.02 }
-		change_relative_party_popularity = yes
 		CHI = { add_opinion_modifier = { target = TAI modifier = mdr_twn_rel_15 } }
-		ai_chance = { base = 3 }
+		add_stability = -0.02
+		add_political_power = 17
+		set_variable = { ruling_party = 1 }
+		set_temp_variable = { outlook_party_index = 1 }
+		set_outlook_from_party_index = yes
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^1 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^1 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^1 > 0.40 } }
+		}
 	}
 }
+
 
 country_event = {
 	id = mdr_twn.9
@@ -301,36 +401,62 @@ country_event = {
 	}
 }
 
+# Focus outcome moved to a dated event.
 country_event = {
 	id = mdr_twn.12
 	title = mdr_twn.12.t
 	desc = mdr_twn.12.d
 	picture = GFX_ENG_riot
 	is_triggered_only = yes
-
+	fire_only_once = yes
 	option = {
 		name = mdr_twn.12.a
 		log = "[GetDateText]: [This.GetName]: mdr_twn.12.a executed"
-		add_stability = 0.02
 		set_temp_variable = { party_index = 2 }
-		set_temp_variable = { party_popularity_increase = 0.02 }
-		set_temp_variable = { temp_outlook_increase = 0.02 }
+		set_temp_variable = { party_popularity_increase = 0.05 }
+		set_temp_variable = { temp_outlook_increase = 0.05 }
 		change_relative_party_popularity = yes
+		add_stability = 0.02
 		USA = { add_opinion_modifier = { target = TAI modifier = mdr_twn_rel_15 } }
-		ai_chance = { base = 7 }
+		add_stability = -0.02
+		add_political_power = 29
+		set_variable = { ruling_party = 2 }
+		set_temp_variable = { outlook_party_index = 2 }
+		set_outlook_from_party_index = yes
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^2 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^2 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^2 > 0.40 } }
+		}
 	}
-
 	option = {
 		name = mdr_twn.12.b
 		log = "[GetDateText]: [This.GetName]: mdr_twn.12.b executed"
+		add_stability = -0.02
 		add_political_power = 17
+		set_variable = { ruling_party = 1 }
+		set_temp_variable = { outlook_party_index = 1 }
+		set_outlook_from_party_index = yes
 		set_temp_variable = { party_index = 1 }
-		set_temp_variable = { party_popularity_increase = 0.01 }
-		set_temp_variable = { temp_outlook_increase = 0.01 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
 		change_relative_party_popularity = yes
-		ai_chance = { base = 3 }
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^1 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^1 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^1 > 0.40 } }
+		}
 	}
 }
+
 
 country_event = {
 	id = mdr_twn.13
@@ -403,24 +529,33 @@ country_event = {
 	}
 }
 
+# Focus outcome moved to a dated event.
 country_event = {
 	id = mdr_twn.16
 	title = mdr_twn.16.t
 	desc = mdr_twn.16.d
 	picture = GFX_ENG_riot
 	is_triggered_only = yes
-
+	fire_only_once = yes
 	option = {
 		name = mdr_twn.16.a
 		log = "[GetDateText]: [This.GetName]: mdr_twn.16.a executed"
-		add_stability = 0.02
 		set_temp_variable = { party_index = 1 }
 		set_temp_variable = { party_popularity_increase = 0.02 }
 		set_temp_variable = { temp_outlook_increase = 0.02 }
 		change_relative_party_popularity = yes
-		ai_chance = { base = 7 }
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = -0.03 }
+		set_temp_variable = { temp_outlook_increase = -0.03 }
+		change_relative_party_popularity = yes
+		add_stability = 0.02
+		add_political_power = 23
+		add_stability = 0.02
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+		}
 	}
-
 	option = {
 		name = mdr_twn.16.b
 		log = "[GetDateText]: [This.GetName]: mdr_twn.16.b executed"
@@ -428,7 +563,562 @@ country_event = {
 		set_temp_variable = { party_popularity_increase = 0.02 }
 		set_temp_variable = { temp_outlook_increase = 0.02 }
 		change_relative_party_popularity = yes
+		add_stability = -0.02
+		add_political_power = 17
 		add_stability = -0.03
-		ai_chance = { base = 3 }
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+}
+
+
+# Focus outcome moved to a dated event.
+country_event = {
+	id = mdr_twn.17
+	title = mdr_twn.17.t
+	desc = mdr_twn.17.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = mdr_twn.17.a
+		log = "[GetDateText]: [This.GetName]: mdr_twn.17.a executed"
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.05 }
+		set_temp_variable = { temp_outlook_increase = 0.05 }
+		change_relative_party_popularity = yes
+		add_political_power = 23
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^2 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^2 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^2 > 0.40 } }
+		}
+	}
+	option = {
+		name = mdr_twn.17.b
+		log = "[GetDateText]: [This.GetName]: mdr_twn.17.b executed"
+		add_stability = -0.02
+		add_political_power = 17
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^1 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^1 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^1 > 0.40 } }
+		}
+	}
+}
+
+# Focus outcome moved to a dated event.
+country_event = {
+	id = mdr_twn.18
+	title = mdr_twn.18.t
+	desc = mdr_twn.18.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = mdr_twn.18.a
+		log = "[GetDateText]: [This.GetName]: mdr_twn.18.a executed"
+		add_timed_idea = { idea = mdr_twn_red_shirts days = 365 }
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = -0.05 }
+		set_temp_variable = { temp_outlook_increase = -0.05 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+	option = {
+		name = mdr_twn.18.b
+		log = "[GetDateText]: [This.GetName]: mdr_twn.18.b executed"
+		add_stability = -0.02
+		add_political_power = 17
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+}
+
+# Focus outcome moved to a dated event.
+country_event = {
+	id = mdr_twn.19
+	title = mdr_twn.19.t
+	desc = mdr_twn.19.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = mdr_twn.19.a
+		log = "[GetDateText]: [This.GetName]: mdr_twn.19.a executed"
+		increase_corruption = yes
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = -0.07 }
+		set_temp_variable = { temp_outlook_increase = -0.07 }
+		change_relative_party_popularity = yes
+		add_political_power = -17
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+	option = {
+		name = mdr_twn.19.b
+		log = "[GetDateText]: [This.GetName]: mdr_twn.19.b executed"
+		add_stability = -0.02
+		add_political_power = 17
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+}
+
+# Focus outcome moved to a dated event.
+country_event = {
+	id = mdr_twn.20
+	title = mdr_twn.20.t
+	desc = mdr_twn.20.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = mdr_twn.20.a
+		log = "[GetDateText]: [This.GetName]: mdr_twn.20.a executed"
+		add_ideas = mdr_twn_blue_mandate
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.09 }
+		set_temp_variable = { temp_outlook_increase = 0.09 }
+		change_relative_party_popularity = yes
+		add_political_power = 37
+		set_variable = { ruling_party = 1 }
+		set_temp_variable = { outlook_party_index = 1 }
+		set_outlook_from_party_index = yes
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^1 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^1 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^1 > 0.40 } }
+		}
+	}
+	option = {
+		name = mdr_twn.20.b
+		log = "[GetDateText]: [This.GetName]: mdr_twn.20.b executed"
+		add_stability = -0.02
+		add_political_power = 17
+		set_variable = { ruling_party = 2 }
+		set_temp_variable = { outlook_party_index = 2 }
+		set_outlook_from_party_index = yes
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^2 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^2 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^2 > 0.40 } }
+		}
+	}
+}
+
+# Focus outcome moved to a dated event.
+country_event = {
+	id = mdr_twn.21
+	title = mdr_twn.21.t
+	desc = mdr_twn.21.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = mdr_twn.21.a
+		log = "[GetDateText]: [This.GetName]: mdr_twn.21.a executed"
+		decrease_corruption = yes
+		add_stability = 0.03
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+	option = {
+		name = mdr_twn.21.b
+		log = "[GetDateText]: [This.GetName]: mdr_twn.21.b executed"
+		add_stability = -0.02
+		add_political_power = 17
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+}
+
+# Focus outcome moved to a dated event.
+country_event = {
+	id = mdr_twn.22
+	title = mdr_twn.22.t
+	desc = mdr_twn.22.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = mdr_twn.22.a
+		log = "[GetDateText]: [This.GetName]: mdr_twn.22.a executed"
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.05 }
+		set_temp_variable = { temp_outlook_increase = 0.05 }
+		change_relative_party_popularity = yes
+		add_political_power = 29
+		set_variable = { ruling_party = 1 }
+		set_temp_variable = { outlook_party_index = 1 }
+		set_outlook_from_party_index = yes
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^1 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^1 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^1 > 0.40 } }
+		}
+	}
+	option = {
+		name = mdr_twn.22.b
+		log = "[GetDateText]: [This.GetName]: mdr_twn.22.b executed"
+		add_stability = -0.02
+		add_political_power = 17
+		set_variable = { ruling_party = 2 }
+		set_temp_variable = { outlook_party_index = 2 }
+		set_outlook_from_party_index = yes
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^2 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^2 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^2 > 0.40 } }
+		}
+	}
+}
+
+# Focus outcome moved to a dated event.
+country_event = {
+	id = mdr_twn.23
+	title = mdr_twn.23.t
+	desc = mdr_twn.23.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = mdr_twn.23.a
+		log = "[GetDateText]: [This.GetName]: mdr_twn.23.a executed"
+		add_political_power = -17
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = -0.05 }
+		set_temp_variable = { temp_outlook_increase = -0.05 }
+		change_relative_party_popularity = yes
+		add_stability = -0.02
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+	option = {
+		name = mdr_twn.23.b
+		log = "[GetDateText]: [This.GetName]: mdr_twn.23.b executed"
+		add_stability = -0.02
+		add_political_power = 17
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+}
+
+# Focus outcome moved to a dated event.
+country_event = {
+	id = mdr_twn.24
+	title = mdr_twn.24.t
+	desc = mdr_twn.24.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = mdr_twn.24.a
+		log = "[GetDateText]: [This.GetName]: mdr_twn.24.a executed"
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = -0.09 }
+		set_temp_variable = { temp_outlook_increase = -0.09 }
+		change_relative_party_popularity = yes
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.07 }
+		set_temp_variable = { temp_outlook_increase = 0.07 }
+		change_relative_party_popularity = yes
+		set_temp_variable = { party_index = 14 }
+		set_temp_variable = { party_popularity_increase = 0.03 }
+		set_temp_variable = { temp_outlook_increase = 0.03 }
+		change_relative_party_popularity = yes
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^1 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^1 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^1 > 0.40 } }
+		}
+	}
+	option = {
+		name = mdr_twn.24.b
+		log = "[GetDateText]: [This.GetName]: mdr_twn.24.b executed"
+		add_stability = -0.02
+		add_political_power = 17
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^2 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^2 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^2 > 0.40 } }
+		}
+	}
+}
+
+# Focus outcome moved to a dated event.
+country_event = {
+	id = mdr_twn.25
+	title = mdr_twn.25.t
+	desc = mdr_twn.25.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = mdr_twn.25.a
+		log = "[GetDateText]: [This.GetName]: mdr_twn.25.a executed"
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.07 }
+		set_temp_variable = { temp_outlook_increase = 0.07 }
+		change_relative_party_popularity = yes
+		add_stability = -0.02
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^1 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^1 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^1 > 0.40 } }
+		}
+	}
+	option = {
+		name = mdr_twn.25.b
+		log = "[GetDateText]: [This.GetName]: mdr_twn.25.b executed"
+		add_stability = -0.02
+		add_political_power = 17
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^2 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^2 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^2 > 0.40 } }
+		}
+	}
+}
+
+# Focus outcome moved to a dated event.
+country_event = {
+	id = mdr_twn.29
+	title = mdr_twn.29.t
+	desc = mdr_twn.29.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = mdr_twn.29.a
+		log = "[GetDateText]: [This.GetName]: mdr_twn.29.a executed"
+		add_political_power = 11
+		add_stability = 0.01
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+	option = {
+		name = mdr_twn.29.b
+		log = "[GetDateText]: [This.GetName]: mdr_twn.29.b executed"
+		add_stability = -0.02
+		add_political_power = 17
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+}
+
+# Focus outcome moved to a dated event.
+country_event = {
+	id = mdr_twn.26
+	title = mdr_twn.26.t
+	desc = mdr_twn.26.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = mdr_twn.26.a
+		log = "[GetDateText]: [This.GetName]: mdr_twn.26.a executed"
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.07 }
+		set_temp_variable = { temp_outlook_increase = 0.07 }
+		change_relative_party_popularity = yes
+		add_political_power = 37
+		set_variable = { ruling_party = 2 }
+		set_temp_variable = { outlook_party_index = 2 }
+		set_outlook_from_party_index = yes
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^2 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^2 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^2 > 0.40 } }
+		}
+	}
+	option = {
+		name = mdr_twn.26.b
+		log = "[GetDateText]: [This.GetName]: mdr_twn.26.b executed"
+		add_stability = -0.02
+		add_political_power = 17
+		set_variable = { ruling_party = 1 }
+		set_temp_variable = { outlook_party_index = 1 }
+		set_outlook_from_party_index = yes
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^1 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^1 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^1 > 0.40 } }
+		}
+	}
+}
+
+# Focus outcome moved to a dated event.
+country_event = {
+	id = mdr_twn.27
+	title = mdr_twn.27.t
+	desc = mdr_twn.27.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = mdr_twn.27.a
+		log = "[GetDateText]: [This.GetName]: mdr_twn.27.a executed"
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.07 }
+		set_temp_variable = { temp_outlook_increase = 0.07 }
+		change_relative_party_popularity = yes
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = -0.05 }
+		set_temp_variable = { temp_outlook_increase = -0.05 }
+		change_relative_party_popularity = yes
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^1 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^1 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^1 > 0.40 } }
+		}
+	}
+	option = {
+		name = mdr_twn.27.b
+		log = "[GetDateText]: [This.GetName]: mdr_twn.27.b executed"
+		add_stability = -0.02
+		add_political_power = 17
+		set_temp_variable = { party_index = 2 }
+		set_temp_variable = { party_popularity_increase = 0.17 }
+		set_temp_variable = { temp_outlook_increase = 0.17 }
+		change_relative_party_popularity = yes
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 1 check_variable = { party_pop_array^2 > 0.10 } }
+			modifier = { add = 2 check_variable = { party_pop_array^2 > 0.25 } }
+			modifier = { add = 3 check_variable = { party_pop_array^2 > 0.40 } }
+		}
+	}
+}
+
+# Focus outcome moved to a dated event.
+country_event = {
+	id = mdr_twn.28
+	title = mdr_twn.28.t
+	desc = mdr_twn.28.d
+	picture = GFX_ENG_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = mdr_twn.28.a
+		log = "[GetDateText]: [This.GetName]: mdr_twn.28.a executed"
+		add_ideas = mdr_twn_hung_parliament
+		add_political_power = -19
+		ai_chance = {
+			base = 1
+			modifier = { factor = 100 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+	option = {
+		name = mdr_twn.28.b
+		log = "[GetDateText]: [This.GetName]: mdr_twn.28.b executed"
+		add_stability = -0.02
+		add_political_power = 17
+		ai_chance = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
 	}
 }

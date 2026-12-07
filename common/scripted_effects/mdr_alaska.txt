@@ -1,0 +1,15 @@
+# North Slope (1257) belongs to Alaska. MD only moves Alaska (814) when it is released,
+# so once 814 is Alaska's and 1257 still belongs to the USA, move the north with it.
+# Weekly, from mdr_weekly_global.
+mdr_alaska_north_sync = {
+	if = {
+		limit = {
+			ASK = { owns_state = 814 }
+			1257 = { is_owned_and_controlled_by = USA }
+		}
+		ASK = {
+			transfer_state = 1257
+			add_state_core = 1257
+		}
+	}
+}

@@ -12,7 +12,7 @@ guiTypes = {
 			pdx_tooltip = "MDR_POW_BUTTON_TT"
 			clicksound = click_default
 		}
-		instantTextboxType = { name = "mdr_prisoners_text" position = { x = 37 y = 23 } font = "hoi_18mbs" text = "MDR_POW_LABEL" format = right maxWidth = 172 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
+		instantTextboxType = { name = "mdr_prisoners_text" position = { x = 35 y = 21 } font = "hoi_16mbs" text = "MDR_POW_LABEL" format = right maxWidth = 172 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
 		instantTextboxType = { name = "mdr_prisoners_amount" position = { x = 48 y = 40 } font = "hoi_20bs" text = "[?mdr_pow_count|0]" format = left maxWidth = 60 maxHeight = 24 fixedsize = yes alwaystransparent = yes text_color_code = H }
 	}
 
@@ -28,74 +28,84 @@ guiTypes = {
 			quadTextureSprite = "GFX_MD_tiled_window1"
 		}
 
-		buttonType = { name = "mdr_pow_head_frame" position = { x = 12 y = 8 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 1156 y = 56 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_head_frame" position = { x = 12 y = 8 } quadTextureSprite = "GFX_tiled_header" size = { x = 1156 y = 56 } alwaystransparent = yes }
 		instantTextBoxType = { name = "mdr_prisoners_title" position = { x = 0 y = 14 } font = "hoi_24header" text = "MDR_POW_TITLE" maxWidth = 1180 maxHeight = 28 format = center alwaystransparent = yes }
 		instantTextBoxType = { name = "mdr_prisoners_intro" position = { x = 0 y = 40 } font = "hoi_16mbs" text = "MDR_POW_INTRO" maxWidth = 1180 maxHeight = 20 format = center alwaystransparent = yes }
-		buttonType = {
-			name = "mdr_prisoners_close"
-			position = { x = 1132 y = 18 }
-			spriteType = "GFX_closebutton"
-			clicksound = click_close
-		}
+		buttonType = { name = "mdr_prisoners_close" position = { x = 1132 y = 18 } spriteType = "GFX_closebutton" clicksound = click_close }
 
-		buttonType = { name = "mdr_pow_list_frame" position = { x = 12 y = 70 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 330 y = 608 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_list_frame" position = { x = 12 y = 70 } quadTextureSprite = "GFX_tiled_window_1b_border" size = { x = 330 y = 608 } alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_file_frame" position = { x = 354 y = 70 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 574 y = 252 } alwaystransparent = yes }
-		buttonType = { name = "mdr_pow_skills_frame" position = { x = 354 y = 330 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 574 y = 106 } alwaystransparent = yes }
-		buttonType = { name = "mdr_pow_traits_frame" position = { x = 354 y = 444 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 574 y = 100 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_skills_frame" position = { x = 354 y = 330 } quadTextureSprite = "GFX_tiled_window2_1b_border" size = { x = 574 y = 106 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_traits_frame" position = { x = 354 y = 444 } quadTextureSprite = "GFX_tiled_window_1b_border" size = { x = 574 y = 100 } alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_actions_frame" position = { x = 354 y = 552 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 574 y = 126 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_list_header_bg" position = { x = 20 y = 74 } quadTextureSprite = "GFX_tiled_header" size = { x = 314 y = 28 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_profile_header_bg" position = { x = 550 y = 82 } quadTextureSprite = "GFX_tiled_header" size = { x = 366 y = 30 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_skills_header_bg" position = { x = 366 y = 334 } quadTextureSprite = "GFX_tiled_header" size = { x = 550 y = 26 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_traits_header_bg" position = { x = 366 y = 448 } quadTextureSprite = "GFX_tiled_header" size = { x = 550 y = 26 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_actions_header_bg" position = { x = 366 y = 556 } quadTextureSprite = "GFX_tiled_header" size = { x = 550 y = 26 } alwaystransparent = yes }
 		instantTextBoxType = { name = "mdr_pow_list_title" position = { x = 12 y = 76 } font = "hoi_18mbs" text = "MDR_POW_LIST_TITLE" maxWidth = 330 maxHeight = 22 format = center alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_pick_1" position = { x = 22 y = 108 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 310 y = 52 } clicksound = click_default }
 		instantTextBoxType = { name = "mdr_pow_mark_1" position = { x = 28 y = 123 } font = "hoi_18mbs" text = "MDR_POW_MARK" maxWidth = 16 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_name_1" position = { x = 46 y = 115 } font = "hoi_16mbs" text = "MDR_POW_NAME_1" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_from_1" position = { x = 46 y = 135 } font = "hoi_16mbs" text = "MDR_POW_FROM_1" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_level_1" position = { x = 278 y = 122 } font = "hoi_18mbs" text = "MDR_POW_LEVEL_1" maxWidth = 48 maxHeight = 24 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_face_1" spriteType = "GFX_mdr_face_general" position = { x = 44 y = 112 } scale = 0.21 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_name_1" position = { x = 84 y = 114 } font = "hoi_16mbs" text = "MDR_POW_NAME_1" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_from_1" position = { x = 84 y = 135 } font = "hoi_16mbs" text = "MDR_POW_FROM_1" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_level_1" position = { x = 264 y = 122 } font = "hoi_16mbs" text = "MDR_POW_LEVEL_1" maxWidth = 60 maxHeight = 24 format = center alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_pick_2" position = { x = 22 y = 164 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 310 y = 52 } clicksound = click_default }
 		instantTextBoxType = { name = "mdr_pow_mark_2" position = { x = 28 y = 179 } font = "hoi_18mbs" text = "MDR_POW_MARK" maxWidth = 16 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_name_2" position = { x = 46 y = 171 } font = "hoi_16mbs" text = "MDR_POW_NAME_2" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_from_2" position = { x = 46 y = 191 } font = "hoi_16mbs" text = "MDR_POW_FROM_2" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_level_2" position = { x = 278 y = 178 } font = "hoi_18mbs" text = "MDR_POW_LEVEL_2" maxWidth = 48 maxHeight = 24 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_face_2" spriteType = "GFX_mdr_face_general" position = { x = 44 y = 168 } scale = 0.21 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_name_2" position = { x = 84 y = 170 } font = "hoi_16mbs" text = "MDR_POW_NAME_2" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_from_2" position = { x = 84 y = 191 } font = "hoi_16mbs" text = "MDR_POW_FROM_2" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_level_2" position = { x = 264 y = 178 } font = "hoi_16mbs" text = "MDR_POW_LEVEL_2" maxWidth = 60 maxHeight = 24 format = center alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_pick_3" position = { x = 22 y = 220 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 310 y = 52 } clicksound = click_default }
 		instantTextBoxType = { name = "mdr_pow_mark_3" position = { x = 28 y = 235 } font = "hoi_18mbs" text = "MDR_POW_MARK" maxWidth = 16 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_name_3" position = { x = 46 y = 227 } font = "hoi_16mbs" text = "MDR_POW_NAME_3" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_from_3" position = { x = 46 y = 247 } font = "hoi_16mbs" text = "MDR_POW_FROM_3" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_level_3" position = { x = 278 y = 234 } font = "hoi_18mbs" text = "MDR_POW_LEVEL_3" maxWidth = 48 maxHeight = 24 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_face_3" spriteType = "GFX_mdr_face_general" position = { x = 44 y = 224 } scale = 0.21 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_name_3" position = { x = 84 y = 226 } font = "hoi_16mbs" text = "MDR_POW_NAME_3" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_from_3" position = { x = 84 y = 247 } font = "hoi_16mbs" text = "MDR_POW_FROM_3" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_level_3" position = { x = 264 y = 234 } font = "hoi_16mbs" text = "MDR_POW_LEVEL_3" maxWidth = 60 maxHeight = 24 format = center alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_pick_4" position = { x = 22 y = 276 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 310 y = 52 } clicksound = click_default }
 		instantTextBoxType = { name = "mdr_pow_mark_4" position = { x = 28 y = 291 } font = "hoi_18mbs" text = "MDR_POW_MARK" maxWidth = 16 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_name_4" position = { x = 46 y = 283 } font = "hoi_16mbs" text = "MDR_POW_NAME_4" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_from_4" position = { x = 46 y = 303 } font = "hoi_16mbs" text = "MDR_POW_FROM_4" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_level_4" position = { x = 278 y = 290 } font = "hoi_18mbs" text = "MDR_POW_LEVEL_4" maxWidth = 48 maxHeight = 24 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_face_4" spriteType = "GFX_mdr_face_general" position = { x = 44 y = 280 } scale = 0.21 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_name_4" position = { x = 84 y = 282 } font = "hoi_16mbs" text = "MDR_POW_NAME_4" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_from_4" position = { x = 84 y = 303 } font = "hoi_16mbs" text = "MDR_POW_FROM_4" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_level_4" position = { x = 264 y = 290 } font = "hoi_16mbs" text = "MDR_POW_LEVEL_4" maxWidth = 60 maxHeight = 24 format = center alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_pick_5" position = { x = 22 y = 332 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 310 y = 52 } clicksound = click_default }
 		instantTextBoxType = { name = "mdr_pow_mark_5" position = { x = 28 y = 347 } font = "hoi_18mbs" text = "MDR_POW_MARK" maxWidth = 16 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_name_5" position = { x = 46 y = 339 } font = "hoi_16mbs" text = "MDR_POW_NAME_5" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_from_5" position = { x = 46 y = 359 } font = "hoi_16mbs" text = "MDR_POW_FROM_5" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_level_5" position = { x = 278 y = 346 } font = "hoi_18mbs" text = "MDR_POW_LEVEL_5" maxWidth = 48 maxHeight = 24 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_face_5" spriteType = "GFX_mdr_face_general" position = { x = 44 y = 336 } scale = 0.21 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_name_5" position = { x = 84 y = 338 } font = "hoi_16mbs" text = "MDR_POW_NAME_5" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_from_5" position = { x = 84 y = 359 } font = "hoi_16mbs" text = "MDR_POW_FROM_5" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_level_5" position = { x = 264 y = 346 } font = "hoi_16mbs" text = "MDR_POW_LEVEL_5" maxWidth = 60 maxHeight = 24 format = center alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_pick_6" position = { x = 22 y = 388 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 310 y = 52 } clicksound = click_default }
 		instantTextBoxType = { name = "mdr_pow_mark_6" position = { x = 28 y = 403 } font = "hoi_18mbs" text = "MDR_POW_MARK" maxWidth = 16 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_name_6" position = { x = 46 y = 395 } font = "hoi_16mbs" text = "MDR_POW_NAME_6" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_from_6" position = { x = 46 y = 415 } font = "hoi_16mbs" text = "MDR_POW_FROM_6" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_level_6" position = { x = 278 y = 402 } font = "hoi_18mbs" text = "MDR_POW_LEVEL_6" maxWidth = 48 maxHeight = 24 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_face_6" spriteType = "GFX_mdr_face_general" position = { x = 44 y = 392 } scale = 0.21 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_name_6" position = { x = 84 y = 394 } font = "hoi_16mbs" text = "MDR_POW_NAME_6" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_from_6" position = { x = 84 y = 415 } font = "hoi_16mbs" text = "MDR_POW_FROM_6" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_level_6" position = { x = 264 y = 402 } font = "hoi_16mbs" text = "MDR_POW_LEVEL_6" maxWidth = 60 maxHeight = 24 format = center alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_pick_7" position = { x = 22 y = 444 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 310 y = 52 } clicksound = click_default }
 		instantTextBoxType = { name = "mdr_pow_mark_7" position = { x = 28 y = 459 } font = "hoi_18mbs" text = "MDR_POW_MARK" maxWidth = 16 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_name_7" position = { x = 46 y = 451 } font = "hoi_16mbs" text = "MDR_POW_NAME_7" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_from_7" position = { x = 46 y = 471 } font = "hoi_16mbs" text = "MDR_POW_FROM_7" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_level_7" position = { x = 278 y = 458 } font = "hoi_18mbs" text = "MDR_POW_LEVEL_7" maxWidth = 48 maxHeight = 24 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_face_7" spriteType = "GFX_mdr_face_general" position = { x = 44 y = 448 } scale = 0.21 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_name_7" position = { x = 84 y = 450 } font = "hoi_16mbs" text = "MDR_POW_NAME_7" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_from_7" position = { x = 84 y = 471 } font = "hoi_16mbs" text = "MDR_POW_FROM_7" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_level_7" position = { x = 264 y = 458 } font = "hoi_16mbs" text = "MDR_POW_LEVEL_7" maxWidth = 60 maxHeight = 24 format = center alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_pick_8" position = { x = 22 y = 500 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 310 y = 52 } clicksound = click_default }
 		instantTextBoxType = { name = "mdr_pow_mark_8" position = { x = 28 y = 515 } font = "hoi_18mbs" text = "MDR_POW_MARK" maxWidth = 16 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_name_8" position = { x = 46 y = 507 } font = "hoi_16mbs" text = "MDR_POW_NAME_8" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_from_8" position = { x = 46 y = 527 } font = "hoi_16mbs" text = "MDR_POW_FROM_8" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_level_8" position = { x = 278 y = 514 } font = "hoi_18mbs" text = "MDR_POW_LEVEL_8" maxWidth = 48 maxHeight = 24 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_face_8" spriteType = "GFX_mdr_face_general" position = { x = 44 y = 504 } scale = 0.21 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_name_8" position = { x = 84 y = 506 } font = "hoi_16mbs" text = "MDR_POW_NAME_8" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_from_8" position = { x = 84 y = 527 } font = "hoi_16mbs" text = "MDR_POW_FROM_8" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_level_8" position = { x = 264 y = 514 } font = "hoi_16mbs" text = "MDR_POW_LEVEL_8" maxWidth = 60 maxHeight = 24 format = center alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_pick_9" position = { x = 22 y = 556 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 310 y = 52 } clicksound = click_default }
 		instantTextBoxType = { name = "mdr_pow_mark_9" position = { x = 28 y = 571 } font = "hoi_18mbs" text = "MDR_POW_MARK" maxWidth = 16 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_name_9" position = { x = 46 y = 563 } font = "hoi_16mbs" text = "MDR_POW_NAME_9" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_from_9" position = { x = 46 y = 583 } font = "hoi_16mbs" text = "MDR_POW_FROM_9" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_level_9" position = { x = 278 y = 570 } font = "hoi_18mbs" text = "MDR_POW_LEVEL_9" maxWidth = 48 maxHeight = 24 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_face_9" spriteType = "GFX_mdr_face_general" position = { x = 44 y = 560 } scale = 0.21 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_name_9" position = { x = 84 y = 562 } font = "hoi_16mbs" text = "MDR_POW_NAME_9" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_from_9" position = { x = 84 y = 583 } font = "hoi_16mbs" text = "MDR_POW_FROM_9" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_level_9" position = { x = 264 y = 570 } font = "hoi_16mbs" text = "MDR_POW_LEVEL_9" maxWidth = 60 maxHeight = 24 format = center alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_pick_10" position = { x = 22 y = 612 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 310 y = 52 } clicksound = click_default }
 		instantTextBoxType = { name = "mdr_pow_mark_10" position = { x = 28 y = 627 } font = "hoi_18mbs" text = "MDR_POW_MARK" maxWidth = 16 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_name_10" position = { x = 46 y = 619 } font = "hoi_16mbs" text = "MDR_POW_NAME_10" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_from_10" position = { x = 46 y = 639 } font = "hoi_16mbs" text = "MDR_POW_FROM_10" maxWidth = 232 maxHeight = 20 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_level_10" position = { x = 278 y = 626 } font = "hoi_18mbs" text = "MDR_POW_LEVEL_10" maxWidth = 48 maxHeight = 24 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_face_10" spriteType = "GFX_mdr_face_general" position = { x = 44 y = 616 } scale = 0.21 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_name_10" position = { x = 84 y = 618 } font = "hoi_16mbs" text = "MDR_POW_NAME_10" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_from_10" position = { x = 84 y = 639 } font = "hoi_16mbs" text = "MDR_POW_FROM_10" maxWidth = 190 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_level_10" position = { x = 264 y = 626 } font = "hoi_16mbs" text = "MDR_POW_LEVEL_10" maxWidth = 60 maxHeight = 24 format = center alwaystransparent = yes }
 
-		buttonType = { name = "mdr_pow_face_frame" position = { x = 368 y = 84 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 170 y = 224 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_face_frame" position = { x = 368 y = 84 } quadTextureSprite = "GFX_tiled_window2_1b_border" size = { x = 170 y = 224 } alwaystransparent = yes }
 		iconType = { name = "mdr_pow_face_img" spriteType = "GFX_mdr_face_general" position = { x = 375 y = 91 } alwaystransparent = yes }
 		instantTextBoxType = { name = "mdr_pow_sel_name_box" position = { x = 554 y = 88 } font = "hoi_24header" text = "MDR_POW_SEL_NAME" maxWidth = 364 maxHeight = 30 format = left alwaystransparent = yes }
 		instantTextBoxType = { name = "mdr_pow_sel_rank_box" position = { x = 554 y = 132 } font = "hoi_18mbs" text = "MDR_POW_SEL_RANK" maxWidth = 364 maxHeight = 22 format = left alwaystransparent = yes }
@@ -105,35 +115,57 @@ guiTypes = {
 		instantTextBoxType = { name = "mdr_pow_sel_opp_box" position = { x = 554 y = 246 } font = "hoi_16mbs" text = "MDR_POW_SEL_OPP" maxWidth = 364 maxHeight = 44 format = left alwaystransparent = yes }
 		instantTextBoxType = { name = "mdr_pow_skills_title" position = { x = 354 y = 336 } font = "hoi_18mbs" text = "MDR_POW_SKILLS_TITLE" maxWidth = 574 maxHeight = 22 format = center alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_box_skill" position = { x = 366 y = 366 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 102 y = 62 } alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_lbl_skill" position = { x = 366 y = 372 } font = "hoi_16mbs" text = "MDR_POW_LBL_SKILL" maxWidth = 102 maxHeight = 20 format = center alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_val_skill" position = { x = 366 y = 394 } font = "hoi_24header" text = "MDR_POW_VAL_SKILL" maxWidth = 102 maxHeight = 28 format = center alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_lbl_skill" position = { x = 366 y = 371 } font = "hoi_16mbs" text = "MDR_POW_LBL_SKILL" maxWidth = 102 maxHeight = 20 format = center alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_val_skill" position = { x = 366 y = 392 } font = "hoi_24header" text = "MDR_POW_VAL_SKILL" maxWidth = 102 maxHeight = 26 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_skill_low" spriteType = "GFX_mdr_pow_skill_low" position = { x = 375 y = 418 } alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_skill_mid" spriteType = "GFX_mdr_pow_skill_mid" position = { x = 375 y = 418 } alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_skill_high" spriteType = "GFX_mdr_pow_skill_high" position = { x = 375 y = 418 } alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_box_atk" position = { x = 476 y = 366 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 102 y = 62 } alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_lbl_atk" position = { x = 476 y = 372 } font = "hoi_16mbs" text = "MDR_POW_LBL_ATK" maxWidth = 102 maxHeight = 20 format = center alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_val_atk" position = { x = 476 y = 394 } font = "hoi_24header" text = "MDR_POW_VAL_ATK" maxWidth = 102 maxHeight = 28 format = center alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_lbl_atk" position = { x = 476 y = 371 } font = "hoi_16mbs" text = "MDR_POW_LBL_ATK" maxWidth = 102 maxHeight = 20 format = center alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_val_atk" position = { x = 476 y = 392 } font = "hoi_24header" text = "MDR_POW_VAL_ATK" maxWidth = 102 maxHeight = 26 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_atk_low" spriteType = "GFX_mdr_pow_skill_low" position = { x = 485 y = 418 } alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_atk_mid" spriteType = "GFX_mdr_pow_skill_mid" position = { x = 485 y = 418 } alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_atk_high" spriteType = "GFX_mdr_pow_skill_high" position = { x = 485 y = 418 } alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_box_def" position = { x = 586 y = 366 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 102 y = 62 } alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_lbl_def" position = { x = 586 y = 372 } font = "hoi_16mbs" text = "MDR_POW_LBL_DEF" maxWidth = 102 maxHeight = 20 format = center alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_val_def" position = { x = 586 y = 394 } font = "hoi_24header" text = "MDR_POW_VAL_DEF" maxWidth = 102 maxHeight = 28 format = center alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_lbl_def" position = { x = 586 y = 371 } font = "hoi_16mbs" text = "MDR_POW_LBL_DEF" maxWidth = 102 maxHeight = 20 format = center alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_val_def" position = { x = 586 y = 392 } font = "hoi_24header" text = "MDR_POW_VAL_DEF" maxWidth = 102 maxHeight = 26 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_def_low" spriteType = "GFX_mdr_pow_skill_low" position = { x = 595 y = 418 } alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_def_mid" spriteType = "GFX_mdr_pow_skill_mid" position = { x = 595 y = 418 } alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_def_high" spriteType = "GFX_mdr_pow_skill_high" position = { x = 595 y = 418 } alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_box_pla" position = { x = 696 y = 366 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 102 y = 62 } alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_lbl_pla" position = { x = 696 y = 372 } font = "hoi_16mbs" text = "MDR_POW_LBL_PLA" maxWidth = 102 maxHeight = 20 format = center alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_val_pla" position = { x = 696 y = 394 } font = "hoi_24header" text = "MDR_POW_VAL_PLA" maxWidth = 102 maxHeight = 28 format = center alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_lbl_pla" position = { x = 696 y = 371 } font = "hoi_16mbs" text = "MDR_POW_LBL_PLA" maxWidth = 102 maxHeight = 20 format = center alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_val_pla" position = { x = 696 y = 392 } font = "hoi_24header" text = "MDR_POW_VAL_PLA" maxWidth = 102 maxHeight = 26 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_pla_low" spriteType = "GFX_mdr_pow_skill_low" position = { x = 705 y = 418 } alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_pla_mid" spriteType = "GFX_mdr_pow_skill_mid" position = { x = 705 y = 418 } alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_pla_high" spriteType = "GFX_mdr_pow_skill_high" position = { x = 705 y = 418 } alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_box_log" position = { x = 806 y = 366 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 102 y = 62 } alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_lbl_log" position = { x = 806 y = 372 } font = "hoi_16mbs" text = "MDR_POW_LBL_LOG" maxWidth = 102 maxHeight = 20 format = center alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_val_log" position = { x = 806 y = 394 } font = "hoi_24header" text = "MDR_POW_VAL_LOG" maxWidth = 102 maxHeight = 28 format = center alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_lbl_log" position = { x = 806 y = 371 } font = "hoi_16mbs" text = "MDR_POW_LBL_LOG" maxWidth = 102 maxHeight = 20 format = center alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_val_log" position = { x = 806 y = 392 } font = "hoi_24header" text = "MDR_POW_VAL_LOG" maxWidth = 102 maxHeight = 26 format = center alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_log_low" spriteType = "GFX_mdr_pow_skill_low" position = { x = 815 y = 418 } alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_log_mid" spriteType = "GFX_mdr_pow_skill_mid" position = { x = 815 y = 418 } alwaystransparent = yes }
+		iconType = { name = "mdr_pow_skill_bar_log_high" spriteType = "GFX_mdr_pow_skill_high" position = { x = 815 y = 418 } alwaystransparent = yes }
 		instantTextBoxType = { name = "mdr_pow_traits_title" position = { x = 354 y = 450 } font = "hoi_18mbs" text = "MDR_POW_TRAITS_TITLE" maxWidth = 574 maxHeight = 22 format = center alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_trait_1" position = { x = 380 y = 482 } font = "hoi_16mbs" text = "MDR_POW_TRAIT_1" maxWidth = 260 maxHeight = 22 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_trait_2" position = { x = 654 y = 482 } font = "hoi_16mbs" text = "MDR_POW_TRAIT_2" maxWidth = 260 maxHeight = 22 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_trait_3" position = { x = 380 y = 510 } font = "hoi_16mbs" text = "MDR_POW_TRAIT_3" maxWidth = 260 maxHeight = 22 format = left alwaystransparent = yes }
-		instantTextBoxType = { name = "mdr_pow_trait_4" position = { x = 654 y = 510 } font = "hoi_16mbs" text = "MDR_POW_TRAIT_4" maxWidth = 260 maxHeight = 22 format = left alwaystransparent = yes }
+		iconType = { name = "mdr_pow_trait_icon_1" spriteType = "GFX_trait_trickster" position = { x = 380 y = 482 } scale = 0.62 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_trait_1" position = { x = 406 y = 482 } font = "hoi_16mbs" text = "MDR_POW_TRAIT_1" maxWidth = 234 maxHeight = 22 format = left alwaystransparent = yes }
+		iconType = { name = "mdr_pow_trait_icon_2" spriteType = "GFX_trait_trickster" position = { x = 654 y = 482 } scale = 0.62 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_trait_2" position = { x = 680 y = 482 } font = "hoi_16mbs" text = "MDR_POW_TRAIT_2" maxWidth = 234 maxHeight = 22 format = left alwaystransparent = yes }
+		iconType = { name = "mdr_pow_trait_icon_3" spriteType = "GFX_trait_trickster" position = { x = 380 y = 510 } scale = 0.62 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_trait_3" position = { x = 406 y = 510 } font = "hoi_16mbs" text = "MDR_POW_TRAIT_3" maxWidth = 234 maxHeight = 22 format = left alwaystransparent = yes }
+		iconType = { name = "mdr_pow_trait_icon_4" spriteType = "GFX_trait_trickster" position = { x = 654 y = 510 } scale = 0.62 alwaystransparent = yes }
+		instantTextBoxType = { name = "mdr_pow_trait_4" position = { x = 680 y = 510 } font = "hoi_16mbs" text = "MDR_POW_TRAIT_4" maxWidth = 234 maxHeight = 22 format = left alwaystransparent = yes }
 		instantTextBoxType = { name = "mdr_pow_actions_title" position = { x = 354 y = 558 } font = "hoi_18mbs" text = "MDR_POW_ACTIONS_TITLE" maxWidth = 574 maxHeight = 22 format = center alwaystransparent = yes }
-		buttonType = { name = "mdr_pow_use_btn" position = { x = 372 y = 590 } quadTextureSprite = "GFX_button_123x34" buttonText = "MDR_POW_BTN_USE" buttonFont = "hoi_16mbs" pdx_tooltip = "MDR_POW_BTN_USE_TT" clicksound = click_default }
-		buttonType = { name = "mdr_pow_execute_btn" position = { x = 508 y = 590 } quadTextureSprite = "GFX_button_123x34" buttonText = "MDR_POW_BTN_EXECUTE" buttonFont = "hoi_16mbs" pdx_tooltip = "MDR_POW_BTN_EXECUTE_TT" clicksound = click_default }
-		buttonType = { name = "mdr_pow_exile_btn" position = { x = 644 y = 590 } quadTextureSprite = "GFX_button_123x34" buttonText = "MDR_POW_BTN_EXILE" buttonFont = "hoi_16mbs" pdx_tooltip = "MDR_POW_BTN_EXILE_TT" clicksound = click_default }
-		buttonType = { name = "mdr_pow_trial_btn" position = { x = 780 y = 590 } quadTextureSprite = "GFX_button_123x34" buttonText = "MDR_POW_BTN_TRIAL" buttonFont = "hoi_16mbs" pdx_tooltip = "MDR_POW_BTN_TRIAL_TT" clicksound = click_default }
+		buttonType = { name = "mdr_pow_use_btn" position = { x = 372 y = 590 } quadTextureSprite = "GFX_button_123x34_gray" buttonText = "MDR_POW_BTN_USE" buttonFont = "hoi_16mbs" pdx_tooltip = "MDR_POW_BTN_USE_TT" clicksound = click_default }
+		buttonType = { name = "mdr_pow_execute_btn" position = { x = 508 y = 590 } quadTextureSprite = "GFX_button_reset_123x34" buttonText = "MDR_POW_BTN_EXECUTE" buttonFont = "hoi_16mbs" pdx_tooltip = "MDR_POW_BTN_EXECUTE_TT" clicksound = click_default }
+		buttonType = { name = "mdr_pow_exile_btn" position = { x = 644 y = 590 } quadTextureSprite = "GFX_button_123x34_alt" buttonText = "MDR_POW_BTN_EXILE" buttonFont = "hoi_16mbs" pdx_tooltip = "MDR_POW_BTN_EXILE_TT" clicksound = click_default }
+		buttonType = { name = "mdr_pow_trial_btn" position = { x = 780 y = 590 } quadTextureSprite = "GFX_button_reset_123x34" buttonText = "MDR_POW_BTN_TRIAL" buttonFont = "hoi_16mbs" pdx_tooltip = "MDR_POW_BTN_TRIAL_TT" clicksound = click_default }
 		instantTextBoxType = { name = "mdr_pow_actions_hint" position = { x = 362 y = 634 } font = "hoi_16mbs" text = "MDR_POW_ACTIONS_HINT" maxWidth = 558 maxHeight = 40 format = center alwaystransparent = yes }
 
-		buttonType = { name = "mdr_pow_res_frame" position = { x = 940 y = 70 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 228 y = 250 } alwaystransparent = yes }
-		buttonType = { name = "mdr_pow_coop_frame" position = { x = 940 y = 328 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 228 y = 250 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_res_frame" position = { x = 940 y = 70 } quadTextureSprite = "GFX_tiled_window_1b_border" size = { x = 228 y = 250 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_coop_frame" position = { x = 940 y = 328 } quadTextureSprite = "GFX_tiled_window2_1b_border" size = { x = 228 y = 250 } alwaystransparent = yes }
 		buttonType = { name = "mdr_pow_op_frame" position = { x = 940 y = 586 } quadTextureSprite = "GFX_MD_tiled_window1" size = { x = 228 y = 92 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_res_header_bg" position = { x = 948 y = 74 } quadTextureSprite = "GFX_tiled_header" size = { x = 212 y = 26 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_coop_header_bg" position = { x = 948 y = 332 } quadTextureSprite = "GFX_tiled_header" size = { x = 212 y = 26 } alwaystransparent = yes }
+		buttonType = { name = "mdr_pow_op_header_bg" position = { x = 948 y = 590 } quadTextureSprite = "GFX_tiled_header" size = { x = 212 y = 26 } alwaystransparent = yes }
 		instantTextBoxType = { name = "mdr_pow_res_title" position = { x = 940 y = 76 } font = "hoi_18mbs" text = "MDR_POW_RES_TITLE" maxWidth = 228 maxHeight = 22 format = center alwaystransparent = yes }
 		iconType = { name = "mdr_pow_res_bar" spriteType = "GFX_mdr_pow_bar_res" position = { x = 952 y = 104 } frame = 50 alwaystransparent = yes }
 		instantTextBoxType = { name = "mdr_pow_res_value" position = { x = 940 y = 120 } font = "hoi_18mbs" text = "MDR_POW_RES_VALUE" maxWidth = 228 maxHeight = 20 format = center alwaystransparent = yes }

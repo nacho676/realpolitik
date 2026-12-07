@@ -1,4 +1,4 @@
-version="1.2.2"
+version="1.2.3"
 tags={
 	"Gameplay"
 	"Balance"
@@ -8,4 +8,5 @@ supported_version="1.19.*"
 dependencies={
 	"Millennium Dawn: Developer Version"
 	"Millennium Dawn: A Modern Day Mod"
+	"MD: Semiconductor Industry Expanded"
 }

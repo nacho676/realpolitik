@@ -5286,7 +5286,7 @@ calculate_gdp = {
 	set_temp_variable = { workers_per_dockyard = 0.0188 }
 	set_temp_variable = { workers_per_office = 0.473 }
 	set_temp_variable = { workers_per_agriculture_district = 0.075 } # Realpolitik: was 0.188
-	set_temp_variable = { workers_per_mdr_cropland = 0.0018 }
+	set_temp_variable = { workers_per_mdr_cropland = 0.00062 }
 	set_temp_variable = { workers_per_microchip_plant = 0.0375 }
 	set_temp_variable = { workers_per_composite_plant = 0.0375 }
 	set_temp_variable = { workers_per_synthetic_refinery = 0.184 }
@@ -5653,9 +5653,6 @@ calculate_gdp = {
 		subtract_from_temp_variable = { workforce_total = workers_in_mdr_cropland }
 	}
 
-	# Realpolitik buildings: one worker pool for all of them (mdr_buildings.txt).
-	mdr_buildings_employment = yes
-
 	set_temp_variable = {
 		workers_per_microchip_plant = {
 			value = workers_per_microchip_plant
@@ -5925,6 +5922,9 @@ calculate_gdp = {
 			}
 		}
 	}
+
+	# Realpolitik buildings: one worker pool for all of them (mdr_buildings.txt). Last in line, so they only take what the others left.
+	mdr_buildings_employment = yes
 
 	# Average Worker Fulfillment
 	set_variable = {

@@ -60,6 +60,7 @@ EDGE_NORMAL_ROWS = 4  # MD's last normal rows at the north edge are tilted by th
 BRIDGE_GAP, BRIDGE_ROWS = 40, 8  # MD sea runs this short between land of one MD state get land this tall above
 MIN_ISLAND = 40     # smaller islands are left out (too small for a province)
 MIN_LAKE = 300      # smaller enclosed water becomes land
+ICE_FROM_EDGE = 40                        # rows next to MD's edge that never turn to ice (MD's tundra goes on there)
 LAND_SIZE, ICE_SIZE = 900, 2500           # target province area in pixels
 ANTARCTIC_SIZE = 9000                     # Antarctica's ice: few, big provinces
 SEA_SIZE, OCEAN_SIZE, OCEAN_DIST = 2500, 6000, 60  # MD's sea provinces near the north edge: about 2500 to 2900
@@ -1513,13 +1514,14 @@ class Writer:
         land, ice = w.land[rows], w.ice[rows] & w.land[rows]
         n = land.shape[0]
         d = np.arange(n)[::-1] if edge_row == 0 else np.arange(n)
+        ice = ice & (d >= ICE_FROM_EDGE)[:, None]
         # MD's difference at the edge fades out to the north, so the land goes on at MD's height there
         hm = height(e) + offset[None] * np.exp(-d / 40.0)[:, None]
         hm = gaussian_filter(np.where(land, hm, SEA_HEIGHT).astype(np.float32), 1.0)
         bumps = gaussian_filter(np.random.default_rng(2).standard_normal(land.shape), 0.7)
         hm += np.where(land, bumps / bumps.std() * grain, 0)
         # the first rows blend into MD's edge row, so there is no step (a cliff in 3D, a line of light)
-        k = np.exp(-d / 4.0)[:, None]
+        k = np.exp(-d / 10.0)[:, None]
         hm = k * md_hm[edge_row][None].astype(np.float32) + (1 - k) * hm
         hm = np.where(land, np.maximum(hm, LAND_HEIGHT), SEA_HEIGHT)
         # MD's own northern terrain (as in its Greenland, Canada and Siberia): snow plains on ice, rock on mountains,
@@ -1630,7 +1632,7 @@ class Writer:
             cm = np.empty((n, W // 2, 4), np.float32)
             cm[:] = cm_md[edge][sea_h[edge]].mean(0)
             cm[..., :3][lnd] = colour(col[lnd])
-            ic = half(w.ice[rows] & w.land[rows])
+            ic = half(w.ice[rows] & w.land[rows]) & (d >= ICE_FROM_EDGE // 2)[:, None]
             cm[..., :3][ic] = colour_ice(col[ic])
             # MD's own difference from the styled colours next to the edge fades out away from it (no step)
             styled = colour(md_col.reshape(-1, 3)).reshape(md_col.shape)
@@ -1642,7 +1644,7 @@ class Writer:
             wm[:] = wm_md[edge][sea_h[edge]].mean(0)
             # the very first rows blend from MD's edge row, column by column, so neither the land nor the water
             # shows a line where MD ends
-            k = np.exp(-d / 1.5)[:, None, None]
+            k = np.exp(-d / 10.0)[:, None, None]
             cm = k * cm_md[near][None].astype(np.float32) + (1 - k) * cm
             cm[..., 3] = 0
             k = np.exp(-d / 16.0)[:, None, None]

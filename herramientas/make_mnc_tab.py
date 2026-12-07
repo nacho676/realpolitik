@@ -130,7 +130,7 @@ def gen_scripted():
          "\t\t\t\tclear_variable = var_open_mdr_treaties_gui",
          "\t\t\t\tclear_variable = var_open_MD_space_gui", "\t\t\t\tclear_variable = var_open_MD_CT_gui",
          "\t\t\t\tclear_variable = var_open_MD_PMC_gui", "\t\t\t\tclear_variable = var_open_MD_UN_gui",
-         "\t\t\t\tclear_variable = var_open_MD_cyber_gui", "\t\t\t\tclear_variable = var_open_MD_antarctica_gui",
+         "\t\t\t\tclear_variable = var_open_MD_cyber_gui", "\t\t\t\tclear_variable = var_open_MD_antarctica_gui", "\t\t\t\tclear_variable = var_open_sci_gui",
          "\t\t\t\tif = { limit = { NOT = { check_variable = { mdr_mnc_page > 0 } } } set_variable = { mdr_mnc_page = 1 } }",
          "\t\t\t\tinternational_systems_update = yes", "\t\t\t}", "\t\t}", "",
          "\t\ttriggers = {", "\t\t\tmdr_mnc_tab_on_visible = { mdr_mnc_tab_open = yes }",
