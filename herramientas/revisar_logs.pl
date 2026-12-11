@@ -20,7 +20,7 @@ my %sys = (
 	mdr_uranium=>'Uranio', mdr_rare_earth=>'Tierras raras', mdr_ree=>'Tierras raras', mdr_buildings=>'Edificios',
 	mdr_climate=>'Clima', mdr_pollution=>'Clima', mdr_society=>'Sociedad', mdr_civil=>'Leyes civiles', mdr_retire=>'Leyes civiles', mdr_media=>'Ley de medios',
 	mdr_economy=>'Economia', mdr_economic=>'Economia', mdr_shock=>'Shocks', mdr_trade=>'Comercio', mdr_strait=>'Estrechos', mdr_disaster=>'Desastres',
-	mdr_covid=>'COVID', mdr_treat=>'Tratados', mdr_military=>'Militar', mdr_capitulation=>'Capitulacion', mdr_nuclear=>'Nuclear',
+	mdr_covid=>'COVID', mdr_treat=>'Tratados', mdr_military=>'Militar', mdr_nuclear=>'Nuclear',
 	mdr_pow=>'Prisioneros', mdr_prison=>'Prisioneros', mdr_sale=>'Venta de barcos', mdr_ship=>'Venta de barcos', mdr_sell=>'Venta de barcos',
 	mdr_space=>'Espacio', mdr_alert=>'Alertas', mdr_demo=>'Demografia', mdr_diag=>'Diagnostico', mdr_arctic=>'Mapa', mdr_rule=>'Reglas', mdr_ai=>'IA',
 );

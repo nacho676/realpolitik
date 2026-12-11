@@ -185,14 +185,6 @@ mdr_diag_run = {
 		log = "MDR DIAG FALLA Edificios: PIB de edificios no negativo (valor [?mdr_buildings_gdp]) [Root.GetName] [GetDateText]"
 		add_to_variable = { global.mdr_diag_bad = 1 }
 	}
-	if = { limit = { NOT = { check_variable = { mdr_cap_t < 0 } } NOT = { check_variable = { mdr_cap_t > 1.001 } } }
-		log = "MDR DIAG OK Capitulacion: territorio entre 0 y 1"
-		add_to_variable = { global.mdr_diag_ok = 1 }
-	}
-	else = {
-		log = "MDR DIAG FALLA Capitulacion: territorio entre 0 y 1 (valor [?mdr_cap_t]) [Root.GetName] [GetDateText]"
-		add_to_variable = { global.mdr_diag_bad = 1 }
-	}
 	if = { limit = { NOT = { check_variable = { mdr_pow_count < 0 } } }
 		log = "MDR DIAG OK Prisioneros: cuenta no negativa"
 		add_to_variable = { global.mdr_diag_ok = 1 }

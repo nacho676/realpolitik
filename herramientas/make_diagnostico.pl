@@ -48,7 +48,6 @@ my @always = (
 	['Uranio','necesidad no negativa','NOT = { check_variable = { mdr_uranium_need < 0 } }','mdr_uranium_need'],
 	['Tierras raras','precio positivo','check_variable = { global.mdr_ree_price > 0 }','global.mdr_ree_price'],
 	['Edificios','PIB de edificios no negativo','NOT = { check_variable = { mdr_buildings_gdp < 0 } }','mdr_buildings_gdp'],
-	['Capitulacion','territorio entre 0 y 1',range('mdr_cap_t',0,1.001),'mdr_cap_t'],
 	['Prisioneros','cuenta no negativa','NOT = { check_variable = { mdr_pow_count < 0 } }','mdr_pow_count'],
 	['Prisioneros','cuenta igual a las filas ocupadas','check_variable = { mdr_pow_count = mdr_diag_pow_rows }','mdr_pow_count'],
 	['Venta de barcos','listas de pedidos del mismo largo','check_variable = { mdr_sc_buyer^num = mdr_sc_type^num } check_variable = { mdr_sc_buyer^num = mdr_sc_gen^num } check_variable = { mdr_sc_buyer^num = mdr_sc_qty^num } check_variable = { mdr_sc_buyer^num = mdr_sc_unit^num } check_variable = { mdr_sc_buyer^num = mdr_sc_days^num } check_variable = { mdr_sc_buyer^num = mdr_sc_wait^num } check_variable = { mdr_sc_buyer^num = mdr_sc_kind^num } check_variable = { mdr_sc_buyer^num = mdr_sc_total^num }','mdr_sc_buyer^num'],

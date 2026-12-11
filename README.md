@@ -63,7 +63,6 @@ Under the **Realpolitik** rule group you can choose:
 | **Military** | Reserves frozen by sanctions, recruitment crises, reservist mobilization, recruitment campaigns, desertion and military courts. Wounded return based on MD's health law |
 | **Research** | Own technology lines for ammunition, clean technology, and climate adaptation, plus fertilizers and late genetics that offset pandemics |
 | **War exhaustion** | From 0 to 30%, always visible in the top bar. It rises with casualties, occupied territory, shortages, and war duration. It drops slowly in peace. Above 15% it adds hidden discontent |
-| **Capitulation** | Surrender depends on the territory and population kept, war support, and stability. Keeping 85% of the territory means no capitulation ("National resistance") |
 | **Nuclear** | World reactions, embargoes, and radiation. Each bomb kills part of the target state's population and adds long-term radiation that damages resources and construction |
 | **Space program** | Stages 1 to 3, projects, missions that can fail, private companies, orbital debris, a solar system map, and colonies (Moon, Mars, Venus, Mercury, asteroids, Callisto, Titan). Spaceports use real 2000 sites where available. Budget from 0 to 5% of GDP |
 | **Ship sales** | A window to sell ships, trade them in bulk, refit them with export designs, build ships, and manage contracts. The AI sells to friends and offers to buy |
