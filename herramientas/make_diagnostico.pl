@@ -2,7 +2,7 @@
 # "MDR DIAG FALLA" line in game.log; herramientas/revisar_logs.pl summarises them. Run from the mod folder: perl herramientas/make_diagnostico.pl
 # Add a check as [system, what is being checked, condition that must hold, value to show when it fails].
 use strict; use warnings;
-my $N = 10;
+my $N = 30;
 sub range { my ($v,$a,$b) = @_; "NOT = { check_variable = { $v < $a } } NOT = { check_variable = { $v > $b } }" }
 
 # Checks on the country that runs it. Conditions of a system are skipped if its rule is off.
@@ -192,7 +192,7 @@ my @plan = (
 	[80, 'Capturar un general de un vecino', 'any_neighbor_country = { exists = yes }',
 		'set_variable = { global.mdr_diag_pow_before = mdr_pow_count } random_neighbor_country = { limit = { exists = yes } set_temp_variable = { mdr_pow_max = mdr_pow_lost } add_to_temp_variable = { mdr_pow_max = 1 } mdr_pow_take = yes }',
 		[[81, 'hay un preso mas (puede faltar si el vecino no tiene generales)', 'check_variable = { mdr_pow_count > global.mdr_diag_pow_before }', 'mdr_pow_count', 1],
-		 [81, 'la cuenta de presos no pasa de 10', range('mdr_pow_count',0,10), 'mdr_pow_count']]],
+		 [81, 'la cuenta de presos no pasa de 30', range('mdr_pow_count',0,30), 'mdr_pow_count']]],
 	[90, 'Un vecino pide comprar un barco', 'mdr_ships_on = yes any_neighbor_country = { exists = yes }',
 		'random_neighbor_country = { limit = { exists = yes } country_event = { id = mdr_diag.2 } }',
 		[[110, 'las listas de pedidos siguen del mismo largo', 'check_variable = { mdr_sc_buyer^num = mdr_sc_qty^num }', 'mdr_sc_buyer^num']]],

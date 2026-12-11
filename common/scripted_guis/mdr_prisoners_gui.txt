@@ -71,107 +71,131 @@ scripted_gui = {
 			mdr_pow_op_6_btn_click = { mdr_pow_op_6_selected = yes }
 			mdr_pow_op_cancel_btn_click = { mdr_pow_op_cancel_selected = yes }
 			mdr_pow_pick_1_click = {
-				set_variable = { mdr_pow_sel = 1 }
-				mdr_pow_sel_refresh = yes
+				if = { limit = { check_variable = { mdr_pow_row_slot_1 > 0 } }
+					set_variable = { mdr_pow_sel = mdr_pow_row_slot_1 }
+					mdr_pow_sel_refresh = yes
+				}
 			}
 			mdr_pow_pick_2_click = {
-				set_variable = { mdr_pow_sel = 2 }
-				mdr_pow_sel_refresh = yes
+				if = { limit = { check_variable = { mdr_pow_row_slot_2 > 0 } }
+					set_variable = { mdr_pow_sel = mdr_pow_row_slot_2 }
+					mdr_pow_sel_refresh = yes
+				}
 			}
 			mdr_pow_pick_3_click = {
-				set_variable = { mdr_pow_sel = 3 }
-				mdr_pow_sel_refresh = yes
+				if = { limit = { check_variable = { mdr_pow_row_slot_3 > 0 } }
+					set_variable = { mdr_pow_sel = mdr_pow_row_slot_3 }
+					mdr_pow_sel_refresh = yes
+				}
 			}
 			mdr_pow_pick_4_click = {
-				set_variable = { mdr_pow_sel = 4 }
-				mdr_pow_sel_refresh = yes
+				if = { limit = { check_variable = { mdr_pow_row_slot_4 > 0 } }
+					set_variable = { mdr_pow_sel = mdr_pow_row_slot_4 }
+					mdr_pow_sel_refresh = yes
+				}
 			}
 			mdr_pow_pick_5_click = {
-				set_variable = { mdr_pow_sel = 5 }
-				mdr_pow_sel_refresh = yes
+				if = { limit = { check_variable = { mdr_pow_row_slot_5 > 0 } }
+					set_variable = { mdr_pow_sel = mdr_pow_row_slot_5 }
+					mdr_pow_sel_refresh = yes
+				}
 			}
 			mdr_pow_pick_6_click = {
-				set_variable = { mdr_pow_sel = 6 }
-				mdr_pow_sel_refresh = yes
+				if = { limit = { check_variable = { mdr_pow_row_slot_6 > 0 } }
+					set_variable = { mdr_pow_sel = mdr_pow_row_slot_6 }
+					mdr_pow_sel_refresh = yes
+				}
 			}
 			mdr_pow_pick_7_click = {
-				set_variable = { mdr_pow_sel = 7 }
-				mdr_pow_sel_refresh = yes
+				if = { limit = { check_variable = { mdr_pow_row_slot_7 > 0 } }
+					set_variable = { mdr_pow_sel = mdr_pow_row_slot_7 }
+					mdr_pow_sel_refresh = yes
+				}
 			}
 			mdr_pow_pick_8_click = {
-				set_variable = { mdr_pow_sel = 8 }
-				mdr_pow_sel_refresh = yes
+				if = { limit = { check_variable = { mdr_pow_row_slot_8 > 0 } }
+					set_variable = { mdr_pow_sel = mdr_pow_row_slot_8 }
+					mdr_pow_sel_refresh = yes
+				}
 			}
 			mdr_pow_pick_9_click = {
-				set_variable = { mdr_pow_sel = 9 }
-				mdr_pow_sel_refresh = yes
+				if = { limit = { check_variable = { mdr_pow_row_slot_9 > 0 } }
+					set_variable = { mdr_pow_sel = mdr_pow_row_slot_9 }
+					mdr_pow_sel_refresh = yes
+				}
 			}
 			mdr_pow_pick_10_click = {
-				set_variable = { mdr_pow_sel = 10 }
-				mdr_pow_sel_refresh = yes
+				if = { limit = { check_variable = { mdr_pow_row_slot_10 > 0 } }
+					set_variable = { mdr_pow_sel = mdr_pow_row_slot_10 }
+					mdr_pow_sel_refresh = yes
+				}
 			}
+			mdr_pow_scroll_up_btn_click = { mdr_pow_scroll_up = yes }
+			mdr_pow_scroll_down_btn_click = { mdr_pow_scroll_down = yes }
 		}
 		triggers = {
-			mdr_pow_pick_1_visible = { check_variable = { global.mdr_pow_owner_1 = THIS.id } }
-			mdr_pow_face_1_visible = { check_variable = { global.mdr_pow_owner_1 = THIS.id } }
-			mdr_pow_name_1_visible = { check_variable = { global.mdr_pow_owner_1 = THIS.id } }
-			mdr_pow_from_1_visible = { check_variable = { global.mdr_pow_owner_1 = THIS.id } }
-			mdr_pow_level_1_visible = { check_variable = { global.mdr_pow_owner_1 = THIS.id } }
-			mdr_pow_mark_1_visible = { check_variable = { mdr_pow_sel = 1 } check_variable = { global.mdr_pow_owner_1 = THIS.id } }
-			mdr_pow_pick_2_visible = { check_variable = { global.mdr_pow_owner_2 = THIS.id } }
-			mdr_pow_face_2_visible = { check_variable = { global.mdr_pow_owner_2 = THIS.id } }
-			mdr_pow_name_2_visible = { check_variable = { global.mdr_pow_owner_2 = THIS.id } }
-			mdr_pow_from_2_visible = { check_variable = { global.mdr_pow_owner_2 = THIS.id } }
-			mdr_pow_level_2_visible = { check_variable = { global.mdr_pow_owner_2 = THIS.id } }
-			mdr_pow_mark_2_visible = { check_variable = { mdr_pow_sel = 2 } check_variable = { global.mdr_pow_owner_2 = THIS.id } }
-			mdr_pow_pick_3_visible = { check_variable = { global.mdr_pow_owner_3 = THIS.id } }
-			mdr_pow_face_3_visible = { check_variable = { global.mdr_pow_owner_3 = THIS.id } }
-			mdr_pow_name_3_visible = { check_variable = { global.mdr_pow_owner_3 = THIS.id } }
-			mdr_pow_from_3_visible = { check_variable = { global.mdr_pow_owner_3 = THIS.id } }
-			mdr_pow_level_3_visible = { check_variable = { global.mdr_pow_owner_3 = THIS.id } }
-			mdr_pow_mark_3_visible = { check_variable = { mdr_pow_sel = 3 } check_variable = { global.mdr_pow_owner_3 = THIS.id } }
-			mdr_pow_pick_4_visible = { check_variable = { global.mdr_pow_owner_4 = THIS.id } }
-			mdr_pow_face_4_visible = { check_variable = { global.mdr_pow_owner_4 = THIS.id } }
-			mdr_pow_name_4_visible = { check_variable = { global.mdr_pow_owner_4 = THIS.id } }
-			mdr_pow_from_4_visible = { check_variable = { global.mdr_pow_owner_4 = THIS.id } }
-			mdr_pow_level_4_visible = { check_variable = { global.mdr_pow_owner_4 = THIS.id } }
-			mdr_pow_mark_4_visible = { check_variable = { mdr_pow_sel = 4 } check_variable = { global.mdr_pow_owner_4 = THIS.id } }
-			mdr_pow_pick_5_visible = { check_variable = { global.mdr_pow_owner_5 = THIS.id } }
-			mdr_pow_face_5_visible = { check_variable = { global.mdr_pow_owner_5 = THIS.id } }
-			mdr_pow_name_5_visible = { check_variable = { global.mdr_pow_owner_5 = THIS.id } }
-			mdr_pow_from_5_visible = { check_variable = { global.mdr_pow_owner_5 = THIS.id } }
-			mdr_pow_level_5_visible = { check_variable = { global.mdr_pow_owner_5 = THIS.id } }
-			mdr_pow_mark_5_visible = { check_variable = { mdr_pow_sel = 5 } check_variable = { global.mdr_pow_owner_5 = THIS.id } }
-			mdr_pow_pick_6_visible = { check_variable = { global.mdr_pow_owner_6 = THIS.id } }
-			mdr_pow_face_6_visible = { check_variable = { global.mdr_pow_owner_6 = THIS.id } }
-			mdr_pow_name_6_visible = { check_variable = { global.mdr_pow_owner_6 = THIS.id } }
-			mdr_pow_from_6_visible = { check_variable = { global.mdr_pow_owner_6 = THIS.id } }
-			mdr_pow_level_6_visible = { check_variable = { global.mdr_pow_owner_6 = THIS.id } }
-			mdr_pow_mark_6_visible = { check_variable = { mdr_pow_sel = 6 } check_variable = { global.mdr_pow_owner_6 = THIS.id } }
-			mdr_pow_pick_7_visible = { check_variable = { global.mdr_pow_owner_7 = THIS.id } }
-			mdr_pow_face_7_visible = { check_variable = { global.mdr_pow_owner_7 = THIS.id } }
-			mdr_pow_name_7_visible = { check_variable = { global.mdr_pow_owner_7 = THIS.id } }
-			mdr_pow_from_7_visible = { check_variable = { global.mdr_pow_owner_7 = THIS.id } }
-			mdr_pow_level_7_visible = { check_variable = { global.mdr_pow_owner_7 = THIS.id } }
-			mdr_pow_mark_7_visible = { check_variable = { mdr_pow_sel = 7 } check_variable = { global.mdr_pow_owner_7 = THIS.id } }
-			mdr_pow_pick_8_visible = { check_variable = { global.mdr_pow_owner_8 = THIS.id } }
-			mdr_pow_face_8_visible = { check_variable = { global.mdr_pow_owner_8 = THIS.id } }
-			mdr_pow_name_8_visible = { check_variable = { global.mdr_pow_owner_8 = THIS.id } }
-			mdr_pow_from_8_visible = { check_variable = { global.mdr_pow_owner_8 = THIS.id } }
-			mdr_pow_level_8_visible = { check_variable = { global.mdr_pow_owner_8 = THIS.id } }
-			mdr_pow_mark_8_visible = { check_variable = { mdr_pow_sel = 8 } check_variable = { global.mdr_pow_owner_8 = THIS.id } }
-			mdr_pow_pick_9_visible = { check_variable = { global.mdr_pow_owner_9 = THIS.id } }
-			mdr_pow_face_9_visible = { check_variable = { global.mdr_pow_owner_9 = THIS.id } }
-			mdr_pow_name_9_visible = { check_variable = { global.mdr_pow_owner_9 = THIS.id } }
-			mdr_pow_from_9_visible = { check_variable = { global.mdr_pow_owner_9 = THIS.id } }
-			mdr_pow_level_9_visible = { check_variable = { global.mdr_pow_owner_9 = THIS.id } }
-			mdr_pow_mark_9_visible = { check_variable = { mdr_pow_sel = 9 } check_variable = { global.mdr_pow_owner_9 = THIS.id } }
-			mdr_pow_pick_10_visible = { check_variable = { global.mdr_pow_owner_10 = THIS.id } }
-			mdr_pow_face_10_visible = { check_variable = { global.mdr_pow_owner_10 = THIS.id } }
-			mdr_pow_name_10_visible = { check_variable = { global.mdr_pow_owner_10 = THIS.id } }
-			mdr_pow_from_10_visible = { check_variable = { global.mdr_pow_owner_10 = THIS.id } }
-			mdr_pow_level_10_visible = { check_variable = { global.mdr_pow_owner_10 = THIS.id } }
-			mdr_pow_mark_10_visible = { check_variable = { mdr_pow_sel = 10 } check_variable = { global.mdr_pow_owner_10 = THIS.id } }
+			mdr_pow_scroll_up_btn_click_enabled = { check_variable = { mdr_pow_scroll > 0 } }
+			mdr_pow_scroll_down_btn_click_enabled = { check_variable = { mdr_pow_count > mdr_pow_scroll_end } }
+			mdr_pow_pick_1_visible = { check_variable = { mdr_pow_row_slot_1 > 0 } }
+			mdr_pow_face_1_visible = { check_variable = { mdr_pow_row_slot_1 > 0 } }
+			mdr_pow_name_1_visible = { check_variable = { mdr_pow_row_slot_1 > 0 } }
+			mdr_pow_from_1_visible = { check_variable = { mdr_pow_row_slot_1 > 0 } }
+			mdr_pow_level_1_visible = { check_variable = { mdr_pow_row_slot_1 > 0 } }
+			mdr_pow_mark_1_visible = { check_variable = { mdr_pow_row_slot_1 > 0 } check_variable = { mdr_pow_sel = mdr_pow_row_slot_1 } }
+			mdr_pow_pick_2_visible = { check_variable = { mdr_pow_row_slot_2 > 0 } }
+			mdr_pow_face_2_visible = { check_variable = { mdr_pow_row_slot_2 > 0 } }
+			mdr_pow_name_2_visible = { check_variable = { mdr_pow_row_slot_2 > 0 } }
+			mdr_pow_from_2_visible = { check_variable = { mdr_pow_row_slot_2 > 0 } }
+			mdr_pow_level_2_visible = { check_variable = { mdr_pow_row_slot_2 > 0 } }
+			mdr_pow_mark_2_visible = { check_variable = { mdr_pow_row_slot_2 > 0 } check_variable = { mdr_pow_sel = mdr_pow_row_slot_2 } }
+			mdr_pow_pick_3_visible = { check_variable = { mdr_pow_row_slot_3 > 0 } }
+			mdr_pow_face_3_visible = { check_variable = { mdr_pow_row_slot_3 > 0 } }
+			mdr_pow_name_3_visible = { check_variable = { mdr_pow_row_slot_3 > 0 } }
+			mdr_pow_from_3_visible = { check_variable = { mdr_pow_row_slot_3 > 0 } }
+			mdr_pow_level_3_visible = { check_variable = { mdr_pow_row_slot_3 > 0 } }
+			mdr_pow_mark_3_visible = { check_variable = { mdr_pow_row_slot_3 > 0 } check_variable = { mdr_pow_sel = mdr_pow_row_slot_3 } }
+			mdr_pow_pick_4_visible = { check_variable = { mdr_pow_row_slot_4 > 0 } }
+			mdr_pow_face_4_visible = { check_variable = { mdr_pow_row_slot_4 > 0 } }
+			mdr_pow_name_4_visible = { check_variable = { mdr_pow_row_slot_4 > 0 } }
+			mdr_pow_from_4_visible = { check_variable = { mdr_pow_row_slot_4 > 0 } }
+			mdr_pow_level_4_visible = { check_variable = { mdr_pow_row_slot_4 > 0 } }
+			mdr_pow_mark_4_visible = { check_variable = { mdr_pow_row_slot_4 > 0 } check_variable = { mdr_pow_sel = mdr_pow_row_slot_4 } }
+			mdr_pow_pick_5_visible = { check_variable = { mdr_pow_row_slot_5 > 0 } }
+			mdr_pow_face_5_visible = { check_variable = { mdr_pow_row_slot_5 > 0 } }
+			mdr_pow_name_5_visible = { check_variable = { mdr_pow_row_slot_5 > 0 } }
+			mdr_pow_from_5_visible = { check_variable = { mdr_pow_row_slot_5 > 0 } }
+			mdr_pow_level_5_visible = { check_variable = { mdr_pow_row_slot_5 > 0 } }
+			mdr_pow_mark_5_visible = { check_variable = { mdr_pow_row_slot_5 > 0 } check_variable = { mdr_pow_sel = mdr_pow_row_slot_5 } }
+			mdr_pow_pick_6_visible = { check_variable = { mdr_pow_row_slot_6 > 0 } }
+			mdr_pow_face_6_visible = { check_variable = { mdr_pow_row_slot_6 > 0 } }
+			mdr_pow_name_6_visible = { check_variable = { mdr_pow_row_slot_6 > 0 } }
+			mdr_pow_from_6_visible = { check_variable = { mdr_pow_row_slot_6 > 0 } }
+			mdr_pow_level_6_visible = { check_variable = { mdr_pow_row_slot_6 > 0 } }
+			mdr_pow_mark_6_visible = { check_variable = { mdr_pow_row_slot_6 > 0 } check_variable = { mdr_pow_sel = mdr_pow_row_slot_6 } }
+			mdr_pow_pick_7_visible = { check_variable = { mdr_pow_row_slot_7 > 0 } }
+			mdr_pow_face_7_visible = { check_variable = { mdr_pow_row_slot_7 > 0 } }
+			mdr_pow_name_7_visible = { check_variable = { mdr_pow_row_slot_7 > 0 } }
+			mdr_pow_from_7_visible = { check_variable = { mdr_pow_row_slot_7 > 0 } }
+			mdr_pow_level_7_visible = { check_variable = { mdr_pow_row_slot_7 > 0 } }
+			mdr_pow_mark_7_visible = { check_variable = { mdr_pow_row_slot_7 > 0 } check_variable = { mdr_pow_sel = mdr_pow_row_slot_7 } }
+			mdr_pow_pick_8_visible = { check_variable = { mdr_pow_row_slot_8 > 0 } }
+			mdr_pow_face_8_visible = { check_variable = { mdr_pow_row_slot_8 > 0 } }
+			mdr_pow_name_8_visible = { check_variable = { mdr_pow_row_slot_8 > 0 } }
+			mdr_pow_from_8_visible = { check_variable = { mdr_pow_row_slot_8 > 0 } }
+			mdr_pow_level_8_visible = { check_variable = { mdr_pow_row_slot_8 > 0 } }
+			mdr_pow_mark_8_visible = { check_variable = { mdr_pow_row_slot_8 > 0 } check_variable = { mdr_pow_sel = mdr_pow_row_slot_8 } }
+			mdr_pow_pick_9_visible = { check_variable = { mdr_pow_row_slot_9 > 0 } }
+			mdr_pow_face_9_visible = { check_variable = { mdr_pow_row_slot_9 > 0 } }
+			mdr_pow_name_9_visible = { check_variable = { mdr_pow_row_slot_9 > 0 } }
+			mdr_pow_from_9_visible = { check_variable = { mdr_pow_row_slot_9 > 0 } }
+			mdr_pow_level_9_visible = { check_variable = { mdr_pow_row_slot_9 > 0 } }
+			mdr_pow_mark_9_visible = { check_variable = { mdr_pow_row_slot_9 > 0 } check_variable = { mdr_pow_sel = mdr_pow_row_slot_9 } }
+			mdr_pow_pick_10_visible = { check_variable = { mdr_pow_row_slot_10 > 0 } }
+			mdr_pow_face_10_visible = { check_variable = { mdr_pow_row_slot_10 > 0 } }
+			mdr_pow_name_10_visible = { check_variable = { mdr_pow_row_slot_10 > 0 } }
+			mdr_pow_from_10_visible = { check_variable = { mdr_pow_row_slot_10 > 0 } }
+			mdr_pow_level_10_visible = { check_variable = { mdr_pow_row_slot_10 > 0 } }
+			mdr_pow_mark_10_visible = { check_variable = { mdr_pow_row_slot_10 > 0 } check_variable = { mdr_pow_sel = mdr_pow_row_slot_10 } }
 			mdr_pow_skill_bar_skill_low_visible = { check_variable = { mdr_pow_sel_skill < 4 } }
 			mdr_pow_skill_bar_skill_mid_visible = { check_variable = { mdr_pow_sel_skill > 3 } check_variable = { mdr_pow_sel_skill < 7 } }
 			mdr_pow_skill_bar_skill_high_visible = { check_variable = { mdr_pow_sel_skill > 6 } }

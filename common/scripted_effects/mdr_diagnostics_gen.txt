@@ -17,6 +17,26 @@ mdr_diag_run = {
 	if = { limit = { check_variable = { global.mdr_pow_owner_8 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
 	if = { limit = { check_variable = { global.mdr_pow_owner_9 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
 	if = { limit = { check_variable = { global.mdr_pow_owner_10 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_11 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_12 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_13 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_14 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_15 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_16 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_17 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_18 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_19 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_20 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_21 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_22 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_23 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_24 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_25 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_26 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_27 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_28 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_29 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
+	if = { limit = { check_variable = { global.mdr_pow_owner_30 = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }
 	if = { limit = { has_global_flag = mdr_core_init }
 		log = "MDR DIAG OK Nucleo: constantes iniciadas"
 		add_to_variable = { global.mdr_diag_ok = 1 }
@@ -1106,6 +1126,866 @@ mdr_diag_run_slots = {
 		}
 		log = "MDR DIAG INFO Prisionero fila 10: [mdr_pow_10.GetName], nivel [?global.mdr_pow_skill_10], retrato [?global.mdr_pow_face_10], estado [?global.mdr_pow_status_10]"
 	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_11 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_11 < 0 } } NOT = { check_variable = { global.mdr_pow_status_11 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 11, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 11, estado 0 o 1 (valor [?global.mdr_pow_status_11]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_11 < 0 } } NOT = { check_variable = { global.mdr_pow_res_11 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 11, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 11, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_11]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_11 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_11 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 11, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 11, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_11]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_11 < 0 } } NOT = { check_variable = { global.mdr_pow_op_11 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 11, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 11, operacion entre 0 y 6 (valor [?global.mdr_pow_op_11]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_11 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 11, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 11, tiene pais de origen (valor [?global.mdr_pow_from_11]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 11: [mdr_pow_11.GetName], nivel [?global.mdr_pow_skill_11], retrato [?global.mdr_pow_face_11], estado [?global.mdr_pow_status_11]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_12 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_12 < 0 } } NOT = { check_variable = { global.mdr_pow_status_12 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 12, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 12, estado 0 o 1 (valor [?global.mdr_pow_status_12]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_12 < 0 } } NOT = { check_variable = { global.mdr_pow_res_12 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 12, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 12, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_12]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_12 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_12 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 12, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 12, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_12]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_12 < 0 } } NOT = { check_variable = { global.mdr_pow_op_12 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 12, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 12, operacion entre 0 y 6 (valor [?global.mdr_pow_op_12]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_12 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 12, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 12, tiene pais de origen (valor [?global.mdr_pow_from_12]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 12: [mdr_pow_12.GetName], nivel [?global.mdr_pow_skill_12], retrato [?global.mdr_pow_face_12], estado [?global.mdr_pow_status_12]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_13 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_13 < 0 } } NOT = { check_variable = { global.mdr_pow_status_13 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 13, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 13, estado 0 o 1 (valor [?global.mdr_pow_status_13]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_13 < 0 } } NOT = { check_variable = { global.mdr_pow_res_13 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 13, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 13, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_13]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_13 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_13 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 13, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 13, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_13]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_13 < 0 } } NOT = { check_variable = { global.mdr_pow_op_13 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 13, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 13, operacion entre 0 y 6 (valor [?global.mdr_pow_op_13]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_13 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 13, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 13, tiene pais de origen (valor [?global.mdr_pow_from_13]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 13: [mdr_pow_13.GetName], nivel [?global.mdr_pow_skill_13], retrato [?global.mdr_pow_face_13], estado [?global.mdr_pow_status_13]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_14 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_14 < 0 } } NOT = { check_variable = { global.mdr_pow_status_14 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 14, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 14, estado 0 o 1 (valor [?global.mdr_pow_status_14]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_14 < 0 } } NOT = { check_variable = { global.mdr_pow_res_14 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 14, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 14, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_14]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_14 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_14 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 14, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 14, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_14]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_14 < 0 } } NOT = { check_variable = { global.mdr_pow_op_14 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 14, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 14, operacion entre 0 y 6 (valor [?global.mdr_pow_op_14]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_14 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 14, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 14, tiene pais de origen (valor [?global.mdr_pow_from_14]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 14: [mdr_pow_14.GetName], nivel [?global.mdr_pow_skill_14], retrato [?global.mdr_pow_face_14], estado [?global.mdr_pow_status_14]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_15 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_15 < 0 } } NOT = { check_variable = { global.mdr_pow_status_15 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 15, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 15, estado 0 o 1 (valor [?global.mdr_pow_status_15]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_15 < 0 } } NOT = { check_variable = { global.mdr_pow_res_15 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 15, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 15, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_15]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_15 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_15 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 15, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 15, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_15]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_15 < 0 } } NOT = { check_variable = { global.mdr_pow_op_15 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 15, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 15, operacion entre 0 y 6 (valor [?global.mdr_pow_op_15]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_15 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 15, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 15, tiene pais de origen (valor [?global.mdr_pow_from_15]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 15: [mdr_pow_15.GetName], nivel [?global.mdr_pow_skill_15], retrato [?global.mdr_pow_face_15], estado [?global.mdr_pow_status_15]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_16 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_16 < 0 } } NOT = { check_variable = { global.mdr_pow_status_16 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 16, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 16, estado 0 o 1 (valor [?global.mdr_pow_status_16]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_16 < 0 } } NOT = { check_variable = { global.mdr_pow_res_16 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 16, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 16, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_16]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_16 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_16 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 16, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 16, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_16]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_16 < 0 } } NOT = { check_variable = { global.mdr_pow_op_16 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 16, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 16, operacion entre 0 y 6 (valor [?global.mdr_pow_op_16]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_16 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 16, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 16, tiene pais de origen (valor [?global.mdr_pow_from_16]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 16: [mdr_pow_16.GetName], nivel [?global.mdr_pow_skill_16], retrato [?global.mdr_pow_face_16], estado [?global.mdr_pow_status_16]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_17 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_17 < 0 } } NOT = { check_variable = { global.mdr_pow_status_17 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 17, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 17, estado 0 o 1 (valor [?global.mdr_pow_status_17]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_17 < 0 } } NOT = { check_variable = { global.mdr_pow_res_17 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 17, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 17, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_17]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_17 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_17 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 17, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 17, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_17]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_17 < 0 } } NOT = { check_variable = { global.mdr_pow_op_17 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 17, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 17, operacion entre 0 y 6 (valor [?global.mdr_pow_op_17]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_17 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 17, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 17, tiene pais de origen (valor [?global.mdr_pow_from_17]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 17: [mdr_pow_17.GetName], nivel [?global.mdr_pow_skill_17], retrato [?global.mdr_pow_face_17], estado [?global.mdr_pow_status_17]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_18 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_18 < 0 } } NOT = { check_variable = { global.mdr_pow_status_18 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 18, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 18, estado 0 o 1 (valor [?global.mdr_pow_status_18]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_18 < 0 } } NOT = { check_variable = { global.mdr_pow_res_18 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 18, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 18, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_18]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_18 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_18 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 18, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 18, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_18]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_18 < 0 } } NOT = { check_variable = { global.mdr_pow_op_18 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 18, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 18, operacion entre 0 y 6 (valor [?global.mdr_pow_op_18]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_18 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 18, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 18, tiene pais de origen (valor [?global.mdr_pow_from_18]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 18: [mdr_pow_18.GetName], nivel [?global.mdr_pow_skill_18], retrato [?global.mdr_pow_face_18], estado [?global.mdr_pow_status_18]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_19 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_19 < 0 } } NOT = { check_variable = { global.mdr_pow_status_19 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 19, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 19, estado 0 o 1 (valor [?global.mdr_pow_status_19]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_19 < 0 } } NOT = { check_variable = { global.mdr_pow_res_19 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 19, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 19, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_19]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_19 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_19 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 19, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 19, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_19]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_19 < 0 } } NOT = { check_variable = { global.mdr_pow_op_19 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 19, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 19, operacion entre 0 y 6 (valor [?global.mdr_pow_op_19]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_19 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 19, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 19, tiene pais de origen (valor [?global.mdr_pow_from_19]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 19: [mdr_pow_19.GetName], nivel [?global.mdr_pow_skill_19], retrato [?global.mdr_pow_face_19], estado [?global.mdr_pow_status_19]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_20 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_20 < 0 } } NOT = { check_variable = { global.mdr_pow_status_20 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 20, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 20, estado 0 o 1 (valor [?global.mdr_pow_status_20]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_20 < 0 } } NOT = { check_variable = { global.mdr_pow_res_20 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 20, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 20, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_20]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_20 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_20 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 20, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 20, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_20]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_20 < 0 } } NOT = { check_variable = { global.mdr_pow_op_20 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 20, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 20, operacion entre 0 y 6 (valor [?global.mdr_pow_op_20]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_20 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 20, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 20, tiene pais de origen (valor [?global.mdr_pow_from_20]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 20: [mdr_pow_20.GetName], nivel [?global.mdr_pow_skill_20], retrato [?global.mdr_pow_face_20], estado [?global.mdr_pow_status_20]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_21 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_21 < 0 } } NOT = { check_variable = { global.mdr_pow_status_21 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 21, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 21, estado 0 o 1 (valor [?global.mdr_pow_status_21]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_21 < 0 } } NOT = { check_variable = { global.mdr_pow_res_21 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 21, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 21, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_21]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_21 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_21 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 21, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 21, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_21]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_21 < 0 } } NOT = { check_variable = { global.mdr_pow_op_21 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 21, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 21, operacion entre 0 y 6 (valor [?global.mdr_pow_op_21]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_21 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 21, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 21, tiene pais de origen (valor [?global.mdr_pow_from_21]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 21: [mdr_pow_21.GetName], nivel [?global.mdr_pow_skill_21], retrato [?global.mdr_pow_face_21], estado [?global.mdr_pow_status_21]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_22 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_22 < 0 } } NOT = { check_variable = { global.mdr_pow_status_22 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 22, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 22, estado 0 o 1 (valor [?global.mdr_pow_status_22]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_22 < 0 } } NOT = { check_variable = { global.mdr_pow_res_22 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 22, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 22, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_22]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_22 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_22 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 22, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 22, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_22]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_22 < 0 } } NOT = { check_variable = { global.mdr_pow_op_22 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 22, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 22, operacion entre 0 y 6 (valor [?global.mdr_pow_op_22]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_22 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 22, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 22, tiene pais de origen (valor [?global.mdr_pow_from_22]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 22: [mdr_pow_22.GetName], nivel [?global.mdr_pow_skill_22], retrato [?global.mdr_pow_face_22], estado [?global.mdr_pow_status_22]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_23 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_23 < 0 } } NOT = { check_variable = { global.mdr_pow_status_23 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 23, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 23, estado 0 o 1 (valor [?global.mdr_pow_status_23]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_23 < 0 } } NOT = { check_variable = { global.mdr_pow_res_23 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 23, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 23, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_23]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_23 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_23 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 23, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 23, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_23]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_23 < 0 } } NOT = { check_variable = { global.mdr_pow_op_23 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 23, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 23, operacion entre 0 y 6 (valor [?global.mdr_pow_op_23]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_23 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 23, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 23, tiene pais de origen (valor [?global.mdr_pow_from_23]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 23: [mdr_pow_23.GetName], nivel [?global.mdr_pow_skill_23], retrato [?global.mdr_pow_face_23], estado [?global.mdr_pow_status_23]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_24 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_24 < 0 } } NOT = { check_variable = { global.mdr_pow_status_24 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 24, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 24, estado 0 o 1 (valor [?global.mdr_pow_status_24]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_24 < 0 } } NOT = { check_variable = { global.mdr_pow_res_24 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 24, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 24, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_24]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_24 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_24 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 24, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 24, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_24]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_24 < 0 } } NOT = { check_variable = { global.mdr_pow_op_24 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 24, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 24, operacion entre 0 y 6 (valor [?global.mdr_pow_op_24]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_24 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 24, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 24, tiene pais de origen (valor [?global.mdr_pow_from_24]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 24: [mdr_pow_24.GetName], nivel [?global.mdr_pow_skill_24], retrato [?global.mdr_pow_face_24], estado [?global.mdr_pow_status_24]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_25 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_25 < 0 } } NOT = { check_variable = { global.mdr_pow_status_25 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 25, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 25, estado 0 o 1 (valor [?global.mdr_pow_status_25]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_25 < 0 } } NOT = { check_variable = { global.mdr_pow_res_25 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 25, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 25, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_25]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_25 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_25 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 25, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 25, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_25]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_25 < 0 } } NOT = { check_variable = { global.mdr_pow_op_25 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 25, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 25, operacion entre 0 y 6 (valor [?global.mdr_pow_op_25]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_25 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 25, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 25, tiene pais de origen (valor [?global.mdr_pow_from_25]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 25: [mdr_pow_25.GetName], nivel [?global.mdr_pow_skill_25], retrato [?global.mdr_pow_face_25], estado [?global.mdr_pow_status_25]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_26 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_26 < 0 } } NOT = { check_variable = { global.mdr_pow_status_26 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 26, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 26, estado 0 o 1 (valor [?global.mdr_pow_status_26]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_26 < 0 } } NOT = { check_variable = { global.mdr_pow_res_26 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 26, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 26, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_26]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_26 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_26 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 26, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 26, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_26]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_26 < 0 } } NOT = { check_variable = { global.mdr_pow_op_26 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 26, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 26, operacion entre 0 y 6 (valor [?global.mdr_pow_op_26]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_26 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 26, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 26, tiene pais de origen (valor [?global.mdr_pow_from_26]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 26: [mdr_pow_26.GetName], nivel [?global.mdr_pow_skill_26], retrato [?global.mdr_pow_face_26], estado [?global.mdr_pow_status_26]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_27 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_27 < 0 } } NOT = { check_variable = { global.mdr_pow_status_27 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 27, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 27, estado 0 o 1 (valor [?global.mdr_pow_status_27]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_27 < 0 } } NOT = { check_variable = { global.mdr_pow_res_27 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 27, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 27, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_27]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_27 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_27 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 27, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 27, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_27]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_27 < 0 } } NOT = { check_variable = { global.mdr_pow_op_27 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 27, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 27, operacion entre 0 y 6 (valor [?global.mdr_pow_op_27]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_27 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 27, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 27, tiene pais de origen (valor [?global.mdr_pow_from_27]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 27: [mdr_pow_27.GetName], nivel [?global.mdr_pow_skill_27], retrato [?global.mdr_pow_face_27], estado [?global.mdr_pow_status_27]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_28 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_28 < 0 } } NOT = { check_variable = { global.mdr_pow_status_28 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 28, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 28, estado 0 o 1 (valor [?global.mdr_pow_status_28]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_28 < 0 } } NOT = { check_variable = { global.mdr_pow_res_28 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 28, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 28, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_28]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_28 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_28 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 28, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 28, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_28]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_28 < 0 } } NOT = { check_variable = { global.mdr_pow_op_28 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 28, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 28, operacion entre 0 y 6 (valor [?global.mdr_pow_op_28]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_28 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 28, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 28, tiene pais de origen (valor [?global.mdr_pow_from_28]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 28: [mdr_pow_28.GetName], nivel [?global.mdr_pow_skill_28], retrato [?global.mdr_pow_face_28], estado [?global.mdr_pow_status_28]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_29 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_29 < 0 } } NOT = { check_variable = { global.mdr_pow_status_29 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 29, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 29, estado 0 o 1 (valor [?global.mdr_pow_status_29]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_29 < 0 } } NOT = { check_variable = { global.mdr_pow_res_29 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 29, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 29, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_29]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_29 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_29 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 29, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 29, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_29]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_29 < 0 } } NOT = { check_variable = { global.mdr_pow_op_29 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 29, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 29, operacion entre 0 y 6 (valor [?global.mdr_pow_op_29]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_29 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 29, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 29, tiene pais de origen (valor [?global.mdr_pow_from_29]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 29: [mdr_pow_29.GetName], nivel [?global.mdr_pow_skill_29], retrato [?global.mdr_pow_face_29], estado [?global.mdr_pow_status_29]"
+	}
+	if = { limit = { check_variable = { global.mdr_pow_owner_30 = THIS.id } }
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_status_30 < 0 } } NOT = { check_variable = { global.mdr_pow_status_30 > 1 } } }
+			log = "MDR DIAG OK Prisioneros: fila 30, estado 0 o 1"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 30, estado 0 o 1 (valor [?global.mdr_pow_status_30]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_res_30 < 0 } } NOT = { check_variable = { global.mdr_pow_res_30 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 30, resistencia entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 30, resistencia entre 0 y 100 (valor [?global.mdr_pow_res_30]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_coop_30 < 0 } } NOT = { check_variable = { global.mdr_pow_coop_30 > 100 } } }
+			log = "MDR DIAG OK Prisioneros: fila 30, cooperacion entre 0 y 100"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 30, cooperacion entre 0 y 100 (valor [?global.mdr_pow_coop_30]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { NOT = { check_variable = { global.mdr_pow_op_30 < 0 } } NOT = { check_variable = { global.mdr_pow_op_30 > 6 } } }
+			log = "MDR DIAG OK Prisioneros: fila 30, operacion entre 0 y 6"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 30, operacion entre 0 y 6 (valor [?global.mdr_pow_op_30]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		if = { limit = { check_variable = { global.mdr_pow_from_30 > 0 } }
+			log = "MDR DIAG OK Prisioneros: fila 30, tiene pais de origen"
+			add_to_variable = { global.mdr_diag_ok = 1 }
+		}
+		else = {
+			log = "MDR DIAG FALLA Prisioneros: fila 30, tiene pais de origen (valor [?global.mdr_pow_from_30]) [Root.GetName] [GetDateText]"
+			add_to_variable = { global.mdr_diag_bad = 1 }
+		}
+		log = "MDR DIAG INFO Prisionero fila 30: [mdr_pow_30.GetName], nivel [?global.mdr_pow_skill_30], retrato [?global.mdr_pow_face_30], estado [?global.mdr_pow_status_30]"
+	}
 }
 
 mdr_diag_run_orders = {
@@ -1413,12 +2293,12 @@ mdr_diag_auto_daily = {
 			}
 		}
 		if = { limit = { has_global_flag = mdr_diag_t_80 }
-			if = { limit = { NOT = { check_variable = { mdr_pow_count < 0 } } NOT = { check_variable = { mdr_pow_count > 10 } } }
-				log = "MDR DIAG OK Prueba: Capturar un general de un vecino: la cuenta de presos no pasa de 10"
+			if = { limit = { NOT = { check_variable = { mdr_pow_count < 0 } } NOT = { check_variable = { mdr_pow_count > 30 } } }
+				log = "MDR DIAG OK Prueba: Capturar un general de un vecino: la cuenta de presos no pasa de 30"
 				add_to_variable = { global.mdr_diag_ok = 1 }
 			}
 			else = {
-				log = "MDR DIAG FALLA Prueba: Capturar un general de un vecino: la cuenta de presos no pasa de 10 (valor [?mdr_pow_count]) [Root.GetName] [GetDateText]"
+				log = "MDR DIAG FALLA Prueba: Capturar un general de un vecino: la cuenta de presos no pasa de 30 (valor [?mdr_pow_count]) [Root.GetName] [GetDateText]"
 				add_to_variable = { global.mdr_diag_bad = 1 }
 			}
 		}
