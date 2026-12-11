@@ -30,6 +30,14 @@ OPTIONS = {
     "colonies": ("Cuidar las colonias", "Look after the colonies", "Abre la ruta de carga si falta algo, construye el módulo que hace falta y envía colonos con buena moral.", "Opens the cargo route when something runs short, builds the module needed and sends settlers when morale is good."),
 }
 DEFAULT_ON = ("projects", "goals", "hq", "budget", "cutback", "companies", "colonies")
+# Agency level each control needs, read from mdr_space_tier (0 no agency, 1 agency without a launcher, 2 own launcher,
+# 3 space power; common/scripted_effects/mdr_space.txt). Level 1 (tier > 0, an agency exists) is the gate of the agency's
+# own buttons. Missions fly rockets (own launcher, level 2), colonies need a space power (level 3). Others need level 1.
+REQUIRES = {"missions": 2, "chance": 2, "colonies": 3}
+
+
+def need(name):
+    return f"check_variable = {{ mdr_space_tier > {REQUIRES.get(name, 1) - 1} }}"
 # Numbers: variable, step, shift step, low, high, default.
 VALUES = {
     "chance": ("mdr_space_auto_min_chance", 1, 5, 80, 97, 90),
@@ -220,6 +228,15 @@ def scripted_gui():
     g += f"{T * 2}}}\n\n{T * 2}triggers = {{\n{T * 3}mdr_auto_page_5_click_enabled = {{ always = no }}\n"
     for name, fl in switches:
         g += f"{T * 3}mdr_auto_{name}_on_visible = {{ has_country_flag = {fl} }}\n{T * 3}mdr_auto_{name}_off_visible = {{ NOT = {{ has_country_flag = {fl} }} }}\n"
+    # Each click is enabled only with the agency level its control needs (the buttons stay visible, greyed out).
+    for name, _ in switches:
+        for state in ("on", "off"):
+            g += f"{T * 3}mdr_auto_{name}_{state}_click_enabled = {{ {need(name)} }}\n"
+    for name in VALUES:
+        for side in ("minus", "plus"):
+            for suffix in ("", "_shift"):
+                g += f"{T * 3}mdr_auto_{name}_{side}{suffix}_click_enabled = {{ {need(name)} }}\n"
+    g += f"{T * 3}mdr_auto_priority_click_enabled = {{ {need('priority')} }}\n"
     g += f"{T * 2}}}\n\n{T * 2}ai_enabled = {{ always = no }}\n{T}}}\n}}\n"
     with open("common/scripted_guis/mdr_space_auto_gui.txt", "wb") as f:
         f.write(g.encode("utf-8"))
