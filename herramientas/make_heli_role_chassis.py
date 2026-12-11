@@ -39,6 +39,54 @@ def block(text, name):
     return text[m.start():end]
 
 
+# hull N -> sprite of the transport helicopter of the closest earlier year (MD's own GFX_transport_helicopter_N_medium textures)
+ICON_TEX = ["UH-1D", "UH-1D", "CV-22B", "SB-1_A1", "HX-20", "CH-94", "CH-94", "Caesar_A1"]
+ICONS = os.path.join(MOD, "interface", "zz_mdr_heli_role_icons.gfx")  # zz_: loads after MD's sprite files
+MODULES = os.path.join(MOD, EQ, "modules", "MD_helicopter_modules.txt")
+JAP_SRC = os.path.join(MD, "interface", "equipmentdesigner", "tanks", "tank_chassis_heavy_tank_amphibious_jap.gui")
+JAP_OUT = os.path.join(MOD, "interface", "equipmentdesigner", "tanks", "tank_chassis_heavy_tank_amphibious_jap.gui")
+
+
+def write_icons():
+    g = ["spriteTypes = {"]
+    for n, tex in enumerate(ICON_TEX):
+        g += ["\tspriteType = {", '\t\tname = "GFX_%s_%d_medium"' % (ROLE, n),
+              '\t\ttexturefile = "gfx/interface/technologies/USA/HELI/%s.dds"' % tex, "\t}"]
+    g.append("}")
+    with open(ICONS, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(g) + "\n")
+
+
+def patch_modules():
+    """Attack layouts refuse amphibious (transport) designs; the armed-transport layout leaves the medium chassis.
+    Transport layouts already need amphibious in MD, so an attack hull can not take them. Idempotent."""
+    t = open(MODULES, encoding="utf-8-sig").read()
+    for layout in ("gunship_layout", "light_gunship_layout"):
+        m = re.search(r"^\t%s = \{\n.*?\n\t\}\n" % layout, t, re.M | re.S)
+        if not m:
+            raise SystemExit("missing layout " + layout)
+        blk = m.group(0)
+        if "forbid_equipment_type" not in blk:
+            nb = blk.replace("\t\tsfx = sfx_ui_sd_module_engine\n", "\t\tsfx = sfx_ui_sd_module_engine\n\n\t\t# transport helicopters (amphibious) can not mount attack layouts\n\t\tforbid_equipment_type = {\n\t\t\tamphibious\n\t\t}\n", 1)
+            if nb == blk:
+                raise SystemExit("sfx line not found in " + layout)
+            t = t.replace(blk, nb, 1)
+    old = "helicopter_body_layout = { light_gunship_layout gunship_layout gunship_transport_layout transport_layout }"
+    if old in t:
+        t = t.replace(old, "helicopter_body_layout = { light_gunship_layout gunship_layout transport_layout }", 1)
+    with open(MODULES, "w", encoding="utf-8", newline="\n") as f:
+        f.write(t)
+
+
+def copy_jap_blueprint():
+    """MD's Japanese transport helicopter blueprint window draws a tank (GFX_TC_heavy_tank_chassis_jap)."""
+    t = open(JAP_SRC, encoding="utf-8-sig").read()
+    t = t.replace("GFX_TC_heavy_tank_chassis_jap", "GFX_TC_attack_helicopter_airframe")
+    os.makedirs(os.path.dirname(JAP_OUT), exist_ok=True)
+    with open(JAP_OUT, "w", encoding="utf-8", newline="\n") as f:
+        f.write(t)
+
+
 def main():
     text = open(CHASSIS, encoding="utf-8-sig").read()
     arch = block(text, BASE)
@@ -48,6 +96,8 @@ def main():
            "equipments = {"]
     a = arch.replace("\t%s = {" % BASE, "\t%s = {" % ROLE, 1)
     a = re.sub(r"type = armor\b", "type = { %s }" % TAGS, a, count=1)
+    # production list and research tooltip draw the hull's picture (GFX_<picture>_medium): a transport helicopter, not the tank one
+    a = a.replace("picture = archetype_modern_tank_equipment", "picture = %s_3" % ROLE, 1)
     out.append(a.rstrip("\n"))
     out.append("")
     for g, k in enumerate(kids):
@@ -55,6 +105,7 @@ def main():
         b = re.sub(r"derived_variant_name = \w+", "derived_variant_name = %s_%d" % (ROLE.replace("chassis", "equipment"), g), b, count=1)
         b = re.sub(r"archetype = %s\b" % BASE, "archetype = %s" % ROLE, b, count=1)
         b = re.sub(r"parent = %s_(\d+)" % BASE, lambda m: "parent = %s_%s" % (ROLE, m.group(1)), b, count=1)
+        b = b.replace("\t\tarchetype = %s\n" % ROLE, "\t\tarchetype = %s\n\t\tpicture = %s_%d\n" % (ROLE, ROLE, g), 1)
         # abbreviations must stay unique
         b = re.sub(r'abbreviation = "ahh(\d)"', r'abbreviation = "ath\1"', b, count=1)
         out.append(b.rstrip("\n"))
@@ -89,6 +140,9 @@ def main():
     os.makedirs(os.path.dirname(DB_OUT), exist_ok=True)
     with open(DB_OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(d) + "\n")
+    write_icons()
+    patch_modules()
+    copy_jap_blueprint()
     print("wrote", OUT, DB_OUT, "and updated", X_OUT, "pools:", sorted(pools))
 
 
