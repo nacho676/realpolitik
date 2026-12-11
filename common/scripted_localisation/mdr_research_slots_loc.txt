@@ -1,0 +1,78 @@
+# Status texts of the extra research slot levels (see mdr_research_slots.txt).
+defined_text = {
+	name = gdp_slot_10_status
+
+	text = {
+		trigger = {
+			OR = {
+				check_variable = { next_slot_from_gdp < 10 }
+				check_variable = { gdp_total < GLOBAL.gdp_slot^10 }
+			}
+		}
+		localization_key = research_slot_locked
+	}
+	text = {
+		trigger = {
+			check_variable = { next_slot_from_gdp = 10 }
+			check_variable = { gdp_total > GLOBAL.gdp_slot^10 }
+			NOT = { has_decision = gdp_gain_slot }
+		}
+		localization_key = research_slot_available
+	}
+	text = {
+		trigger = {
+			check_variable = { next_slot_from_gdp = 10 }
+			has_decision = gdp_gain_slot
+		}
+		localization_key = research_slot_in_progress
+	}
+	text = {
+		trigger = {
+			OR = {
+				check_variable = { research_slots_from_gdp > 10 }
+				check_variable = { research_slots_from_gdp = 10 }
+			}
+		}
+		localization_key = research_slot_unlocked
+	}
+}
+
+defined_text = {
+	name = gdp_c_slot_7_status
+
+	text = {
+		trigger = {
+			OR = {
+				check_variable = { next_slot_from_gdp_c < 7 }
+				check_variable = { gdp_per_capita < GLOBAL.gdp_c_slot^7 }
+					num_of_civilian_factories < 51
+			}
+		}
+		localization_key = research_slot_locked
+	}
+	text = {
+		trigger = {
+			check_variable = { next_slot_from_gdp_c = 7 }
+			check_variable = { gdp_per_capita > GLOBAL.gdp_c_slot^7 }
+				num_of_civilian_factories > 50
+			NOT = { has_decision = gdp_c_gain_slot }
+		}
+		localization_key = research_slot_available
+	}
+	text = {
+		trigger = {
+			check_variable = { next_slot_from_gdp_c = 7 }
+			has_decision = gdp_c_gain_slot
+		}
+		localization_key = research_slot_in_progress
+	}
+	text = {
+		trigger = {
+			OR = {
+				check_variable = { research_slots_from_gdp_c > 7 }
+				check_variable = { research_slots_from_gdp_c = 7 }
+			}
+		}
+		localization_key = research_slot_unlocked
+	}
+}

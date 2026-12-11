@@ -1,0 +1,37 @@
+# Research slots: one extra level in each category of MD's Research Slots screen.
+# Industry Size: level 10 at 60,000,000 million = 60 trillion (gdp_total is in billions, so 60000).
+# Development Level: level 7 at 350k GDP per capita (gdp_per_capita is in thousands; 350.000 is the same notation MD uses for 200.000).
+# gdp_total here is the same variable MD reads (mdr_gdp_calibrate only multiplies it), so the thresholds mean the same as in MD.
+# The slot itself is given by MD's own click / decision, which move next_slot_from_gdp(_c) by one, so it can never be given twice.
+mdr_research_slots_weekly = {
+	set_variable = { GLOBAL.gdp_slot^10 = 60000 }
+	set_variable = { GLOBAL.gdp_c_slot^7 = 350.000 }
+	# MD's own AI pass stops at level 9 and 6 (limits in MD_on_actions.txt); the AI takes the new levels here, same conditions.
+	if = {
+		limit = {
+			is_ai = yes
+			NOT = { MD_special_countries = yes }
+		}
+		if = {
+			limit = {
+				check_variable = { next_slot_from_gdp = 10 }
+				NOT = { has_decision = gdp_gain_slot }
+				NOT = { has_country_flag = gdp_gain_industry_slot_flag }
+				check_variable = { gdp_total > GLOBAL.gdp_slot^10 }
+			}
+			set_country_flag = { flag = gdp_gain_industry_slot_flag value = 1 days = 240 }
+			activate_decision = gdp_gain_slot
+		}
+		if = {
+			limit = {
+				check_variable = { next_slot_from_gdp_c = 7 }
+				NOT = { has_decision = gdp_c_gain_slot }
+				NOT = { has_country_flag = gdp_gain_developmental_size_flag }
+				check_variable = { gdp_per_capita > GLOBAL.gdp_c_slot^7 }
+				num_of_civilian_factories > 50
+			}
+			set_country_flag = { flag = gdp_gain_developmental_size_flag value = 1 days = 240 }
+			activate_decision = gdp_c_gain_slot
+		}
+	}
+}
