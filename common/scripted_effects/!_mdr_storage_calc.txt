@@ -1,0 +1,69 @@
+# Loads before 00_resource_storage_effects.txt: a scripted effect has to be defined before the file that calls it.
+# Same draw logic as the five Millennium Dawn resources, for any resource: IN, OUT, DISP = variables (stored, drawn, daily display), FLAG = withdrawal switch, RES = resource@<id>. Whole-token parameters only.
+mdr_storage_calc = {
+	set_temp_variable = {
+		resource_base_value = {
+			value = $RES$
+			subtract = $OUT$
+		}
+	}
+	set_variable = { $DISP$ = resource_base_value }
+
+	if = {
+		limit = {
+			check_expr = { value = resource_base_value less_than = 0 }
+			check_expr = { value = $IN$ greater_than = 0 }
+			OR = {
+				is_ai = yes
+				has_country_flag = $FLAG$
+			}
+		}
+		subtract_from_variable = {
+			var = $IN$
+			value = {
+				value = resource_base_value
+				multiply = -1
+				clamp = { min = -1000 max = max_storage }
+			}
+		}
+		if = { limit = { check_expr = { value = $IN$ less_than = 0 } }
+			add_to_temp_variable = { resource_base_value = $IN$ }
+			set_variable = { $IN$ = 0 }
+		}
+		set_variable = {
+			$OUT$ = {
+				value = resource_base_value
+				multiply = -1
+			}
+		}
+		set_variable = { $DISP$ = resource_base_value }
+		set_temp_variable = { resource_base_value = 0 }
+	}
+	else_if = {
+		limit = { check_expr = { value = $IN$ equals = 0 } }
+		set_variable = { $OUT$ = 0 }
+		set_variable = { $DISP$ = 0 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = resource_base_value greater_than = 0 }
+			check_expr = { value = $IN$ less_than = max_storage }
+		}
+		add_to_variable = {
+			var = $IN$
+			value = {
+				value = resource_base_value
+				clamp = { min = -1000 max = max_storage }
+			}
+		}
+		set_variable = { $OUT$ = 0 }
+		set_variable = { $DISP$ = resource_base_value }
+	}
+	else_if = {
+		limit = {
+			check_expr = { value = resource_base_value less_than = 1 }
+			NOT = { has_country_flag = $FLAG$ }
+		}
+		set_variable = { $DISP$ = 0 }
+	}
+}

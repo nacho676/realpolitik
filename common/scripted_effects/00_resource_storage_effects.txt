@@ -20,11 +20,11 @@ resource_storage_system = {
 			resource_storage_light_calc_effect = yes
 			resource_storage_tech_calc_effect = yes
 			resource_storage_precious_calc_effect = yes
-			mdr_storage_calc = { P = uranium R = uranium }
-			mdr_storage_calc = { P = grain R = wheat }
-			mdr_storage_calc = { P = rare R = rare_earths }
-			mdr_storage_calc = { P = chips R = microchips }
-			mdr_storage_calc = { P = composites R = composites }
+			mdr_storage_calc = { IN = mdr_chips_in_storage OUT = mdr_chips_from_storage DISP = mdr_chips_storage_display FLAG = mdr_chips_storage_draw RES = resource@microchips }
+			mdr_storage_calc = { IN = mdr_composites_in_storage OUT = mdr_composites_from_storage DISP = mdr_composites_storage_display FLAG = mdr_composites_storage_draw RES = resource@composites }
+			mdr_storage_calc = { IN = mdr_uranium_in_storage OUT = mdr_uranium_from_storage DISP = mdr_uranium_storage_display FLAG = mdr_uranium_storage_draw RES = resource@uranium }
+			mdr_storage_calc = { IN = mdr_grain_in_storage OUT = mdr_grain_from_storage DISP = mdr_grain_storage_display FLAG = mdr_grain_storage_draw RES = resource@wheat }
+			mdr_storage_calc = { IN = mdr_rare_in_storage OUT = mdr_rare_from_storage DISP = mdr_rare_storage_display FLAG = mdr_rare_storage_draw RES = resource@rare_earths }
 
 			clamp_variable = { var = steel_in_storage min = 0 max = max_storage }
 			clamp_variable = { var = rubber_in_storage min = 0 max = max_storage }
@@ -468,74 +468,5 @@ update_dirty_resource_storage_var = {
 	}
 	else = {
 		set_variable = { global.storage_scripted_gui_var = 0 }
-	}
-}
-
-# Same draw logic as the five Millennium Dawn resources, for any resource: $P$ = variable prefix, $R$ = resource id.
-mdr_storage_calc = {
-	set_temp_variable = {
-		resource_base_value = {
-			value = resource@$R$
-			subtract = mdr_$P$_from_storage
-		}
-	}
-	set_variable = { mdr_$P$_storage_display = resource_base_value }
-
-	if = {
-		limit = {
-			check_expr = { value = resource_base_value less_than = 0 }
-			check_expr = { value = mdr_$P$_in_storage greater_than = 0 }
-			OR = {
-				is_ai = yes
-				has_country_flag = mdr_$P$_storage_draw
-			}
-		}
-		subtract_from_variable = {
-			var = mdr_$P$_in_storage
-			value = {
-				value = resource_base_value
-				multiply = -1
-				clamp = { min = -1000 max = max_storage }
-			}
-		}
-		if = { limit = { check_expr = { value = mdr_$P$_in_storage less_than = 0 } }
-			add_to_temp_variable = { resource_base_value = mdr_$P$_in_storage }
-			set_variable = { mdr_$P$_in_storage = 0 }
-		}
-		set_variable = {
-			mdr_$P$_from_storage = {
-				value = resource_base_value
-				multiply = -1
-			}
-		}
-		set_variable = { mdr_$P$_storage_display = resource_base_value }
-		set_temp_variable = { resource_base_value = 0 }
-	}
-	else_if = {
-		limit = { check_expr = { value = mdr_$P$_in_storage equals = 0 } }
-		set_variable = { mdr_$P$_from_storage = 0 }
-		set_variable = { mdr_$P$_storage_display = 0 }
-	}
-	if = {
-		limit = {
-			check_expr = { value = resource_base_value greater_than = 0 }
-			check_expr = { value = mdr_$P$_in_storage less_than = max_storage }
-		}
-		add_to_variable = {
-			var = mdr_$P$_in_storage
-			value = {
-				value = resource_base_value
-				clamp = { min = -1000 max = max_storage }
-			}
-		}
-		set_variable = { mdr_$P$_from_storage = 0 }
-		set_variable = { mdr_$P$_storage_display = resource_base_value }
-	}
-	else_if = {
-		limit = {
-			check_expr = { value = resource_base_value less_than = 1 }
-			NOT = { has_country_flag = mdr_$P$_storage_draw }
-		}
-		set_variable = { mdr_$P$_storage_display = 0 }
 	}
 }
