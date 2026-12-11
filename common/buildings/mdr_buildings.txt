@@ -146,6 +146,7 @@ buildings = {
 	}
 
 	# Recovers steel and light metals from scrap and lowers the state's pollution (mdr_pollution in mdr_climate.txt).
+# Per level, as the state's own resources (state_resource_*), so infrastructure multiplies them.
 	mdr_recycling_plant = {
 		base_cost = 32800
 		per_level_extra_cost = 1500
@@ -153,8 +154,10 @@ buildings = {
 		show_on_map = 0
 		damage_factor = 1
 		value = 1
-		local_resources_steel = 1
-		local_resources_aluminium = 1
+		state_modifiers = {
+			state_resource_steel = 1
+			state_resource_aluminium = 1
+		}
 		infrastructure_construction_effect = yes
 		country_modifiers = {
 			modifiers = {
@@ -189,7 +192,7 @@ buildings = {
 		}
 	}
 
-	# Melts scrap with electricity: steel without iron mines, at a very high energy cost.
+	# Melts scrap with electricity: steel without iron mines, at a very high energy cost. Steel per level as the state's own resource.
 	mdr_electric_arc_furnace = {
 		base_cost = 61500
 		per_level_extra_cost = 5000
@@ -197,7 +200,9 @@ buildings = {
 		show_on_map = 0
 		damage_factor = 1
 		value = 1
-		local_resources_steel = 4
+		state_modifiers = {
+			state_resource_steel = 4
+		}
 		infrastructure_construction_effect = yes
 		country_modifiers = {
 			modifiers = {
