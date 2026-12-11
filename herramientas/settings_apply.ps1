@@ -52,7 +52,7 @@ $styles = [ordered]@{
 $cadence = [ordered]@{
     gui_refresh = $true; gdp_repair = $true; food_display = $true; desalination = $true; buildings = $true
     treaties_tab = $true; alerts = $true
-    capitulation = $false; military = $false; media_law = $false; radiation = $false; pandemic_relief = $false
+    military = $false; media_law = $false; radiation = $false; pandemic_relief = $false
 }
 $triggersFile = Join-Path $root 'common\scripted_triggers\mdr_settings_gen.txt'
 

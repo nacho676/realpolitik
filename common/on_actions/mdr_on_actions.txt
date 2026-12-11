@@ -128,13 +128,9 @@ on_actions = {
 		}
 	}
 
-	# ROOT is the new controller, FROM the old one, FROM.FROM the state. Only the owner's territory share changes, so
-	# a paradrop on a capital is counted the same day instead of at the next weekly check.
+	# ROOT is the new controller, FROM the old one, FROM.FROM the state.
 	on_state_control_changed = {
 		effect = {
-			FROM.FROM = {
-				owner = { mdr_capitulation_update = yes }
-			}
 			mdr_area_state_changed = yes
 			# A capital or a big state falling can bring in one of the enemy's best generals.
 			if = {
