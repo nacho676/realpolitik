@@ -262,8 +262,8 @@ $w .= header_bg('mdr_pow_actions_header_bg',366,556,550,26);
 $w .= title('mdr_pow_list_title',12,76,330,'MDR_POW_LIST_TITLE');
 # Native scrolling list (Millennium Dawn's mio_unlock_catalog pattern): a scrollbar container with a one-column gridbox that the
 # scripted GUI fills from the array mdr_pow_list; each entry is the container below. Wheel and scrollbar are handled by the game.
-$w .= "\t\tcontainerWindowType = {\n\t\t\tname = \"mdr_pow_list_scroll\"\n\t\t\tposition = { x = 18 y = 106 }\n\t\t\tsize = { width = 318 height = 566 }\n\t\t\tverticalScrollbar = \"right_vertical_slider\"\n\t\t\tmargin = { top = 2 bottom = 2 }\n\t\t\tscroll_wheel_factor = 56\n\t\t\tsmooth_scrolling = yes\n\n";
-$w .= "\t\t\tgridboxType = {\n\t\t\t\tname = \"mdr_pow_grid\"\n\t\t\t\tposition = { x = 4 y = 2 }\n\t\t\t\tsize = { width = 300 height = 100%% }\n\t\t\t\tslotsize = { width = 314 height = 56 }\n\t\t\t\tformat = \"UPPER_LEFT\"\n\t\t\t\tmax_slots_horizontal = 1\n\t\t\t}\n\t\t}\n";
+$w .= "\t\tcontainerWindowType = {\n\t\t\tname = \"mdr_pow_list_scroll\"\n\t\t\tposition = { x = 14 y = 106 }\n\t\t\tsize = { width = 326 height = 566 }\n\t\t\tverticalScrollbar = \"right_vertical_slider\"\n\t\t\tmargin = { top = 2 bottom = 2 }\n\t\t\tscroll_wheel_factor = 56\n\t\t\tsmooth_scrolling = yes\n\n";
+$w .= "\t\t\tgridboxType = {\n\t\t\t\tname = \"mdr_pow_grid\"\n\t\t\t\tposition = { x = 2 y = 2 }\n\t\t\t\tsize = { width = 310 height = 100%% }\n\t\t\t\tslotsize = { width = 310 height = 56 }\n\t\t\t\tformat = \"UPPER_LEFT\"\n\t\t\t\tmax_slots_horizontal = 1\n\t\t\t}\n\t\t}\n";
 $w .= "\n".frame('mdr_pow_face_frame',368,84,170,224,'GFX_tiled_window2_1b_border');
 $w .= "\t\ticonType = { name = \"mdr_pow_face_img\" spriteType = \"GFX_mdr_face_general\" position = { x = 375 y = 91 } alwaystransparent = yes }\n";
 $w .= text('mdr_pow_sel_name_box',554,88,364,30,'hoi_24header','MDR_POW_SEL_NAME');
@@ -315,8 +315,8 @@ $w .= text('mdr_pow_op_title',948,594,212,40,'hoi_16mbs','MDR_POW_OP_STATUS','ce
 $w .= btn('mdr_pow_op_cancel_btn',992,638,'MDR_POW_OP_CANCEL');
 $w .= "\t}\n\n";
 # One list entry (310 x 52): selection area, mark, portrait (scaled 156x210 * 0.21), name, origin and rank, level.
-$w .= "\tcontainerWindowType = {\n\t\tname = \"mdr_pow_entry_container\"\n\t\tsize = { width = 314 height = 56 }\n\n";
-$w .= "\t\tbuttonType = { name = \"mdr_pow_pick\" position = { x = 0 y = 2 } quadTextureSprite = \"GFX_MD_tiled_window1\" size = { x = 310 y = 52 } clicksound = click_default }\n";
+$w .= "\tcontainerWindowType = {\n\t\tname = \"mdr_pow_entry_container\"\n\t\tsize = { width = 310 height = 56 }\n\n";
+$w .= "\t\tbuttonType = { name = \"mdr_pow_pick\" position = { x = 0 y = 2 } quadTextureSprite = \"GFX_MD_tiled_window1\" size = { x = 306 y = 52 } clicksound = click_default }\n";
 $w .= text('mdr_pow_mark',6,17,16,20,'hoi_18mbs','MDR_POW_MARK');
 $w .= "\t\ticonType = { name = \"mdr_pow_face\" spriteType = \"GFX_mdr_face_general\" position = { x = 22 y = 6 } scale = 0.21 alwaystransparent = yes }\n";
 $w .= text('mdr_pow_name',62,8,190,20,'hoi_16mbs','[mdr_pow_entry_name]');
