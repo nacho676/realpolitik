@@ -3289,7 +3289,7 @@ update_military_rate = {
 	set_variable = { defence_gain = { value = array_defence_spend^def_index add = defence_breakdown_cyber clamp = { min = 0 max = @math_expressions_max } } }
 
 	# Realpolitik: war economy law scales the whole defence budget (mdr_defence_spending_factor), breakdown included so the tooltip still adds up
-	set_temp_variable = { mdr_def_factor = { value = 1 add = modifier@mdr_defence_spending_factor clamp = { min = 0.1 } } }
+	set_temp_variable = { mdr_def_factor = { value = 1 add = modifier@mdr_defence_spending_factor clamp = { min = 0.1 max = @math_expressions_max } } }
 	multiply_variable = { defence_gain = mdr_def_factor }
 	multiply_variable = { defence_breakdown_industry = mdr_def_factor }
 	multiply_variable = { defence_breakdown_land = mdr_def_factor }
