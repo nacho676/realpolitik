@@ -1,0 +1,82 @@
+# Land fronts for the Crimea (2014) and Ukraine (2022) wars: both sides send divisions to the front against each other while the war
+# runs (front_control + front_unit_request). Careful execution, the result is never forced. These only push wars to happen; they limit nothing.
+
+mdr_front_SOV_UKR_crimea = {
+	allowed = { original_tag = SOV }
+	enable = {
+		is_ai = yes
+		date > 2014.2.1
+		date < 2015.2.1
+		has_war_with = UKR
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = { tag = UKR }
+		ordertype = front
+		execute_order = yes
+		execution_type = careful
+	}
+	ai_strategy = { type = front_unit_request tag = UKR value = 110 }
+}
+
+mdr_front_UKR_SOV_crimea = {
+	allowed = { original_tag = UKR }
+	enable = {
+		is_ai = yes
+		date > 2014.2.1
+		date < 2015.2.1
+		has_war_with = SOV
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = { tag = SOV }
+		ordertype = front
+		execute_order = yes
+		execution_type = careful
+	}
+	ai_strategy = { type = front_unit_request tag = SOV value = 110 }
+}
+
+mdr_front_SOV_UKR_ukraine22 = {
+	allowed = { original_tag = SOV }
+	enable = {
+		is_ai = yes
+		date > 2022.2.1
+		date < 2028.1.1
+		has_war_with = UKR
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = { tag = UKR }
+		ordertype = front
+		execute_order = yes
+		execution_type = careful
+	}
+	ai_strategy = { type = front_unit_request tag = UKR value = 110 }
+}
+
+mdr_front_UKR_SOV_ukraine22 = {
+	allowed = { original_tag = UKR }
+	enable = {
+		is_ai = yes
+		date > 2022.2.1
+		date < 2028.1.1
+		has_war_with = SOV
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = { tag = SOV }
+		ordertype = front
+		execute_order = yes
+		execution_type = careful
+	}
+	ai_strategy = { type = front_unit_request tag = SOV value = 110 }
+}

@@ -1,0 +1,43 @@
+# Millennium Dawn runs the invasions of Afghanistan and Iraq as player decisions with 150-200 political power each, and the
+# American AI never took them (a 2003 save had the Taliban still ruling and no Iraq war). On the real dates the AI USA
+# simply declares them. The flags MD checks afterwards are set so its own chain does not start a second time.
+mdr_wot_push = {
+	if = {
+		limit = {
+			original_tag = USA
+			is_ai = yes
+			date > 2001.10.6
+			date < 2002.12.1
+			country_exists = TAL
+			NOT = { has_war_with = TAL }
+			NOT = { has_country_flag = USA_wot_enduring_freedom }
+		}
+		log = "[GetDateText]: MDR WOT: USA invades Afghanistan"
+		set_country_flag = USA_wot_enduring_freedom
+		declare_war_on = { target = TAL type = topple_government }
+	}
+	if = {
+		limit = {
+			original_tag = USA
+			is_ai = yes
+			date > 2003.3.19
+			date < 2003.12.1
+			country_exists = IRQ
+			NOT = { has_war_with = IRQ }
+			NOT = { has_country_flag = USA_wot_iraqi_freedom }
+			IRQ = { has_country_leader = { name = "Saddam Hussein" ruling_only = yes } }
+		}
+		log = "[GetDateText]: MDR WOT: USA invades Iraq"
+		set_country_flag = USA_wot_iraqi_freedom
+		# Same set-up as Millennium Dawn's own chain (decision usa_operation_iraqi_freedom + event iraq_war.2.b): without
+		# IRQ_war_with_america the "Iraqi forces scatter" hook never fires and Iraq is never turned into a US puppet.
+		IRQ = {
+			set_country_flag = IRQ_war_with_america
+			set_country_flag = IRQ_iraq_war_ongoing
+		}
+		declare_war_on = { target = IRQ type = puppet_wargoal_focus }
+		hidden_effect = { IRQ_MNF_setup = yes }
+		if = { limit = { country_exists = KUR } KUR = { country_event = iraq_md.91 } }
+		if = { limit = { country_exists = PUK } PUK = { country_event = { id = iraq_md.91 days = 25 } } }
+	}
+}

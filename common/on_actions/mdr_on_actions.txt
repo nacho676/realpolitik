@@ -117,14 +117,9 @@ on_actions = {
 		}
 	}
 
-	# Diagnostic only: every war the AI starts, to see which ones the historical list let through.
 	on_declare_war = {
 		effect = {
-			mdr_hist_war_guard = yes
 			mdr_partition_civil_war = yes
-			if = { limit = { mdr_diag_on = yes is_ai = yes }
-				log = "[GetDateText]: MDR HISTWAR [Root.GetTag] declares war on [From.GetTag]"
-			}
 		}
 	}
 
