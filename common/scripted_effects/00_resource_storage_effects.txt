@@ -1,4 +1,4 @@
-# Realpolitik: copy of Millennium Dawn's file plus mdr_storage_calc for uranium, grain, rare earths, microchips and composites.
+# Realpolitik: copy of Millennium Dawn's file with microchips, composites, uranium, wheat (grain) and rare earths added the same way as the original five.
 #Written by Doolittle & Marvin
 #IF YOU ARE NOT BIRD AND YOU TOUCH THIS
 #I WILL KILL YOU. DO. NOT. FUCK. WITH. THE. MATH.
@@ -10,9 +10,6 @@ resource_storage_system = {
 				resource_storage_system_setup = yes
 			}
 
-			if = { limit = { NOT = { has_dynamic_modifier = { modifier = mdr_resource_storage_modifier } } }
-				add_dynamic_modifier = { modifier = mdr_resource_storage_modifier }
-			}
 			set_temp_variable = { max_storage = modifier@resource_storage_max_capacity }
 
 			resource_storage_steel_calc_effect = yes
@@ -20,22 +17,22 @@ resource_storage_system = {
 			resource_storage_light_calc_effect = yes
 			resource_storage_tech_calc_effect = yes
 			resource_storage_precious_calc_effect = yes
-			mdr_storage_calc_chips = yes
-			mdr_storage_calc_composites = yes
-			mdr_storage_calc_uranium = yes
-			mdr_storage_calc_grain = yes
-			mdr_storage_calc_rare = yes
+			resource_storage_microchips_calc_effect = yes
+			resource_storage_composites_calc_effect = yes
+			resource_storage_uranium_calc_effect = yes
+			resource_storage_wheat_calc_effect = yes
+			resource_storage_rare_earths_calc_effect = yes
 
 			clamp_variable = { var = steel_in_storage min = 0 max = max_storage }
 			clamp_variable = { var = rubber_in_storage min = 0 max = max_storage }
 			clamp_variable = { var = light_in_storage min = 0 max = max_storage }
 			clamp_variable = { var = tech_in_storage min = 0 max = max_storage }
 			clamp_variable = { var = precious_in_storage min = 0 max = max_storage }
-			clamp_variable = { var = mdr_uranium_in_storage min = 0 max = max_storage }
-			clamp_variable = { var = mdr_grain_in_storage min = 0 max = max_storage }
-			clamp_variable = { var = mdr_rare_in_storage min = 0 max = max_storage }
-			clamp_variable = { var = mdr_chips_in_storage min = 0 max = max_storage }
-			clamp_variable = { var = mdr_composites_in_storage min = 0 max = max_storage }
+			clamp_variable = { var = microchips_in_storage min = 0 max = max_storage }
+			clamp_variable = { var = composites_in_storage min = 0 max = max_storage }
+			clamp_variable = { var = uranium_in_storage min = 0 max = max_storage }
+			clamp_variable = { var = wheat_in_storage min = 0 max = max_storage }
+			clamp_variable = { var = rare_earths_in_storage min = 0 max = max_storage }
 		}
 		if = {
 			limit = {
@@ -48,14 +45,26 @@ resource_storage_system = {
 	else_if = {
 		limit = { has_dynamic_modifier = { modifier = resource_storage_modifier } }
 		remove_dynamic_modifier = { modifier = resource_storage_modifier }
-		if = { limit = { has_dynamic_modifier = { modifier = mdr_resource_storage_modifier } }
-			remove_dynamic_modifier = { modifier = mdr_resource_storage_modifier }
-		}
 	}
 }
 
 resource_storage_system_setup = {
 	if = { limit = { has_game_rule = { rule = rule_enable_resource_storage_system option = yes } }
+		if = { limit = { NOT = { has_variable = microchips_in_storage } }
+			set_variable = { microchips_in_storage = 0 }
+		}
+		if = { limit = { NOT = { has_variable = composites_in_storage } }
+			set_variable = { composites_in_storage = 0 }
+		}
+		if = { limit = { NOT = { has_variable = uranium_in_storage } }
+			set_variable = { uranium_in_storage = 0 }
+		}
+		if = { limit = { NOT = { has_variable = wheat_in_storage } }
+			set_variable = { wheat_in_storage = 0 }
+		}
+		if = { limit = { NOT = { has_variable = rare_earths_in_storage } }
+			set_variable = { rare_earths_in_storage = 0 }
+		}
 		if = { limit = { NOT = { has_variable = rubber_in_storage } }
 			set_variable = { rubber_in_storage = 0 }
 		}
@@ -67,21 +76,6 @@ resource_storage_system_setup = {
 		}
 		if = { limit = { NOT = { has_variable = tech_in_storage } }
 			set_variable = { tech_in_storage = 0 }
-		}
-		if = { limit = { NOT = { has_variable = mdr_uranium_in_storage } }
-			set_variable = { mdr_uranium_in_storage = 0 }
-		}
-		if = { limit = { NOT = { has_variable = mdr_grain_in_storage } }
-			set_variable = { mdr_grain_in_storage = 0 }
-		}
-		if = { limit = { NOT = { has_variable = mdr_rare_in_storage } }
-			set_variable = { mdr_rare_in_storage = 0 }
-		}
-		if = { limit = { NOT = { has_variable = mdr_chips_in_storage } }
-			set_variable = { mdr_chips_in_storage = 0 }
-		}
-		if = { limit = { NOT = { has_variable = mdr_composites_in_storage } }
-			set_variable = { mdr_composites_in_storage = 0 }
 		}
 		if = { limit = { NOT = { has_variable = steel_in_storage } }
 			set_variable = { steel_in_storage = 0 }
@@ -461,6 +455,376 @@ resource_storage_precious_calc_effect = {
 	}
 }
 
+resource_storage_microchips_calc_effect = {
+	#This should include all the microchips that the nation has left, *including* the buff
+	set_temp_variable = { old_resource_draw_value = microchips_from_storage }
+	set_temp_variable = {
+		resource_base_value = {
+			value = resource@microchips
+			subtract = old_resource_draw_value
+		}
+	}
+	set_variable = { microchips_storage_display = resource_base_value }
+
+	# Only draw resources if we have a deficit, want to draw, and have the resources to draw
+	if = {
+		limit = {
+			check_expr = { value = resource_base_value less_than = 0 }
+			check_expr = { value = microchips_in_storage greater_than = 0 }
+			OR = {
+				is_ai = yes
+				has_country_flag = microchips_storage_draw
+			}
+		}
+		subtract_from_variable = {
+			var = microchips_in_storage
+			value = {
+				value = resource_base_value
+				multiply = -1
+				clamp = { min = -1000 max = max_storage }
+			}
+		}
+
+		if = { limit = { check_expr = { value = microchips_in_storage less_than = 0 } }
+			#We overdrew and don't have enough in storage anymore, so reduce the amount taken and empty the store
+			add_to_temp_variable = { resource_base_value = microchips_in_storage }
+			set_variable = { microchips_in_storage = 0 }
+		}
+		set_variable = {
+			microchips_from_storage = {
+				value = resource_base_value
+				multiply = -1
+			}
+		}
+		set_variable = { microchips_storage_display = resource_base_value }
+		set_temp_variable = { resource_base_value = 0 }
+	}
+	else_if = {
+		#check if we ran out. if we ran out, stop pulling
+		limit = { check_expr = { value = microchips_in_storage equals = 0 } }
+		set_variable = { microchips_from_storage = 0 }
+		set_variable = { microchips_storage_display = 0 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = resource_base_value greater_than = 0 }
+			check_expr = { value = microchips_in_storage less_than = max_storage }
+		}
+		add_to_variable = {
+			var = microchips_in_storage
+			value = {
+				value = resource_base_value
+				clamp = { min = -1000 max = max_storage }
+			}
+		}
+		set_variable = { microchips_from_storage = 0 }
+		set_variable = { microchips_storage_display = resource_base_value }
+	}
+	else_if = {
+		limit = { 
+			check_expr = { value = resource_base_value less_than = 1 }
+			NOT = { has_country_flag = microchips_storage_draw }
+		}
+		set_variable = { microchips_storage_display = 0 }
+	}
+}
+
+resource_storage_composites_calc_effect = {
+	#This should include all the composites that the nation has left, *including* the buff
+	set_temp_variable = { old_resource_draw_value = composites_from_storage }
+	set_temp_variable = {
+		resource_base_value = {
+			value = resource@composites
+			subtract = old_resource_draw_value
+		}
+	}
+	set_variable = { composites_storage_display = resource_base_value }
+
+	# Only draw resources if we have a deficit, want to draw, and have the resources to draw
+	if = {
+		limit = {
+			check_expr = { value = resource_base_value less_than = 0 }
+			check_expr = { value = composites_in_storage greater_than = 0 }
+			OR = {
+				is_ai = yes
+				has_country_flag = composites_storage_draw
+			}
+		}
+		subtract_from_variable = {
+			var = composites_in_storage
+			value = {
+				value = resource_base_value
+				multiply = -1
+				clamp = { min = -1000 max = max_storage }
+			}
+		}
+
+		if = { limit = { check_expr = { value = composites_in_storage less_than = 0 } }
+			#We overdrew and don't have enough in storage anymore, so reduce the amount taken and empty the store
+			add_to_temp_variable = { resource_base_value = composites_in_storage }
+			set_variable = { composites_in_storage = 0 }
+		}
+		set_variable = {
+			composites_from_storage = {
+				value = resource_base_value
+				multiply = -1
+			}
+		}
+		set_variable = { composites_storage_display = resource_base_value }
+		set_temp_variable = { resource_base_value = 0 }
+	}
+	else_if = {
+		#check if we ran out. if we ran out, stop pulling
+		limit = { check_expr = { value = composites_in_storage equals = 0 } }
+		set_variable = { composites_from_storage = 0 }
+		set_variable = { composites_storage_display = 0 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = resource_base_value greater_than = 0 }
+			check_expr = { value = composites_in_storage less_than = max_storage }
+		}
+		add_to_variable = {
+			var = composites_in_storage
+			value = {
+				value = resource_base_value
+				clamp = { min = -1000 max = max_storage }
+			}
+		}
+		set_variable = { composites_from_storage = 0 }
+		set_variable = { composites_storage_display = resource_base_value }
+	}
+	else_if = {
+		limit = { 
+			check_expr = { value = resource_base_value less_than = 1 }
+			NOT = { has_country_flag = composites_storage_draw }
+		}
+		set_variable = { composites_storage_display = 0 }
+	}
+}
+
+resource_storage_uranium_calc_effect = {
+	#This should include all the uranium that the nation has left, *including* the buff
+	set_temp_variable = { old_resource_draw_value = uranium_from_storage }
+	set_temp_variable = {
+		resource_base_value = {
+			value = resource@uranium
+			subtract = old_resource_draw_value
+		}
+	}
+	set_variable = { uranium_storage_display = resource_base_value }
+
+	# Only draw resources if we have a deficit, want to draw, and have the resources to draw
+	if = {
+		limit = {
+			check_expr = { value = resource_base_value less_than = 0 }
+			check_expr = { value = uranium_in_storage greater_than = 0 }
+			OR = {
+				is_ai = yes
+				has_country_flag = uranium_storage_draw
+			}
+		}
+		subtract_from_variable = {
+			var = uranium_in_storage
+			value = {
+				value = resource_base_value
+				multiply = -1
+				clamp = { min = -1000 max = max_storage }
+			}
+		}
+
+		if = { limit = { check_expr = { value = uranium_in_storage less_than = 0 } }
+			#We overdrew and don't have enough in storage anymore, so reduce the amount taken and empty the store
+			add_to_temp_variable = { resource_base_value = uranium_in_storage }
+			set_variable = { uranium_in_storage = 0 }
+		}
+		set_variable = {
+			uranium_from_storage = {
+				value = resource_base_value
+				multiply = -1
+			}
+		}
+		set_variable = { uranium_storage_display = resource_base_value }
+		set_temp_variable = { resource_base_value = 0 }
+	}
+	else_if = {
+		#check if we ran out. if we ran out, stop pulling
+		limit = { check_expr = { value = uranium_in_storage equals = 0 } }
+		set_variable = { uranium_from_storage = 0 }
+		set_variable = { uranium_storage_display = 0 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = resource_base_value greater_than = 0 }
+			check_expr = { value = uranium_in_storage less_than = max_storage }
+		}
+		add_to_variable = {
+			var = uranium_in_storage
+			value = {
+				value = resource_base_value
+				clamp = { min = -1000 max = max_storage }
+			}
+		}
+		set_variable = { uranium_from_storage = 0 }
+		set_variable = { uranium_storage_display = resource_base_value }
+	}
+	else_if = {
+		limit = { 
+			check_expr = { value = resource_base_value less_than = 1 }
+			NOT = { has_country_flag = uranium_storage_draw }
+		}
+		set_variable = { uranium_storage_display = 0 }
+	}
+}
+
+resource_storage_wheat_calc_effect = {
+	#This should include all the wheat that the nation has left, *including* the buff
+	set_temp_variable = { old_resource_draw_value = wheat_from_storage }
+	set_temp_variable = {
+		resource_base_value = {
+			value = resource@wheat
+			subtract = old_resource_draw_value
+		}
+	}
+	set_variable = { wheat_storage_display = resource_base_value }
+
+	# Only draw resources if we have a deficit, want to draw, and have the resources to draw
+	if = {
+		limit = {
+			check_expr = { value = resource_base_value less_than = 0 }
+			check_expr = { value = wheat_in_storage greater_than = 0 }
+			OR = {
+				is_ai = yes
+				has_country_flag = wheat_storage_draw
+			}
+		}
+		subtract_from_variable = {
+			var = wheat_in_storage
+			value = {
+				value = resource_base_value
+				multiply = -1
+				clamp = { min = -1000 max = max_storage }
+			}
+		}
+
+		if = { limit = { check_expr = { value = wheat_in_storage less_than = 0 } }
+			#We overdrew and don't have enough in storage anymore, so reduce the amount taken and empty the store
+			add_to_temp_variable = { resource_base_value = wheat_in_storage }
+			set_variable = { wheat_in_storage = 0 }
+		}
+		set_variable = {
+			wheat_from_storage = {
+				value = resource_base_value
+				multiply = -1
+			}
+		}
+		set_variable = { wheat_storage_display = resource_base_value }
+		set_temp_variable = { resource_base_value = 0 }
+	}
+	else_if = {
+		#check if we ran out. if we ran out, stop pulling
+		limit = { check_expr = { value = wheat_in_storage equals = 0 } }
+		set_variable = { wheat_from_storage = 0 }
+		set_variable = { wheat_storage_display = 0 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = resource_base_value greater_than = 0 }
+			check_expr = { value = wheat_in_storage less_than = max_storage }
+		}
+		add_to_variable = {
+			var = wheat_in_storage
+			value = {
+				value = resource_base_value
+				clamp = { min = -1000 max = max_storage }
+			}
+		}
+		set_variable = { wheat_from_storage = 0 }
+		set_variable = { wheat_storage_display = resource_base_value }
+	}
+	else_if = {
+		limit = { 
+			check_expr = { value = resource_base_value less_than = 1 }
+			NOT = { has_country_flag = wheat_storage_draw }
+		}
+		set_variable = { wheat_storage_display = 0 }
+	}
+}
+
+resource_storage_rare_earths_calc_effect = {
+	#This should include all the rare_earths that the nation has left, *including* the buff
+	set_temp_variable = { old_resource_draw_value = rare_earths_from_storage }
+	set_temp_variable = {
+		resource_base_value = {
+			value = resource@rare_earths
+			subtract = old_resource_draw_value
+		}
+	}
+	set_variable = { rare_earths_storage_display = resource_base_value }
+
+	# Only draw resources if we have a deficit, want to draw, and have the resources to draw
+	if = {
+		limit = {
+			check_expr = { value = resource_base_value less_than = 0 }
+			check_expr = { value = rare_earths_in_storage greater_than = 0 }
+			OR = {
+				is_ai = yes
+				has_country_flag = rare_earths_storage_draw
+			}
+		}
+		subtract_from_variable = {
+			var = rare_earths_in_storage
+			value = {
+				value = resource_base_value
+				multiply = -1
+				clamp = { min = -1000 max = max_storage }
+			}
+		}
+
+		if = { limit = { check_expr = { value = rare_earths_in_storage less_than = 0 } }
+			#We overdrew and don't have enough in storage anymore, so reduce the amount taken and empty the store
+			add_to_temp_variable = { resource_base_value = rare_earths_in_storage }
+			set_variable = { rare_earths_in_storage = 0 }
+		}
+		set_variable = {
+			rare_earths_from_storage = {
+				value = resource_base_value
+				multiply = -1
+			}
+		}
+		set_variable = { rare_earths_storage_display = resource_base_value }
+		set_temp_variable = { resource_base_value = 0 }
+	}
+	else_if = {
+		#check if we ran out. if we ran out, stop pulling
+		limit = { check_expr = { value = rare_earths_in_storage equals = 0 } }
+		set_variable = { rare_earths_from_storage = 0 }
+		set_variable = { rare_earths_storage_display = 0 }
+	}
+	if = {
+		limit = {
+			check_expr = { value = resource_base_value greater_than = 0 }
+			check_expr = { value = rare_earths_in_storage less_than = max_storage }
+		}
+		add_to_variable = {
+			var = rare_earths_in_storage
+			value = {
+				value = resource_base_value
+				clamp = { min = -1000 max = max_storage }
+			}
+		}
+		set_variable = { rare_earths_from_storage = 0 }
+		set_variable = { rare_earths_storage_display = resource_base_value }
+	}
+	else_if = {
+		limit = { 
+			check_expr = { value = resource_base_value less_than = 1 }
+			NOT = { has_country_flag = rare_earths_storage_draw }
+		}
+		set_variable = { rare_earths_storage_display = 0 }
+	}
+}
+
 update_dirty_resource_storage_var = {
 	if = {
 		limit = { check_expr = { value = global.storage_scripted_gui_var less_than = 1000000 } }
@@ -470,345 +834,3 @@ update_dirty_resource_storage_var = {
 		set_variable = { global.storage_scripted_gui_var = 0 }
 	}
 }
-
-# Same draw logic as Millennium Dawn's five resources, one literal effect per resource (no parameters).
-mdr_storage_calc_chips = {
-	set_temp_variable = {
-		resource_base_value = {
-			value = resource@microchips
-			subtract = mdr_chips_from_storage
-		}
-	}
-	set_variable = { mdr_chips_storage_display = resource_base_value }
-
-	if = {
-		limit = {
-			check_expr = { value = resource_base_value less_than = 0 }
-			check_expr = { value = mdr_chips_in_storage greater_than = 0 }
-			OR = {
-				is_ai = yes
-				has_country_flag = mdr_chips_storage_draw
-			}
-		}
-		subtract_from_variable = {
-			var = mdr_chips_in_storage
-			value = {
-				value = resource_base_value
-				multiply = -1
-				clamp = { min = -1000 max = max_storage }
-			}
-		}
-		if = { limit = { check_expr = { value = mdr_chips_in_storage less_than = 0 } }
-			add_to_temp_variable = { resource_base_value = mdr_chips_in_storage }
-			set_variable = { mdr_chips_in_storage = 0 }
-		}
-		set_variable = {
-			mdr_chips_from_storage = {
-				value = resource_base_value
-				multiply = -1
-			}
-		}
-		set_variable = { mdr_chips_storage_display = resource_base_value }
-		set_temp_variable = { resource_base_value = 0 }
-	}
-	else_if = {
-		limit = { check_expr = { value = mdr_chips_in_storage equals = 0 } }
-		set_variable = { mdr_chips_from_storage = 0 }
-		set_variable = { mdr_chips_storage_display = 0 }
-	}
-	if = {
-		limit = {
-			check_expr = { value = resource_base_value greater_than = 0 }
-			check_expr = { value = mdr_chips_in_storage less_than = max_storage }
-		}
-		add_to_variable = {
-			var = mdr_chips_in_storage
-			value = {
-				value = resource_base_value
-				clamp = { min = -1000 max = max_storage }
-			}
-		}
-		set_variable = { mdr_chips_from_storage = 0 }
-		set_variable = { mdr_chips_storage_display = resource_base_value }
-	}
-	else_if = {
-		limit = {
-			check_expr = { value = resource_base_value less_than = 1 }
-			NOT = { has_country_flag = mdr_chips_storage_draw }
-		}
-		set_variable = { mdr_chips_storage_display = 0 }
-	}
-}
-
-mdr_storage_calc_composites = {
-	set_temp_variable = {
-		resource_base_value = {
-			value = resource@composites
-			subtract = mdr_composites_from_storage
-		}
-	}
-	set_variable = { mdr_composites_storage_display = resource_base_value }
-
-	if = {
-		limit = {
-			check_expr = { value = resource_base_value less_than = 0 }
-			check_expr = { value = mdr_composites_in_storage greater_than = 0 }
-			OR = {
-				is_ai = yes
-				has_country_flag = mdr_composites_storage_draw
-			}
-		}
-		subtract_from_variable = {
-			var = mdr_composites_in_storage
-			value = {
-				value = resource_base_value
-				multiply = -1
-				clamp = { min = -1000 max = max_storage }
-			}
-		}
-		if = { limit = { check_expr = { value = mdr_composites_in_storage less_than = 0 } }
-			add_to_temp_variable = { resource_base_value = mdr_composites_in_storage }
-			set_variable = { mdr_composites_in_storage = 0 }
-		}
-		set_variable = {
-			mdr_composites_from_storage = {
-				value = resource_base_value
-				multiply = -1
-			}
-		}
-		set_variable = { mdr_composites_storage_display = resource_base_value }
-		set_temp_variable = { resource_base_value = 0 }
-	}
-	else_if = {
-		limit = { check_expr = { value = mdr_composites_in_storage equals = 0 } }
-		set_variable = { mdr_composites_from_storage = 0 }
-		set_variable = { mdr_composites_storage_display = 0 }
-	}
-	if = {
-		limit = {
-			check_expr = { value = resource_base_value greater_than = 0 }
-			check_expr = { value = mdr_composites_in_storage less_than = max_storage }
-		}
-		add_to_variable = {
-			var = mdr_composites_in_storage
-			value = {
-				value = resource_base_value
-				clamp = { min = -1000 max = max_storage }
-			}
-		}
-		set_variable = { mdr_composites_from_storage = 0 }
-		set_variable = { mdr_composites_storage_display = resource_base_value }
-	}
-	else_if = {
-		limit = {
-			check_expr = { value = resource_base_value less_than = 1 }
-			NOT = { has_country_flag = mdr_composites_storage_draw }
-		}
-		set_variable = { mdr_composites_storage_display = 0 }
-	}
-}
-
-mdr_storage_calc_uranium = {
-	set_temp_variable = {
-		resource_base_value = {
-			value = resource@uranium
-			subtract = mdr_uranium_from_storage
-		}
-	}
-	set_variable = { mdr_uranium_storage_display = resource_base_value }
-
-	if = {
-		limit = {
-			check_expr = { value = resource_base_value less_than = 0 }
-			check_expr = { value = mdr_uranium_in_storage greater_than = 0 }
-			OR = {
-				is_ai = yes
-				has_country_flag = mdr_uranium_storage_draw
-			}
-		}
-		subtract_from_variable = {
-			var = mdr_uranium_in_storage
-			value = {
-				value = resource_base_value
-				multiply = -1
-				clamp = { min = -1000 max = max_storage }
-			}
-		}
-		if = { limit = { check_expr = { value = mdr_uranium_in_storage less_than = 0 } }
-			add_to_temp_variable = { resource_base_value = mdr_uranium_in_storage }
-			set_variable = { mdr_uranium_in_storage = 0 }
-		}
-		set_variable = {
-			mdr_uranium_from_storage = {
-				value = resource_base_value
-				multiply = -1
-			}
-		}
-		set_variable = { mdr_uranium_storage_display = resource_base_value }
-		set_temp_variable = { resource_base_value = 0 }
-	}
-	else_if = {
-		limit = { check_expr = { value = mdr_uranium_in_storage equals = 0 } }
-		set_variable = { mdr_uranium_from_storage = 0 }
-		set_variable = { mdr_uranium_storage_display = 0 }
-	}
-	if = {
-		limit = {
-			check_expr = { value = resource_base_value greater_than = 0 }
-			check_expr = { value = mdr_uranium_in_storage less_than = max_storage }
-		}
-		add_to_variable = {
-			var = mdr_uranium_in_storage
-			value = {
-				value = resource_base_value
-				clamp = { min = -1000 max = max_storage }
-			}
-		}
-		set_variable = { mdr_uranium_from_storage = 0 }
-		set_variable = { mdr_uranium_storage_display = resource_base_value }
-	}
-	else_if = {
-		limit = {
-			check_expr = { value = resource_base_value less_than = 1 }
-			NOT = { has_country_flag = mdr_uranium_storage_draw }
-		}
-		set_variable = { mdr_uranium_storage_display = 0 }
-	}
-}
-
-mdr_storage_calc_grain = {
-	set_temp_variable = {
-		resource_base_value = {
-			value = resource@wheat
-			subtract = mdr_grain_from_storage
-		}
-	}
-	set_variable = { mdr_grain_storage_display = resource_base_value }
-
-	if = {
-		limit = {
-			check_expr = { value = resource_base_value less_than = 0 }
-			check_expr = { value = mdr_grain_in_storage greater_than = 0 }
-			OR = {
-				is_ai = yes
-				has_country_flag = mdr_grain_storage_draw
-			}
-		}
-		subtract_from_variable = {
-			var = mdr_grain_in_storage
-			value = {
-				value = resource_base_value
-				multiply = -1
-				clamp = { min = -1000 max = max_storage }
-			}
-		}
-		if = { limit = { check_expr = { value = mdr_grain_in_storage less_than = 0 } }
-			add_to_temp_variable = { resource_base_value = mdr_grain_in_storage }
-			set_variable = { mdr_grain_in_storage = 0 }
-		}
-		set_variable = {
-			mdr_grain_from_storage = {
-				value = resource_base_value
-				multiply = -1
-			}
-		}
-		set_variable = { mdr_grain_storage_display = resource_base_value }
-		set_temp_variable = { resource_base_value = 0 }
-	}
-	else_if = {
-		limit = { check_expr = { value = mdr_grain_in_storage equals = 0 } }
-		set_variable = { mdr_grain_from_storage = 0 }
-		set_variable = { mdr_grain_storage_display = 0 }
-	}
-	if = {
-		limit = {
-			check_expr = { value = resource_base_value greater_than = 0 }
-			check_expr = { value = mdr_grain_in_storage less_than = max_storage }
-		}
-		add_to_variable = {
-			var = mdr_grain_in_storage
-			value = {
-				value = resource_base_value
-				clamp = { min = -1000 max = max_storage }
-			}
-		}
-		set_variable = { mdr_grain_from_storage = 0 }
-		set_variable = { mdr_grain_storage_display = resource_base_value }
-	}
-	else_if = {
-		limit = {
-			check_expr = { value = resource_base_value less_than = 1 }
-			NOT = { has_country_flag = mdr_grain_storage_draw }
-		}
-		set_variable = { mdr_grain_storage_display = 0 }
-	}
-}
-
-mdr_storage_calc_rare = {
-	set_temp_variable = {
-		resource_base_value = {
-			value = resource@rare_earths
-			subtract = mdr_rare_from_storage
-		}
-	}
-	set_variable = { mdr_rare_storage_display = resource_base_value }
-
-	if = {
-		limit = {
-			check_expr = { value = resource_base_value less_than = 0 }
-			check_expr = { value = mdr_rare_in_storage greater_than = 0 }
-			OR = {
-				is_ai = yes
-				has_country_flag = mdr_rare_storage_draw
-			}
-		}
-		subtract_from_variable = {
-			var = mdr_rare_in_storage
-			value = {
-				value = resource_base_value
-				multiply = -1
-				clamp = { min = -1000 max = max_storage }
-			}
-		}
-		if = { limit = { check_expr = { value = mdr_rare_in_storage less_than = 0 } }
-			add_to_temp_variable = { resource_base_value = mdr_rare_in_storage }
-			set_variable = { mdr_rare_in_storage = 0 }
-		}
-		set_variable = {
-			mdr_rare_from_storage = {
-				value = resource_base_value
-				multiply = -1
-			}
-		}
-		set_variable = { mdr_rare_storage_display = resource_base_value }
-		set_temp_variable = { resource_base_value = 0 }
-	}
-	else_if = {
-		limit = { check_expr = { value = mdr_rare_in_storage equals = 0 } }
-		set_variable = { mdr_rare_from_storage = 0 }
-		set_variable = { mdr_rare_storage_display = 0 }
-	}
-	if = {
-		limit = {
-			check_expr = { value = resource_base_value greater_than = 0 }
-			check_expr = { value = mdr_rare_in_storage less_than = max_storage }
-		}
-		add_to_variable = {
-			var = mdr_rare_in_storage
-			value = {
-				value = resource_base_value
-				clamp = { min = -1000 max = max_storage }
-			}
-		}
-		set_variable = { mdr_rare_from_storage = 0 }
-		set_variable = { mdr_rare_storage_display = resource_base_value }
-	}
-	else_if = {
-		limit = {
-			check_expr = { value = resource_base_value less_than = 1 }
-			NOT = { has_country_flag = mdr_rare_storage_draw }
-		}
-		set_variable = { mdr_rare_storage_display = 0 }
-	}
-}
-
