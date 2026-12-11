@@ -6,6 +6,12 @@ NDefines.NProduction.MAX_EQUIPMENT_RESOURCES_NEED = 5 -- Millennium Dawn: 4. Rar
 NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 76 -- Millennium Dawn: 24
 NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 76 -- Millennium Dawn: 20
 NDefines.NMilitary.FIELD_MARSHAL_ARMIES_CAP = 10 -- Millennium Dawn: 4
+
+-- Resource caps. Millennium Dawn: political power 2500, experience 1000 (army, air, navy).
+NDefines.NCountry.POLITICAL_POWER_UPPER_CAP = 3000 -- Millennium Dawn: 2500
+NDefines.NMilitary.MAX_ARMY_EXPERIENCE = 1500 -- Millennium Dawn: 1000
+NDefines.NMilitary.MAX_AIR_EXPERIENCE = 1500 -- Millennium Dawn: 1000
+NDefines.NMilitary.MAX_NAVY_EXPERIENCE = 1500 -- Millennium Dawn: 1000
 NDefines.NProduction.MAX_CIV_FACTORIES_PER_LINE = 20 -- vanilla 15. Fixed: the engine has no per-country or in-game control.
 NDefines.NProduction.CONVOY_MAX_NAV_FACTORIES_PER_LINE = 50 -- Millennium Dawn: 15
 NDefines.NProduction.DEFAULT_MAX_NAV_FACTORIES_PER_LINE = 30 -- Millennium Dawn: 5
