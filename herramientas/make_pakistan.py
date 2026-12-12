@@ -421,7 +421,7 @@ def main():
             for m in re.findall(r"^(mdr_pak_[a-z0-9_]+) = yes", e, re.M):
                 if m not in effdef:
                     print("WARNING scripted effect not defined:", m, "in", x["id"])
-    (ROOT / "common/national_focus/mdr_pakistan.txt").write_text(tree, encoding="utf-8", newline="\n")
+    (ROOT / "common/national_focus/mdr_pakistan.txt").write_text(__import__("focus_layout").repack(tree, "mdr_pakistan_focus", 64), encoding="utf-8", newline="\n")
     for lang in ("spanish", "english"):
         (ROOT / f"localisation/{lang}/mdr_pakistan_focus_l_{lang}.yml").write_text(gen_loc(lang), encoding="utf-8-sig", newline="\n")
     (ROOT / "common/ideas/mdr_pakistan_ideas_gen.txt").write_text(gen_ideas(), encoding="utf-8", newline="\n")

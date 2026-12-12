@@ -337,7 +337,7 @@ def main():
                 assert p in known, (x["id"], p)
         for m in x["mutex"]:
             assert m in known, (x["id"], m)
-    (ROOT / "common/national_focus/mdr_argentina.txt").write_text(tree, encoding="utf-8", newline="\n")
+    (ROOT / "common/national_focus/mdr_argentina.txt").write_text(__import__("focus_layout").repack(tree, "mdr_argentina_focus", 64), encoding="utf-8", newline="\n")
     for lang in ("spanish", "english"):
         (ROOT / f"localisation/{lang}/mdr_argentina_focus_l_{lang}.yml").write_text(gen_loc(lang), encoding="utf-8-sig", newline="\n")
     (ROOT / "common/ideas/mdr_argentina_ideas_gen.txt").write_text(gen_ideas(), encoding="utf-8", newline="\n")
