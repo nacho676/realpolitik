@@ -7,6 +7,11 @@
 # Global scope, once at start (needs a country scope to call: random_country).
 mdr_hdi_start = {
 	mdr_hdi_targets = yes
+	# First value on day one (once, ~40 variable operations per country), so the window is not empty before the first weekly pass.
+	every_country = {
+		limit = { exists = yes }
+		mdr_hdi_weekly = yes
+	}
 }
 
 mdr_hdi_weekly = {
