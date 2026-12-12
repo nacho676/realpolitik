@@ -1,0 +1,71 @@
+# -*- coding: utf-8 -*-
+"""Real default design names for countries MD leaves with generic names ("1975 MBT").
+Writes localisation/{english,spanish}/mdr_design_names_<batch>_l_<lang>.yml (UTF-8 BOM).
+Keys follow MD: <TAG>_<archetype>_<N>. Tags are checked against MD common/country_tags.
+Stats, costs and research are untouched. Run after the role-chassis generators (no ordering needed: localisation only).
+Batches: tanks (this file); add PLANES/HELIS/SHIPS/INF tables below.
+"""
+import os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MD = os.path.join(ROOT, '..', 'Millennium-Dawn-2.0.3')
+
+# MBT generations 0..6 = 1965, 1975, 1995, 2015, 2035, 2055, 2075 (MD). Real tanks to 2015, plausible successors after.
+MBT = {
+ 'BRA': ['M41C','Leopard 1A5BR','Leopard 2A6 BR','Guarani MBT-2015','Guarani MBT-35','Guarani MBT-55','Guarani MBT-75'],
+ 'ARG': ['TAM','TAM 2C','TAM 2CA2','TAM 2IP','TAM-35','TAM-55','TAM-75'],
+ 'MEX': ['M3 Stuart Sedena','AMX-13 DN','ERC-90 Sagaie MX','Leopard 2A4 MX','Tlaloc MBT-35','Tlaloc MBT-55','Tlaloc MBT-75'],
+ 'EGY': ['T-54E','M60A3 Patton','M1A1 Abrams EG','M1A2S EG','Ramses MBT-35','Ramses MBT-55','Ramses MBT-75'],
+ 'SAU': ['AMX-30S','M60A3 SA','M1A2S Abrams','M1A2S SEPv3 SA','Faisal MBT-35','Faisal MBT-55','Faisal MBT-75'],
+ 'UAE': ['AMX-30 UAE','Leclerc Tropicalise','Leclerc UAE','Leclerc XLR UAE','Falcon MBT-35','Falcon MBT-55','Falcon MBT-75'],
+ 'JOR': ['Centurion Khalid','Challenger 1 Al Hussein','Challenger 1 Falcon','Al Hussein II','Hashemite MBT-35','Hashemite MBT-55','Hashemite MBT-75'],
+ 'ALG': ['T-55 DZ','T-72M1 DZ','T-90SA DZ','T-90MS DZ','Atlas MBT-35','Atlas MBT-55','Atlas MBT-75'],
+ 'MOR': ['M48A5 Patton','M60A3 MA','M1A1SA Abrams','M1A2 SEPv3 MA','Atlas MBT-35','Atlas MBT-55','Atlas MBT-75'],
+ 'SAF': ['Olifant Mk1A','Olifant Mk1B','Olifant Mk2','Olifant Mk3','Impala MBT-35','Impala MBT-55','Impala MBT-75'],
+ 'VIE': ['T-54B','T-55M3','T-62M','T-90S VN','Lac Long MBT-35','Lac Long MBT-55','Lac Long MBT-75'],
+ 'SIN': ['AMX-13 SM1','Leopard 2A4 SG','Leopard 2SG','Leopard 2A7 SG','Merlion MBT-35','Merlion MBT-55','Merlion MBT-75'],
+ 'SWI': ['Pz 61','Pz 68','Leopard 2 (Pz 87 WE)','Pz 87 WE Werter','Alpen MBT-35','Alpen MBT-55','Alpen MBT-75'],
+ 'AUS': ['M60A1 AUT','Kurassier','Leopard 2A4 AUT','Leopard 2A7 AUT','Donau MBT-35','Donau MBT-55','Donau MBT-75'],
+ 'POR': ['M48A5 Patton','M60A3 Patton PT','Leopard 2A6 PT','Leopard 2A7 PT','Lusitano MBT-35','Lusitano MBT-55','Lusitano MBT-75'],
+ 'ROM': ['T-55 RO','TR-85','TR-85M1 Bizonul','Abrams M1A2 RO','Carpati MBT-35','Carpati MBT-55','Carpati MBT-75'],
+ 'HUN': ['T-55AM','T-72M1 HU','T-72M2','Leopard 2A7HU','Pannonia MBT-35','Pannonia MBT-55','Pannonia MBT-75'],
+ 'BUL': ['T-55AM2','T-72M1 BG','T-72M1 BG Mod','Leopard 2A4 BG','Balkan MBT-35','Balkan MBT-55','Balkan MBT-75'],
+ 'SER': ['M-84','M-84A','M-84AS','M-84AB1','Morava MBT-35','Morava MBT-55','Morava MBT-75'],
+ 'CRO': ['M-84','M-84A4 Sabljar','M-84D','Leopard 2A8 HR','Adriatic MBT-35','Adriatic MBT-55','Adriatic MBT-75'],
+ 'CHL': ['Leopard 1V','Leopard 1V Mod','Leopard 2A4 CL','Leopard 2A6 CL','Andes MBT-35','Andes MBT-55','Andes MBT-75'],
+ 'COL': ['M3A1 Stuart CO','EE-9 Cascavel','Leopard 1A5 CO','Leopard 2A4 CO','Andino MBT-35','Andino MBT-55','Andino MBT-75'],
+ 'VEN': ['AMX-30V','AMX-30V Mod','T-72B1V','T-72B3 VE','Bolivar MBT-35','Bolivar MBT-55','Bolivar MBT-75'],
+ 'PRU': ['T-55','T-55 Mod','T-55AM2P','T-72B3 PE','Inca MBT-35','Inca MBT-55','Inca MBT-75'],
+ 'RAJ': ['Vijayanta','T-72M1 Ajeya','T-90S Bhishma','Arjun Mk2','FMBT-35','FMBT-55','FMBT-75'],
+ 'TAI': ['M48A5','CM11 Brave Tiger','M1A2T Abrams','CM-35 Brave Tiger II','Formosa MBT-35','Formosa MBT-55','Formosa MBT-75'],
+ 'PHI': ['M113 FSV','Scorpion 90','Sabrah ASCOD','Sabrah ASCOD II','Maharlika MBT-35','Maharlika MBT-55','Maharlika MBT-75'],
+ 'MAL': ['PT-91M Pendekar','PT-91M Pendekar II','PT-91M Pendekar III','Pendekar MBT-15','Pendekar MBT-35','Pendekar MBT-55','Pendekar MBT-75'],
+ 'NZL': ['M113 NZ','LAV III NZ','LAV 6.0 NZ','LAV 6.0 NZ II','Kiwi MBT-35','Kiwi MBT-55','Kiwi MBT-75'],
+ 'SPA': ['AMX-30E','Leopard 2A4 ES','Leopardo 2E','Leopardo 2E Evolucion','Hispania MBT-35','Hispania MBT-55','Hispania MBT-75'],
+}
+TANKS = {'mbt_equipment': MBT}
+
+def valid_tags():
+    t = ''
+    d = os.path.join(MD, 'common', 'country_tags')
+    for f in os.listdir(d): t += open(os.path.join(d, f), encoding='utf-8-sig', errors='ignore').read()
+    return set(re.findall(r'^([A-Z0-9]{3})\s*=', t, re.M))
+
+def md_has(arch):
+    p = os.path.join(MD, 'localisation', 'english', 'equipment_l_english.yml')
+    return set(re.findall(r'^ ([A-Z0-9]{3})_%s_\d+:' % arch, open(p, encoding='utf-8-sig').read(), re.M))
+
+def write(batch, tables):
+    ok = valid_tags(); lines = []
+    for arch, tab in tables.items():
+        have = md_has(arch)
+        for tag, names in tab.items():
+            if tag not in ok: print('SKIP bad tag', tag); continue
+            if tag in have: print('SKIP MD already names', tag, arch); continue
+            for i, n in enumerate(names): lines.append(' %s_%s_%d: "%s"' % (tag, arch, i, n))
+    for lang in ('english', 'spanish'):
+        p = os.path.join(ROOT, 'localisation', lang, 'mdr_design_names_%s_l_%s.yml' % (batch, lang))
+        open(p, 'w', encoding='utf-8-sig', newline='\n').write('l_%s:\n' % lang + '\n'.join(lines) + '\n')
+    print(batch, len(lines), 'keys')
+
+if __name__ == '__main__':
+    write('tanks', TANKS)
