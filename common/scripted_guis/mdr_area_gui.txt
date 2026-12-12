@@ -8,10 +8,15 @@ scripted_gui = {
 		parent_window_token = selected_state_view
 	}
 
-	# Country box near the intelligence ledger: the country shown in the diplomacy window.
+	# Country box in the diplomacy window header: the country shown, on both tabs (Diplomacy and Intelligence Ledger).
+	# Attached to the root window by name (the diplomacy token window disappears on the ledger tab); hidden for the player's own country.
 	mdr_area_intel = {
 		context_type = selected_country_context
 		window_name = "mdr_area_intel_window"
-		parent_window_token = selected_country_view_diplomacy
+		parent_window_name = countrydiplomacyview
+
+		visible = {
+			NOT = { tag = ROOT }
+		}
 	}
 }

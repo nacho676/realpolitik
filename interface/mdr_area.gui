@@ -1,37 +1,25 @@
 guiTypes = {
-	# Land area of the country shown in the diplomacy window: header, to the right of the country and faction names
-	# (empty space before the stability boxes). Attached by the scripted GUI mdr_area_intel (common/scripted_guis/mdr_area_gui.txt),
-	# country scope = the country shown. Short text so a huge country still fits.
+	# Land area of the country shown in the diplomacy window, one line "Area <value>" in the empty strip of the window header
+	# (right of the DIPLOMACY title, same slot as the player name box). Attached to the root window countrydiplomacyview, not to the
+	# diplomacy-tab token: the token window is hidden by the Intelligence Ledger tab. Positions are in root-window coordinates.
 	containerWindowType = {
 		name = "mdr_area_intel_window"
-		position = { x = 335 y = -7 }
-		size = { width = 108 height = 46 }
-
-		instantTextBoxType = {
-			name = "mdr_area_intel_title"
-			position = { x = 0 y = 2 }
-			font = "hoi_16mbs"
-			format = center
-			maxWidth = 108
-			maxHeight = 18
-			fixedsize = yes
-			text = "MDR_AREA_INTEL_TITLE"
-			pdx_tooltip = "MDR_AREA_INTEL_TT"
-		}
+		position = { x = 245 y = 11 }
+		size = { width = 203 height = 30 }
 
 		iconType = {
 			name = "mdr_area_intel_bg"
-			quadTextureSprite = "GFX_generic_text_bg_108"
-			position = { x = 0 y = 20 }
+			quadTextureSprite = "GFX_generic_text_bg_203"
+			position = { x = 0 y = 0 }
 			alwaystransparent = yes
 		}
 
 		instantTextBoxType = {
 			name = "mdr_area_intel_value"
-			position = { x = 0 y = 24 }
+			position = { x = 0 y = 5 }
 			font = "hoi_16mbs"
 			format = center
-			maxWidth = 108
+			maxWidth = 203
 			maxHeight = 20
 			fixedsize = yes
 			text = "MDR_AREA_INTEL_VAL"
