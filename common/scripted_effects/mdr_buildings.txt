@@ -1,20 +1,21 @@
 # Realpolitik buildings (common/buildings/mdr_buildings.txt). The four mdr_buildings_* money effects run inside
 # Millennium Dawn's economy update (common/scripted_effects/00_money_system.txt), next to the cropland, and share one
 # worker pool: workers (thousands, MD counts dependents too, like its 206 civil factory), GDP and taxes (billions) per level.
+# Per level shrinks with the level cap (a full state of one type: ree 236, ura 124, cropland 75, data 84, univ 105 thousand).
 # Anchored to MD analogues (microchip plant 37.5, renewable 22.5, internet station 12, military factory 18.8).
 #                       workers  GDP    tax
 # (infrastructure and bunkers no longer need workers; total capped at 12% of the workforce)
 # desalination plant    12.6     0.42   0.044
-# recycling plant       15.3     0.47   0.049   (plus the resource sector's GDP for its steel and light metals)
-# regional university   71.4     1.9    0.2
-# electric arc furnace  33.7     3.9    0.41    (plus the resource sector's GDP for its steel)
-# data center           43.6     9.4    0.51
+# recycling plant       9.8      0.47   0.049   (plus the resource sector's GDP for its steel and light metals)
+# regional university   52.7     1.9    0.2
+# electric arc furnace  21.4     3.9    0.41    (plus the resource sector's GDP for its steel)
+# data center           16.8     9.4    0.51
 # smart grid center     8.4      0.78   0.081
-# fishing port          21.7     0.21   0.022
-# uranium mine          18.4     0.5    0.052
-# rare earth complex    38.6     1.5    0.156
+# fishing port          11.2     0.21   0.022
+# uranium mine          12.4     0.5    0.052
+# rare earth complex    11.8     1.5    0.156
 # support list below (thousands): spaceport 73.4, early warning 4.1; science campus 88.6 and ammo depot 1.5 are province modifiers.
-# Cropland is in 00_money_system.txt (workers_per_mdr_cropland, 11 thousand per level).
+# Cropland is in 00_money_system.txt (workers_per_mdr_cropland, 7.5 thousand per level).
 
 # Inside the hidden_effect of Millennium Dawn's building count, with its controlled_states_collection.
 mdr_buildings_totals = {
@@ -71,14 +72,14 @@ mdr_buildings_employment = {
 		max_workers_in_mdr_buildings = {
 			value = 0
 			add = { value = mdr_desal_total multiply = 12.6 }
-			add = { value = mdr_recycling_total multiply = 15.3 }
-			add = { value = mdr_university_total multiply = 71.4 }
-			add = { value = mdr_arc_furnace_total multiply = 33.7 }
-			add = { value = mdr_data_center_total multiply = 43.6 }
+			add = { value = mdr_recycling_total multiply = 9.8 }
+			add = { value = mdr_university_total multiply = 52.7 }
+			add = { value = mdr_arc_furnace_total multiply = 21.4 }
+			add = { value = mdr_data_center_total multiply = 16.8 }
 			add = { value = mdr_smart_grid_total multiply = 8.4 }
-			add = { value = mdr_fishing_total multiply = 21.7 }
-			add = { value = mdr_uranium_mine_total multiply = 18.4 }
-			add = { value = mdr_ree_complex_total multiply = 38.6 }
+			add = { value = mdr_fishing_total multiply = 11.2 }
+			add = { value = mdr_uranium_mine_total multiply = 12.4 }
+			add = { value = mdr_ree_complex_total multiply = 11.8 }
 			add = { value = mdr_support_workers_k }
 			add = { value = modifier@mdr_province_workers_k }
 			divide = 1000
