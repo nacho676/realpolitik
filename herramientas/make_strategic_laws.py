@@ -44,23 +44,23 @@ law('war', 'mdr_war_economy_law', 'mdr_war_econ_level', 'war', 1, 'Economía', '
 		 ('conversion_cost_civ_to_mil_factor', -0.09), ('mdr_ammo_gain_factor', 0.04), ('consumer_goods_expected_value', -0.05), ('stability_factor', -0.05), ('mdr_defence_spending_factor', 0.1)],
 		ai='''modifier = { has_war = yes check_variable = { mdr_war_econ_level < 3 } add 5 }'''),
 	idea('mdr_war_economy', 'Economía de guerra', 'War economy',
-		'La industria entera trabaja para el frente. Los mejores obreros e ingenieros van a las fábricas de armas, y el reclutamiento y el entrenamiento se desorganizan. Solo la adoptan en guerra los gobiernos emergentes, salafistas, nacionalistas o no alineados, y con más de 50% de apoyo a la guerra.',
-		'All of industry works for the front. The best workers and engineers go to the arms factories, and recruitment and training fall into disorder. Only Emerging, Salafist, Nationalist or Non-Aligned governments adopt it, at war and with over 50% war support.',
+		'La industria entera trabaja para el frente. Los mejores obreros e ingenieros van a las fábricas de armas, y el reclutamiento y el entrenamiento se desorganizan. Solo la adoptan en guerra los gobiernos que no son de orientación occidental, y con más de 50% de apoyo a la guerra.',
+		'All of industry works for the front. The best workers and engineers go to the arms factories, and recruitment and training fall into disorder. Only governments that are not Western-oriented adopt it, at war and with over 50% war support.',
 		[('production_speed_arms_factory_factor', 0.10), ('production_factory_efficiency_gain_factor', 0.12), ('production_factory_max_efficiency_factor', 0.06),
 		 ('conversion_cost_civ_to_mil_factor', -0.18), ('mdr_ammo_gain_factor', 0.08), ('consumer_goods_expected_value', -0.08), ('stability_factor', -0.10),
 		 ('training_time_factor', 0.10), ('mdr_defence_spending_factor', 0.2)],
 		avail='''custom_trigger_tooltip = { tooltip = mdr_war_econ_req_tt has_war = yes }
-			custom_trigger_tooltip = { tooltip = mdr_war_econ_ideo4_tt OR = { has_government = communism has_government = fascism has_government = nationalist has_government = neutrality } }
+			custom_trigger_tooltip = { tooltip = mdr_war_econ_ideo4_tt NOT = { has_government = democratic } }
 			custom_trigger_tooltip = { tooltip = mdr_war_econ_ws4_tt has_war_support > 0.5 }''',
 		ai='''modifier = { has_war = yes has_stability > 0.45 check_variable = { mdr_war_econ_level = 3 } add 5 }'''),
 	idea('mdr_war_total', 'Guerra total', 'Total war',
-		'Todo el país queda subordinado al esfuerzo bélico: racionamiento, turnos continuos y fábricas sin descanso. El rendimiento es el máximo posible y el descontento también. Solo la adoptan en guerra los gobiernos emergentes, salafistas o nacionalistas, y con más de 70% de apoyo a la guerra.',
-		'The whole country is subordinated to the war effort: rationing, round-the-clock shifts and factories that never rest. Output is as high as it can get, and so is the discontent. Only Emerging, Salafist or Nationalist governments adopt it, at war and with over 70% war support.',
+		'Todo el país queda subordinado al esfuerzo bélico: racionamiento, turnos continuos y fábricas sin descanso. El rendimiento es el máximo posible y el descontento también. Solo la adoptan en guerra los gobiernos que no son de orientación occidental, y con más de 70% de apoyo a la guerra.',
+		'The whole country is subordinated to the war effort: rationing, round-the-clock shifts and factories that never rest. Output is as high as it can get, and so is the discontent. Only governments that are not Western-oriented adopt it, at war and with over 70% war support.',
 		[('production_speed_arms_factory_factor', 0.15), ('production_factory_efficiency_gain_factor', 0.18), ('production_factory_max_efficiency_factor', 0.10),
 		 ('conversion_cost_civ_to_mil_factor', -0.27), ('mdr_ammo_gain_factor', 0.12), ('consumer_goods_expected_value', -0.12), ('stability_factor', -0.15),
 		 ('training_time_factor', 0.15), ('mdr_defence_spending_factor', 0.3)],
 		avail='''custom_trigger_tooltip = { tooltip = mdr_war_econ_req_tt has_war = yes }
-			custom_trigger_tooltip = { tooltip = mdr_war_econ_ideo5_tt OR = { has_government = communism has_government = fascism has_government = nationalist } }
+			custom_trigger_tooltip = { tooltip = mdr_war_econ_ideo5_tt NOT = { has_government = democratic } }
 			custom_trigger_tooltip = { tooltip = mdr_war_econ_ws5_tt has_war_support > 0.7 }''',
 		ai='''modifier = { has_war = yes has_stability > 0.6 check_variable = { mdr_war_econ_level = 4 } add 4 }'''),
 ])
@@ -369,9 +369,9 @@ def yml(lang, rows):
 
 es = [('mdr_security_economy', 'Economía y Seguridad'),
 	('mdr_war_econ_req_tt', 'El país está en guerra'),
-	('mdr_war_econ_ideo4_tt', 'El gobierno es de orientación emergente, salafista, nacionalista o no alineada'),
+	('mdr_war_econ_ideo4_tt', 'El gobierno no es de orientación occidental'),
 	('mdr_war_econ_ws4_tt', 'El apoyo a la guerra supera el 50%'),
-	('mdr_war_econ_ideo5_tt', 'El gobierno es de orientación emergente, salafista o nacionalista'),
+	('mdr_war_econ_ideo5_tt', 'El gobierno no es de orientación occidental'),
 	('mdr_war_econ_ws5_tt', 'El apoyo a la guerra supera el 70%'),
 	('mdr_arms_export_tt', 'Nuestra ley de exportación de armas permite vender a este país'),
 	('mdr_inv_banned_tt', 'La ley de inversión extranjera no la prohíbe'),
@@ -379,9 +379,9 @@ es = [('mdr_security_economy', 'Economía y Seguridad'),
 	('mdr_food_production_factor_desc', 'Granos que cosecha el país cada año.')]
 en = [('mdr_security_economy', 'Economy and Security'),
 	('mdr_war_econ_req_tt', 'The country is at war'),
-	('mdr_war_econ_ideo4_tt', 'The government is Emerging, Salafist, Nationalist or Non-Aligned'),
+	('mdr_war_econ_ideo4_tt', 'The government is not Western-oriented'),
 	('mdr_war_econ_ws4_tt', 'War support is above 50%'),
-	('mdr_war_econ_ideo5_tt', 'The government is Emerging, Salafist or Nationalist'),
+	('mdr_war_econ_ideo5_tt', 'The government is not Western-oriented'),
 	('mdr_war_econ_ws5_tt', 'War support is above 70%'),
 	('mdr_arms_export_tt', 'Our arms export law allows selling to this country'),
 	('mdr_inv_banned_tt', 'Foreign investment is not banned by law'),
