@@ -107,4 +107,32 @@ scripted_map_modes = {
 		near_text = state
 		update_daily = no
 	}
+
+	# Human Development Index (country variable mdr_hdi, mdr_hdi.txt): red below 0.55 (UNDP low), orange to yellow 0.55-0.70 (medium),
+	# yellow-green 0.70-0.80 (high), green from 0.80 (very high). Only evaluated while the mode is active.
+	mdr_hdi_map_mode = {
+		top = { type = none }
+		bottom = {
+			type = country
+			color = {
+				set_temp_variable = { red = 0.30 } set_temp_variable = { green = 0.30 } set_temp_variable = { blue = 0.30 }
+				if = { limit = { FROM = { has_variable = mdr_hdi } }
+					if = { limit = { FROM = { check_variable = { mdr_hdi < 0.4 } } } set_temp_variable = { red = 0.55 } set_temp_variable = { green = 0.05 } set_temp_variable = { blue = 0.05 } }
+					else_if = { limit = { FROM = { check_variable = { mdr_hdi < 0.475 } } } set_temp_variable = { red = 0.80 } set_temp_variable = { green = 0.12 } set_temp_variable = { blue = 0.08 } }
+					else_if = { limit = { FROM = { check_variable = { mdr_hdi < 0.55 } } } set_temp_variable = { red = 0.92 } set_temp_variable = { green = 0.35 } set_temp_variable = { blue = 0.10 } }
+					else_if = { limit = { FROM = { check_variable = { mdr_hdi < 0.625 } } } set_temp_variable = { red = 0.95 } set_temp_variable = { green = 0.55 } set_temp_variable = { blue = 0.10 } }
+					else_if = { limit = { FROM = { check_variable = { mdr_hdi < 0.7 } } } set_temp_variable = { red = 0.97 } set_temp_variable = { green = 0.78 } set_temp_variable = { blue = 0.12 } }
+					else_if = { limit = { FROM = { check_variable = { mdr_hdi < 0.75 } } } set_temp_variable = { red = 0.88 } set_temp_variable = { green = 0.88 } set_temp_variable = { blue = 0.15 } }
+					else_if = { limit = { FROM = { check_variable = { mdr_hdi < 0.8 } } } set_temp_variable = { red = 0.65 } set_temp_variable = { green = 0.82 } set_temp_variable = { blue = 0.20 } }
+					else_if = { limit = { FROM = { check_variable = { mdr_hdi < 0.85 } } } set_temp_variable = { red = 0.40 } set_temp_variable = { green = 0.74 } set_temp_variable = { blue = 0.25 } }
+					else_if = { limit = { FROM = { check_variable = { mdr_hdi < 0.9 } } } set_temp_variable = { red = 0.15 } set_temp_variable = { green = 0.62 } set_temp_variable = { blue = 0.25 } }
+					else = { set_temp_variable = { red = 0.05 } set_temp_variable = { green = 0.45 } set_temp_variable = { blue = 0.22 } }
+				}
+				set_temp_variable = { alpha = 1.00 }
+			}
+		}
+		far_text = country
+		near_text = country
+		update_daily = no
+	}
 }
