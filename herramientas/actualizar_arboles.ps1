@@ -185,3 +185,6 @@ $text = [IO.File]::ReadAllText($branch)
 $text = [regex]::Replace($text, '(?s)(\t\t# BEGIN offsets\n).*?(\t\t# END offsets)', { param($m) $m.Groups[1].Value + ($offsets -join "`n") + "`n" + $m.Groups[2].Value })
 [IO.File]::WriteAllText($branch, $text, $utf8)
 "$copied files copied, $([MdrFocusScan]::TreeFocuses.Count) trees, $($offsets.Count) offsets"
+
+# Keep the scroll area of every tree tight: the branch goes right of narrow trees and below wide ones.
+python "$PSScriptRoot\demografia_offsets.py"
