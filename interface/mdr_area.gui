@@ -1,24 +1,18 @@
 guiTypes = {
-	# Land area of the country shown in the diplomacy window, one line, in the empty header strip right of the title (same slot as the
-	# player name box). Attached by mdr_area_intel to the diplomacy token window, whose origin is country_info (y = 50): y = -39 is the strip.
+	# Land area of the country shown in the diplomacy window, one line, right of the country and faction names. Attached by
+	# mdr_area_intel to the diplomacy token window. x = 335, y = -7 is the position proven visible in game; the header strip
+	# (negative y, x = 245) was tried at y = 11 (root name) and y = -39 (token) and neither showed, probably clipped by country_info.
 	containerWindowType = {
 		name = "mdr_area_intel_window"
-		position = { x = 245 y = -39 }
-		size = { width = 203 height = 30 }
-
-		iconType = {
-			name = "mdr_area_intel_bg"
-			quadTextureSprite = "GFX_generic_text_bg_203"
-			position = { x = 0 y = 0 }
-			alwaystransparent = yes
-		}
+		position = { x = 335 y = -7 }
+		size = { width = 150 height = 24 }
 
 		instantTextBoxType = {
 			name = "mdr_area_intel_value"
-			position = { x = 0 y = 5 }
+			position = { x = 0 y = 2 }
 			font = "hoi_16mbs"
-			format = center
-			maxWidth = 203
+			format = left
+			maxWidth = 150
 			maxHeight = 20
 			fixedsize = yes
 			text = "MDR_AREA_INTEL_VAL"
