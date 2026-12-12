@@ -1,17 +1,20 @@
 # Realpolitik buildings (common/buildings/mdr_buildings.txt). The four mdr_buildings_* money effects run inside
 # Millennium Dawn's economy update (common/scripted_effects/00_money_system.txt), next to the cropland, and share one
-# worker pool: workers (millions), GDP and taxes (billions) per level below.
+# worker pool: workers (thousands, MD counts dependents too, like its 206 civil factory), GDP and taxes (billions) per level.
+# Anchored to MD analogues (microchip plant 37.5, renewable 22.5, internet station 12, military factory 18.8).
 #                       workers  GDP    tax
-# (infrastructure and bunkers no longer need workers; total capped at 7% of the workforce)
-# desalination plant    0.00042  0.42   0.044
-# recycling plant       0.00074  0.47   0.049   (plus the resource sector's GDP for its steel and light metals)
-# regional university   0.00084  0.97   0.1
-# electric arc furnace  0.00092  3.9    0.41    (plus the resource sector's GDP for its steel)
-# data center           0.00072  23.5   1.27
-# smart grid center     0.00048  0.78   0.081
-# fishing port          0.00035  0.21   0.022
-# uranium mine          0.00051  0.5    0.052
-# rare earth complex    0.00082  1.0    0.104
+# (infrastructure and bunkers no longer need workers; total capped at 12% of the workforce)
+# desalination plant    12.6     0.42   0.044
+# recycling plant       15.3     0.47   0.049   (plus the resource sector's GDP for its steel and light metals)
+# regional university   71.4     1.9    0.2
+# electric arc furnace  33.7     3.9    0.41    (plus the resource sector's GDP for its steel)
+# data center           43.6     9.4    0.51
+# smart grid center     8.4      0.78   0.081
+# fishing port          21.7     0.21   0.022
+# uranium mine          18.4     0.5    0.052
+# rare earth complex    38.6     1.5    0.156
+# support list below (thousands): spaceport 73.4, early warning 4.1; science campus 88.6 and ammo depot 1.5 are province modifiers.
+# Cropland is in 00_money_system.txt (workers_per_mdr_cropland, 11 thousand per level).
 
 # Inside the hidden_effect of Millennium Dawn's building count, with its controlled_states_collection.
 mdr_buildings_totals = {
@@ -34,9 +37,9 @@ mdr_buildings_totals = {
 				add = { value = building_level@anti_air_building multiply = 0.2 }
 				add = { value = building_level@fuel_silo multiply = 0.4 }
 				add = { value = building_level@rocket_site multiply = 0.3 }
-				add = { value = building_level@mdr_spaceport multiply = 0.13 }
+				add = { value = building_level@mdr_spaceport multiply = 73.4 }
 				add = { value = building_level@enrichment_facility multiply = 1.9 }
-				add = { value = building_level@mdr_early_warning_center multiply = 0.03 }
+				add = { value = building_level@mdr_early_warning_center multiply = 4.1 }
 				add = { value = building_level@stronghold_network multiply = 0.5 }
 
 
@@ -67,17 +70,18 @@ mdr_buildings_employment = {
 	set_temp_variable = {
 		max_workers_in_mdr_buildings = {
 			value = 0
-			add = { value = mdr_desal_total multiply = 0.00042 }
-			add = { value = mdr_recycling_total multiply = 0.00074 }
-			add = { value = mdr_university_total multiply = 0.00084 }
-			add = { value = mdr_arc_furnace_total multiply = 0.00092 }
-			add = { value = mdr_data_center_total multiply = 0.00072 }
-			add = { value = mdr_smart_grid_total multiply = 0.00048 }
-			add = { value = mdr_fishing_total multiply = 0.00035 }
-			add = { value = mdr_uranium_mine_total multiply = 0.00051 }
-			add = { value = mdr_ree_complex_total multiply = 0.00082 }
-			add = { value = mdr_support_workers_k divide = 1000 }
-			add = { value = modifier@mdr_province_workers_k divide = 1000 }
+			add = { value = mdr_desal_total multiply = 12.6 }
+			add = { value = mdr_recycling_total multiply = 15.3 }
+			add = { value = mdr_university_total multiply = 71.4 }
+			add = { value = mdr_arc_furnace_total multiply = 33.7 }
+			add = { value = mdr_data_center_total multiply = 43.6 }
+			add = { value = mdr_smart_grid_total multiply = 8.4 }
+			add = { value = mdr_fishing_total multiply = 21.7 }
+			add = { value = mdr_uranium_mine_total multiply = 18.4 }
+			add = { value = mdr_ree_complex_total multiply = 38.6 }
+			add = { value = mdr_support_workers_k }
+			add = { value = modifier@mdr_province_workers_k }
+			divide = 1000
 			multiply = worker_requirement_gdp_multiplier
 			multiply = {
 				value = 1
@@ -91,9 +95,9 @@ mdr_buildings_employment = {
 		set_variable = { workers_in_mdr_buildings = 0 }
 	}
 	else = {
-		# Cap: these buildings never take more than 7% of the whole workforce (workforce_total_display is the pool before any building).
+		# Cap: these buildings never take more than 12% of the whole workforce (workforce_total_display is the pool before any building).
 		set_temp_variable = { mdr_bld_cap = workforce_total_display }
-		multiply_temp_variable = { mdr_bld_cap = 0.07 }
+		multiply_temp_variable = { mdr_bld_cap = 0.12 }
 		set_variable = {
 			workers_in_mdr_buildings = {
 				value = max_workers_in_mdr_buildings
@@ -118,13 +122,13 @@ mdr_buildings_gdp = {
 			value = 0
 			add = { value = mdr_desal_total multiply = 0.42 }
 			add = { value = mdr_recycling_total multiply = 0.47 }
-			add = { value = mdr_university_total multiply = 0.97 }
+			add = { value = mdr_university_total multiply = 1.9 }
 			add = { value = mdr_arc_furnace_total multiply = 3.9 }
-			add = { value = mdr_data_center_total multiply = 23.5 }
+			add = { value = mdr_data_center_total multiply = 9.4 }
 			add = { value = mdr_smart_grid_total multiply = 0.78 }
 			add = { value = mdr_fishing_total multiply = 0.21 }
 			add = { value = mdr_uranium_mine_total multiply = 0.5 }
-			add = { value = mdr_ree_complex_total multiply = 1.0 }
+			add = { value = mdr_ree_complex_total multiply = 1.5 }
 			multiply = mdr_buildings_manpower_fulfillment
 		}
 	}
@@ -138,13 +142,13 @@ mdr_buildings_tax = {
 			value = 0
 			add = { value = mdr_desal_total multiply = 0.044 }
 			add = { value = mdr_recycling_total multiply = 0.049 }
-			add = { value = mdr_university_total multiply = 0.1 }
+			add = { value = mdr_university_total multiply = 0.2 }
 			add = { value = mdr_arc_furnace_total multiply = 0.41 }
-			add = { value = mdr_data_center_total multiply = 1.27 }
+			add = { value = mdr_data_center_total multiply = 0.51 }
 			add = { value = mdr_smart_grid_total multiply = 0.081 }
 			add = { value = mdr_fishing_total multiply = 0.022 }
 			add = { value = mdr_uranium_mine_total multiply = 0.052 }
-			add = { value = mdr_ree_complex_total multiply = 0.104 }
+			add = { value = mdr_ree_complex_total multiply = 0.156 }
 			multiply = mdr_buildings_manpower_fulfillment
 			multiply = unified_building_multiplier
 			clamp = { min = 0 max = 100000000 }
