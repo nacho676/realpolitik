@@ -46,10 +46,10 @@ mdr_area_recalc = {
 # A state changed hands or control: ROOT is the new controller, FROM the old one, FROM.FROM the state.
 mdr_area_state_changed = {
 	# Plain occupation (the old controller still owns the state) moves no land: skip the three rebuilds. A transfer or annexation
-	# still rebuilds, and the weekly pass and on_annex correct anything else.
+	# still rebuilds, and the monthly pass and on_annex correct anything else.
 	if = {
 		limit = { NOT = { FROM.FROM = { is_owned_by = FROM } } }
-		mdr_area_recalc = yes
+		# Only the two owners change: the old one (FROM) and the new one (the state's owner); ROOT is just the controller.
 		FROM = { mdr_area_recalc = yes }
 		FROM.FROM = { owner = { mdr_area_recalc = yes } }
 	}
