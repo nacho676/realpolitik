@@ -5,7 +5,7 @@
 # Run it again after each Millennium Dawn update: new generals would show the unknown portrait.
 use strict; use warnings;
 my $N = 30;   # global slots (all human captors together)
-my $R = 10;   # rows the list shows at once; the rest scrolls (mdr_pow_scroll)
+my $R = 30;   # fixed rows inside the native scroll container (one per slot)
 my $MD = '../Millennium-Dawn-2.0.3';
 sub spew { open my $f, '>:raw', $_[0] or die "$_[0]: $!"; print $f $_[1]; close $f }
 
@@ -136,7 +136,7 @@ $e .= "\tset_temp_variable = { mdr_pow_maxscroll = mdr_pow_count }\n\tadd_to_tem
 $e .= "\tif = { limit = { check_variable = { mdr_pow_maxscroll < 0 } } set_temp_variable = { mdr_pow_maxscroll = 0 } }\n";
 $e .= "\tif = { limit = { check_variable = { mdr_pow_scroll > mdr_pow_maxscroll } } set_variable = { mdr_pow_scroll = mdr_pow_maxscroll } }\n";
 $e .= "\tset_variable = { mdr_pow_row_slot_\$_ = 0 }\n" for 1..$R;
-$e .= "\tset_variable = { mdr_pow_scroll_end = mdr_pow_scroll }\n\tadd_to_variable = { mdr_pow_scroll_end = $R }\n";
+$e .= "";
 $e .= "\tset_temp_variable = { mdr_pow_idx = 0 }\n";
 for my $s (1..$N) {
 	$e .= "\tif = { limit = { check_variable = { global.mdr_pow_owner_$s = THIS.id } }\n\t\tadd_to_temp_variable = { mdr_pow_idx = 1 }\n\t\tset_temp_variable = { mdr_pow_pos = mdr_pow_idx }\n\t\tset_temp_variable = { mdr_pow_off = mdr_pow_scroll }\n\t\tmultiply_temp_variable = { mdr_pow_off = -1 }\n\t\tadd_to_temp_variable = { mdr_pow_pos = mdr_pow_off }\n";
@@ -145,18 +145,7 @@ for my $s (1..$N) {
 	}
 	$e .= "\t}\n";
 }
-# Bar marker: segment 0..4 of the track the current offset falls in.
-$e .= "\tset_variable = { mdr_pow_seg = 0 }\n\tset_temp_variable = { mdr_pow_m1 = mdr_pow_maxscroll }\n\tadd_to_temp_variable = { mdr_pow_m1 = 1 }\n";
-for my $k (1..4) {
-	$e .= "\tset_temp_variable = { mdr_pow_thr = mdr_pow_m1 }\n\tmultiply_temp_variable = { mdr_pow_thr = $k }\n\tdivide_temp_variable = { mdr_pow_thr = 5 }\n\tif = { limit = { check_variable = { mdr_pow_scroll > mdr_pow_thr } } set_variable = { mdr_pow_seg = $k } }\n";
-}
 $e .= "}\n\n";
-# Track clicks: jump to k/4 of the scroll range.
-for my $k (0..4) {
-	$e .= "mdr_pow_scroll_seg_$k = {\n\tset_temp_variable = { mdr_pow_maxscroll = mdr_pow_count }\n\tadd_to_temp_variable = { mdr_pow_maxscroll = -$R }\n\tif = { limit = { check_variable = { mdr_pow_maxscroll < 0 } } set_temp_variable = { mdr_pow_maxscroll = 0 } }\n\tset_variable = { mdr_pow_scroll = mdr_pow_maxscroll }\n\tmultiply_variable = { mdr_pow_scroll = $k }\n\tdivide_variable = { mdr_pow_scroll = 4 }\n\tround_variable = mdr_pow_scroll\n\tmdr_pow_rows_refresh = yes\n\tadd_to_variable = { global.mdr_pow_dirty = 1 }\n}\n\n";
-}
-$e .= "mdr_pow_scroll_up = {\n\tadd_to_variable = { mdr_pow_scroll = -1 }\n\tmdr_pow_rows_refresh = yes\n\tadd_to_variable = { global.mdr_pow_dirty = 1 }\n}\n\n";
-$e .= "mdr_pow_scroll_down = {\n\tadd_to_variable = { mdr_pow_scroll = 1 }\n\tmdr_pow_rows_refresh = yes\n\tadd_to_variable = { global.mdr_pow_dirty = 1 }\n}\n\n";
 for my $k (1..@ops) {
 	my ($d,$pp,$m) = @{$ops[$k-1]};
 	$e .= "mdr_pow_op_${k}_selected = {\n";
@@ -230,11 +219,7 @@ $g .= "\t\t\tmdr_pow_${_}_btn_click = { mdr_pow_${_}_selected = yes }\n" for qw(
 $g .= "\t\t\tmdr_pow_op_${_}_btn_click = { mdr_pow_op_${_}_selected = yes }\n" for 1..@ops;
 $g .= "\t\t\tmdr_pow_op_cancel_btn_click = { mdr_pow_op_cancel_selected = yes }\n";
 $g .= "\t\t\tmdr_pow_pick_${_}_click = {\n\t\t\t\tif = { limit = { check_variable = { mdr_pow_row_slot_$_ > 0 } }\n\t\t\t\t\tset_variable = { mdr_pow_sel = mdr_pow_row_slot_$_ }\n\t\t\t\t\tmdr_pow_sel_refresh = yes\n\t\t\t\t}\n\t\t\t}\n" for 1..$R;
-$g .= "\t\t\tmdr_pow_scroll_up_btn_click = { mdr_pow_scroll_up = yes }\n\t\t\tmdr_pow_scroll_down_btn_click = { mdr_pow_scroll_down = yes }\n";
-$g .= "\t\t\tmdr_pow_track_${_}_click = { mdr_pow_scroll_seg_$_ = yes }\n" for 0..4;
 $g .= "\t\t}\n\t\ttriggers = {\n";
-$g .= "\t\t\tmdr_pow_scroll_up_btn_click_enabled = { check_variable = { mdr_pow_scroll > 0 } }\n\t\t\tmdr_pow_scroll_down_btn_click_enabled = { check_variable = { mdr_pow_count > mdr_pow_scroll_end } }\n";
-$g .= "\t\t\tmdr_pow_thumb_${_}_visible = { check_variable = { mdr_pow_seg = $_ } check_variable = { mdr_pow_count > $R } }\n" for 0..4;
 for my $i (1..$R) {
 	$g .= "\t\t\t${_}_visible = { check_variable = { mdr_pow_row_slot_$i > 0 } }\n" for ("mdr_pow_pick_$i","mdr_pow_face_$i","mdr_pow_name_$i","mdr_pow_from_$i","mdr_pow_level_$i");
 	$g .= "\t\t\tmdr_pow_mark_${i}_visible = { check_variable = { mdr_pow_row_slot_$i > 0 } check_variable = { mdr_pow_sel = mdr_pow_row_slot_$i } }\n";
@@ -287,25 +272,20 @@ $w .= header_bg('mdr_pow_skills_header_bg',366,334,550,26);
 $w .= header_bg('mdr_pow_traits_header_bg',366,448,550,26);
 $w .= header_bg('mdr_pow_actions_header_bg',366,556,550,26);
 $w .= title('mdr_pow_list_title',12,76,330,'MDR_POW_LIST_TITLE');
-# Scrollbar of buttons right of the list: up arrow, 5 track segments (click = jump), marker on the current segment, down arrow.
-$w .= "\t\tbuttonType = { name = \"mdr_pow_scroll_up_btn\" position = { x = 320 y = 108 } spriteType = \"GFX_scroll_up\" pdx_tooltip = \"MDR_POW_SCROLL_UP_TT\" clicksound = click_default }\n";
-for my $k (0..4) {
-	my $y = 128 + $k*100;
-	$w .= "\t\tbuttonType = { name = \"mdr_pow_track_$k\" position = { x = 320 y = $y } quadTextureSprite = \"GFX_scroll_track\" size = { x = 18 y = 100 } pdx_tooltip = \"MDR_POW_TRACK_TT\" clicksound = click_default }\n";
-	$w .= "\t\ticonType = { name = \"mdr_pow_thumb_$k\" spriteType = \"GFX_scroll_drager\" position = { x = 320 y = ".($y+36)." } alwaystransparent = yes }\n";
-}
-$w .= "\t\tbuttonType = { name = \"mdr_pow_scroll_down_btn\" position = { x = 320 y = 628 } spriteType = \"GFX_scroll_down\" pdx_tooltip = \"MDR_POW_SCROLL_DOWN_TT\" clicksound = click_default }\n";
+# Native scroll container (MD pattern: outer container with verticalScrollbar, inner fixed-height container with the children).
+$w .= "\t\tcontainerWindowType = {\n\t\t\tname = \"mdr_pow_list_scroll\"\n\t\t\tposition = { x = 14 y = 106 }\n\t\t\tsize = { width = 326 height = 566 }\n\t\t\tverticalScrollbar = \"right_vertical_slider\"\n\t\t\tscroll_wheel_factor = 56\n\t\t\tsmooth_scrolling = yes\n\n\t\t\tcontainerWindowType = {\n\t\t\t\tname = \"mdr_pow_list_inner\"\n\t\t\t\tposition = { x = 0 y = 0 }\n\t\t\t\tsize = { width = 310 height = ".($R*56+4)." }\n\n";
 for my $i (1..$R) {
-	my $y = 108 + ($i-1)*56;
-	$w .= "\t\tbuttonType = { name = \"mdr_pow_pick_$i\" position = { x = 22 y = $y } quadTextureSprite = \"GFX_MD_tiled_window1\" size = { x = 290 y = 52 } clicksound = click_default }\n";
+	my $y = 2 + ($i-1)*56;
+	$w .= "\t\tbuttonType = { name = \"mdr_pow_pick_$i\" position = { x = 4 y = $y } quadTextureSprite = \"GFX_MD_tiled_window1\" size = { x = 290 y = 52 } clicksound = click_default }\n";
 		# Same selection marker as the original menu (a text mark); iconType ignores size, so the portrait is scaled (156x210 * 0.21).
-		$w .= text("mdr_pow_mark_$i",28,$y+15,16,20,'hoi_18mbs','MDR_POW_MARK');
-		$w .= "		iconType = { name = \"mdr_pow_face_$i\" spriteType = \"GFX_mdr_face_general\" position = { x = 44 y = ".($y+4)." } scale = 0.21 alwaystransparent = yes }
+		$w .= text("mdr_pow_mark_$i",10,$y+15,16,20,'hoi_18mbs','MDR_POW_MARK');
+		$w .= "		iconType = { name = \"mdr_pow_face_$i\" spriteType = \"GFX_mdr_face_general\" position = { x = 26 y = ".($y+4)." } scale = 0.21 alwaystransparent = yes }
 ";
-		$w .= text("mdr_pow_name_$i",84,$y+6,170,20,'hoi_16mbs',"MDR_POW_ROW_NAME_$i");
-		$w .= text("mdr_pow_from_$i",84,$y+27,170,20,'hoi_16mbs',"MDR_POW_ROW_FROM_$i");
-	$w .= text("mdr_pow_level_$i",246,$y+14,60,24,'hoi_16mbs',"MDR_POW_ROW_LEVEL_$i",'center');
+		$w .= text("mdr_pow_name_$i",66,$y+6,170,20,'hoi_16mbs',"MDR_POW_ROW_NAME_$i");
+		$w .= text("mdr_pow_from_$i",66,$y+27,170,20,'hoi_16mbs',"MDR_POW_ROW_FROM_$i");
+	$w .= text("mdr_pow_level_$i",228,$y+14,60,24,'hoi_16mbs',"MDR_POW_ROW_LEVEL_$i",'center');
 }
+$w .= "\t\t\t}\n\t\t}\n";
 $w .= "\n".frame('mdr_pow_face_frame',368,84,170,224,'GFX_tiled_window2_1b_border');
 $w .= "\t\ticonType = { name = \"mdr_pow_face_img\" spriteType = \"GFX_mdr_face_general\" position = { x = 375 y = 91 } alwaystransparent = yes }\n";
 $w .= text('mdr_pow_sel_name_box',554,88,364,30,'hoi_24header','MDR_POW_SEL_NAME');
@@ -417,7 +397,6 @@ for my $l (qw(spanish english)) {
 		$t .= " MDR_POW_ROW_FROM_$i: \"[?mdr_pow_row_from_$i.GetFlag] [mdr_pow_rank_text_$i] \xC2\xB7 [?mdr_pow_row_from_$i.GetName]\"\n";
 		$t .= " MDR_POW_ROW_LEVEL_$i: \"\xC2\xA7Y$lv [?mdr_pow_row_skill_$i|0]\xC2\xA7!\"\n";
 	}
-	$t .= " MDR_POW_SCROLL_UP_TT: \"".($l eq 'spanish' ? 'Subir en la lista' : 'Scroll up')."\"\n MDR_POW_TRACK_TT: \"".($l eq 'spanish' ? 'Saltar a esta parte de la lista' : 'Jump to this part of the list')."\"\n MDR_POW_SCROLL_DOWN_TT: \"".($l eq 'spanish' ? 'Bajar en la lista' : 'Scroll down')."\"\n";
 	$t .= " MDR_POW_PIC_GENERAL: \"GFX_mdr_face_general\"\n MDR_POW_PIC_MARSHAL: \"GFX_mdr_face_marshal\"\n";
 	$t .= " MDR_POW_PIC_$_: \"GFX_mdr_face_$_\"\n" for 1..$F;
 	for my $k (1..@trait_list) {
