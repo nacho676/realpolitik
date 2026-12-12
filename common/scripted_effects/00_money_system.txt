@@ -5620,7 +5620,12 @@ calculate_gdp = {
 		subtract_from_temp_variable = { workforce_total = workers_in_agriculture_district }
 	}
 
-	# Realpolitik cropland: farm workers, filled after the agriculture districts. No employment slider.
+	# Realpolitik employment sliders (0 to 1, default 1). A country that never got the variable would count as 0, so default it here.
+	if = { limit = { NOT = { has_variable = mdr_cropland_employment_var } } set_variable = { mdr_cropland_employment_var = 1 } }
+	if = { limit = { NOT = { has_variable = mdr_uranium_mine_employment_var } } set_variable = { mdr_uranium_mine_employment_var = 1 } }
+	if = { limit = { NOT = { has_variable = mdr_rare_earth_employment_var } } set_variable = { mdr_rare_earth_employment_var = 1 } }
+	if = { limit = { NOT = { has_variable = mdr_university_employment_var } } set_variable = { mdr_university_employment_var = 1 } }
+	# Realpolitik cropland: farm workers, filled after the agriculture districts, with its own employment slider like them.
 	if = { limit = { check_variable = { mdr_cropland_total = 0 } }
 		set_variable = { mdr_cropland_manpower_fulfillment = 1 }
 		set_variable = { workers_in_mdr_cropland = 0 }
@@ -5653,6 +5658,7 @@ calculate_gdp = {
 		set_variable = {
 			workers_in_mdr_cropland = {
 				value = max_workers_in_mdr_cropland
+				multiply = mdr_cropland_employment_var
 				clamp = { min = 0 max = workforce_total }
 			}
 		}
@@ -6756,6 +6762,10 @@ setup_employment_variables = {
 		set_variable = { renewable_energy_employment_var = 1 }
 		set_variable = { internet_station_employment_var = 1 }
 		set_variable = { rail_terminal_employment_var = 1 }
+		set_variable = { mdr_cropland_employment_var = 1 }
+		set_variable = { mdr_uranium_mine_employment_var = 1 }
+		set_variable = { mdr_rare_earth_employment_var = 1 }
+		set_variable = { mdr_university_employment_var = 1 }
 		if = {
 			limit = { NOT = { has_variable = corporate_tax_rate } }
 			set_variable = { var = corporate_tax_rate value = 20 }
@@ -6780,6 +6790,10 @@ setup_employment_variables = {
 			set_variable = { PREV.renewable_energy_employment_var = renewable_energy_employment_var }
 			set_variable = { PREV.internet_station_employment_var = internet_station_employment_var }
 			set_variable = { PREV.rail_terminal_employment_var = rail_terminal_employment_var }
+			set_variable = { PREV.mdr_cropland_employment_var = mdr_cropland_employment_var }
+			set_variable = { PREV.mdr_uranium_mine_employment_var = mdr_uranium_mine_employment_var }
+			set_variable = { PREV.mdr_rare_earth_employment_var = mdr_rare_earth_employment_var }
+			set_variable = { PREV.mdr_university_employment_var = mdr_university_employment_var }
 			set_variable = { var = PREV.corporate_tax_rate value = corporate_tax_rate }
 			set_variable = { var = PREV.population_tax_rate value = population_tax_rate }
 		}
