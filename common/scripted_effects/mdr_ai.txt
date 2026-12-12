@@ -19,16 +19,11 @@ mdr_ai_log_monthly = {
 		set_temp_variable = { mdr_ai_surr = surrender_progress }
 		multiply_temp_variable = { mdr_ai_surr = 100 }
 		set_temp_variable = { mdr_ai_enemy_ratio = enemies_strength_ratio }
-		set_temp_variable = { mdr_ai_terr = 100 }
-		if = { limit = { has_variable = mdr_terr_t }
-			set_temp_variable = { mdr_ai_terr = mdr_terr_t }
-			multiply_temp_variable = { mdr_ai_terr = 100 }
-		}
 		set_temp_variable = { mdr_ai_ammo_lvl = 0 }
 		if = { limit = { has_idea = mdr_ammo_shortage_3 } set_temp_variable = { mdr_ai_ammo_lvl = 3 } }
 		else_if = { limit = { has_idea = mdr_ammo_shortage_2 } set_temp_variable = { mdr_ai_ammo_lvl = 2 } }
 		else_if = { limit = { has_idea = mdr_ammo_shortage_1 } set_temp_variable = { mdr_ai_ammo_lvl = 1 } }
-		log = "[GetDateText]: [Root.GetName]: MDR AI guerra div [?mdr_ai_div|0] estados [?mdr_ai_states|0] ocupados [?mdr_ai_occupied|0] bajas_mes_k [?mdr_ai_cas_month|1] bajas_total_k [?mdr_ai_cas_total|0] municion_k [?mdr_ammo_k|0] dias [?mdr_ammo_days_left|0] escasez [?mdr_ai_ammo_lvl|0] territorio [?mdr_ai_terr|0] rendicion [?mdr_ai_surr|0] enemigos [?mdr_ai_enemy_ratio|2]"
+		log = "[GetDateText]: [Root.GetName]: MDR AI guerra div [?mdr_ai_div|0] estados [?mdr_ai_states|0] ocupados [?mdr_ai_occupied|0] bajas_mes_k [?mdr_ai_cas_month|1] bajas_total_k [?mdr_ai_cas_total|0] municion_k [?mdr_ammo_k|0] dias [?mdr_ammo_days_left|0] escasez [?mdr_ai_ammo_lvl|0] rendicion [?mdr_ai_surr|0] enemigos [?mdr_ai_enemy_ratio|2]"
 	}
 }
 

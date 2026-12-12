@@ -82,53 +82,7 @@ mdr_mobilize_reservists = {
 	set_country_flag = { flag = mdr_mobilization_cooldown days = 365 value = 1 }
 }
 
-# Share of the population and industry of its own cores (all its states if it has none) that the country still controls,
-# in mdr_terr_t (0 to 1). Used by desertion and by the AI war posture; runs weekly just before them.
-mdr_terr_share_update = {
-	if = { limit = { has_war = yes }
-		set_temp_variable = { mdr_terr_pop_all = 0 }
-		set_temp_variable = { mdr_terr_pop_held = 0 }
-		set_temp_variable = { mdr_terr_ind_all = 0 }
-		set_temp_variable = { mdr_terr_ind_held = 0 }
-		if = { limit = { any_owned_state = { is_core_of = PREV } }
-			every_owned_state = {
-				limit = { is_core_of = PREV }
-				mdr_terr_count_state = yes
-			}
-		}
-		else = {
-			every_owned_state = { mdr_terr_count_state = yes }
-		}
-
-		set_variable = { mdr_terr_t = 1 }
-		if = { limit = { check_variable = { mdr_terr_pop_all > 0 } }
-			set_variable = { mdr_terr_t = mdr_terr_pop_held }
-			divide_variable = { mdr_terr_t = mdr_terr_pop_all }
-		}
-		# A country without factories is measured by its population alone.
-		if = { limit = { check_variable = { mdr_terr_ind_all > 0 } }
-			set_temp_variable = { mdr_terr_ind_share = mdr_terr_ind_held }
-			divide_temp_variable = { mdr_terr_ind_share = mdr_terr_ind_all }
-			add_to_variable = { mdr_terr_t = mdr_terr_ind_share }
-			divide_variable = { mdr_terr_t = 2 }
-		}
-	}
-	else = { set_variable = { mdr_terr_t = 1 } }
-}
-
-mdr_terr_count_state = {
-	set_temp_variable = { mdr_terr_ind = building_level@industrial_complex }
-	add_to_temp_variable = { mdr_terr_ind = building_level@arms_factory }
-	add_to_temp_variable = { mdr_terr_pop_all = state_population_k }
-	add_to_temp_variable = { mdr_terr_ind_all = mdr_terr_ind }
-	if = { limit = { is_controlled_by = PREV }
-		add_to_temp_variable = { mdr_terr_pop_held = state_population_k }
-		add_to_temp_variable = { mdr_terr_ind_held = mdr_terr_ind }
-	}
-}
-
-# Desertion: at war with war support below 30%, or stability below 30% while losing territory (mdr_terr_t from
-# mdr_terr_share_update, run just before). Loses (0.30 - lowest value) x 5% of manpower a week, never below 10k.
+# Desertion: at war with war support below 30%, or stability below 30% while losing the war (surrender_progress above 5%). Loses (0.30 - lowest value) x 5% of manpower a week, never below 10k.
 mdr_desertion_weekly = {
 	set_variable = { mdr_desertion_k = 0 }
 	if = {
@@ -140,13 +94,13 @@ mdr_desertion_weekly = {
 				has_war_support < 0.3
 				AND = {
 					has_stability < 0.3
-					check_variable = { mdr_terr_t < 0.9 }
+					surrender_progress > 0.05
 				}
 			}
 		}
 		set_temp_variable = { mdr_des_low = 0.3 }
 		if = { limit = { has_war_support < 0.3 } set_temp_variable = { mdr_des_low = has_war_support } }
-		if = { limit = { has_stability < 0.3 check_variable = { mdr_terr_t < 0.9 } check_variable = { has_stability < mdr_des_low } }
+		if = { limit = { has_stability < 0.3 surrender_progress > 0.05 check_variable = { has_stability < mdr_des_low } }
 			set_temp_variable = { mdr_des_low = has_stability }
 		}
 		set_variable = { mdr_desertion_k = 0.3 }
