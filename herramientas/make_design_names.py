@@ -168,6 +168,36 @@ AIRLIFT = {
 PLANES['large_plane_awacs_airframe'] = AWACS
 PLANES['large_plane_air_transport_airframe'] = AIRLIFT
 
+# Tank destroyer / SPAA / MRL (medium_tank_destroyer|aa|rocket_equipment_0..6, generations as MBT).
+def _g(a, b): return [a[0], a[1], a[2], a[3]] + b
+TD = {
+ 'BRA': ['EE-9 Cascavel 90','EE-9 Cascavel 105','Centauro BR','Guarani 105','Guarani TD-35','Guarani TD-55','Guarani TD-75'],
+ 'EGY': ['SU-100 EG','ZSU-57 TD EG','M60A3 TTS TD','Fahd TD-105','Ramses TD-35','Ramses TD-55','Ramses TD-75'],
+ 'SAU': ['AMX-10RC SA','AML-90 SA','LAV-AT SA','Centauro SA','Faisal TD-35','Faisal TD-55','Faisal TD-75'],
+ 'SAF': ['Ratel-90 TD','Ratel-90 Mod','Rooikat 76','Rooikat 105','Impala TD-35','Impala TD-55','Impala TD-75'],
+ 'SPA': ['M56 Scorpion ES','AMX-13 ES','VEC-M1 TOW','Centauro ES','Hispania TD-35','Hispania TD-55','Hispania TD-75'],
+ 'VIE': ['SU-76 VN','PT-76 VN','BRDM-2 ATGM VN','BTR-80-105 VN','Rong TD-35','Rong TD-55','Rong TD-75'],
+}
+AA = {
+ 'BRA': ['M42 Duster BR','Gepard BR','Gepard BR Mod','Guarani SPAA','Guarani AA-35','Guarani AA-55','Guarani AA-75'],
+ 'EGY': ['ZSU-23-4 EG','ZSU-23-4M EG','Sinai-23','Tor-M2E EG','Ramses AA-35','Ramses AA-55','Ramses AA-75'],
+ 'SAU': ['AMX-30SA','Shahine','Crotale NG SA','Pantsir-S1 SA','Faisal AA-35','Faisal AA-55','Faisal AA-75'],
+ 'SAF': ['Ystervark','Ystervark Mod','Umkhonto SPAA','Umkhonto-R SPAA','Impala AA-35','Impala AA-55','Impala AA-75'],
+ 'SPA': ['AMX-30 DCA','Roland ES','NASAMS ES','Skyranger ES','Hispania AA-35','Hispania AA-55','Hispania AA-75'],
+ 'VIE': ['ZSU-23-4 VN','ZSU-23-4M VN','Strela-10 VN','Tor-M2 VN','Rong AA-35','Rong AA-55','Rong AA-75'],
+}
+MRL = {
+ 'BRA': ['Astros I','Astros II','Astros II Mk3','Astros 2020','Astros-35','Astros-55','Astros-75'],
+ 'EGY': ['BM-21 EG','Sakr-36','RAAD','Sakr-80','Ramses MRL-35','Ramses MRL-55','Ramses MRL-75'],
+ 'SAU': ['Type 63 SA','M270 MLRS SA','PHL-03 SA','HIMARS SA','Faisal MRL-35','Faisal MRL-55','Faisal MRL-75'],
+ 'SAF': ['Valkiri Mk1','Valkiri Mk2','Valkiri Mk3','Valkiri Mk4','Impala MRL-35','Impala MRL-55','Impala MRL-75'],
+ 'SPA': ['Teruel','Teruel Mod','SBT-1','SILAM','Hispania MRL-35','Hispania MRL-55','Hispania MRL-75'],
+ 'VIE': ['BM-21 VN','BM-21 VN Mod','BM-27 VN','Type 90B VN','Rong MRL-35','Rong MRL-55','Rong MRL-75'],
+}
+ROLES['medium_tank_destroyer_equipment'] = TD
+ROLES['medium_tank_aa_equipment'] = AA
+ROLES['medium_tank_rocket_equipment'] = MRL
+
 if __name__ == '__main__':
     write('tanks', TANKS)
     write('planes', PLANES)
