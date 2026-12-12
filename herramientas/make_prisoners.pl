@@ -273,7 +273,7 @@ $w .= header_bg('mdr_pow_traits_header_bg',366,448,550,26);
 $w .= header_bg('mdr_pow_actions_header_bg',366,556,550,26);
 $w .= title('mdr_pow_list_title',12,76,330,'MDR_POW_LIST_TITLE');
 # Native scroll container (MD pattern: outer container with verticalScrollbar, inner fixed-height container with the children).
-$w .= "\t\tcontainerWindowType = {\n\t\t\tname = \"mdr_pow_list_scroll\"\n\t\t\tposition = { x = 14 y = 106 }\n\t\t\tsize = { width = 326 height = 566 }\n\t\t\tverticalScrollbar = \"right_vertical_slider\"\n\t\t\tscroll_wheel_factor = 56\n\t\t\tsmooth_scrolling = yes\n\n\t\t\tcontainerWindowType = {\n\t\t\t\tname = \"mdr_pow_list_inner\"\n\t\t\t\tposition = { x = 0 y = 0 }\n\t\t\t\tsize = { width = 310 height = ".($R*56+4)." }\n\n";
+$w .= "\t\tcontainerWindowType = {\n\t\t\tname = \"mdr_pow_list_scroll\"\n\t\t\tposition = { x = 14 y = 106 }\n\t\t\tsize = { width = 326 height = 566 }\n\t\t\tclipping = yes\n\t\t\tverticalScrollbar = \"right_vertical_slider\"\n\t\t\tscroll_wheel_factor = 56\n\t\t\tsmooth_scrolling = yes\n\t\t\tmargin = { top = 2 bottom = 2 }\n\n\t\t\tbackground = {\n\t\t\t\tname = \"Background\"\n\t\t\t\tquadTextureSprite = \"GFX_tiled_bg_1_scrollbar\"\n\t\t\t}\n\n";
 for my $i (1..$R) {
 	my $y = 2 + ($i-1)*56;
 	$w .= "\t\tbuttonType = { name = \"mdr_pow_pick_$i\" position = { x = 4 y = $y } quadTextureSprite = \"GFX_MD_tiled_window1\" size = { x = 290 y = 52 } clicksound = click_default }\n";
@@ -285,7 +285,7 @@ for my $i (1..$R) {
 		$w .= text("mdr_pow_from_$i",66,$y+27,170,20,'hoi_16mbs',"MDR_POW_ROW_FROM_$i");
 	$w .= text("mdr_pow_level_$i",228,$y+14,60,24,'hoi_16mbs',"MDR_POW_ROW_LEVEL_$i",'center');
 }
-$w .= "\t\t\t}\n\t\t}\n";
+$w .= "\t\t}\n";
 $w .= "\n".frame('mdr_pow_face_frame',368,84,170,224,'GFX_tiled_window2_1b_border');
 $w .= "\t\ticonType = { name = \"mdr_pow_face_img\" spriteType = \"GFX_mdr_face_general\" position = { x = 375 y = 91 } alwaystransparent = yes }\n";
 $w .= text('mdr_pow_sel_name_box',554,88,364,30,'hoi_24header','MDR_POW_SEL_NAME');
