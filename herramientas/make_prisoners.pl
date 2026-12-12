@@ -397,6 +397,7 @@ for my $l (qw(spanish english)) {
 		$t .= " MDR_POW_ROW_FROM_$i: \"[?mdr_pow_row_from_$i.GetFlag] [mdr_pow_rank_text_$i] \xC2\xB7 [?mdr_pow_row_from_$i.GetName]\"\n";
 		$t .= " MDR_POW_ROW_LEVEL_$i: \"\xC2\xA7Y$lv [?mdr_pow_row_skill_$i|0]\xC2\xA7!\"\n";
 	}
+	$t .= " MDR_POW_MARK: \"\xC2\xA7Y>\xC2\xA7!\"\n";
 	$t .= " MDR_POW_PIC_GENERAL: \"GFX_mdr_face_general\"\n MDR_POW_PIC_MARSHAL: \"GFX_mdr_face_marshal\"\n";
 	$t .= " MDR_POW_PIC_$_: \"GFX_mdr_face_$_\"\n" for 1..$F;
 	for my $k (1..@trait_list) {
