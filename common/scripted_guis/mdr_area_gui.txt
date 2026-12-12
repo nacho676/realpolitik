@@ -1,18 +1,10 @@
 # Land area panel of the state view (see mdr_state_area.txt). The text is evaluated in the scope of the selected state.
-# The country box uses the diplomacy view token, the one Millennium Dawn uses for data of the selected country.
+# The country area is shown in the treasury tooltip of the diplomacy window (localisation F_TREASURY_TOOLTIP).
 scripted_gui = {
 	# State view: the selected state's area, left column under the line below productivity.
 	mdr_area_state = {
 		context_type = selected_state_context
 		window_name = "mdr_area_state_window"
 		parent_window_token = selected_state_view
-	}
-
-	# Country box in the diplomacy window header (strip right of the title). Token window of the diplomacy tab: the one proven to read
-	# the country shown. Origin of the token window is country_info (y = 50), so the header strip is at negative y.
-	mdr_area_intel = {
-		context_type = selected_country_context
-		window_name = "mdr_area_intel_window"
-		parent_window_token = selected_country_view_diplomacy
 	}
 }
