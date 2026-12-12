@@ -508,6 +508,7 @@ mdr_diag_run_world = {
 	set_temp_variable = { mdr_w_tier = 0 }
 	set_temp_variable = { mdr_w_des = 0 }
 	set_temp_variable = { mdr_w_foodcap = 0 }
+	set_temp_variable = { mdr_w_hdi = 0 }
 	set_temp_variable = { mdr_w_gdp = 0 }
 	set_temp_variable = { mdr_w_pop = 0 }
 	every_country = {
@@ -526,6 +527,7 @@ mdr_diag_run_world = {
 		if = { limit = { OR = { check_variable = { mdr_space_tier < 0 } check_variable = { mdr_space_tier > 3 } } } add_to_temp_variable = { mdr_w_tier = 1 } }
 		if = { limit = { check_variable = { mdr_desertion_k < 0 } } add_to_temp_variable = { mdr_w_des = 1 } }
 		if = { limit = { mdr_food_on = yes check_variable = { mdr_food_stock > mdr_food_capacity } check_variable = { mdr_food_capacity > 0 } } add_to_temp_variable = { mdr_w_foodcap = 1 } }
+		if = { limit = { has_variable = mdr_hdi OR = { check_variable = { mdr_hdi < 0 } check_variable = { mdr_hdi > 1 } } } add_to_temp_variable = { mdr_w_hdi = 1 } }
 		if = { limit = { NOT = { check_variable = { gdp_total > 0 } } } add_to_temp_variable = { mdr_w_gdp = 1 } }
 		if = { limit = { OR = { check_variable = { mdr_diag_pop_sum < 0.95 } check_variable = { mdr_diag_pop_sum > 1.05 } } } add_to_temp_variable = { mdr_w_pop = 1 } }
 	}
@@ -631,6 +633,14 @@ mdr_diag_run_world = {
 	}
 	else = {
 		log = "MDR DIAG FALLA Mundo: paises con comida por encima de la capacidad (valor [?mdr_w_foodcap]) [Root.GetName] [GetDateText]"
+		add_to_variable = { global.mdr_diag_bad = 1 }
+	}
+	if = { limit = { check_variable = { mdr_w_hdi = 0 } }
+		log = "MDR DIAG OK Mundo: paises con IDH fuera de 0 a 1"
+		add_to_variable = { global.mdr_diag_ok = 1 }
+	}
+	else = {
+		log = "MDR DIAG FALLA Mundo: paises con IDH fuera de 0 a 1 (valor [?mdr_w_hdi]) [Root.GetName] [GetDateText]"
 		add_to_variable = { global.mdr_diag_bad = 1 }
 	}
 	if = { limit = { check_variable = { mdr_w_gdp = 0 } }

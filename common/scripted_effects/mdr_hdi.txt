@@ -1,0 +1,93 @@
+# Human Development Index (0 to 1), informational only. Country scope, once per week from mdr_country_weekly.
+# Reuses Millennium Dawn's own data: health_law (1-6), education_law (1-5), literacy_rate and gdp_per_capita (thousands of dollars).
+# No state loops. HDI = cube root of (health x education x income); the three indices are scaled by one factor (mdr_hdi_calib)
+# so the 2000 value equals the real one (mdr_hdi_target, herramientas/make_hdi.py). The factor is re-measured until the GDP
+# calibration locks (4 weeks), then frozen, so later changes come only from laws, literacy and GDP per capita.
+
+# Global scope, once at start (needs a country scope to call: random_country).
+mdr_hdi_start = {
+	mdr_hdi_targets = yes
+}
+
+mdr_hdi_weekly = {
+	# Health: life expectancy 43 (law 1) to 83 (law 6) years, on a 20 to 85 scale. Pandemic burden is not included.
+	set_temp_variable = { hd_hl = 3 }
+	if = { limit = { has_variable = health_law } set_temp_variable = { hd_hl = health_law } }
+	clamp_temp_variable = { var = hd_hl min = 1 max = 6 }
+	set_temp_variable = { hd_h = { value = hd_hl multiply = 8 add = 15 divide = 65 } } # (43 + 8 (l-1) - 20) / 65
+	# Education: literacy (or an estimate from the law) and the law level itself.
+	set_temp_variable = { hd_el = 3 }
+	if = { limit = { has_variable = education_law } set_temp_variable = { hd_el = education_law } }
+	clamp_temp_variable = { var = hd_el min = 1 max = 5 }
+	set_temp_variable = { hd_lit = { value = hd_el subtract = 1 multiply = 80 divide = 1000 add = 0.6 } }
+	if = { limit = { has_variable = literacy_rate } set_temp_variable = { hd_lit = literacy_rate } }
+	set_temp_variable = { hd_e = { value = hd_el subtract = 1 multiply = 100 divide = 1000 } } # 0.1 per law step, up to 0.4
+	add_to_temp_variable = { hd_e = hd_lit }
+	multiply_temp_variable = { hd_e = 0.71 }
+	# Income: ln(10 x) / ln(750) with x in thousands of dollars, as straight lines between powers of two.
+	set_temp_variable = { hd_x = gdp_per_capita }
+	clamp_temp_variable = { var = hd_x min = 0.1 max = 75 }
+	if = { limit = { check_variable = { hd_x < 0.25 } }
+		set_temp_variable = { hd_i = { value = hd_x subtract = 0.1 multiply = 923 divide = 1000 } }
+	}
+	else_if = { limit = { check_variable = { hd_x < 0.5 } }
+		set_temp_variable = { hd_i = { value = hd_x subtract = 0.25 multiply = 419 divide = 1000 add = 0.138 } }
+	}
+	else_if = { limit = { check_variable = { hd_x < 1 } }
+		set_temp_variable = { hd_i = { value = hd_x subtract = 0.5 multiply = 209 divide = 1000 add = 0.243 } }
+	}
+	else_if = { limit = { check_variable = { hd_x < 2 } }
+		set_temp_variable = { hd_i = { value = hd_x subtract = 1 multiply = 105 divide = 1000 add = 0.348 } }
+	}
+	else_if = { limit = { check_variable = { hd_x < 4 } }
+		set_temp_variable = { hd_i = { value = hd_x subtract = 2 multiply = 52 divide = 1000 add = 0.453 } }
+	}
+	else_if = { limit = { check_variable = { hd_x < 8 } }
+		set_temp_variable = { hd_i = { value = hd_x subtract = 4 multiply = 26 divide = 1000 add = 0.557 } }
+	}
+	else_if = { limit = { check_variable = { hd_x < 16 } }
+		set_temp_variable = { hd_i = { value = hd_x subtract = 8 multiply = 13 divide = 1000 add = 0.662 } }
+	}
+	else_if = { limit = { check_variable = { hd_x < 32 } }
+		set_temp_variable = { hd_i = { value = hd_x subtract = 16 multiply = 65 divide = 10000 add = 0.767 } }
+	}
+	else = {
+		set_temp_variable = { hd_i = { value = hd_x subtract = 32 multiply = 30 divide = 10000 add = 0.871 } }
+	}
+	# Calibration: scale the three indices so their geometric mean hits the real 2000 value.
+	if = {
+		limit = {
+			has_variable = mdr_hdi_target
+			NOT = { has_global_flag = mdr_gdp_calib_locked }
+		}
+		mdr_hdi_cuberoot = yes # reads hd_h hd_e hd_i, writes hd_g
+		if = { limit = { check_variable = { hd_g > 0.05 } }
+			set_variable = { mdr_hdi_calib = { value = mdr_hdi_target divide = hd_g clamp = { min = 0.4 max = 2.5 } } }
+		}
+	}
+	if = { limit = { NOT = { has_variable = mdr_hdi_calib } } set_variable = { mdr_hdi_calib = 1 } }
+	multiply_temp_variable = { hd_h = mdr_hdi_calib }
+	multiply_temp_variable = { hd_e = mdr_hdi_calib }
+	multiply_temp_variable = { hd_i = mdr_hdi_calib }
+	clamp_temp_variable = { var = hd_h min = 0.01 max = 1 }
+	clamp_temp_variable = { var = hd_e min = 0.01 max = 1 }
+	clamp_temp_variable = { var = hd_i min = 0.01 max = 1 }
+	set_variable = { mdr_hdi_h = hd_h }
+	set_variable = { mdr_hdi_e = hd_e }
+	set_variable = { mdr_hdi_i = hd_i }
+	mdr_hdi_cuberoot = yes
+	set_variable = { mdr_hdi = hd_g }
+	clamp_variable = { var = mdr_hdi min = 0 max = 1 }
+}
+
+# Cube root of hd_h * hd_e * hd_i into hd_g: three Newton steps from the arithmetic mean (the values are all in 0.01 to 1).
+mdr_hdi_cuberoot = {
+	set_temp_variable = { hd_p = { value = hd_h multiply = hd_e multiply = hd_i clamp = { min = 0.001 max = 1 } } }
+	set_temp_variable = { hd_g = { value = hd_h add = hd_e add = hd_i divide = 3 clamp = { min = 0.05 max = 1 } } }
+	set_temp_variable = { hd_g2 = { value = hd_g multiply = hd_g clamp = { min = 0.01 max = 1 } } }
+	set_temp_variable = { hd_g = { value = hd_g multiply = 2 add = { value = hd_p divide = hd_g2 } divide = 3 clamp = { min = 0.05 max = 1 } } }
+	set_temp_variable = { hd_g2 = { value = hd_g multiply = hd_g clamp = { min = 0.01 max = 1 } } }
+	set_temp_variable = { hd_g = { value = hd_g multiply = 2 add = { value = hd_p divide = hd_g2 } divide = 3 clamp = { min = 0.05 max = 1 } } }
+	set_temp_variable = { hd_g2 = { value = hd_g multiply = hd_g clamp = { min = 0.01 max = 1 } } }
+	set_temp_variable = { hd_g = { value = hd_g multiply = 2 add = { value = hd_p divide = hd_g2 } divide = 3 clamp = { min = 0.05 max = 1 } } }
+}

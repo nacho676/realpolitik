@@ -100,6 +100,7 @@ my @world = (
 	['Mundo','paises con nivel espacial fuera de rango','mdr_w_tier','OR = { check_variable = { mdr_space_tier < 0 } check_variable = { mdr_space_tier > 3 } }'],
 	['Mundo','paises con desercion negativa','mdr_w_des','check_variable = { mdr_desertion_k < 0 }'],
 	['Mundo','paises con comida por encima de la capacidad','mdr_w_foodcap','mdr_food_on = yes check_variable = { mdr_food_stock > mdr_food_capacity } check_variable = { mdr_food_capacity > 0 }'],
+	['Mundo','paises con IDH fuera de 0 a 1','mdr_w_hdi','has_variable = mdr_hdi OR = { check_variable = { mdr_hdi < 0 } check_variable = { mdr_hdi > 1 } }'],
 	['Millennium Dawn','paises con PBI no positivo','mdr_w_gdp','NOT = { check_variable = { gdp_total > 0 } }'],
 	['Millennium Dawn','paises cuyos partidos no suman 100%','mdr_w_pop','OR = { check_variable = { mdr_diag_pop_sum < 0.95 } check_variable = { mdr_diag_pop_sum > 1.05 } }'],
 );
