@@ -4484,6 +4484,9 @@ calculate_additional_expense_rate = {
 		if = { limit = { has_country_flag = SAU_turkey_pipeline_open } add_to_variable = { additional_expense_SAU_pipeline = 1.25 } }
 		add_to_variable = { additional_expenses_rate = additional_expense_SAU_pipeline }
 	}
+	# Realpolitik: laws and policies scale the additional expenses (mdr_additional_spending_factor)
+	set_temp_variable = { mdr_add_factor = { value = 1 add = modifier@mdr_additional_spending_factor clamp = { min = 0.1 max = @math_expressions_max } } }
+	multiply_variable = { additional_expenses_rate = mdr_add_factor }
 }
 
 # Effect: calculate_int_investments_rate
