@@ -44,6 +44,32 @@ MBT = {
 }
 TANKS = {'mbt_equipment': MBT}
 
+# Planes: generations 1..6 (strike = small airframe, fighter = medium airframe). Real up to gen 3, plausible successors after.
+STRIKE = {
+ 'BRA': ['F-5EM','F-5M','Gripen E (F-39E)','Gripen NG-35','AMX-55','AMX-75'],
+ 'ARG': ['A-4AR Fightinghawk','F-16AM Fighting Falcon','FA-50AR','FA-50 Block 20 AR','Pampa-35','Pampa-55'],
+ 'EGY': ['MiG-21MF EG','F-16C Block 40 EG','Rafale EM EG','Rafale F4 EG','Horus-35','Horus-55'],
+ 'SAU': ['F-5E Saudi','Tornado IDS Saudi','F-15SA Strike Eagle','Typhoon Tranche 4 SA','Saqr-35','Saqr-55'],
+ 'UAE': ['Mirage 2000-9','F-16E/F Block 60','Rafale F4 UAE','Rafale F5 UAE','Falcon-35','Falcon-55'],
+ 'SAF': ['Mirage F1AZ','Impala Mk2','Gripen C (SA)','Gripen E (SA)','Rooivalk-35','Rooivalk-55'],
+ 'VIE': ['MiG-21bis VN','Su-22M4 VN','Su-27SK VN','Su-30MK2 VN','Rong-35','Rong-55'],
+ 'ROM': ['MiG-21 LanceR','F-16AM RO','F-16AM MLU RO','F-35A RO','Carpati-35','Carpati-55'],
+ 'POR': ['A-7P Corsair II','F-16AM PT','F-16AM MLU PT','F-35A PT','Lusitano-35','Lusitano-55'],
+ 'TAI': ['F-5E Tiger II TW','F-CK-1 Ching-kuo','F-16V Viper','F-CK-2 Hsiang-Lung','Formosa-35','Formosa-55'],
+ 'SPA': ['F-5B ES','EF-18A Hornet','EF-18M Hornet','Eurofighter Halcon','FCAS-ES Phoenix','FCAS-ES Phoenix II'],
+}
+FIGHTER = {
+ 'BRA': ['F-5E Tiger II','Mirage 2000C BR','Gripen C (F-39C)','Gripen E (F-39E)','NGF-BR 35','NGF-BR 55'],
+ 'EGY': ['MiG-21bis EG','F-16A Block 15 EG','F-16C Block 52 EG','Rafale EM EG','Horus-35','Horus-55'],
+ 'SAU': ['F-5E Saudi','F-15C Eagle SA','F-15SA Strike Eagle','Typhoon Tranche 3 SA','Saqr-35','Saqr-55'],
+ 'UAE': ['Mirage 5AD','Mirage 2000-9','F-16E Block 60','Rafale F4 UAE','Falcon-35','Falcon-55'],
+ 'VIE': ['MiG-21bis VN','Su-27SK VN','Su-30MK2 VN','Su-35S VN','Rong-35','Rong-55'],
+ 'ROM': ['MiG-21 LanceR C','F-16AM RO','F-16AM MLU RO','F-35A RO','Carpati-35','Carpati-55'],
+ 'TAI': ['F-5E TW','F-CK-1A Ching-kuo','F-16V Viper','F-CK-2 Hsiang-Lung','Formosa-35','Formosa-55'],
+ 'SPA': ['F-4C Phantom ES','EF-18A Hornet','Eurofighter C.16','Eurofighter C.16 Tranche 4','FCAS-ES Phoenix','FCAS-ES Phoenix II'],
+}
+PLANES = {'small_plane_strike_airframe': STRIKE, 'medium_plane_fighter_airframe': FIGHTER}
+
 def valid_tags():
     t = ''
     d = os.path.join(MD, 'common', 'country_tags')
@@ -61,7 +87,7 @@ def write(batch, tables):
         for tag, names in tab.items():
             if tag not in ok: print('SKIP bad tag', tag); continue
             if tag in have: print('SKIP MD already names', tag, arch); continue
-            for i, n in enumerate(names): lines.append(' %s_%s_%d: "%s"' % (tag, arch, i, n))
+            for i, n in enumerate(names): lines.append(' %s_%s_%d: "%s"' % (tag, arch, i + (1 if 'plane' in arch else 0), n))
     for lang in ('english', 'spanish'):
         p = os.path.join(ROOT, 'localisation', lang, 'mdr_design_names_%s_l_%s.yml' % (batch, lang))
         open(p, 'w', encoding='utf-8-sig', newline='\n').write('l_%s:\n' % lang + '\n'.join(lines) + '\n')
@@ -69,3 +95,4 @@ def write(batch, tables):
 
 if __name__ == '__main__':
     write('tanks', TANKS)
+    write('planes', PLANES)
