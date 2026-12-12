@@ -74,6 +74,11 @@ mdr_ai_embargo_monthly = {
 				NOT = { has_war_with = ROOT }
 				NOT = { has_country_flag = mdr_nuke_user }
 				mdr_is_under_western_sanctions = no
+				# AI cooldown per pair: a lifted embargo is not lifted again for ~97-173 days (breaks the lift/re-embargo loop)
+				OR = {
+					ROOT = { is_ai = no }
+					ROOT = { NOT = { has_country_flag = mdr_emb_lift_cd@PREV } }
+				}
 				OR = {
 				AND = { ROOT = { check_variable = { resource@oil < -10 } } check_variable = { resource@oil > 10 } }
 				AND = { ROOT = { check_variable = { resource@aluminium < -10 } } check_variable = { resource@aluminium > 10 } }
@@ -96,6 +101,19 @@ mdr_ai_embargo_monthly = {
 # THIS is the embargoed country, ROOT lifts the embargo.
 mdr_ai_lift_embargo = {
 	ROOT = { break_embargo = PREV }
+	if = { limit = { ROOT = { is_ai = yes } }
+		ROOT = {
+			random_list = {
+				1 = { set_country_flag = { flag = mdr_emb_lift_cd@PREV days = 97 value = 1 } }
+				1 = { set_country_flag = { flag = mdr_emb_lift_cd@PREV days = 109 value = 1 } }
+				1 = { set_country_flag = { flag = mdr_emb_lift_cd@PREV days = 121 value = 1 } }
+				1 = { set_country_flag = { flag = mdr_emb_lift_cd@PREV days = 137 value = 1 } }
+				1 = { set_country_flag = { flag = mdr_emb_lift_cd@PREV days = 149 value = 1 } }
+				1 = { set_country_flag = { flag = mdr_emb_lift_cd@PREV days = 161 value = 1 } }
+				1 = { set_country_flag = { flag = mdr_emb_lift_cd@PREV days = 173 value = 1 } }
+			}
+		}
+	}
 	log = "[GetDateText]: [Root.GetName]: MDR AI embargo levantado a [This.GetName] por deficit"
 	if = { limit = { is_ai = no }
 		ROOT = { save_event_target_as = mdr_ai_lifter }
