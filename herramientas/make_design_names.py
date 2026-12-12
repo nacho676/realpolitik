@@ -128,6 +128,46 @@ SPG = {
 }
 ROLES = {'medium_tank_artillery_equipment': SPG}
 
+# IFV = medium_tank_flame_equipment_0..6, APC = medium_tank_amphibious_equipment_0..6 (generations as MBT).
+IFV = {
+ 'BRA': ['EE-11 Urutu armado','M113B BR','Guarani IFV','Guarani IFV-15','Guarani IFV-35','Guarani IFV-55','Guarani IFV-75'],
+ 'EGY': ['BMP-1 EG','BMP-1 EG Mod','M2A2 Bradley EG','Fahd-30','Ramses IFV-35','Ramses IFV-55','Ramses IFV-75'],
+ 'SAU': ['AMX-10P SA','M2A2 Bradley SA','LAV-25 SA','LAV 6.0 SA','Faisal IFV-35','Faisal IFV-55','Faisal IFV-75'],
+ 'SAF': ['Ratel-20','Ratel-90','Ratel ZT3','Badger','Impala IFV-35','Impala IFV-55','Impala IFV-75'],
+ 'SPA': ['AMX-30 VCI','BMR-M1','Pizarro','Dragon 8x8 ES','Hispania IFV-35','Hispania IFV-55','Hispania IFV-75'],
+ 'VIE': ['BMP-1 VN','BMP-1 VN Mod','BMP-2 VN','BMP-3 VN','Rong IFV-35','Rong IFV-55','Rong IFV-75'],
+ 'ROM': ['MLI-84','MLI-84M Jder','Piranha V RO','Piranha V RO II','Carpati IFV-35','Carpati IFV-55','Carpati IFV-75'],
+}
+APC = {
+ 'BRA': ['EE-11 Urutu','EE-11 Urutu III','VBTP-MR Guarani','Guarani 6x6 II','Guarani APC-35','Guarani APC-55','Guarani APC-75'],
+ 'EGY': ['BTR-60 EG','Walid','Fahd','Fahd-30 APC','Ramses APC-35','Ramses APC-55','Ramses APC-75'],
+ 'SAU': ['AML-90 SA','M113A2 SA','LAV-AT SA','Al-Massa','Faisal APC-35','Faisal APC-55','Faisal APC-75'],
+ 'SAF': ['Ratel','Ratel Mk2','Mamba','RG-31 Nyala','Impala APC-35','Impala APC-55','Impala APC-75'],
+ 'SPA': ['BMR-600','VEC Cavalry','VCR 8x8 Dragon','Dragon 8x8 ES','Hispania APC-35','Hispania APC-55','Hispania APC-75'],
+ 'VIE': ['BTR-60PB VN','BTR-152 VN','BTR-80 VN','BTR-82A VN','Rong APC-35','Rong APC-55','Rong APC-75'],
+}
+ROLES['medium_tank_flame_equipment'] = IFV
+ROLES['medium_tank_amphibious_equipment'] = APC
+# Large planes: awacs / transport airframe 1..6.
+AWACS = {
+ 'BRA': ['EMB-145 AEW&C R-99','R-99B','E-99M','KC-390 AEW BR','AEW-BR 35','AEW-BR 55'],
+ 'EGY': ['E-2C Hawkeye EG','E-2C Hawkeye 2000 EG','E-2D EG','Horus AEW 3','Horus AEW 4','Horus AEW 5'],
+ 'SAU': ['E-3A Sentry SA','E-3A Sentry SA Mod','E-3G Sentry SA','Saab 2000 Erieye SA','Saqr AEW 5','Saqr AEW 6'],
+ 'SPA': ['CN-235 AEW ES','C-295 AEW ES','A330 AEW&C ES','A400M AEW ES','Hispania AEW 5','Hispania AEW 6'],
+ 'ROM': ['An-26 AEW RO','C-27J AEW RO','A330 AEW&C RO','A400M AEW RO','Carpati AEW 5','Carpati AEW 6'],
+}
+AIRLIFT = {
+ 'BRA': ['C-130H Hercules BR','C-130M Hercules BR','KC-390 Millennium','KC-390 Millennium II','KC-X 35','KC-X 55'],
+ 'EGY': ['C-130H EG','C-130H-30 EG','C-130J-30 EG','Il-76MD EG','Horus Lift 5','Horus Lift 6'],
+ 'SAU': ['C-130H SA','C-130H-30 SA','C-130J-30 SA','A330 MRTT SA','Saqr Lift 5','Saqr Lift 6'],
+ 'SPA': ['C-212 Aviocar','CN-235','C-295','A400M Atlas ES','Hispania Lift 5','Hispania Lift 6'],
+ 'ROM': ['An-26 RO','C-130B RO','C-27J Spartan RO','A400M Atlas RO','Carpati Lift 5','Carpati Lift 6'],
+ 'SAF': ['C-130B SAAF','C-130BZ','C-130J SA','A400M Atlas SA','Impala Lift 5','Impala Lift 6'],
+ 'VIE': ['An-26 VN','An-26B VN','CASA C-295 VN','Il-76 VN','Rong Lift 5','Rong Lift 6'],
+}
+PLANES['large_plane_awacs_airframe'] = AWACS
+PLANES['large_plane_air_transport_airframe'] = AIRLIFT
+
 if __name__ == '__main__':
     write('tanks', TANKS)
     write('planes', PLANES)
