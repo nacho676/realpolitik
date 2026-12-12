@@ -18,20 +18,20 @@ STEMS = {
  'transport_plane': ('trans', 7, 1), 'train_equipment_': ('train', 4, 1),
  'SP_arty_': ('spg', 5, 1), 'SP_R_arty_': ('mlrs', 5, 1), 'SP_Anti_Air_': ('spaa', 5, 1), 'artillery_': ('art', 6, 1),
  'Rec_tank_': ('rec', 6, 1), 'Anti_tank_': ('atgm', 9, 1), 'Heavy_Anti_tank_': ('atgm2', 9, 1),
- 'Anti_Air_': ('manpads', 9, 1), 'APC_': ('apc', 8, 1), 'IFV_': ('ifv', 8, 1),
+ 'Anti_Air_': ('manpads', 9, 1), 'attack_helicopter_': ('ah', 7, 1), 'transport_helicopter_': ('th', 7, 1), 'APC_': ('apc', 8, 1), 'IFV_': ('ifv', 8, 1),
 }
 # category -> base numbers progression (index i -> base + step*i)
 NUM = {'fighter': (14, 9), 'fighter2': (16, 8), 'strike': (15, 8), 'cas': (10, 11), 'uav': (1, 14), 'mpa': (3, 9),
        'bomber': (1, 7), 'trans': (130, 12), 'train': (95, 20), 'spg': (109, 7), 'mlrs': (21, 6), 'spaa': (35, 8),
-       'art': (102, 5), 'rec': (551, 9), 'atgm': (7, 6), 'atgm2': (7, 6), 'manpads': (7, 5), 'apc': (113, 9), 'ifv': (114, 9)}
+       'art': (102, 5), 'rec': (551, 9), 'atgm': (7, 6), 'atgm2': (7, 6), 'manpads': (7, 5), 'ah': (1, 9), 'th': (1, 9), 'apc': (113, 9), 'ifv': (114, 9)}
 # family -> category -> prefix
 F = {
- 'us': dict(fighter='F-', fighter2='F/A-', strike='F-', cas='A-', uav='MQ-', mpa='P-', bomber='B-', trans='C-', train='EMD SD', spg='M', mlrs='M', spaa='M', art='M', rec='M', atgm='FGM-', atgm2='BGM-', manpads='FIM-', apc='M', ifv='M'),
- 'ru': dict(fighter='Su-', fighter2='MiG-', strike='Su-', cas='Su-', uav='Orlan-', mpa='Be-', bomber='Tu-', trans='An-', train='ES', spg='2S', mlrs='9K', spaa='9K', art='2A', rec='2S', atgm='9M', atgm2='9M', manpads='9K', apc='BTR-', ifv='BMP-'),
- 'cn': dict(fighter='J-', fighter2='J-', strike='JH-', cas='Q-', uav='CH-', mpa='SC-', bomber='H-', trans='Y-', train='CR', spg='PLZ-', mlrs='PHL-', spaa='PGZ-', art='PL-', rec='ZTQ-', atgm='HJ-', atgm2='HJ-', manpads='FN-', apc='ZBL-', ifv='ZBD-'),
- 'jp': dict(fighter='F-', fighter2='F-', strike='F-', cas='T-', uav='JUAV-', mpa='P-', bomber='B-', trans='C-', train='Series E', spg='Type ', mlrs='Type ', spaa='Type ', art='Type ', rec='Type ', atgm='Type ', atgm2='Type ', manpads='Type ', apc='Type ', ifv='Type '),
+ 'us': dict(fighter='F-', fighter2='F/A-', strike='F-', cas='A-', uav='MQ-', mpa='P-', bomber='B-', trans='C-', train='EMD SD', spg='M', mlrs='M', spaa='M', art='M', rec='M', atgm='FGM-', atgm2='BGM-', manpads='FIM-', ah='AH-', th='UH-', apc='M', ifv='M'),
+ 'ru': dict(fighter='Su-', fighter2='MiG-', strike='Su-', cas='Su-', uav='Orlan-', mpa='Be-', bomber='Tu-', trans='An-', train='ES', spg='2S', mlrs='9K', spaa='9K', art='2A', rec='2S', atgm='9M', atgm2='9M', manpads='9K', ah='Mi-', th='Mi-', apc='BTR-', ifv='BMP-'),
+ 'cn': dict(fighter='J-', fighter2='J-', strike='JH-', cas='Q-', uav='CH-', mpa='SC-', bomber='H-', trans='Y-', train='CR', spg='PLZ-', mlrs='PHL-', spaa='PGZ-', art='PL-', rec='ZTQ-', atgm='HJ-', atgm2='HJ-', manpads='FN-', ah='Z-', th='Z-', apc='ZBL-', ifv='ZBD-'),
+ 'jp': dict(fighter='F-', fighter2='F-', strike='F-', cas='T-', uav='JUAV-', mpa='P-', bomber='B-', trans='C-', train='Series E', spg='Type ', mlrs='Type ', spaa='Type ', art='Type ', rec='Type ', atgm='Type ', atgm2='Type ', manpads='Type ', ah='AH-', th='UH-', apc='Type ', ifv='Type '),
  'eu': dict(fighter='Rafale-', fighter2='EF-', strike='Mirage ', cas='AMX-', uav='Watchkeeper ', mpa='Atlantique ', bomber='Vulcan ', trans='A', train='BB ', spg='AS-', mlrs='MLRS-', spaa='Roland-', art='FH-', rec='ERC-', atgm='Milan-', atgm2='Spike-', manpads='Mistral-', apc='VAB-', ifv='VBCI-'),
- 'in': dict(fighter='Tejas-', fighter2='AMCA-', strike='HAL-', cas='HF-', uav='Rustom-', mpa='Netra-', bomber='HB-', trans='HAL-', train='WAP-', spg='K-', mlrs='Pinaka-', spaa='Akash-', art='Dhanush-', rec='Zorawar-', atgm='Nag-', atgm2='Helina-', manpads='Igla-', apc='WhAP-', ifv='Abhay-'),
+ 'in': dict(fighter='Tejas-', fighter2='AMCA-', strike='HAL-', cas='HF-', uav='Rustom-', mpa='Netra-', bomber='HB-', trans='HAL-', train='WAP-', spg='K-', mlrs='Pinaka-', spaa='Akash-', art='Dhanush-', rec='Zorawar-', atgm='Nag-', atgm2='Helina-', manpads='Igla-', ah='LCH-', th='ALH-', apc='WhAP-', ifv='Abhay-'),
  'kr': dict(fighter='KF-', fighter2='KF-', strike='FA-', cas='TA-', uav='KUS-', mpa='P-', bomber='KB-', trans='KC-', train='KTX-', spg='K', mlrs='K', spaa='K', art='KH', rec='K', atgm='Hyeongung-', atgm2='Hyeongung-', manpads='Chiron-', apc='K', ifv='K'),
  'tr': dict(fighter='TF-', fighter2='TF-', strike='Hurjet-', cas='Hurkus-', uav='Bayraktar TB', mpa='Aksungur-', bomber='Anka-', trans='A', train='E', spg='T-', mlrs='T-', spaa='Korkut-', art='Panter-', rec='Kaplan-', atgm='Kornet-', atgm2='Karaok-', manpads='Igla-', apc='Pars-', ifv='Tulpar-'),
  'il': dict(fighter='F-', fighter2='Lavi-', strike='Kfir-', cas='Arava-', uav='Heron-', mpa='Seascan-', bomber='Eitan-', trans='Nesher-', train='ISR-', spg='Sholef-', mlrs='Lynx-', spaa='Machbet-', art='Rascal-', rec='Merkava Mk', atgm='Spike-', atgm2='Spike-NLOS ', manpads='Stunner-', apc='Namer-', ifv='Eitan-'),
@@ -59,8 +59,8 @@ BAD = set('ABK AQY BSH CRM DPR DRP ISI JUB KUR LPR LRP LUR MLC NOV NUS PUN RCD R
 def design(fam, tag, cat, i):
     off = sum(map(ord, tag)) % 5
     base, step = NUM[cat]
-    CODE = dict(fighter='F', fighter2='FA', strike='S', cas='A', uav='U', mpa='P', bomber='B', trans='T', train='R', spg='SG', mlrs='RL', spaa='AA', art='H', rec='LT', atgm='AT', atgm2='AT', manpads='MP', apc='APC', ifv='IFV')
-    pref = F[fam].get(cat, '') if fam in F else '%s-%s' % (tag, CODE[cat])
+    CODE = dict(ah='AH', th='TH', fighter='F', fighter2='FA', strike='S', cas='A', uav='U', mpa='P', bomber='B', trans='T', train='R', spg='SG', mlrs='RL', spaa='AA', art='H', rec='LT', atgm='AT', atgm2='AT', manpads='MP', apc='APC', ifv='IFV')
+    pref = F[fam].get(cat) or ('%s-%s' % (tag, CODE[cat])) if fam in F else '%s-%s' % (tag, CODE[cat])
     n = base + step * i + (off if cat not in ('train',) else 0)
     if cat == 'train': return '%s%02d' % (pref if fam in F else pref + ' ', (1995, 2015, 2045, 2075)[i] % 100)
     if cat in ('uav', 'mpa', 'bomber') and fam in ('ru', 'us'): return '%s%d%s' % (pref, n, 'abcdefgh'[i % 8].upper())
