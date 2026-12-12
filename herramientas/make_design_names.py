@@ -87,12 +87,47 @@ def write(batch, tables):
         for tag, names in tab.items():
             if tag not in ok: print('SKIP bad tag', tag); continue
             if tag in have: print('SKIP MD already names', tag, arch); continue
-            for i, n in enumerate(names): lines.append(' %s_%s_%d: "%s"' % (tag, arch, i + (1 if 'plane' in arch else 0), n))
+            for i, n in enumerate(names): lines.append(' %s_%s_%d: "%s"' % (tag, arch, i + (1 if 'plane' in arch or 'helicopter' in arch else 0), n))
+                if 'attack_helicopter' in arch: lines.append(' %s_%s_%d_short: "%s"' % (tag, arch, i + 1, n))
     for lang in ('english', 'spanish'):
         p = os.path.join(ROOT, 'localisation', lang, 'mdr_design_names_%s_l_%s.yml' % (batch, lang))
         open(p, 'w', encoding='utf-8-sig', newline='\n').write('l_%s:\n' % lang + '\n'.join(lines) + '\n')
     print(batch, len(lines), 'keys')
 
+# Helicopters: attack_helicopter_1..5 (+ _short, as MD), transport_helicopter_1..5.
+ATTACK = {
+ 'BRA': ['HB-350 Esquilo armado','AH-2 Sabre (Mi-35M)','AH-2 Sabre II','HX-BR Gaviao','HX-BR Gaviao II'],
+ 'EGY': ['Gazelle EG','Mi-24V EG','AH-64D Apache EG','Ka-52 Alligator EG','Horus-AH'],
+ 'SAU': ['AS 365 Dauphin SA','AH-64A Apache SA','AH-64E Apache Guardian SA','AH-64E Block 2 SA','Saqr-AH'],
+ 'UAE': ['SA 342 Gazelle UAE','AH-64A Apache UAE','AH-64D Apache UAE','AH-64E Apache UAE','Falcon-AH'],
+ 'SAF': ['Alouette III armado','Rooivalk Mk1','Rooivalk Mk1A','Rooivalk Mk2','Impala-AH'],
+ 'VIE': ['Mi-8TV VN','Mi-24A VN','Mi-35P VN','Mi-28NE VN','Rong-AH'],
+ 'ROM': ['IAR-317 Airfox','IAR-330 SOCAT','IAR-330 SOCAT II','AH-64E Apache RO','Carpati-AH'],
+ 'SPA': ['Bo 105 ES','HA-28 Tigre HAP','HA-28 Tigre HAD','HA-28 Tigre Mk3','Hispania-AH'],
+ 'TAI': ['AH-1W SuperCobra TW','AH-64E Apache TW','OH-58D Kiowa TW','AH-64E Block 2 TW','Formosa-AH'],
+}
+TRANSPORT = {
+ 'BRA': ['UH-1H Iroquois BR','AS 332 Super Puma BR','H-60L Black Hawk BR','H225M Caracal BR','Gaviao-T'],
+ 'EGY': ['Mi-8T EG','UH-60A Black Hawk EG','CH-47D Chinook EG','Ka-52K Egypt','Horus-T'],
+ 'SAU': ['AB 205 SA','UH-60A Black Hawk SA','UH-60M Black Hawk SA','CH-47F Chinook SA','Saqr-T'],
+ 'SAF': ['Alouette III SAAF','Oryx','Oryx Mk2','CH-47F Chinook ZA','Impala-T'],
+ 'VIE': ['Mi-8T VN','Mi-17V5 VN','Mi-171 VN','Mi-171Sh VN','Rong-T'],
+ 'SPA': ['AB 205 ES','AS 332B Super Puma ES','NH90 TTH ES','CH-47F Chinook ES','Hispania-T'],
+}
+HELIS = {'attack_helicopter': ATTACK, 'transport_helicopter': TRANSPORT}
+# Medium tank roles: SPG = medium_tank_artillery_equipment_0..6 (generations as MBT).
+SPG = {
+ 'BRA': ['M108 BR','M109A3 BR','M109A5 BR','M109A7 BR','AP-35','AP-55','AP-75'],
+ 'EGY': ['M109A2 EG','M109A5 EG','Himmat','PzH 2000 EG','Ramses-AP35','Ramses-AP55','Ramses-AP75'],
+ 'SAU': ['M109A1B SA','M109A5 SA','PLZ-45 SA','CAESAR SA','Faisal-AP35','Faisal-AP55','Faisal-AP75'],
+ 'SPA': ['M109A1 ES','M109A5 ES','SIAC 155/52','Cesar ES','Hispania-AP35','Hispania-AP55','Hispania-AP75'],
+ 'SAF': ['G6 Rhino','G6-52','G6-52 Mk2','G6-52L','Impala-AP35','Impala-AP55','Impala-AP75'],
+ 'TAI': ['M109A2 TW','M109A5 TW','M109A6 Paladin TW','CM-32 SPG','Formosa-AP35','Formosa-AP55','Formosa-AP75'],
+}
+ROLES = {'medium_tank_artillery_equipment': SPG}
+
 if __name__ == '__main__':
     write('tanks', TANKS)
     write('planes', PLANES)
+    write('helis', HELIS)
+    write('roles', ROLES)
