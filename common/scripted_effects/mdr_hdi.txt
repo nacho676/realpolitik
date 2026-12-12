@@ -1,8 +1,8 @@
-# Human Development Index (0 to 1), informational only. Country scope, once per week from mdr_country_weekly.
+# Human Development Index (0 to 1), informational only. Country scope, once per month from on_monthly (and once at start).
 # Reuses Millennium Dawn's own data: health_law (1-6), education_law (1-5), literacy_rate and gdp_per_capita (thousands of dollars).
 # No state loops. HDI = cube root of (health x education x income); the three indices are scaled by one factor (mdr_hdi_calib)
-# so the 2000 value equals the real one (mdr_hdi_target, herramientas/make_hdi.py). The factor is re-measured until the GDP
-# calibration locks (4 weeks), then frozen, so later changes come only from laws, literacy and GDP per capita.
+# so the 2000 value equals the real one (mdr_hdi_target, herramientas/make_hdi.py). The factor is measured at start and at the first
+# monthly pass (mdr_hdi_cal_n counts them, GDP has settled by then), then frozen, so later changes come only from laws, literacy and GDP per capita.
 
 # Global scope, once at start (needs a country scope to call: random_country).
 mdr_hdi_start = {
@@ -10,11 +10,11 @@ mdr_hdi_start = {
 	# First value on day one (once, ~40 variable operations per country), so the window is not empty before the first weekly pass.
 	every_country = {
 		limit = { exists = yes }
-		mdr_hdi_weekly = yes
+		mdr_hdi_monthly = yes
 	}
 }
 
-mdr_hdi_weekly = {
+mdr_hdi_monthly = {
 	# Health: life expectancy 43 (law 1) to 83 (law 6) years, on a 20 to 85 scale. Pandemic burden is not included.
 	set_temp_variable = { hd_hl = 3 }
 	if = { limit = { has_variable = health_law } set_temp_variable = { hd_hl = health_law } }
@@ -63,8 +63,9 @@ mdr_hdi_weekly = {
 	if = {
 		limit = {
 			has_variable = mdr_hdi_target
-			NOT = { has_global_flag = mdr_gdp_calib_locked }
+			NOT = { check_variable = { mdr_hdi_cal_n > 1 } }
 		}
+		add_to_variable = { mdr_hdi_cal_n = 1 }
 		mdr_hdi_cuberoot = yes # reads hd_h hd_e hd_i, writes hd_g
 		if = { limit = { check_variable = { hd_g > 0.05 } }
 			set_variable = { mdr_hdi_calib = { value = mdr_hdi_target divide = hd_g clamp = { min = 0.4 max = 2.5 } } }

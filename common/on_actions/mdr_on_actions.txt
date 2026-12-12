@@ -51,8 +51,6 @@ on_actions = {
 			mdr_week_tick = yes
 			if = { limit = { is_ai = no }
 				add_to_variable = { global.mdr_diag_days = 1 }
-				# Own land area, rebuilt from the states owned: a few dozen additions, so the GDP window is never stale.
-				mdr_area_recalc = yes
 				# Starter designs of every tank role (production only lists the MBT hull); flags make it a no-op once done.
 				# mdr_tank_role_designs = yes  # off: role hulls are automatic now (MD_tank_chassis_roles.txt)
 				if = { limit = { has_game_rule = { rule = mdr_rule_diagnostics option = yes } } mdr_diag_auto_daily = yes }
@@ -185,6 +183,9 @@ on_actions = {
 		effect = {
 			# The checking systems SETTINGS.txt sets to monthly (mdr_cadence.txt).
 			mdr_cad_monthly = yes
+			# Land area rebuilt from the owned states: safety net only, transfers and annexations already rebuild both owners.
+			mdr_area_recalc = yes
+			mdr_hdi_monthly = yes
 			mdr_disasters_monthly = yes
 			mdr_treaties_monthly = yes
 			mdr_reserves_monthly = yes
