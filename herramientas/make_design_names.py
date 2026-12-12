@@ -87,8 +87,10 @@ def write(batch, tables):
         for tag, names in tab.items():
             if tag not in ok: print('SKIP bad tag', tag); continue
             if tag in have: print('SKIP MD already names', tag, arch); continue
-            for i, n in enumerate(names): lines.append(' %s_%s_%d: "%s"' % (tag, arch, i + (1 if 'plane' in arch or 'helicopter' in arch else 0), n))
-                if 'attack_helicopter' in arch: lines.append(' %s_%s_%d_short: "%s"' % (tag, arch, i + 1, n))
+            for i, n in enumerate(names):
+                k = i + (1 if 'plane' in arch or 'helicopter' in arch else 0)
+                lines.append(' %s_%s_%d: "%s"' % (tag, arch, k, n))
+                if 'attack_helicopter' in arch: lines.append(' %s_%s_%d_short: "%s"' % (tag, arch, k, n))
     for lang in ('english', 'spanish'):
         p = os.path.join(ROOT, 'localisation', lang, 'mdr_design_names_%s_l_%s.yml' % (batch, lang))
         open(p, 'w', encoding='utf-8-sig', newline='\n').write('l_%s:\n' % lang + '\n'.join(lines) + '\n')
