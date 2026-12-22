@@ -1,0 +1,49 @@
+# Late compensation for a nationalization (mdr_reprisals.txt). FROM is the headquarters country.
+mdr_reprisal_category = {
+	mdr_reprisal_compensate = {
+		icon = GFX_decision_generic_welfare
+		cost = 25
+		fire_only_once = no
+
+		target_root_trigger = { check_variable = { treasury > 0 } }
+		target_trigger = {
+			FROM = { exists = yes }
+			has_country_flag = mdr_rep_open@FROM
+		}
+		visible = {
+			FROM = { exists = yes }
+			has_country_flag = mdr_rep_open@FROM
+		}
+		available = {
+			NOT = { has_war_with = FROM }
+			set_temp_variable = { mdr_rc = mdr_rep_loss@FROM }
+			multiply_temp_variable = { mdr_rc = 0.14 }
+			clamp_temp_variable = { var = mdr_rc min = 0.1 max = 93 }
+			custom_trigger_tooltip = { tooltip = mdr_rep_funds_tt check_variable = { treasury > mdr_rc } }
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_reprisal_compensate to [From.GetName]"
+			custom_effect_tooltip = mdr_rep_settle_tt
+			hidden_effect = {
+				FROM = { ROOT = { mdr_reprisal_set_cost = yes } }
+				mdr_reprisal_settle = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 0
+				set_temp_variable = { mdr_rc = mdr_rep_loss@FROM }
+				multiply_temp_variable = { mdr_rc = 0.43 }
+				check_variable = { treasury < mdr_rc }
+			}
+			modifier = { factor = 0 original_tag = VEN }
+			modifier = { factor = 4 OR = { has_idea = mdr_rep_tariffs has_idea = mdr_rep_assets_frozen } }
+			# Argentina agreed to pay Repsol in February 2014.
+			modifier = { factor = 0 original_tag = ARG date < 2014.1.1 }
+			modifier = { factor = 30 original_tag = ARG date > 2014.1.1 FROM = { original_tag = SPR } }
+		}
+	}
+}

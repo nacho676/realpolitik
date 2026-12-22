@@ -1,0 +1,65 @@
+# Secondary sanctions and technology embargo (mdr_sanctions.txt).
+
+# Partner scope, PREV the sanctioned country: a Millennium Dawn trade agreement, or a well-known trading tie.
+mdr_sec_is_partner = {
+	exists = yes
+	OR = {
+		has_country_flag = trade_agreement@PREV
+		AND = {
+			PREV = { original_tag = PER }
+			OR = { original_tag = CHI original_tag = RAJ original_tag = TUR original_tag = JAP original_tag = KOR original_tag = UAE original_tag = ITA original_tag = SPR original_tag = GRE original_tag = SYR }
+		}
+		AND = {
+			PREV = { original_tag = SOV }
+			OR = { original_tag = CHI original_tag = RAJ original_tag = TUR original_tag = BLR original_tag = KAZ original_tag = ARM original_tag = UAE original_tag = BRA original_tag = SAF original_tag = SYR }
+		}
+		AND = { PREV = { original_tag = NKO } OR = { original_tag = CHI original_tag = SOV } }
+		AND = {
+			PREV = { original_tag = VEN }
+			OR = { original_tag = CHI original_tag = RAJ original_tag = SOV original_tag = CUB original_tag = TUR }
+		}
+		AND = {
+			PREV = { original_tag = CUB }
+			OR = { original_tag = CHI original_tag = VEN original_tag = CAN original_tag = SPR original_tag = SOV }
+		}
+		AND = { PREV = { original_tag = BRM } OR = { original_tag = CHI original_tag = SIA original_tag = RAJ } }
+		AND = { PREV = { original_tag = IRQ } OR = { original_tag = JOR original_tag = SYR original_tag = TUR original_tag = FRA original_tag = SOV } }
+	}
+}
+
+# Who may embargo high technology: the United States, the European Union (Germany, France) and Japan.
+mdr_te_is_power = {
+	OR = { mdr_swift_is_power = yes original_tag = JAP }
+}
+
+# Scope: the possible target. Never the West itself.
+mdr_te_can_target = {
+	NOT = { original_tag = USA }
+	NOT = { original_tag = JAP }
+	NOT = { has_idea = EU_member }
+	NOT = { has_idea = NATO_member }
+	NOT = { has_country_flag = mdr_te_active }
+	NOT = { is_in_faction_with = ROOT }
+	OR = {
+		has_offensive_war = yes
+		mdr_is_under_western_sanctions = yes
+		has_country_flag = mdr_swift_cut
+		AND = { original_tag = CHI date > 2022.10.6 }
+	}
+}
+
+# Scope: the sanctioned country. Cut off SWIFT or under broad sanctions.
+mdr_sec_can_be_targeted = {
+	NOT = { original_tag = USA }
+	NOT = { has_idea = EU_member }
+	NOT = { has_idea = NATO_member }
+	NOT = { has_country_flag = mdr_sec_active }
+	OR = {
+		has_country_flag = mdr_swift_cut
+		has_idea = Massive_International_Sanctions
+		has_idea = international_sanctions
+		has_idea = Western_Sanctions
+		has_idea = NKO_international_sanctions_idea
+		has_country_flag = SOV_western_sanctions
+	}
+}

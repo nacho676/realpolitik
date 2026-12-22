@@ -1,0 +1,46 @@
+# SWIFT expulsion (mdr_swift_decisions.txt). Country scope: the power that decides; FROM: the target.
+# Frozen reserves reuse the flag of the automatic freeze (mdr_military.txt), so reserves are never taken twice.
+# mdr_swift_frozen: the money held (billions, Millennium Dawn treasury units), 90% of it returns when lifted.
+
+mdr_swift_apply = {
+	add_opinion_modifier = { target = FROM modifier = mdr_swift_imposed }
+	FROM = {
+		set_country_flag = mdr_swift_cut
+		set_country_flag = { flag = mdr_swift_recent days = 730 value = 1 }
+		add_ideas = mdr_swift_cut_idea
+		set_variable = { mdr_swift_frozen = 0 }
+		if = {
+			limit = {
+				NOT = { has_country_flag = mdr_reserves_frozen_recently }
+				check_variable = { treasury > 0 }
+			}
+			set_country_flag = { flag = mdr_reserves_frozen_recently days = 1825 value = 1 }
+			# Reserves held abroad are about 40% of the treasury (same share as mdr_reserves_monthly).
+			set_variable = { mdr_swift_frozen = treasury }
+			multiply_variable = { mdr_swift_frozen = 0.4 }
+			set_temp_variable = { treasury_change = mdr_swift_frozen }
+			multiply_temp_variable = { treasury_change = -1 }
+			modify_treasury_effect = yes
+		}
+		add_opinion_modifier = { target = ROOT modifier = mdr_swift_victim }
+		country_event = { id = mdr_swift.1 days = 1 }
+	}
+	save_global_event_target_as = mdr_swift_imposer
+	FROM = { save_global_event_target_as = mdr_swift_target }
+	news_event = { id = mdr_swift.2 days = 1 }
+}
+
+mdr_swift_remove = {
+	FROM = {
+		clr_country_flag = mdr_swift_cut
+		if = { limit = { has_idea = mdr_swift_cut_idea } remove_ideas = mdr_swift_cut_idea }
+		if = {
+			limit = { check_variable = { mdr_swift_frozen > 0 } }
+			set_temp_variable = { treasury_change = mdr_swift_frozen }
+			multiply_temp_variable = { treasury_change = 0.9 }
+			modify_treasury_effect = yes
+			set_variable = { mdr_swift_frozen = 0 }
+		}
+		country_event = { id = mdr_swift.3 days = 1 }
+	}
+}

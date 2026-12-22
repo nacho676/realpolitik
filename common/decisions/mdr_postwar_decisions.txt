@@ -1,0 +1,99 @@
+# Postwar choices that can be revisited (mdr_postwar.txt).
+mdr_postwar_category = {
+	mdr_post_stop_aid = {
+		icon = GFX_decision_generic_construction
+		cost = 25
+		fire_only_once = no
+		visible = { has_country_flag = mdr_post_financing }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_post_stop_aid"
+			custom_effect_tooltip = mdr_post_cut_tt
+			hidden_effect = {
+				var:mdr_post_target = {
+					add_opinion_modifier = { target = PREV modifier = mdr_post_abandoned }
+					mdr_post_end_aid = yes
+				}
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 5 check_variable = { treasury < 0 } check_variable = { interest_rate > 9 } }
+		}
+	}
+
+	mdr_post_to_aid = {
+		icon = GFX_decision_generic_welfare
+		cost = 50
+		fire_only_once = no
+		visible = { has_country_flag = mdr_post_occupying }
+		available = { check_variable = { treasury > 2 } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_post_to_aid"
+			custom_effect_tooltip = mdr_post_to_aid_tt
+			hidden_effect = {
+				var:mdr_post_target = { mdr_post_end_occupation = yes }
+				mdr_post_offer_aid = yes
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 10 has_government = democratic check_variable = { gdp_per_capita > 18 } check_variable = { treasury > 12 } }
+		}
+	}
+
+	mdr_post_leave = {
+		icon = GFX_decision_generic_police_action
+		cost = 25
+		fire_only_once = no
+		visible = { has_country_flag = mdr_post_occupying }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_post_leave"
+			custom_effect_tooltip = mdr_post_leave_tt
+			hidden_effect = {
+				var:mdr_post_target = { mdr_post_end_occupation = yes }
+				mdr_post_withdraw = yes
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 6 check_variable = { mdr_wex > 11 } }
+			modifier = { add = 4 var:mdr_post_target = { check_variable = { mdr_post_months > 47 } } has_government = democratic }
+		}
+	}
+
+	mdr_post_ask_leave = {
+		icon = GFX_decision_generic_police_action
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 365
+		visible = { has_country_flag = mdr_post_occupied }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_post_ask_leave"
+			custom_effect_tooltip = mdr_post_ask_tt
+			hidden_effect = { var:mdr_post_victor = { country_event = { id = mdr_post.14 days = 5 } } }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 5 check_variable = { mdr_post_months > 23 } has_stability > 0.35 }
+		}
+	}
+
+	mdr_post_refuse_more = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 25
+		fire_only_once = no
+		visible = { has_country_flag = mdr_post_aided }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_post_refuse_more"
+			custom_effect_tooltip = mdr_post_refuse_tt
+			add_war_support = 0.029
+			hidden_effect = {
+				mdr_post_end_aid = yes
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 4 has_government = nationalist has_war_support > 0.6 }
+		}
+	}
+}

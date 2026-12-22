@@ -1,0 +1,33 @@
+# Button in the state view: first click shows the price, second click pays it.
+scripted_gui = {
+	mdr_core_button = {
+		context_type = selected_state_context
+		window_name = "mdr_core_window"
+		parent_window_token = selected_state_view
+
+		visible = {
+			NOT = { is_core_of = ROOT }
+			is_owned_by = ROOT
+			is_controlled_by = ROOT
+		}
+
+		triggers = {
+			mdr_core_quote_visible = { NOT = { has_state_flag = mdr_core_quoted } }
+			mdr_core_pay_visible = { has_state_flag = mdr_core_quoted }
+			mdr_core_pay_click_enabled = {
+				mdr_core_allowed = yes
+				check_variable = { mdr_core_cost < ROOT.political_power }
+			}
+		}
+
+		effects = {
+			mdr_core_quote_click = {
+				mdr_core_cost_calc = yes
+				set_state_flag = { flag = mdr_core_quoted value = 1 days = 30 }
+			}
+			mdr_core_pay_click = {
+				mdr_core_apply = yes
+			}
+		}
+	}
+}

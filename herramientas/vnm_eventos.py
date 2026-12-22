@@ -24,7 +24,7 @@ ev(2, "GFX_politics_protest", "Febrero de 2001 en las tierras altas", "February 
    [("Enviar tropas y arrestar a los líderes.", "Send troops and arrest the leaders.",
      ["add_stability = -0.025", "add_political_power = 13", "army_experience = 7"], 6),
     ("Devolver tierras y registrar las iglesias.", "Return land and register the churches.",
-     ["add_stability = 0.02", "add_political_power = -19", "set_temp_variable = { treasury_change = -0.07 }", "modify_treasury_effect = yes"], 4)], "I36")
+     ["add_stability = 0.02", "add_political_power = -19", "set_temp_variable = { treasury_change = -0.07 }", "modify_treasury_effect = yes"], 4)], "I18")
 ev(3, "GFX_Tank_factory", "Bauxita en Tay Nguyen", "Bauxite in the Highlands",
    "El plan de las minas de Tan Rai y Nhan Co, con Chinalco, divide al país. En abril de 2009 el general Vo Nguyen Giap escribe al Partido contra las obras: temen el lodo rojo, a los mineros chinos y a una región entera en manos ajenas.",
    "The plan for the Tan Rai and Nhan Co mines, with Chinalco, divides the country. In April 2009 General Vo Nguyen Giap writes to the Party against it: red mud, Chinese miners and a whole region in foreign hands.",
@@ -38,14 +38,14 @@ ev(4, "GFX_CAN_cptpp_trade_agreement", "La 150.ª economía de la OMC", "The 150
    [("Abrir los sectores con calma.", "Open the sectors at a measured pace.",
      ["add_stability = 0.015", "add_political_power = 17", "set_temp_variable = { treasury_change = 0.09 }", "modify_treasury_effect = yes"], 6),
     ("Abrir todo y dejar que el capital entre.", "Open everything and let capital flow in.",
-     ["add_stability = -0.01", "increase_economic_growth = yes", "increase_corruption = yes"], 4)], "E53")
+     ["add_stability = -0.01", "increase_economic_growth = yes", "increase_corruption = yes"], 4)], "E4")
 ev(5, "GFX_CHI_event_chinese_ship", "La plataforma HYSY-981", "The HYSY-981 Rig",
    "El 2 de mayo de 2014 China planta la plataforma Haiyang Shiyou 981 a 120 millas de la costa de Vietnam, escoltada por decenas de barcos. Un barco de pesca se hunde. En Binh Duong y Ha Tinh las turbas queman fábricas, muchas taiwanesas y coreanas.",
    "On 2 May 2014 China plants the Haiyang Shiyou 981 rig 120 miles off the Vietnamese coast, escorted by dozens of ships. A fishing boat sinks. In Binh Duong and Ha Tinh mobs burn factories, many of them Taiwanese and Korean.",
    [("Protestar en voz alta y permitir las marchas.", "Protest loudly and allow the marches.",
      ["add_war_support = 0.03", "add_stability = -0.02", "add_political_power = 21", "if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_vnm_rel_neg_15 } } }"], 4),
     ("Contener a la multitud y negociar en silencio.", "Contain the crowds and negotiate quietly.",
-     ["add_stability = 0.01", "add_war_support = -0.025", "add_political_power = -9", "if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_vnm_rel_15 } } }"], 6)], "D38")
+     ["add_stability = 0.01", "add_war_support = -0.025", "add_political_power = -9", "if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_vnm_rel_15 } } }"], 6)], "D10")
 ev(6, "GFX_ENG_prince_charles_environment", "Los peces muertos de Formosa", "The Dead Fish of Formosa",
    "En abril de 2016 aparecen toneladas de peces muertos en cuatro provincias del centro. La acería taiwanesa Formosa Ha Tinh vertía residuos al mar. El gobierno tarda dos meses en hablar y los pescadores salen a la calle.",
    "In April 2016 tonnes of dead fish wash up in four central provinces. The Taiwanese steelworks Formosa Ha Tinh was dumping waste into the sea. The government takes two months to speak and the fishermen take to the streets.",
@@ -59,7 +59,7 @@ ev(7, "GFX_CAN_cptpp_trade_agreement", "El CPTPP entra en vigor", "CPTPP Enters 
    [("Aceptar los sindicatos y las normas laborales.", "Accept the unions and the labour rules.",
      ["add_stability = 0.01", "increase_economic_growth = yes", "add_political_power = -11"], 5),
     ("Cumplir lo mínimo y ganar tiempo.", "Do the minimum and buy time.",
-     ["add_political_power = 13", "set_temp_variable = { treasury_change = 0.06 }", "modify_treasury_effect = yes"], 5)], "E54")
+     ["add_political_power = 13", "set_temp_variable = { treasury_change = 0.06 }", "modify_treasury_effect = yes"], 5)], "E47")
 ev(8, "GFX_SIN_y2018_wm_trump_kim_summit_in_singapore", "Cumbre en Hanói", "Summit in Hanoi",
    "El 27 y 28 de febrero de 2019 Trump y Kim Jong-un se reúnen en el hotel Metropole. La cumbre fracasa, pero Vietnam, el antiguo enemigo de Washington, aparece como un anfitrión neutral que puede sentar a la mesa a todos.",
    "On 27 and 28 February 2019 Trump and Kim Jong-un meet at the Metropole hotel. The summit fails, but Vietnam, once Washington's enemy, shows itself as a neutral host who can seat everyone.",
@@ -80,7 +80,7 @@ ev(10, "GFX_CHI_event_national_congress_started", "El IX Congreso: Nong Duc Manh
    [("Un tecnócrata abre el camino de las reformas.", "A technocrat paves the way for reform.",
      ["add_political_power = 21", "add_stability = 0.015", "set_temp_variable = { party_index = 19 }", "set_temp_variable = { party_popularity_increase = 0.02 }", "set_temp_variable = { temp_outlook_increase = 0.02 }", "change_relative_party_popularity = yes"], 7),
     ("Mantener el equilibrio entre alas.", "Keep the balance between wings.",
-     ["add_political_power = 11", "add_stability = 0.02"], 3)], "P21")
+     ["add_political_power = 11", "add_stability = 0.02"], 3)], "P24")
 ev(11, "GFX_CHI_event_national_congress_started", "El XII Congreso: gana Trong, cae Dung", "The Twelfth Congress: Trong Wins, Dung Falls",
    "En enero de 2016 el Partido reelige a Nguyen Phu Trong y deja fuera al primer ministro Nguyen Tan Dung, que pretendía ser secretario general. Dung se retira, la balanza va a los guardianes de la ortodoxia y el aparato de seguridad gana peso.",
    "In January 2016 the Party re-elects Nguyen Phu Trong and shuts out Prime Minister Nguyen Tan Dung, who wanted to be general secretary. Dung retires, the balance tips to the guardians of orthodoxy and the security apparatus gains weight.",
@@ -101,14 +101,14 @@ ev(13, "GFX_african_meeting", "La frontera con Camboya, 2005", "The Cambodian Bo
    [("Cumplir el tratado y marcar mojones con prisa.", "Honour the treaty and plant markers in haste.",
      ["add_political_power = 13", "add_stability = 0.01", "if = { limit = { country_exists = CBD } CBD = { add_opinion_modifier = { target = ROOT modifier = mdr_vnm_rel_15 } } }"], 6),
     ("Alargar la demarcación y no encender tensiones.", "Stretch the demarcation and avoid tensions.",
-     ["add_political_power = 5", "add_stability = 0.015"], 4)], "R20")
+     ["add_political_power = 5", "add_stability = 0.015"], 4)], "R7")
 ev(14, "GFX_CHI_pla_navy", "Vanguard Bank, 2019", "Vanguard Bank, 2019",
    "Entre julio y octubre de 2019 el buque de reconocimiento chino Haiyang Dizhi 8 y sus escoltas hacen prospecciones en la zona económica exclusiva de Vietnam, junto al bloque 06-01 y a la plataforma de Rosneft. Hanói envía guardacostas y hace tres meses de pulso en el mar.",
    "Between July and October 2019 the Chinese survey ship Haiyang Dizhi 8 and its escorts survey inside Vietnam's exclusive economic zone, next to block 06-01 and the Rosneft rig. Hanoi sends coast guard vessels and holds a three-month standoff at sea.",
    [("Mantener a los guardacostas y denunciar ante la ONU.", "Keep the coast guard in place and complain to the UN.",
      ["add_war_support = 0.025", "add_political_power = 17", "add_stability = -0.01", "if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_vnm_rel_neg_15 } } }"], 6),
     ("Retirar la presión para salvar el comercio.", "Withdraw the pressure to save trade.",
-     ["add_war_support = -0.02", "add_political_power = -7", "add_stability = 0.01"], 4)], "S34")
+     ["add_war_support = -0.02", "add_political_power = -7", "add_stability = 0.01"], 4)], "S9")
 
 
 def write():

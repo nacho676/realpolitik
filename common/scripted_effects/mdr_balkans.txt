@@ -1,0 +1,234 @@
+# The Balkans (events/mdr_balkan_events.txt, mdr_balkans_decisions.txt). Millennium Dawn already has the yugonostalgia
+# variable yugo_nostalgia (0-100, only rises), its federation decision and the Montenegro independence chain: this
+# moves the variable with the economy and the European Union, adds a looser confederation (the AI never proposes it),
+# Kosovo's status talks, KFOR and the historical fallbacks (Montenegro 2006, Kosovo 2008). The AI restores nothing.
+
+# World scope, once a month (mdr_monthly_global).
+mdr_bal_monthly_world = {
+	every_country = {
+		limit = { is_yugoslav_successor_trigger = yes check_variable = { yugo_nostalgia > 0 } NOT = { has_global_flag = GLOBAL_yugoslavia_restored } }
+		mdr_bal_nostalgia_month = yes
+	}
+	mdr_bal_montenegro = yes
+	mdr_bal_kosovo_month = yes
+	# Eurovision, May 2007: Serbia wins with votes from across the old federation.
+	if = { limit = { has_game_rule = { rule = mdr_rule_world_events option = historical } date > 2007.5.12 NOT = { has_global_flag = mdr_bal_eurovision } country_exists = SER }
+		set_global_flag = mdr_bal_eurovision
+		SER = { country_event = { id = mdr_bal.40 days = 2 } }
+	}
+}
+
+# Country scope, one of the seven successors.
+mdr_bal_nostalgia_month = {
+	set_temp_variable = { mdr_bal_up = 0 }
+	set_temp_variable = { mdr_bal_down = 0 }
+	if = { limit = { has_idea = depression } set_temp_variable = { mdr_bal_up = 1.1 } }
+	else_if = { limit = { has_idea = recession } set_temp_variable = { mdr_bal_up = 0.73 } }
+	else_if = { limit = { has_idea = stagnation } set_temp_variable = { mdr_bal_up = 0.17 } }
+	else_if = { limit = { has_idea = fast_growth } set_temp_variable = { mdr_bal_down = 0.19 } }
+	else_if = { limit = { has_idea = economic_boom } set_temp_variable = { mdr_bal_down = 0.27 } }
+	if = { limit = { has_idea = EU_member } add_to_temp_variable = { mdr_bal_down = 0.47 } }
+	if = { limit = { has_war = yes any_enemy_country = { is_yugoslav_successor_trigger = yes } } add_to_temp_variable = { mdr_bal_down = 1.3 } }
+	if = { limit = { check_variable = { mdr_bal_up > 0 } }
+		set_temp_variable = { temp_yugo_nost_gain = mdr_bal_up }
+		hidden_effect = { add_yugo_nostalgia_effect = yes }
+	}
+	if = { limit = { check_variable = { mdr_bal_down > 0 } }
+		subtract_from_variable = { yugo_nostalgia = mdr_bal_down }
+		clamp_variable = { var = yugo_nostalgia min = 1 max = 100 }
+	}
+	if = { limit = { check_variable = { yugo_nostalgia > 54 } NOT = { has_global_flag = mdr_bal_kumrovec } NOT = { original_tag = KOS } }
+		set_global_flag = mdr_bal_kumrovec
+		country_event = { id = mdr_bal.41 days = 5 }
+	}
+}
+
+# May 2006: the referendum. MD's own chain (Serbia.14-18) may already have separated them.
+mdr_bal_montenegro = {
+	if = {
+		limit = {
+			has_game_rule = { rule = mdr_rule_world_events option = historical }
+			date > 2006.5.21
+			NOT = { has_global_flag = mdr_bal_mnt_done }
+			country_exists = SER
+		}
+		set_global_flag = mdr_bal_mnt_done
+		if = { limit = { OR = { MNT = { is_subject_of = SER } SER = { owns_state = 134 } } }
+			SER = {
+				if = { limit = { is_ai = yes } mdr_bal_free_montenegro = yes }
+				else = { country_event = { id = mdr_bal.21 days = 3 } }
+			}
+		}
+	}
+}
+
+# Serbia scope.
+mdr_bal_free_montenegro = {
+	set_country_flag = SER_montenegro_independence_dead
+	clr_country_flag = SER_montenegro_independence
+	clr_country_flag = SER_montenegro_independence_violent
+	if = { limit = { MNT = { is_subject_of = SER } }
+		set_autonomy = { target = MNT autonomy_state = autonomy_free }
+		MNT = { drop_cosmetic_tag = yes clear_variable = dynamic_flag_variant }
+	}
+	else = {
+		release = MNT
+		MNT = { ingame_startup_nations_effect = yes }
+	}
+	news_event = { id = mdr_bal.20 days = 3 }
+}
+
+# Status talks: from November 2005 (historical) or some time after 2002 (dynamic); about 27 months later they end.
+mdr_bal_kosovo_month = {
+	# KFOR stands between them from the start.
+	if = { limit = { NOT = { has_global_flag = mdr_kfor_set } country_exists = KOS KOS = { has_idea = non_state_actor } }
+		set_global_flag = mdr_kfor_set
+		mdr_bal_kfor_on = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = mdr_kos_talks }
+			NOT = { has_global_flag = mdr_kos_done }
+			mdr_bal_kosovo_open = yes
+			OR = {
+				AND = { has_game_rule = { rule = mdr_rule_world_events option = historical } date > 2005.11.1 }
+				AND = { has_game_rule = { rule = mdr_rule_world_events option = dynamic } date > 2002.1.1 }
+			}
+		}
+		set_temp_variable = { mdr_bal_go = 1 }
+		if = { limit = { has_game_rule = { rule = mdr_rule_world_events option = dynamic } }
+			set_temp_variable = { mdr_bal_go = 0 }
+			random = { chance = 3 set_temp_variable = { mdr_bal_go = 1 } }
+		}
+		if = { limit = { check_variable = { mdr_bal_go = 1 } }
+			mdr_bal_open_talks = yes
+		}
+	}
+	if = { limit = { has_global_flag = { flag = mdr_kos_talks days > 810 } NOT = { has_global_flag = mdr_kos_done } }
+		mdr_bal_kosovo_resolve = yes
+	}
+	# Follow-ups of the declaration.
+	if = { limit = { has_global_flag = { flag = mdr_kos_declared days > 880 } NOT = { has_global_flag = mdr_bal_icj_done } has_global_flag = mdr_kos_icj }
+		set_global_flag = mdr_bal_icj_done
+		SER = { country_event = { id = mdr_bal.14 } }
+	}
+	if = { limit = { has_global_flag = { flag = mdr_kos_declared days > 1870 } NOT = { has_global_flag = mdr_bal_brussels } country_exists = SER country_exists = KOS }
+		set_global_flag = mdr_bal_brussels
+		SER = { country_event = { id = mdr_bal.15 } }
+	}
+	if = { limit = { date > 2022.7.20 has_global_flag = mdr_kos_declared NOT = { has_global_flag = mdr_bal_plates } KOS = { exists = yes NOT = { has_war_with = SER } } }
+		set_global_flag = mdr_bal_plates
+		KOS = { country_event = { id = mdr_bal.16 } }
+	}
+	if = { limit = { date > 2023.9.23 has_global_flag = mdr_kos_declared NOT = { has_global_flag = mdr_bal_banjska } KOS = { exists = yes NOT = { has_war_with = SER } NOT = { has_completed_focus = KOS_Referendum } } country_exists = SER }
+		set_global_flag = mdr_bal_banjska
+		KOS = { country_event = { id = mdr_bal.17 } }
+	}
+}
+
+mdr_bal_open_talks = {
+	set_global_flag = mdr_kos_talks
+	set_variable = { global.mdr_kos_ser_pos = 1 }
+	set_variable = { global.mdr_kos_kos_pos = 1 }
+	set_variable = { global.mdr_kos_usa_pos = 1 }
+	set_variable = { global.mdr_kos_sov_pos = 1 }
+	news_event = { id = mdr_bal.1 days = 2 }
+	SER = { country_event = { id = mdr_bal.2 days = 90 } }
+	KOS = { country_event = { id = mdr_bal.3 days = 95 } }
+	if = { limit = { country_exists = USA } USA = { country_event = { id = mdr_bal.4 days = 200 } } }
+	if = { limit = { country_exists = SOV } SOV = { country_event = { id = mdr_bal.5 days = 220 } } }
+	news_event = { id = mdr_bal.6 days = 480 }
+}
+
+mdr_bal_kosovo_resolve = {
+	set_global_flag = mdr_kos_done
+	if = { limit = { NOT = { mdr_bal_kosovo_open = yes } }
+		log = "[GetDateText]: MDR Kosovo talks ended without effect (situation changed)"
+	}
+	else_if = { limit = { check_variable = { global.mdr_kos_ser_pos = 2 } check_variable = { global.mdr_kos_kos_pos = 2 } NOT = { check_variable = { global.mdr_kos_sov_pos = 1 } } }
+		mdr_bal_kosovo_partition = yes
+	}
+	else_if = { limit = { check_variable = { global.mdr_kos_kos_pos = 3 } NOT = { check_variable = { global.mdr_kos_ser_pos = 3 } } }
+		mdr_bal_kosovo_autonomy = yes
+	}
+	else_if = { limit = { check_variable = { global.mdr_kos_usa_pos = 1 } NOT = { check_variable = { global.mdr_kos_kos_pos = 3 } } }
+		KOS = { country_event = { id = mdr_bal.10 } }
+	}
+	else = {
+		set_global_flag = mdr_kos_frozen
+		news_event = { id = mdr_bal.11 days = 3 }
+	}
+}
+
+# Unilateral declaration (February 2008). World or Kosovo scope.
+mdr_bal_kosovo_declare = {
+	set_global_flag = mdr_kos_declared
+	set_global_flag = mdr_kos_done
+	clr_global_flag = mdr_kos_frozen
+	KOS = {
+		if = { limit = { has_idea = non_state_actor } remove_ideas = non_state_actor }
+		set_cosmetic_tag = KOS_democratic
+		add_stability = 0.031
+		add_war_support = 0.027
+	}
+	every_country = {
+		limit = { mdr_bal_recognizes_kosovo = yes }
+		add_opinion_modifier = { target = KOS modifier = mdr_kos_recognition }
+		KOS = { add_opinion_modifier = { target = PREV modifier = mdr_kos_recognition } }
+		if = { limit = { country_exists = SER } SER = { add_opinion_modifier = { target = PREV modifier = mdr_kos_recognized_them } } }
+	}
+	every_country = {
+		limit = { mdr_bal_refuses_kosovo = yes }
+		add_opinion_modifier = { target = KOS modifier = mdr_kos_opposed }
+	}
+	news_event = { id = mdr_bal.12 days = 1 }
+	if = { limit = { country_exists = SER } SER = { country_event = { id = mdr_bal.13 days = 3 } } }
+}
+
+mdr_bal_kosovo_partition = {
+	KOS = {
+		if = { limit = { has_idea = non_state_actor } remove_ideas = non_state_actor }
+		if = { limit = { has_idea = lacks_international_recognition } remove_ideas = lacks_international_recognition }
+		set_cosmetic_tag = KOS_democratic
+		add_ideas = mdr_kos_north
+		set_variable = { KOS_serbs = 0.05 }
+		# About 70,000 people of the north pass to Serbian administration.
+		133 = { if = { limit = { check_variable = { state_population_k > 200 } } add_manpower = -71000 } }
+		add_opinion_modifier = { target = SER modifier = mdr_kos_backed }
+	}
+	SER = {
+		capital_scope = { add_manpower = 71000 }
+		133 = { remove_core_of = SER }
+		add_stability = 0.019
+		add_opinion_modifier = { target = KOS modifier = mdr_kos_backed }
+		set_temp_variable = { modify_europeanism = 0.047 }
+		set_temp_variable = { modify_europeanism_target = SER }
+		europeanism_change = yes
+	}
+	news_event = { id = mdr_bal.18 days = 2 }
+}
+
+mdr_bal_kosovo_autonomy = {
+	KOS = {
+		if = { limit = { has_idea = non_state_actor } remove_ideas = non_state_actor }
+		if = { limit = { has_idea = lacks_international_recognition } remove_ideas = lacks_international_recognition }
+		set_country_flag = balkan_subject_agree
+		set_cosmetic_tag = MDR_KOS_AUTONOMY
+		add_ideas = mdr_kos_autonomy
+		if = { limit = { has_idea = mdr_kfor } remove_ideas = mdr_kfor }
+	}
+	USA = { diplomatic_relation = { country = KOS relation = guarantee active = no } }
+	SER = {
+		set_autonomy = { target = KOS autonomy_state = autonomy_SER_constituent_republic end_wars = yes end_civil_wars = yes }
+		set_temp_variable = { modify_europeanism = 0.061 }
+		set_temp_variable = { modify_europeanism_target = SER }
+		europeanism_change = yes
+		add_stability = 0.027
+	}
+	news_event = { id = mdr_bal.19 days = 2 }
+}
+
+mdr_bal_kfor_on = {
+	KOS = { add_ideas = mdr_kfor }
+	if = { limit = { country_exists = USA } USA = { give_guarantee = KOS } }
+}

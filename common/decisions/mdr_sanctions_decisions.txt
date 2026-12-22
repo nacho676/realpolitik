@@ -1,0 +1,235 @@
+# Secondary sanctions and high-technology embargo (mdr_sanctions.txt). FROM is the target.
+mdr_swift_category = {
+	mdr_sec_activate = {
+		icon = GFX_decision_generic_police_action
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 90
+
+		target_root_trigger = { mdr_swift_is_power = yes }
+		target_trigger = {
+			FROM = { mdr_sec_can_be_targeted = yes }
+		}
+		visible = {
+			FROM = { mdr_sec_can_be_targeted = yes }
+		}
+		available = {
+			FROM = { exists = yes NOT = { has_country_flag = mdr_sec_active } NOT = { is_in_faction_with = ROOT } }
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_sec_activate on [From.GetName]"
+			custom_effect_tooltip = mdr_sec_activate_tt
+			hidden_effect = { mdr_sec_start = yes }
+		}
+
+		# History: Iran from 2012 (defence act signed on 31 December 2011), North Korea from 2017, Venezuela from 2019,
+		# Russia from December 2023. Only the United States really did it.
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 NOT = { original_tag = USA } }
+			modifier = { factor = 25 date > 2012.1.1 FROM = { original_tag = PER } }
+			modifier = { factor = 25 date > 2017.8.1 FROM = { original_tag = NKO } }
+			modifier = { factor = 15 date > 2019.1.1 FROM = { original_tag = VEN } }
+			modifier = { factor = 25 date > 2023.12.21 FROM = { original_tag = SOV has_offensive_war = yes } }
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = mdr_rule_world_events option = historical }
+				NOT = {
+					OR = {
+						AND = { date > 2012.1.1 FROM = { original_tag = PER } }
+						AND = { date > 2017.8.1 FROM = { original_tag = NKO } }
+						AND = { date > 2019.1.1 FROM = { original_tag = VEN } }
+						AND = { date > 2023.12.21 FROM = { original_tag = SOV } }
+					}
+				}
+			}
+		}
+	}
+
+	mdr_sec_lift = {
+		icon = GFX_decision_generic_welfare
+		cost = 25
+		fire_only_once = no
+
+		target_root_trigger = { mdr_swift_is_power = yes }
+		target_trigger = {
+			FROM = { has_country_flag = mdr_sec_active }
+		}
+		visible = {
+			FROM = { has_country_flag = mdr_sec_active check_variable = { mdr_sec_imposer = ROOT } }
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_sec_lift on [From.GetName]"
+			FROM = { mdr_sec_stop = yes }
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 FROM = { has_offensive_war = yes } }
+			modifier = { factor = 8 FROM = { has_war = no NOT = { mdr_is_under_western_sanctions = yes } NOT = { has_country_flag = mdr_swift_cut } } }
+		}
+	}
+
+	mdr_te_impose = {
+		icon = GFX_decision_generic_research
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 90
+
+		target_root_trigger = { mdr_te_is_power = yes }
+		target_trigger = {
+			FROM = { mdr_te_can_target = yes }
+		}
+		visible = {
+			FROM = { mdr_te_can_target = yes }
+		}
+		available = {
+			FROM = { exists = yes }
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_te_impose on [From.GetName]"
+			custom_effect_tooltip = mdr_te_impose_tt
+			hidden_effect = { mdr_te_start = yes }
+		}
+
+		# History: Russia 2022, China chips from October 2022, Iran and North Korea under broad sanctions.
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 40 date > 2022.3.1 FROM = { original_tag = SOV has_offensive_war = yes } }
+			modifier = { factor = 40 original_tag = USA date > 2022.10.6 FROM = { original_tag = CHI } }
+			modifier = { factor = 10 FROM = { original_tag = PER mdr_is_under_western_sanctions = yes } }
+			modifier = { factor = 10 date > 2006.10.1 FROM = { original_tag = NKO } }
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = mdr_rule_world_events option = historical }
+				NOT = {
+					OR = {
+						AND = { date > 2022.3.1 FROM = { original_tag = SOV } }
+						AND = { date > 2022.10.6 FROM = { original_tag = CHI } }
+						FROM = { original_tag = PER mdr_is_under_western_sanctions = yes }
+						AND = { date > 2006.10.1 FROM = { original_tag = NKO } }
+					}
+				}
+			}
+		}
+	}
+
+	mdr_te_lift = {
+		icon = GFX_decision_generic_welfare
+		cost = 25
+		fire_only_once = no
+
+		target_root_trigger = { mdr_te_is_power = yes }
+		target_trigger = {
+			FROM = { has_country_flag = mdr_te_active }
+		}
+		visible = {
+			FROM = { has_country_flag = mdr_te_active check_variable = { mdr_te_imposer = ROOT } }
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_te_lift on [From.GetName]"
+			FROM = { mdr_te_stop = yes }
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 FROM = { OR = { has_offensive_war = yes original_tag = CHI original_tag = SOV } } }
+			modifier = { factor = 8 FROM = { has_war = no NOT = { mdr_is_under_western_sanctions = yes } } }
+		}
+	}
+}
+
+# Ways out for the embargoed country.
+mdr_te_category = {
+	mdr_te_substitute = {
+		icon = GFX_decision_generic_industry
+		cost = 75
+		days_remove = 730
+		fire_only_once = no
+
+		visible = {
+			has_country_flag = mdr_te_active
+			NOT = { has_country_flag = mdr_te_substituted }
+			NOT = { has_decision = mdr_te_substitute }
+		}
+		available = {
+			set_temp_variable = { mdr_te_cost = gdp_total }
+			multiply_temp_variable = { mdr_te_cost = 0.006 }
+			custom_trigger_tooltip = { tooltip = mdr_te_cost_tt check_variable = { treasury > mdr_te_cost } }
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_te_substitute"
+			set_temp_variable = { treasury_change = gdp_total }
+			multiply_temp_variable = { treasury_change = -0.006 }
+			modify_treasury_effect = yes
+		}
+		remove_effect = {
+			set_country_flag = mdr_te_substituted
+			mdr_te_refresh = yes
+		}
+
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 3 OR = { original_tag = CHI original_tag = SOV original_tag = PER } }
+			modifier = {
+				factor = 0
+				set_temp_variable = { mdr_te_cost = gdp_total }
+				multiply_temp_variable = { mdr_te_cost = 0.019 }
+				check_variable = { treasury < mdr_te_cost }
+			}
+		}
+	}
+
+	mdr_te_smuggle_start = {
+		icon = GFX_decision_generic_intelligence_operation
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+
+		visible = {
+			has_country_flag = mdr_te_active
+			NOT = { has_country_flag = mdr_te_smuggle }
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_te_smuggle_start"
+			custom_effect_tooltip = mdr_te_smuggle_tt
+			hidden_effect = {
+				set_country_flag = mdr_te_smuggle
+				mdr_te_refresh = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 4 OR = { original_tag = SOV original_tag = PER original_tag = NKO } }
+			modifier = { factor = 0.3 has_government = democratic }
+		}
+	}
+
+	mdr_te_smuggle_stop = {
+		icon = GFX_decision_generic_welfare
+		cost = 10
+		fire_only_once = no
+
+		visible = {
+			has_country_flag = mdr_te_smuggle
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_te_smuggle_stop"
+			clr_country_flag = mdr_te_smuggle
+			mdr_te_refresh = yes
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 5 has_government = democratic has_stability < 0.3 }
+		}
+	}
+}

@@ -296,3 +296,24 @@ mdr_arms_export_ok = {
 		ROOT = { is_subject_of = PREV }
 	}
 }
+
+# SWIFT expulsion (mdr_swift_decisions.txt).
+mdr_swift_is_power = {
+	OR = {
+		original_tag = USA
+		AND = { OR = { original_tag = GER original_tag = FRA } has_idea = EU_member }
+	}
+}
+
+# A country the powers may cut off: attacking someone, or already under Western sanctions. Never the West itself.
+mdr_swift_can_target = {
+	NOT = { original_tag = USA }
+	NOT = { has_idea = EU_member }
+	NOT = { has_idea = NATO_member }
+	NOT = { has_country_flag = mdr_swift_cut }
+	NOT = { is_in_faction_with = ROOT }
+	OR = {
+		has_offensive_war = yes
+		mdr_is_under_western_sanctions = yes
+	}
+}

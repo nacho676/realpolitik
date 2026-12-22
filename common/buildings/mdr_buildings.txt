@@ -291,7 +291,7 @@ buildings = {
 		country_modifiers = {
 			modifiers = {
 				mdr_ammo_depot_capacity = 60
-				mdr_province_workers_k = 1.5
+				mdr_province_workers_k = 1500
 			}
 		}
 		level_cap = {
@@ -314,7 +314,7 @@ buildings = {
 		country_modifiers = {
 			modifiers = {
 				energy_use = 0.08
-				mdr_province_workers_k = 88.6
+				mdr_province_workers_k = 88600
 			}
 		}
 		need_supply = yes
@@ -353,6 +353,175 @@ buildings = {
 		}
 		level_cap = {
 			state_max = 3
+			shares_slots = no
+		}
+	}
+
+	# Oil wells and iron mines: only where the state already has that resource (marker placed by mdr_extraction_start). Kept at
+	# the end of the file so the other buildings keep their place on the construction screen.
+	mdr_oil_deposit = {
+		base_cost = 1000
+		icon_frame = 63
+		show_on_map = 0
+		is_buildable = no
+		only_display_if_exists = yes
+		damage_factor = 0
+		value = 1
+		level_cap = {
+			state_max = 1
+			shares_slots = no
+		}
+	}
+
+	mdr_oil_well = {
+		base_cost = 14300
+		per_level_extra_cost = 1900
+		icon_frame = 59
+		show_on_map = 0
+		damage_factor = 1
+		value = 1
+		infrastructure_construction_effect = yes
+		state_modifiers = {
+			state_resource_oil = 4
+		}
+		country_modifiers = {
+			modifiers = {
+				energy_use = 0.07
+			}
+		}
+		building_prerequisite = {
+			building_dependency = {
+				building = mdr_oil_deposit
+				level = 1
+			}
+		}
+		level_cap = {
+			state_max = 5
+			shares_slots = no
+		}
+	}
+	mdr_iron_deposit = {
+		base_cost = 1000
+		icon_frame = 62
+		show_on_map = 0
+		is_buildable = no
+		only_display_if_exists = yes
+		damage_factor = 0
+		value = 1
+		level_cap = {
+			state_max = 1
+			shares_slots = no
+		}
+	}
+
+	mdr_iron_mine = {
+		base_cost = 12700
+		per_level_extra_cost = 1900
+		icon_frame = 58
+		show_on_map = 0
+		damage_factor = 1
+		value = 1
+		infrastructure_construction_effect = yes
+		state_modifiers = {
+			state_resource_steel = 5
+		}
+		country_modifiers = {
+			modifiers = {
+				energy_use = 0.05
+			}
+		}
+		building_prerequisite = {
+			building_dependency = {
+				building = mdr_iron_deposit
+				level = 1
+			}
+		}
+		level_cap = {
+			state_max = 5
+			shares_slots = no
+		}
+	}
+
+	mdr_aluminium_deposit = {
+		base_cost = 1000
+		icon_frame = 64
+		show_on_map = 0
+		is_buildable = no
+		only_display_if_exists = yes
+		damage_factor = 0
+		value = 1
+		level_cap = {
+			state_max = 1
+			shares_slots = no
+		}
+	}
+
+	mdr_aluminium_mine = {
+		base_cost = 13900
+		per_level_extra_cost = 1900
+		icon_frame = 60
+		show_on_map = 0
+		damage_factor = 1
+		value = 1
+		infrastructure_construction_effect = yes
+		state_modifiers = {
+			state_resource_aluminium = 4
+		}
+		country_modifiers = {
+			modifiers = {
+				energy_use = 0.06
+			}
+		}
+		building_prerequisite = {
+			building_dependency = {
+				building = mdr_aluminium_deposit
+				level = 1
+			}
+		}
+		level_cap = {
+			state_max = 5
+			shares_slots = no
+		}
+	}
+
+	mdr_tungsten_deposit = {
+		base_cost = 1000
+		icon_frame = 65
+		show_on_map = 0
+		is_buildable = no
+		only_display_if_exists = yes
+		damage_factor = 0
+		value = 1
+		level_cap = {
+			state_max = 1
+			shares_slots = no
+		}
+	}
+
+	mdr_tungsten_mine = {
+		base_cost = 15700
+		per_level_extra_cost = 1900
+		icon_frame = 61
+		show_on_map = 0
+		damage_factor = 1
+		value = 1
+		infrastructure_construction_effect = yes
+		state_modifiers = {
+			state_resource_tungsten = 3
+		}
+		country_modifiers = {
+			modifiers = {
+				energy_use = 0.05
+			}
+		}
+		building_prerequisite = {
+			building_dependency = {
+				building = mdr_tungsten_deposit
+				level = 1
+			}
+		}
+		level_cap = {
+			state_max = 5
 			shares_slots = no
 		}
 	}

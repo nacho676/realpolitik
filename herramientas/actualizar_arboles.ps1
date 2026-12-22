@@ -36,6 +36,7 @@ $focusPatches = @(
 	@{ file = '05_myanmar.txt'; mod = 'mdr_ai_brm_civil_blocked'; ids = @('BRM_cede_power_to_the_nld') },
 	@{ file = '05_serbia.txt'; mod = 'mdr_formable_ai_blocked'; ids = @('SER_restore_yugoslavia') },
 	@{ file = '05_kosovo.txt'; mod = 'mdr_formable_ai_blocked'; ids = @('KOS_restore_yugoslavia') },
+	@{ file = '05_kosovo.txt'; mod = 'mdr_bal_ai_referendum_blocked'; ids = @('KOS_Referendum') },
 	@{ file = '05_montenegro.txt'; mod = 'mdr_formable_ai_blocked'; ids = @('MNT_restore_yugoslavia') },
 	@{ file = '05_algeria.txt'; mod = 'mdr_formable_ai_blocked'; ids = @('ALG_maghreb_joint_defense_pact') }
 )

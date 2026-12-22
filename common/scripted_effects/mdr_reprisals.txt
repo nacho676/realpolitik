@@ -1,0 +1,99 @@
+# Reprisals for nationalizing a multinational (events/mdr_reprisal_events.txt). Opened from the generated nationalization
+# code (herramientas/make_mnc.py): the headquarters country calls mdr_reprisal_open with PREV = the expropriator and the
+# temp variable mdr_rep_loss (profit lost, millions of dollars per week).
+# Expropriator variables: mdr_rep_loss@HQ, flag mdr_rep_open@HQ (5 years), mdr_rep_hq (dispute being settled),
+# mdr_rep_cost (compensation, billions), mdr_rep_frozen (assets frozen abroad, billions).
+
+# Headquarters scope, PREV = expropriator.
+mdr_reprisal_open = {
+	if = {
+		limit = { exists = yes NOT = { tag = PREV } }
+		set_temp_variable = { mdr_rep_new = 0 }
+		PREV = {
+			if = { limit = { NOT = { has_country_flag = mdr_rep_open@PREV } }
+				set_variable = { mdr_rep_loss@PREV = 0 }
+				set_temp_variable = { mdr_rep_new = 1 }
+			}
+			add_to_variable = { mdr_rep_loss@PREV = mdr_rep_loss }
+			set_country_flag = { flag = mdr_rep_open@PREV days = 1825 value = 1 }
+		}
+		# A second company of the same country adds to the open dispute without a new answer.
+		if = { limit = { check_variable = { mdr_rep_new = 1 } }
+			set_variable = { mdr_rep_from = PREV }
+			country_event = { id = mdr_rep.1 }
+		}
+	}
+}
+
+# Expropriator scope, PREV = headquarters. Compensation: about 2.7 years of the lost profit.
+mdr_reprisal_set_cost = {
+	set_variable = { mdr_rep_hq = PREV }
+	set_variable = { mdr_rep_cost = mdr_rep_loss@PREV }
+	multiply_variable = { mdr_rep_cost = 0.14 }
+	clamp_variable = { var = mdr_rep_cost min = 0.1 max = 93 }
+}
+
+# Expropriator scope, PREV = headquarters.
+mdr_reprisal_react_protest = {
+	mdr_reprisal_set_cost = yes
+	add_opinion_modifier = { target = PREV modifier = mdr_rep_protested }
+	country_event = { id = mdr_rep.2 }
+}
+
+mdr_reprisal_react_tariffs = {
+	mdr_reprisal_set_cost = yes
+	add_timed_idea = { idea = mdr_rep_tariffs days = 730 }
+	add_opinion_modifier = { target = PREV modifier = mdr_rep_hostility }
+	PREV = { add_timed_idea = { idea = mdr_rep_tariff_cost days = 730 } }
+	country_event = { id = mdr_rep.2 }
+}
+
+# About 13% of the treasury is held abroad within reach of the courts, capped at twice the compensation.
+mdr_reprisal_react_freeze = {
+	mdr_reprisal_set_cost = yes
+	add_opinion_modifier = { target = PREV modifier = mdr_rep_hostility }
+	if = { limit = { check_variable = { treasury > 0 } }
+		set_temp_variable = { mdr_rep_take = treasury }
+		multiply_temp_variable = { mdr_rep_take = 0.13 }
+		set_temp_variable = { mdr_rep_cap = mdr_rep_cost }
+		multiply_temp_variable = { mdr_rep_cap = 2 }
+		if = { limit = { check_variable = { mdr_rep_take > mdr_rep_cap } } set_temp_variable = { mdr_rep_take = mdr_rep_cap } }
+		if = { limit = { NOT = { has_variable = mdr_rep_frozen } } set_variable = { mdr_rep_frozen = 0 } }
+		add_to_variable = { mdr_rep_frozen = mdr_rep_take }
+		set_temp_variable = { treasury_change = mdr_rep_take }
+		multiply_temp_variable = { treasury_change = -1 }
+		modify_treasury_effect = yes
+	}
+	add_timed_idea = { idea = mdr_rep_assets_frozen days = 730 }
+	country_event = { id = mdr_rep.2 }
+}
+
+# Expropriator scope; mdr_rep_hq and mdr_rep_cost set. Pays, returns what was frozen and closes the dispute.
+mdr_reprisal_settle = {
+	set_temp_variable = { treasury_change = mdr_rep_cost }
+	multiply_temp_variable = { treasury_change = -1 }
+	modify_treasury_effect = yes
+	if = { limit = { check_variable = { mdr_rep_frozen > 0 } }
+		set_temp_variable = { treasury_change = mdr_rep_frozen }
+		modify_treasury_effect = yes
+		set_variable = { mdr_rep_frozen = 0 }
+	}
+	remove_ideas = mdr_rep_tariffs
+	remove_ideas = mdr_rep_assets_frozen
+	var:mdr_rep_hq = {
+		# The company's shareholders receive most of it.
+		set_temp_variable = { treasury_change = PREV.mdr_rep_cost }
+		multiply_temp_variable = { treasury_change = 0.9 }
+		modify_treasury_effect = yes
+		remove_ideas = mdr_rep_tariff_cost
+		remove_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated }
+		PREV = {
+			remove_opinion_modifier = { target = PREV modifier = mdr_rep_protested }
+			remove_opinion_modifier = { target = PREV modifier = mdr_rep_hostility }
+			clr_country_flag = mdr_rep_open@PREV
+			set_variable = { mdr_rep_loss@PREV = 0 }
+		}
+		add_opinion_modifier = { target = PREV modifier = mdr_rep_settled }
+		country_event = { id = mdr_rep.3 }
+	}
+}

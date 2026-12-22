@@ -1,0 +1,77 @@
+# SWIFT expulsion and frozen reserves: the United States or the European Union (Germany and France act for it) cut a
+# country that attacks another, or is already under Western sanctions, off the world's payment system. FROM is the target.
+mdr_swift_category = {
+	mdr_swift_expel = {
+		icon = GFX_decision_generic_police_action
+		cost = 100
+		fire_only_once = no
+		days_re_enable = 30
+
+		target_root_trigger = { mdr_swift_is_power = yes }
+		target_trigger = {
+			FROM = { mdr_swift_can_target = yes }
+		}
+		visible = {
+			FROM = { mdr_swift_can_target = yes }
+		}
+		available = {
+			FROM = { exists = yes NOT = { has_country_flag = mdr_swift_cut } }
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_swift_expel on [From.GetName]"
+			mdr_swift_apply = yes
+		}
+
+		# The AI only reaches for this from 2012 (first done to Iran) and against grave cases.
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 0 date < 2012.3.1 }
+			modifier = {
+				factor = 0
+				NOT = {
+					OR = {
+						FROM = { has_idea = Massive_International_Sanctions }
+						AND = {
+							FROM = { OR = { is_major = yes original_tag = PER } has_offensive_war = yes }
+							FROM = { any_enemy_country = { has_government = democratic } }
+						}
+						AND = { FROM = { original_tag = PER has_idea = international_sanctions } }
+					}
+				}
+			}
+			modifier = {
+				factor = 0
+				FROM = { original_tag = CHI NOT = { has_war_with = TAI } }
+			}
+			modifier = { factor = 3 FROM = { has_offensive_war = yes } has_war_with = FROM }
+		}
+	}
+
+	mdr_swift_lift = {
+		icon = GFX_decision_generic_welfare
+		cost = 25
+		fire_only_once = no
+
+		target_root_trigger = { mdr_swift_is_power = yes }
+		target_trigger = {
+			FROM = { has_country_flag = mdr_swift_cut }
+		}
+		visible = {
+			FROM = { has_country_flag = mdr_swift_cut }
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_swift_lift on [From.GetName]"
+			mdr_swift_remove = yes
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0 FROM = { has_country_flag = mdr_swift_recent } }
+			modifier = { factor = 0 FROM = { has_war = yes } }
+			modifier = { factor = 0 FROM = { has_idea = Massive_International_Sanctions } }
+			modifier = { factor = 6 FROM = { has_war = no } }
+		}
+	}
+}

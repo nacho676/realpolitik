@@ -1,0 +1,573 @@
+add_namespace = mdr_pan
+
+# --- SARS (ours) ---------------------------------------------------------------------------------------------------
+
+# Guangdong, winter 2002-03: say it or hide it.
+country_event = {
+	id = mdr_pan.1
+	title = mdr_pan.1.t
+	desc = mdr_pan.1.d
+	picture = GFX_covid_wuhan_outbreak
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_pan.1.a
+		add_political_power = -40
+		add_stability = -0.013
+		custom_effect_tooltip = mdr_pan_sars_open_tt
+		hidden_effect = {
+			set_country_flag = { flag = mdr_pan_prepared days = 3650 value = 1 }
+		}
+		ai_chance = {
+			base = 70
+			modifier = { factor = 3 has_game_rule = { rule = mdr_rule_covid option = historical } }
+		}
+	}
+	option = {
+		name = mdr_pan.1.b
+		add_political_power = 25
+		custom_effect_tooltip = mdr_pan_sars_hide_tt
+		hidden_effect = {
+			country_event = { id = mdr_pan.8 days = 75 }
+			if = { limit = { country_exists = HKG } HKG = { capital_scope = { add_manpower = -150 } } }
+		}
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0 has_game_rule = { rule = mdr_rule_covid option = historical } }
+		}
+	}
+}
+
+# Swine flu wave (scheduled by our copy of events/pandemics.txt). A shut border or a lockdown delays and softens it.
+country_event = {
+	id = mdr_pan.2
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_idea = pandemic_swine_flu_origin } NOT = { has_idea = pandemic_swine_flu_impact } }
+
+	immediate = {
+		hidden_effect = {
+			mdr_pan_shield_ready = yes
+			if = { limit = { has_country_flag = mdr_pan_shielded NOT = { has_country_flag = mdr_pan_delayed_flu } }
+				set_country_flag = { flag = mdr_pan_delayed_flu days = 400 value = 1 }
+				country_event = { id = mdr_pan.2 days = 41 random_days = 20 }
+			}
+			else = {
+				country_event = { id = pandemic_events.2 days = 1 }
+				if = { limit = { has_country_flag = mdr_pan_delayed_flu } country_event = { id = mdr_pan.4 days = 80 } }
+			}
+			clr_country_flag = mdr_pan_shielded
+		}
+	}
+}
+
+# Ebola wave (same, for Liberia and Sierra Leone).
+country_event = {
+	id = mdr_pan.3
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_idea = pandemic_ebola_outbreak } }
+
+	immediate = {
+		hidden_effect = {
+			mdr_pan_shield_ready = yes
+			if = { limit = { has_country_flag = mdr_pan_shielded NOT = { has_country_flag = mdr_pan_delayed_ebola } }
+				set_country_flag = { flag = mdr_pan_delayed_ebola days = 600 value = 1 }
+				country_event = { id = mdr_pan.3 days = 45 random_days = 20 }
+			}
+			else = {
+				country_event = { id = pandemic_events.5 days = 1 }
+				if = { limit = { has_country_flag = mdr_pan_delayed_ebola } country_event = { id = mdr_pan.9 days = 240 } }
+			}
+			clr_country_flag = mdr_pan_shielded
+		}
+	}
+}
+
+# Softened flu: the spirit ends early.
+country_event = {
+	id = mdr_pan.4
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = { limit = { has_idea = pandemic_swine_flu_impact } remove_ideas = pandemic_swine_flu_impact }
+			if = { limit = { has_idea = pandemic_swine_flu_origin } remove_ideas = pandemic_swine_flu_origin }
+		}
+	}
+}
+
+# SARS arrives.
+country_event = {
+	id = mdr_pan.5
+	title = mdr_pan.5.t
+	desc = {
+		text = mdr_pan.5.d_vie
+		trigger = { original_tag = VIE }
+	}
+	desc = {
+		text = mdr_pan.5.d_can
+		trigger = { original_tag = CAN }
+	}
+	desc = {
+		text = mdr_pan.5.d_sin
+		trigger = { original_tag = SIN }
+	}
+	desc = {
+		text = mdr_pan.5.d
+		trigger = { NOT = { OR = { original_tag = VIE original_tag = CAN original_tag = SIN } } }
+	}
+	picture = GFX_covid_lockdown
+	is_triggered_only = yes
+
+	trigger = { NOT = { has_idea = mdr_idea_sars } NOT = { has_game_rule = { rule = mdr_rule_covid option = disabled } } }
+
+	option = {
+		name = mdr_pan.5.a
+		add_political_power = -35
+		custom_effect_tooltip = mdr_pan_sars_isolate_tt
+		add_timed_idea = { idea = mdr_idea_sars days = 75 }
+		hidden_effect = {
+			set_country_flag = { flag = mdr_pan_prepared days = 3650 value = 1 }
+			set_temp_variable = { mdr_pan_grade = 1 }
+			mdr_pan_set_quarantine = yes
+		}
+		ai_chance = { base = 75 }
+	}
+	option = {
+		name = mdr_pan.5.b
+		add_political_power = 15
+		add_timed_idea = { idea = mdr_idea_sars days = 150 }
+		custom_effect_tooltip = mdr_pan_sars_quiet_tt
+		hidden_effect = { capital_scope = { add_manpower = -200 } }
+		ai_chance = { base = 25 }
+	}
+}
+
+# COVID wave (from mdr_covid.txt and the dynamic branch of pandemics.txt).
+country_event = {
+	id = mdr_pan.6
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_idea = COVID_pandemic_origin } NOT = { has_idea = COVID_pandemic_impact } }
+
+	immediate = {
+		hidden_effect = {
+			mdr_pan_shield_ready = yes
+			if = { limit = { has_country_flag = mdr_pan_shielded NOT = { has_country_flag = mdr_pan_delayed_covid } }
+				set_country_flag = { flag = mdr_pan_delayed_covid days = 900 value = 1 }
+				country_event = { id = mdr_pan.6 days = 47 random_days = 30 }
+			}
+			else = {
+				country_event = { id = COVID_events.4 days = 1 }
+				if = { limit = { has_country_flag = mdr_pan_delayed_covid } country_event = { id = mdr_pan.7 days = 260 } }
+			}
+			clr_country_flag = mdr_pan_shielded
+		}
+	}
+}
+
+# Softened COVID wave: it ends early.
+country_event = {
+	id = mdr_pan.7
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = { limit = { has_idea = COVID_pandemic_impact } remove_ideas = COVID_pandemic_impact }
+		}
+	}
+}
+
+# An army doctor tells the press what the hospitals hide (Beijing, April 2003).
+country_event = {
+	id = mdr_pan.8
+	title = mdr_pan.8.t
+	desc = mdr_pan.8.d
+	picture = GFX_covid_wuhan_outbreak
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_pan.8.a
+		add_political_power = -60
+		add_stability = -0.019
+		custom_effect_tooltip = mdr_pan_sars_sack_tt
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = mdr_pan.8.b
+		add_stability = -0.043
+		add_political_power = 20
+		custom_effect_tooltip = mdr_pan_sars_gag_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = { has_government = democratic check_variable = { gdp_per_capita > 25 } }
+				add_opinion_modifier = { target = ROOT modifier = mdr_ult_condemned }
+			}
+		}
+		ai_chance = { base = 20 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_covid option = historical } } }
+	}
+}
+
+# Softened Ebola.
+country_event = {
+	id = mdr_pan.9
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = { limit = { has_idea = pandemic_ebola_outbreak } remove_ideas = pandemic_ebola_outbreak }
+		}
+	}
+}
+
+# Five months locked down.
+country_event = {
+	id = mdr_pan.10
+	title = mdr_pan.10.t
+	desc = {
+		text = mdr_pan.10.d_chi
+		trigger = { original_tag = CHI }
+	}
+	desc = {
+		text = mdr_pan.10.d
+		trigger = { NOT = { original_tag = CHI } }
+	}
+	picture = GFX_politics_protest
+	is_triggered_only = yes
+
+	trigger = { OR = { has_idea = mdr_quarantine_2 has_idea = mdr_quarantine_3 } }
+
+	option = {
+		name = mdr_pan.10.a
+		custom_effect_tooltip = mdr_pan_relax_tt
+		add_stability = 0.023
+		hidden_effect = {
+			set_temp_variable = { mdr_pan_grade = 1 }
+			mdr_pan_set_quarantine = yes
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0 original_tag = CHI NOT = { date > 2022.11.1 } has_game_rule = { rule = mdr_rule_covid option = historical } }
+		}
+	}
+	option = {
+		name = mdr_pan.10.b
+		add_political_power = -30
+		add_stability = -0.037
+		custom_effect_tooltip = mdr_pan_repress_tt
+		hidden_effect = {
+			if = { limit = { has_variable = protest_strength }
+				add_to_variable = { protest_strength = 4.3 }
+				clamp_variable = { var = protest_strength min = 0 max = 100 }
+			}
+		}
+		ai_chance = { base = 25 modifier = { factor = 3 original_tag = CHI } }
+	}
+	option = {
+		name = mdr_pan.10.c
+		set_temp_variable = { treasury_change = -1.3 }
+		modify_treasury_effect = yes
+		add_stability = 0.011
+		custom_effect_tooltip = mdr_pan_checks_tt
+		ai_chance = { base = 15 modifier = { factor = 0 check_variable = { treasury < 3 } } }
+	}
+}
+
+# The commission of inquiry.
+country_event = {
+	id = mdr_pan.11
+	title = mdr_pan.11.t
+	desc = {
+		text = mdr_pan.11.d_bad
+		trigger = { NOT = { has_country_flag = mdr_pan_prepared } }
+	}
+	desc = {
+		text = mdr_pan.11.d_good
+		trigger = { has_country_flag = mdr_pan_prepared }
+	}
+	picture = GFX_UN_gen_assembly
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_pan.11.a
+		add_political_power = -40
+		set_temp_variable = { treasury_change = -0.8 }
+		modify_treasury_effect = yes
+		custom_effect_tooltip = mdr_pan_prepare_tt
+		hidden_effect = { set_country_flag = { flag = mdr_pan_prepared days = 3650 value = 1 } }
+		ai_chance = { base = 55 modifier = { factor = 0.3 check_variable = { treasury < 3 } } }
+	}
+	option = {
+		name = mdr_pan.11.b
+		add_political_power = 15
+		add_stability = -0.009
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = mdr_pan.11.c
+		trigger = { has_country_flag = mdr_pan_prepared }
+		add_political_power = 45
+		add_stability = 0.017
+		ai_chance = { base = 45 }
+	}
+}
+
+# Havana offers doctors to West Africa.
+country_event = {
+	id = mdr_pan.13
+	title = mdr_pan.13.t
+	desc = mdr_pan.13.d
+	picture = GFX_ebola_outbreak
+	is_triggered_only = yes
+
+	trigger = { has_global_flag = mdr_out_ebola }
+
+	option = {
+		name = mdr_pan.13.a
+		set_temp_variable = { treasury_change = -0.07 }
+		modify_treasury_effect = yes
+		add_political_power = 30
+		custom_effect_tooltip = mdr_pan_cuba_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = { has_idea = pandemic_ebola_outbreak }
+				set_country_flag = { flag = mdr_pan_brigade days = 500 value = 1 }
+				add_opinion_modifier = { target = ROOT modifier = mdr_pan_vaccine_gift }
+				set_temp_variable = { percent_change = 3.7 }
+				set_temp_variable = { tag_index = ROOT.id }
+				set_temp_variable = { influence_target = THIS.id }
+				change_influence_percentage = yes
+			}
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_ref_thanks } } }
+		}
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = mdr_pan.13.b
+		ai_chance = { base = 20 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_covid option = historical } } }
+	}
+}
+
+# Egypt kills its pigs (April 2009), against every scientific advice.
+country_event = {
+	id = mdr_pan.14
+	title = mdr_pan.14.t
+	desc = mdr_pan.14.d
+	picture = GFX_swine_flu_h1n1
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_pan.14.a
+		add_war_support = 0.011
+		add_political_power = 20
+		custom_effect_tooltip = mdr_pan_pigs_tt
+		hidden_effect = {
+			add_stability = -0.011
+		}
+		ai_chance = { base = 75 }
+	}
+	option = {
+		name = mdr_pan.14.b
+		add_political_power = -20
+		add_stability = 0.009
+		ai_chance = { base = 25 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_covid option = historical } } }
+	}
+}
+
+# Mexico, 1-5 May 2009: five days with nothing but the essential.
+country_event = {
+	id = mdr_pan.15
+	title = mdr_pan.15.t
+	desc = mdr_pan.15.d
+	picture = GFX_swine_flu_h1n1
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_pan.15.a
+		add_political_power = -30
+		set_temp_variable = { treasury_change = -0.9 }
+		modify_treasury_effect = yes
+		custom_effect_tooltip = mdr_pan_shutdown_tt
+		hidden_effect = {
+			set_temp_variable = { mdr_pan_grade = 2 }
+			mdr_pan_set_quarantine = yes
+			country_event = { id = mdr_pan.19 days = 14 }
+		}
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = mdr_pan.15.b
+		add_stability = -0.019
+		add_political_power = 10
+		ai_chance = { base = 20 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_covid option = historical } } }
+	}
+}
+
+# Lagos contains it: one doctor kept the first patient from leaving.
+country_event = {
+	id = mdr_pan.16
+	title = mdr_pan.16.t
+	desc = mdr_pan.16.d
+	picture = GFX_ebola_outbreak
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_pan.16.a
+		add_political_power = 45
+		add_stability = 0.017
+		set_temp_variable = { treasury_change = -0.3 }
+		modify_treasury_effect = yes
+		hidden_effect = { set_country_flag = { flag = mdr_pan_prepared days = 3650 value = 1 } }
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = mdr_pan.16.b
+		add_political_power = 10
+		hidden_effect = { capital_scope = { add_manpower = -400 } }
+		ai_chance = { base = 10 }
+	}
+}
+
+# Washington: soldiers to build field hospitals in Liberia.
+country_event = {
+	id = mdr_pan.17
+	title = mdr_pan.17.t
+	desc = mdr_pan.17.d
+	picture = GFX_ebola_outbreak
+	is_triggered_only = yes
+
+	trigger = { has_global_flag = mdr_out_ebola }
+
+	option = {
+		name = mdr_pan.17.a
+		set_temp_variable = { treasury_change = -0.75 }
+		modify_treasury_effect = yes
+		add_political_power = -25
+		custom_effect_tooltip = mdr_pan_hospitals_tt
+		hidden_effect = {
+			if = { limit = { country_exists = LIB }
+				LIB = {
+					set_country_flag = { flag = mdr_pan_brigade days = 500 value = 1 }
+					add_opinion_modifier = { target = ROOT modifier = mdr_pan_vaccine_gift }
+				}
+				set_temp_variable = { percent_change = 4.3 }
+				set_temp_variable = { tag_index = ROOT.id }
+				set_temp_variable = { influence_target = LIB.id }
+				change_influence_percentage = yes
+			}
+		}
+		ai_chance = { base = 85 }
+	}
+	option = {
+		name = mdr_pan.17.b
+		add_political_power = 10
+		add_stability = -0.007
+		ai_chance = { base = 15 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_covid option = historical } } }
+	}
+}
+
+# Balconies at eight.
+country_event = {
+	id = mdr_pan.18
+	title = mdr_pan.18.t
+	desc = mdr_pan.18.d
+	picture = GFX_covid_lockdown
+	is_triggered_only = yes
+
+	trigger = { OR = { has_idea = mdr_quarantine_2 has_idea = mdr_quarantine_3 } }
+
+	option = {
+		name = mdr_pan.18.a
+		add_stability = 0.019
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = mdr_pan.18.b
+		set_temp_variable = { treasury_change = -0.45 }
+		modify_treasury_effect = yes
+		add_stability = 0.029
+		custom_effect_tooltip = mdr_pan_bonus_tt
+		ai_chance = { base = 40 modifier = { factor = 0 check_variable = { treasury < 2 } } }
+	}
+}
+
+# Mexico reopens.
+country_event = {
+	id = mdr_pan.19
+	title = mdr_pan.19.t
+	desc = mdr_pan.19.d
+	picture = GFX_swine_flu_h1n1
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_pan.19.a
+		add_political_power = 20
+		hidden_effect = {
+			set_temp_variable = { mdr_pan_grade = 0 }
+			mdr_pan_set_quarantine = yes
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# --- World news -----------------------------------------------------------------------------------------------------
+news_event = {
+	id = mdr_pan.30
+	title = mdr_pan.30.t
+	desc = mdr_pan.30.d
+	picture = GFX_HKG_SARS
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_pan.30.a ai_chance = { base = 1 } }
+}
+
+news_event = {
+	id = mdr_pan.31
+	title = mdr_pan.31.t
+	desc = mdr_pan.31.d
+	picture = GFX_HKG_SARS
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_pan.31.a ai_chance = { base = 1 } }
+}
+
+news_event = {
+	id = mdr_pan.32
+	title = mdr_pan.32.t
+	desc = mdr_pan.32.d
+	picture = GFX_UN_event_global
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_pan.32.a ai_chance = { base = 1 } }
+}
+
+news_event = {
+	id = mdr_pan.33
+	title = mdr_pan.33.t
+	desc = mdr_pan.33.d
+	picture = GFX_covid_emerges_news
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_pan.33.a ai_chance = { base = 1 } }
+}
+
+news_event = {
+	id = mdr_pan.34
+	title = mdr_pan.34.t
+	desc = mdr_pan.34.d
+	picture = GFX_covid_emerges_news
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_pan.34.a ai_chance = { base = 1 } }
+}
+
+news_event = {
+	id = mdr_pan.35
+	title = mdr_pan.35.t
+	desc = mdr_pan.35.d
+	picture = GFX_covid_emerges_news
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_pan.35.a ai_chance = { base = 1 } }
+}

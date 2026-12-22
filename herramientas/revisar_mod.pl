@@ -12,7 +12,7 @@ my (%rep, %seen);
 sub add { my ($sev,$sec,$msg) = @_; return if $seen{"$sec|$msg"}++; push @{$rep{$sev}{$sec}}, $msg; }
 sub slurp { open my $h, '<:raw', $_[0] or return ''; local $/; my $t = <$h>; close $h; $t // '' }
 sub strip { my $t = shift; my $o = ''; for my $l (split /\n/, $t, -1) { my $q = 0; my $r = ''; for my $c (split //, $l) { $q = !$q if $c eq '"'; last if $c eq '#' && !$q; $r .= $c; } $o .= "$r\n"; } $o }
-sub files { my ($root,$re) = @_; my @f; return @f unless -d $root; find({ no_chdir => 1, wanted => sub { push @f, $File::Find::name if -f $_ && /$re/ } }, $root); sort @f }
+sub files { my ($root,$re) = @_; my @f; return @f unless -d $root; find({ no_chdir => 1, preprocess => sub { grep { $_ ne '.claude' && $_ ne '.git' } @_ }, wanted => sub { push @f, $File::Find::name if -f $_ && /$re/ } }, $root); sort @f }
 sub short { my $f = shift; $f =~ s{^\./}{}; $f }
 
 # Own files: everything of ours plus the copies that call our code. National focus copies only change one line.

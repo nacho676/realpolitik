@@ -1,4 +1,5 @@
 # Reads SETTINGS.txt and applies each option to the files the game reads.
+#   performance                                common/defines/zz_mdr_performance.lua
 #   globe                                      gfx/FX/constants.fxh (MDR_GLOBE_ON) + camera margin lines in zz_mdr_defines.lua
 #   country_colors, borders, rivers, lakes,    constants in gfx/FX/constants.fxh and lines in zz_mdr_defines.lua
 #   atmosphere                                 (table $styles: the "on" value is Realpolitik's, the "off" value is the original's)
@@ -60,9 +61,11 @@ $triggersFile = Join-Path $root 'common\scripted_triggers\mdr_settings_gen.txt'
 # Millennium Dawn's (map/ and history/states/) into herramientas/map_stash/ and copies Millennium Dawn's in their place; on moves them back.
 # map/adjacency_rules.txt is the straits system, not part of the polar bands, so it stays.
 $mapStash = Join-Path $root 'herramientas\map_stash'
-$mapKeep = @('map\adjacency_rules.txt')
+$mapKeep = @('map\adjacency_rules.txt', 'map\terrain\border_country_0.dds', 'map\terrain\citylights_rgb_snowmask_a_0.dds',
+    'map\terrain\citylights_rgb_snowmask_a_1.dds', 'map\terrain\citylights_rgb_snowmask_a_2.dds')
 
-$options = [ordered]@{ globe = @('on', 'off'); map = @('on', 'off') }
+$perf = Join-Path $root 'common\defines\zz_mdr_performance.lua'
+$options = [ordered]@{ performance = @('on', 'off'); globe = @('on', 'off'); map = @('on', 'off') }
 foreach ($k in $styles.Keys) { $options[$k] = @('on', 'off') }
 foreach ($k in $cadence.Keys) { $options[$k] = @('daily', 'weekly', 'monthly') }
 
@@ -89,7 +92,11 @@ foreach ($key in $options.Keys) {
     if (-not $values.ContainsKey($key)) { throw "SETTINGS.txt has no line for '$key'." }
 }
 
-if ($values['globe'] -eq 'on' -and $values['map'] -eq 'off') { throw 'globe=on needs map=on: the globe is built for the full map. Set globe=off or map=on.' }
+if ($values['globe'] -eq 'on' -and $values['map'] -eq 'off') {
+    # The globe is built for the full map: with Millennium Dawn's map it is turned off instead of refusing to apply.
+    $values['globe'] = 'off'
+    Write-Host 'map=off: globe switched to OFF too (the globe needs the full map). SETTINGS.txt is not changed.'
+}
 
 # ---- preflight: every constant and line this script edits must exist, before anything is written
 $fxText = [IO.File]::ReadAllText($fxh, $enc)
@@ -144,6 +151,14 @@ function Set-Style($name, $on) {
     }
 }
 
+# ---- performance: every NDefines line of zz_mdr_performance.lua, commented out when off
+function Set-Performance($on) {
+    $prefix = if ($on) { '' } else { '-- ' }
+    Edit-File $perf { param($t) [regex]::Replace($t, '(?m)^(?:-- )?(NDefines\.[^\r\n]*)', ($prefix + '${1}')) }
+    $active = [regex]::Matches([IO.File]::ReadAllText($perf, $enc), '(?m)^NDefines\.').Count
+    if (($active -gt 0) -ne $on) { throw 'performance: zz_mdr_performance.lua was not applied' }
+}
+
 # ---- full map
 function Find-MillenniumDawn {
     # The launcher's .mod files next to this mod say where Millennium Dawn is (a local folder or the Workshop), then sibling folders.
@@ -162,10 +177,32 @@ function Find-MillenniumDawn {
         $t = [IO.File]::ReadAllText($dm)
         if ($t -match '(?m)^\s*name\s*=\s*"([^"]*)"' -and $Matches[1] -match 'Millennium Dawn' -and $Matches[1] -notmatch 'Realpolitik') { $tryPaths.Add($dir.FullName) }
     }
+    # Steam Workshop copies have no .mod file next to this mod: look in every Steam library's workshop folder for HOI4 (app 394360).
+    $libs = New-Object System.Collections.Generic.List[string]
+    foreach ($rk in @('HKCU:\Software\Valve\Steam', 'HKLM:\SOFTWARE\WOW6432Node\Valve\Steam', 'HKLM:\SOFTWARE\Valve\Steam')) {
+        $v = Get-ItemProperty -LiteralPath $rk -ErrorAction SilentlyContinue
+        if ($v) { foreach ($n in 'SteamPath', 'InstallPath') { if ($v.$n) { $libs.Add(($v.$n -replace '/', '\')) } } }
+    }
+    foreach ($l in @($libs)) {
+        $vdf = Join-Path $l 'steamapps\libraryfolders.vdf'
+        if (Test-Path -LiteralPath $vdf) {
+            foreach ($m in [regex]::Matches([IO.File]::ReadAllText($vdf), '"path"\s+"([^"]+)"')) { $libs.Add(($m.Groups[1].Value -replace '\\\\', '\')) }
+        }
+    }
+    foreach ($l in ($libs | Select-Object -Unique)) {
+        $ws = Join-Path $l 'steamapps\workshop\content\394360'
+        if (-not (Test-Path -LiteralPath $ws)) { continue }
+        foreach ($dir in Get-ChildItem -LiteralPath $ws -Directory) {
+            $dm = Join-Path $dir.FullName 'descriptor.mod'
+            if (-not (Test-Path -LiteralPath $dm)) { continue }
+            $t = [IO.File]::ReadAllText($dm)
+            if ($t -match '(?m)^\s*name\s*=\s*"([^"]*)"' -and $Matches[1] -match 'Millennium Dawn' -and $Matches[1] -notmatch 'Realpolitik') { $tryPaths.Add($dir.FullName) }
+        }
+    }
     foreach ($p in $tryPaths) {
         if ((Test-Path -LiteralPath (Join-Path $p 'map\provinces.bmp')) -and ((Resolve-Path -LiteralPath $p).Path -ne (Resolve-Path -LiteralPath $root).Path)) { return (Resolve-Path -LiteralPath $p).Path }
     }
-    throw 'map=off needs Millennium Dawn on this computer (its map is copied from there), and I could not find it next to this mod.'
+    throw 'map=off needs Millennium Dawn on this computer (its map is copied from there), and I could not find it next to this mod or in the Steam Workshop folders.'
 }
 
 function Get-Relative($sub) {
@@ -263,6 +300,7 @@ function Write-Cadence {
 # ---- apply
 foreach ($key in $options.Keys) {
     if ($key -eq 'map') { Set-Map ($values[$key] -eq 'on') }
+    elseif ($key -eq 'performance') { Set-Performance ($values[$key] -eq 'on') }
     elseif ($key -eq 'globe') { Set-Globe ($values[$key] -eq 'on') }
     elseif ($styles.Contains($key)) { Set-Style $key ($values[$key] -eq 'on') }
     Write-Host ('{0,-16} {1}' -f $key, $values[$key].ToUpper())

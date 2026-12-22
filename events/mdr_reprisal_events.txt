@@ -1,0 +1,109 @@
+add_namespace = mdr_rep
+
+# The headquarters answers a nationalization. AI: how close the two countries are and how much was lost, plus the real
+# cases (United States courts freezing Venezuelan assets in 2008, Spain restricting Argentine biodiesel in 2012).
+country_event = {
+	id = mdr_rep.1
+	title = mdr_rep.1.t
+	desc = mdr_rep.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { var:mdr_rep_from = { save_event_target_as = mdr_rep_exp } }
+	}
+
+	option = {
+		name = mdr_rep.1.a
+		ai_chance = {
+			base = 20
+			modifier = { factor = 3 OR = { is_in_faction_with = event_target:mdr_rep_exp has_opinion = { target = event_target:mdr_rep_exp value > 40 } } }
+			modifier = { factor = 0.3 check_variable = { event_target:mdr_rep_exp.mdr_rep_loss@THIS > 23 } }
+		}
+	}
+	option = {
+		name = mdr_rep.1.b
+		add_political_power = -10
+		event_target:mdr_rep_exp = { mdr_reprisal_react_protest = yes }
+		ai_chance = {
+			base = 40
+			modifier = { factor = 8 OR = { original_tag = BRA original_tag = SPR } event_target:mdr_rep_exp = { original_tag = BOL } }
+		}
+	}
+	option = {
+		name = mdr_rep.1.c
+		custom_effect_tooltip = mdr_rep_tariffs_tt
+		add_political_power = -25
+		event_target:mdr_rep_exp = { mdr_reprisal_react_tariffs = yes }
+		ai_chance = {
+			base = 18
+			modifier = { factor = 2 check_variable = { event_target:mdr_rep_exp.mdr_rep_loss@THIS > 13 } }
+			modifier = { factor = 0.2 has_opinion = { target = event_target:mdr_rep_exp value > 25 } }
+			modifier = { factor = 2 has_opinion = { target = event_target:mdr_rep_exp value < -25 } }
+			modifier = { factor = 0 is_in_faction_with = event_target:mdr_rep_exp }
+			modifier = { factor = 12 original_tag = SPR event_target:mdr_rep_exp = { original_tag = ARG } }
+		}
+	}
+	option = {
+		name = mdr_rep.1.d_freeze
+		trigger = { OR = { is_major = yes has_government = democratic } }
+		custom_effect_tooltip = mdr_rep_freeze_tt
+		add_political_power = -40
+		event_target:mdr_rep_exp = { mdr_reprisal_react_freeze = yes }
+		ai_chance = {
+			base = 6
+			modifier = { factor = 3 check_variable = { event_target:mdr_rep_exp.mdr_rep_loss@THIS > 27 } }
+			modifier = { factor = 2.5 has_opinion = { target = event_target:mdr_rep_exp value < -25 } }
+			modifier = { factor = 0 is_in_faction_with = event_target:mdr_rep_exp }
+			modifier = { factor = 0 has_opinion = { target = event_target:mdr_rep_exp value > 25 } }
+			modifier = { factor = 14 original_tag = USA event_target:mdr_rep_exp = { original_tag = VEN } }
+		}
+	}
+}
+
+# The expropriator can close the dispute by paying.
+country_event = {
+	id = mdr_rep.2
+	title = mdr_rep.2.t
+	desc = mdr_rep.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { var:mdr_rep_hq = { save_event_target_as = mdr_rep_hq_t } }
+	}
+
+	option = {
+		name = mdr_rep.2.a
+		trigger = { check_variable = { treasury > mdr_rep_cost } }
+		custom_effect_tooltip = mdr_rep_settle_tt
+		hidden_effect = { mdr_reprisal_settle = yes }
+		ai_chance = {
+			base = 12
+			# Venezuela did not pay; Argentina settled years later, through the decision.
+			modifier = { factor = 0 OR = { original_tag = VEN original_tag = ARG original_tag = BOL } }
+			modifier = { factor = 2.5 OR = { has_idea = mdr_rep_tariffs has_idea = mdr_rep_assets_frozen } }
+			modifier = {
+				factor = 0
+				set_temp_variable = { mdr_rep_rich = mdr_rep_cost }
+				multiply_temp_variable = { mdr_rep_rich = 3 }
+				check_variable = { treasury < mdr_rep_rich }
+			}
+		}
+	}
+	option = {
+		name = mdr_rep.2.b
+		add_political_power = 15
+		ai_chance = { base = 70 }
+	}
+}
+
+country_event = {
+	id = mdr_rep.3
+	title = mdr_rep.3.t
+	desc = mdr_rep.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = { name = mdr_rep.3.a ai_chance = { base = 100 } }
+}

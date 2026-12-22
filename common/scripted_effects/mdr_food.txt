@@ -75,12 +75,13 @@ mdr_food_calc = {
 		set_temp_variable = { mdr_food_cap_mult = mdr_food_tech_cap }
 		add_to_temp_variable = { mdr_food_cap_mult = 1 }
 		multiply_variable = { mdr_food_capacity = mdr_food_cap_mult }
+
+		mdr_wheat_demand = yes
 	}
 }
 
 mdr_food_weekly = {
 	mdr_food_calc = yes
-	mdr_wheat_pay_exports = yes
 	if = { limit = { check_variable = { population_total_m > 0 } }
 		# A new country starts with half-full stores.
 		if = { limit = { check_variable = { mdr_food_stock < 0 } }
@@ -309,6 +310,12 @@ mdr_food_world_market = {
 	if = { limit = { check_variable = { mdr_food_supply > 0 } }
 		set_temp_variable = { mdr_food_tightness = mdr_food_demand }
 		divide_temp_variable = { mdr_food_tightness = mdr_food_supply }
+	}
+	# Grain traded through the game's trade screen counts too, as Millennium Dawn prices its resources (2 x bought / offered).
+	set_temp_variable = { mdr_wheat_trade_tightness = global.mdr_wheat_sold_share }
+	multiply_temp_variable = { mdr_wheat_trade_tightness = 2 }
+	if = { limit = { check_variable = { mdr_food_tightness < mdr_wheat_trade_tightness } }
+		set_temp_variable = { mdr_food_tightness = mdr_wheat_trade_tightness }
 	}
 	clamp_temp_variable = { var = mdr_food_tightness min = 0.7 max = 3.5 }
 	set_variable = { global.mdr_wheat_price = 0.077 }

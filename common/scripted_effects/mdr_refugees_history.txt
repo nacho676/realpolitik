@@ -1,0 +1,235 @@
+# Historical refugee waves (rule "international events: historical"), thousands of people per host, rounded to the real
+# order of magnitude (UNHCR and national figures; approximate). Generated table: edit the numbers here.
+# World scope: run from mdr_ref_monthly_world.
+mdr_ref_historical = {
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_afg01 } date > 2001.10.20 country_exists = AFG }
+		set_global_flag = mdr_ref_afg01
+		AFG = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+			set_country_flag = mdr_ref_war_cause
+		}
+		if = { limit = { country_exists = PAK PAK = { NOT = { has_war_with = AFG } } } PAK = { set_temp_variable = { mdr_ref_off = 170 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = PER PER = { NOT = { has_war_with = AFG } } } PER = { set_temp_variable = { mdr_ref_off = 67 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_sud04 } date > 2004.1.15 country_exists = SUD }
+		set_global_flag = mdr_ref_sud04
+		SUD = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+		}
+		if = { limit = { country_exists = CHA CHA = { NOT = { has_war_with = SUD } } } CHA = { set_temp_variable = { mdr_ref_off = 190 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_irq06 } date > 2006.4.10 country_exists = IRQ IRQ = { OR = { has_war = yes has_civil_war = yes is_subject = yes has_capitulated = yes } } }
+		set_global_flag = mdr_ref_irq06
+		IRQ = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+			set_country_flag = mdr_ref_war_cause
+		}
+		if = { limit = { country_exists = SYR SYR = { NOT = { has_war_with = IRQ } } } SYR = { set_temp_variable = { mdr_ref_off = 640 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = JOR JOR = { NOT = { has_war_with = IRQ } } } JOR = { set_temp_variable = { mdr_ref_off = 290 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = LEB LEB = { NOT = { has_war_with = IRQ } } } LEB = { set_temp_variable = { mdr_ref_off = 37 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = PER PER = { NOT = { has_war_with = IRQ } } } PER = { set_temp_variable = { mdr_ref_off = 43 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_irq07 } date > 2007.3.15 country_exists = IRQ IRQ = { OR = { has_war = yes has_civil_war = yes is_subject = yes has_capitulated = yes } } }
+		set_global_flag = mdr_ref_irq07
+		IRQ = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+			set_country_flag = mdr_ref_war_cause
+		}
+		if = { limit = { country_exists = SYR SYR = { NOT = { has_war_with = IRQ } } } SYR = { set_temp_variable = { mdr_ref_off = 530 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = JOR JOR = { NOT = { has_war_with = IRQ } } } JOR = { set_temp_variable = { mdr_ref_off = 210 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = EGY EGY = { NOT = { has_war_with = IRQ } } } EGY = { set_temp_variable = { mdr_ref_off = 47 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = SWE SWE = { NOT = { has_war_with = IRQ } } } SWE = { set_temp_variable = { mdr_ref_off = 17 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_syr12 } date > 2012.8.1 country_exists = SYR SYR = { mdr_ref_is_violent = yes } }
+		set_global_flag = mdr_ref_syr12
+		SYR = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+			set_country_flag = mdr_ref_war_cause
+		}
+		if = { limit = { country_exists = TUR TUR = { NOT = { has_war_with = SYR } } } TUR = { set_temp_variable = { mdr_ref_off = 160 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = LEB LEB = { NOT = { has_war_with = SYR } } } LEB = { set_temp_variable = { mdr_ref_off = 130 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = JOR JOR = { NOT = { has_war_with = SYR } } } JOR = { set_temp_variable = { mdr_ref_off = 140 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = IRQ IRQ = { NOT = { has_war_with = SYR } } } IRQ = { set_temp_variable = { mdr_ref_off = 60 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_syr13 } date > 2013.7.1 country_exists = SYR SYR = { mdr_ref_is_violent = yes } }
+		set_global_flag = mdr_ref_syr13
+		SYR = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+			set_country_flag = mdr_ref_war_cause
+		}
+		if = { limit = { country_exists = TUR TUR = { NOT = { has_war_with = SYR } } } TUR = { set_temp_variable = { mdr_ref_off = 440 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = LEB LEB = { NOT = { has_war_with = SYR } } } LEB = { set_temp_variable = { mdr_ref_off = 620 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = JOR JOR = { NOT = { has_war_with = SYR } } } JOR = { set_temp_variable = { mdr_ref_off = 370 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = IRQ IRQ = { NOT = { has_war_with = SYR } } } IRQ = { set_temp_variable = { mdr_ref_off = 150 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = EGY EGY = { NOT = { has_war_with = SYR } } } EGY = { set_temp_variable = { mdr_ref_off = 110 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_syr14 } date > 2014.7.1 country_exists = SYR SYR = { mdr_ref_is_violent = yes } }
+		set_global_flag = mdr_ref_syr14
+		SYR = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+			set_country_flag = mdr_ref_war_cause
+		}
+		if = { limit = { country_exists = TUR TUR = { NOT = { has_war_with = SYR } } } TUR = { set_temp_variable = { mdr_ref_off = 900 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = LEB LEB = { NOT = { has_war_with = SYR } } } LEB = { set_temp_variable = { mdr_ref_off = 310 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = JOR JOR = { NOT = { has_war_with = SYR } } } JOR = { set_temp_variable = { mdr_ref_off = 110 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = GER GER = { NOT = { has_war_with = SYR } } } GER = { set_temp_variable = { mdr_ref_off = 90 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = SWE SWE = { NOT = { has_war_with = SYR } } } SWE = { set_temp_variable = { mdr_ref_off = 30 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_syr15 } date > 2015.8.20 country_exists = SYR SYR = { mdr_ref_is_violent = yes } }
+		set_global_flag = mdr_ref_syr15
+		SYR = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+			set_country_flag = mdr_ref_war_cause
+		}
+		if = { limit = { country_exists = GER GER = { NOT = { has_war_with = SYR } } } GER = { set_temp_variable = { mdr_ref_off = 430 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = SWE SWE = { NOT = { has_war_with = SYR } } } SWE = { set_temp_variable = { mdr_ref_off = 50 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = AUS AUS = { NOT = { has_war_with = SYR } } } AUS = { set_temp_variable = { mdr_ref_off = 40 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = HOL HOL = { NOT = { has_war_with = SYR } } } HOL = { set_temp_variable = { mdr_ref_off = 30 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = TUR TUR = { NOT = { has_war_with = SYR } } } TUR = { set_temp_variable = { mdr_ref_off = 900 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = HUN HUN = { NOT = { has_war_with = SYR } } } HUN = { set_temp_variable = { mdr_ref_off = 27 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_ssu14 } date > 2014.2.10 country_exists = SSU }
+		set_global_flag = mdr_ref_ssu14
+		SSU = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+			set_country_flag = mdr_ref_war_cause
+		}
+		if = { limit = { country_exists = UGA UGA = { NOT = { has_war_with = SSU } } } UGA = { set_temp_variable = { mdr_ref_off = 290 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = ETH ETH = { NOT = { has_war_with = SSU } } } ETH = { set_temp_variable = { mdr_ref_off = 190 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = SUD SUD = { NOT = { has_war_with = SSU } } } SUD = { set_temp_variable = { mdr_ref_off = 170 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = KEN KEN = { NOT = { has_war_with = SSU } } } KEN = { set_temp_variable = { mdr_ref_off = 60 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_ssu17 } date > 2017.3.1 country_exists = SSU SSU = { mdr_ref_is_violent = yes } }
+		set_global_flag = mdr_ref_ssu17
+		SSU = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+			set_country_flag = mdr_ref_war_cause
+		}
+		if = { limit = { country_exists = UGA UGA = { NOT = { has_war_with = SSU } } } UGA = { set_temp_variable = { mdr_ref_off = 640 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = SUD SUD = { NOT = { has_war_with = SSU } } } SUD = { set_temp_variable = { mdr_ref_off = 280 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_ven17 } date > 2017.6.1 country_exists = VEN VEN = { mdr_ref_ven_crisis = yes } }
+		set_global_flag = mdr_ref_ven17
+		VEN = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+		}
+		if = { limit = { country_exists = COL COL = { NOT = { has_war_with = VEN } } } COL = { set_temp_variable = { mdr_ref_off = 370 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = PRU PRU = { NOT = { has_war_with = VEN } } } PRU = { set_temp_variable = { mdr_ref_off = 110 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = CHL CHL = { NOT = { has_war_with = VEN } } } CHL = { set_temp_variable = { mdr_ref_off = 90 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = ECU ECU = { NOT = { has_war_with = VEN } } } ECU = { set_temp_variable = { mdr_ref_off = 60 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_ven18 } date > 2018.6.1 country_exists = VEN VEN = { mdr_ref_ven_crisis = yes } }
+		set_global_flag = mdr_ref_ven18
+		VEN = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+		}
+		if = { limit = { country_exists = COL COL = { NOT = { has_war_with = VEN } } } COL = { set_temp_variable = { mdr_ref_off = 820 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = PRU PRU = { NOT = { has_war_with = VEN } } } PRU = { set_temp_variable = { mdr_ref_off = 520 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = CHL CHL = { NOT = { has_war_with = VEN } } } CHL = { set_temp_variable = { mdr_ref_off = 190 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = ECU ECU = { NOT = { has_war_with = VEN } } } ECU = { set_temp_variable = { mdr_ref_off = 210 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = BRA BRA = { NOT = { has_war_with = VEN } } } BRA = { set_temp_variable = { mdr_ref_off = 90 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = ARG ARG = { NOT = { has_war_with = VEN } } } ARG = { set_temp_variable = { mdr_ref_off = 90 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_ven19 } date > 2019.6.1 country_exists = VEN VEN = { mdr_ref_ven_crisis = yes } }
+		set_global_flag = mdr_ref_ven19
+		VEN = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+		}
+		if = { limit = { country_exists = COL COL = { NOT = { has_war_with = VEN } } } COL = { set_temp_variable = { mdr_ref_off = 530 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = PRU PRU = { NOT = { has_war_with = VEN } } } PRU = { set_temp_variable = { mdr_ref_off = 250 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = CHL CHL = { NOT = { has_war_with = VEN } } } CHL = { set_temp_variable = { mdr_ref_off = 130 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = ECU ECU = { NOT = { has_war_with = VEN } } } ECU = { set_temp_variable = { mdr_ref_off = 90 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = SPR SPR = { NOT = { has_war_with = VEN } } } SPR = { set_temp_variable = { mdr_ref_off = 130 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_ukr22a } date > 2022.3.3 country_exists = UKR UKR = { has_war = yes } }
+		set_global_flag = mdr_ref_ukr22a
+		UKR = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+			set_country_flag = mdr_ref_war_cause
+		}
+		if = { limit = { country_exists = POL POL = { NOT = { has_war_with = UKR } } } POL = { set_temp_variable = { mdr_ref_off = 1450 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = GER GER = { NOT = { has_war_with = UKR } } } GER = { set_temp_variable = { mdr_ref_off = 820 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = CZE CZE = { NOT = { has_war_with = UKR } } } CZE = { set_temp_variable = { mdr_ref_off = 380 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = ROM ROM = { NOT = { has_war_with = UKR } } } ROM = { set_temp_variable = { mdr_ref_off = 95 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = MLV MLV = { NOT = { has_war_with = UKR } } } MLV = { set_temp_variable = { mdr_ref_off = 90 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = SLO SLO = { NOT = { has_war_with = UKR } } } SLO = { set_temp_variable = { mdr_ref_off = 110 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = HUN HUN = { NOT = { has_war_with = UKR } } } HUN = { set_temp_variable = { mdr_ref_off = 37 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = SOV SOV = { NOT = { has_war_with = UKR } } } SOV = { set_temp_variable = { mdr_ref_off = 870 } mdr_ref_arrive = yes } }
+	}
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ref_ukr22b } date > 2022.6.15 country_exists = UKR UKR = { has_war = yes } }
+		set_global_flag = mdr_ref_ukr22b
+		UKR = {
+			save_global_event_target_as = mdr_ref_src
+			set_country_flag = { flag = mdr_ref_src_cd days = 365 value = 1 }
+			set_country_flag = mdr_ref_war_cause
+		}
+		if = { limit = { country_exists = GER GER = { NOT = { has_war_with = UKR } } } GER = { set_temp_variable = { mdr_ref_off = 310 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = POL POL = { NOT = { has_war_with = UKR } } } POL = { set_temp_variable = { mdr_ref_off = 160 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = CZE CZE = { NOT = { has_war_with = UKR } } } CZE = { set_temp_variable = { mdr_ref_off = 60 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = ITA ITA = { NOT = { has_war_with = UKR } } } ITA = { set_temp_variable = { mdr_ref_off = 150 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = SPR SPR = { NOT = { has_war_with = UKR } } } SPR = { set_temp_variable = { mdr_ref_off = 140 } mdr_ref_arrive = yes } }
+		if = { limit = { country_exists = ENG ENG = { NOT = { has_war_with = UKR } } } ENG = { set_temp_variable = { mdr_ref_off = 110 } mdr_ref_arrive = yes } }
+	}
+	# Events that came out of those crises.
+	if = { limit = { NOT = { has_global_flag = mdr_ref_zaatari } date > 2012.7.28 country_exists = JOR JOR = { check_variable = { mdr_ref_camp_k > 20 } } }
+		set_global_flag = mdr_ref_zaatari
+		JOR = { country_event = { id = mdr_ref.15 days = 3 } }
+	}
+	if = { limit = { NOT = { has_global_flag = mdr_ref_summer15 } date > 2015.9.1 country_exists = GER has_global_flag = mdr_ref_syr15 }
+		set_global_flag = mdr_ref_summer15
+		GER = { country_event = { id = mdr_ref.11 days = 2 } }
+		if = { limit = { country_exists = HUN } HUN = { country_event = { id = mdr_ref.10 days = 5 } } }
+	}
+	if = { limit = { NOT = { has_global_flag = mdr_ref_turdeal } date > 2016.3.7 country_exists = TUR TUR = { OR = { check_variable = { mdr_ref_k > 500 } check_variable = { mdr_ref_camp_k > 500 } } } }
+		set_global_flag = mdr_ref_turdeal
+		TUR = { country_event = { id = mdr_ref.12 days = 5 } }
+	}
+	if = { limit = { NOT = { has_global_flag = mdr_ref_colstatus } date > 2021.2.1 country_exists = COL COL = { OR = { check_variable = { mdr_ref_k > 300 } check_variable = { mdr_ref_camp_k > 300 } } } }
+		set_global_flag = mdr_ref_colstatus
+		COL = { country_event = { id = mdr_ref.13 days = 5 } }
+	}
+	if = { limit = { NOT = { has_global_flag = mdr_ref_pakexit } date > 2023.10.1 country_exists = PAK PAK = { check_variable = { mdr_ref_from@AFG > 100 } } }
+		set_global_flag = mdr_ref_pakexit
+		PAK = { country_event = { id = mdr_ref.14 days = 3 } }
+	}
+	# Afghans went home in millions after 2002 (about 1.8 million that year).
+	if = { limit = { NOT = { has_global_flag = mdr_ref_afg_return } date > 2002.4.1 country_exists = AFG AFG = { has_capitulated = no } NOT = { country_exists = TAL } }
+		set_global_flag = mdr_ref_afg_return
+		AFG = { save_global_event_target_as = mdr_ref_src }
+		every_country = {
+			limit = { check_variable = { mdr_ref_from@AFG > 20 } }
+			set_temp_variable = { mdr_ref_back_share = 0.41 }
+			mdr_ref_send_home = yes
+		}
+		AFG = { country_event = { id = mdr_ref.4 days = 20 } }
+	}
+}

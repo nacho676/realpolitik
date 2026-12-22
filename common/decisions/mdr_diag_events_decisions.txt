@@ -1,0 +1,238 @@
+# Diagnostics rule only: force each event of the second batch (expropriation, sanctions, gas, ultimatums, FTAA,
+# 11 September, scandals and sports). The category is allowed only for a human player with diagnostics on.
+mdr_diagnostics_category = {
+	# The United States headquarters answers as if this country had nationalized ExxonMobil.
+	mdr_diag_reprisal = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { country_exists = USA NOT = { original_tag = USA } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced an expropriation reprisal"
+			set_temp_variable = { mdr_rep_loss = 37 }
+			clr_country_flag = mdr_rep_open@USA
+			USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_reprisal_as_hq = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { country_exists = VEN NOT = { original_tag = VEN } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced Venezuela to nationalize our company"
+			set_temp_variable = { mdr_rep_loss = 37 }
+			VEN = { ROOT = { mdr_reprisal_open = yes } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_secondary = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { country_exists = PER }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced secondary sanctions on Iran"
+			PER = {
+				set_country_flag = { flag = mdr_sec_active days = 1825 value = 1 }
+				set_variable = { mdr_sec_imposer = USA }
+				set_variable = { mdr_sec_cuts = 0 }
+				ROOT = { clr_country_flag = mdr_sec_warned@PREV set_variable = { mdr_sec_target = PREV } country_event = { id = mdr_sec.1 } }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_embargo = {
+		icon = generic_decision
+		fire_only_once = no
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics embargoed this country"
+			set_country_flag = mdr_te_active
+			set_variable = { mdr_te_imposer = USA }
+			mdr_te_refresh = yes
+			country_event = { id = mdr_sec.10 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_embargo_off = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { has_country_flag = mdr_te_active }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics lifted the embargo"
+			clr_country_flag = mdr_te_substituted
+			mdr_te_stop = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_smuggling_found = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { has_country_flag = mdr_te_smuggle }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics exposed the smuggling"
+			country_event = { id = mdr_sec.11 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_gas = {
+		icon = generic_decision
+		fire_only_once = no
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics cut the Russian gas to this country"
+			if = { limit = { NOT = { has_variable = mdr_gas_dep_sov } }
+				set_variable = { mdr_gas_dep_sov = 0.61 }
+				set_variable = { mdr_gas_bcm_sov = 7 }
+				set_variable = { mdr_gas_alt = 0 }
+			}
+			set_temp_variable = { mdr_gas_weeks = 8 }
+			mdr_gas_cut_sov_do = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# Declares nothing: makes the powers react to an attack by Iraq on Kuwait-style neighbour, if both exist.
+	mdr_diag_ultimatum = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { country_exists = IRQ country_exists = KUW NOT = { IRQ = { has_war_with = KUW } } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics started a war of Iraq on Kuwait"
+			IRQ = { clr_country_flag = mdr_ult_hit declare_war_on = { target = KUW type = topple_government } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# This country receives the ultimatum from the United States.
+	mdr_diag_ultimatum_received = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { country_exists = USA NOT = { original_tag = USA } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics sent an ultimatum"
+			set_temp_variable = { mdr_ult_q_nuke = 1 }
+			add_to_array = { mdr_ult_q_s = USA.id }
+			add_to_array = { mdr_ult_q_d = 0 }
+			add_to_array = { mdr_ult_q_n = 1 }
+			if = { limit = { NOT = { has_country_flag = mdr_ult_busy } } mdr_ult_next = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_nuke_alarm = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { NOT = { original_tag = USA } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics announced a nuclear program"
+			mdr_ult_nuke_alarm = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_alca = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { country_exists = USA }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics opened the Mar del Plata summit"
+			clr_global_flag = mdr_alca_someone_joined
+			mdr_alca_open = yes
+			if = { limit = { mdr_alca_is_invited = yes } country_event = { id = mdr_alca.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_911_leads = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { original_tag = USA NOT = { has_country_flag = USA_wot_attack_occurred } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics opened the three leads"
+			country_event = { id = mdr_911.1 }
+			country_event = { id = mdr_911.2 days = 1 }
+			country_event = { id = mdr_911.3 days = 2 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_911_roll = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { original_tag = USA NOT = { has_country_flag = USA_wot_attack_occurred } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics ran the 11 September roll"
+			country_event = { id = wot.1 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_scandal = {
+		icon = generic_decision
+		fire_only_once = no
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced a scandal"
+			country_event = { id = mdr_scandal.1 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_leak = {
+		icon = generic_decision
+		fire_only_once = no
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced a leak"
+			country_event = { id = mdr_scandal.3 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_panama = {
+		icon = generic_decision
+		fire_only_once = no
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics released the Panama Papers"
+			mdr_panama_break = yes
+			country_event = { id = mdr_scandal.11 days = 1 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# Candidate for the 2026 World Cup and award it now.
+	mdr_diag_sport_bid = {
+		icon = generic_decision
+		fire_only_once = no
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics bid for the 2026 World Cup"
+			clr_global_flag = mdr_sp_wc2026_awarded
+			clr_global_flag = mdr_sp_wc2026_hist
+			set_country_flag = mdr_bid_wc2026
+			mdr_sp_award_wc2026 = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_sport_open = {
+		icon = generic_decision
+		fire_only_once = no
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics opened the 2026 World Cup"
+			mdr_sp_open_wc2026 = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_sport_host = {
+		icon = generic_decision
+		fire_only_once = no
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics made this country host the Games"
+			country_event = { id = mdr_sport.1 }
+		}
+		ai_will_do = { base = 0 }
+	}
+}

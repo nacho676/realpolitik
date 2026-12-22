@@ -83,18 +83,24 @@ country_event = {
 			country_event = { id = COVID_events.1 days = 15 random_days = 15 }
 
 			if = {
-				limit = {
-					OR = {
-						has_game_rule = { rule = mdr_rule_covid option = original }
-						has_game_rule = { rule = mdr_rule_covid option = dynamic }
-					}
-				}
+				limit = { has_game_rule = { rule = mdr_rule_covid option = original } }
 				# Global pandemic spread
 				every_country = {
 					limit = {
 						has_capitulated = no
 					}
 					country_event = { id = COVID_events.4 days = 90 random_days = 90 }
+				}
+				news_event = { id = COVID_events.5 days = 180 random_days = 60 }
+			}
+			else_if = {
+				limit = { has_game_rule = { rule = mdr_rule_covid option = dynamic } }
+				# Realpolitik: same spread, through mdr_pan.6 (borders and lockdowns can delay it).
+				every_country = {
+					limit = {
+						has_capitulated = no
+					}
+					country_event = { id = mdr_pan.6 days = 90 random_days = 90 }
 				}
 				news_event = { id = COVID_events.5 days = 180 random_days = 60 }
 			}
@@ -289,6 +295,15 @@ country_event = {
 	picture = GFX_swine_flu_h1n1
 	is_triggered_only = yes
 
+	# Realpolitik: no outbreak with the COVID rule disabled; in dynamic mode only our random date starts it (mdr_health.txt).
+	trigger = {
+		NOT = { has_game_rule = { rule = mdr_rule_covid option = disabled } }
+		OR = {
+			NOT = { has_game_rule = { rule = mdr_rule_covid option = dynamic } }
+			has_global_flag = mdr_pan_flu_now
+		}
+	}
+
 	option = {
 		name = pandemic_events.1.a
 		log = "[GetDateText]: [This.GetName]: pandemic_events.1.a executed"
@@ -299,12 +314,14 @@ country_event = {
 		}
 
 		hidden_effect = {
+			# Realpolitik: waves go through mdr_pan.2, which a shut border or a lockdown can delay.
+			mdr_pan_start_flu = yes
 			every_country = {
 				limit = {
 					exists = yes
 					has_capitulated = no
 				}
-				country_event = { id = pandemic_events.2 days = 60 random_days = 60 }
+				country_event = { id = mdr_pan.2 days = 60 random_days = 60 }
 			}
 		}
 
@@ -388,6 +405,15 @@ country_event = {
 	picture = GFX_ebola_outbreak
 	is_triggered_only = yes
 
+	# Realpolitik: same gate as swine flu.
+	trigger = {
+		NOT = { has_game_rule = { rule = mdr_rule_covid option = disabled } }
+		OR = {
+			NOT = { has_game_rule = { rule = mdr_rule_covid option = dynamic } }
+			has_global_flag = mdr_pan_ebola_now
+		}
+	}
+
 	option = {
 		name = pandemic_events.4.a
 		log = "[GetDateText]: [This.GetName]: pandemic_events.4.a executed"
@@ -398,8 +424,9 @@ country_event = {
 		}
 
 		hidden_effect = {
-			if = { limit = { country_exists = LIB } LIB = { country_event = { id = pandemic_events.5 days = 30 random_days = 30 } } }
-			if = { limit = { country_exists = SIE } SIE = { country_event = { id = pandemic_events.5 days = 30 random_days = 30 } } }
+			mdr_pan_start_ebola = yes
+			if = { limit = { country_exists = LIB } LIB = { country_event = { id = mdr_pan.3 days = 30 random_days = 30 } } }
+			if = { limit = { country_exists = SIE } SIE = { country_event = { id = mdr_pan.3 days = 30 random_days = 30 } } }
 		}
 
 		ai_chance = {

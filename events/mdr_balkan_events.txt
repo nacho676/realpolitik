@@ -1,0 +1,561 @@
+add_namespace = mdr_bal
+
+# The UN names an envoy.
+news_event = {
+	id = mdr_bal.1
+	title = mdr_bal.1.t
+	desc = mdr_bal.1.d
+	picture = GFX_UN_event_global
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_bal.1.a ai_chance = { base = 1 } }
+}
+
+# Belgrade's opening position.
+country_event = {
+	id = mdr_bal.2
+	title = mdr_bal.2.t
+	desc = mdr_bal.2.d
+	picture = GFX_Serbian_Election
+	is_triggered_only = yes
+
+	trigger = { has_global_flag = mdr_kos_talks NOT = { has_global_flag = mdr_kos_done } }
+
+	option = {
+		name = mdr_bal.2.a
+		custom_effect_tooltip = mdr_bal_ser_autonomy_tt
+		add_political_power = -20
+		hidden_effect = { set_variable = { global.mdr_kos_ser_pos = 1 } }
+		ai_chance = { base = 60 modifier = { factor = 3 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+	option = {
+		name = mdr_bal.2.b
+		custom_effect_tooltip = mdr_bal_ser_partition_tt
+		add_political_power = -35
+		add_stability = -0.019
+		hidden_effect = { set_variable = { global.mdr_kos_ser_pos = 2 } }
+		ai_chance = { base = 25 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+	option = {
+		name = mdr_bal.2.c
+		custom_effect_tooltip = mdr_bal_ser_refuse_tt
+		add_war_support = 0.037
+		set_temp_variable = { modify_europeanism = -0.043 }
+		set_temp_variable = { modify_europeanism_target = SER }
+		europeanism_change = yes
+		hidden_effect = { set_variable = { global.mdr_kos_ser_pos = 3 } }
+		ai_chance = { base = 15 modifier = { factor = 3 has_government = nationalist } modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+}
+
+# Pristina's position.
+country_event = {
+	id = mdr_bal.3
+	title = mdr_bal.3.t
+	desc = mdr_bal.3.d
+	picture = GFX_Kosovo_wahl
+	is_triggered_only = yes
+
+	trigger = { has_global_flag = mdr_kos_talks NOT = { has_global_flag = mdr_kos_done } }
+
+	option = {
+		name = mdr_bal.3.a
+		custom_effect_tooltip = mdr_bal_kos_independence_tt
+		add_war_support = 0.023
+		hidden_effect = { set_variable = { global.mdr_kos_kos_pos = 1 } }
+		ai_chance = { base = 70 modifier = { factor = 3 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+	option = {
+		name = mdr_bal.3.b
+		custom_effect_tooltip = mdr_bal_kos_partition_tt
+		add_political_power = -30
+		add_stability = -0.031
+		hidden_effect = { set_variable = { global.mdr_kos_kos_pos = 2 } }
+		ai_chance = { base = 15 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+	option = {
+		name = mdr_bal.3.c
+		custom_effect_tooltip = mdr_bal_kos_autonomy_tt
+		add_political_power = -40
+		add_stability = -0.047
+		add_war_support = -0.019
+		hidden_effect = { set_variable = { global.mdr_kos_kos_pos = 3 } }
+		ai_chance = { base = 15 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+}
+
+# Washington's position.
+country_event = {
+	id = mdr_bal.4
+	title = mdr_bal.4.t
+	desc = mdr_bal.4.d
+	picture = GFX_UN_gen_assembly
+	is_triggered_only = yes
+
+	trigger = { has_global_flag = mdr_kos_talks NOT = { has_global_flag = mdr_kos_done } }
+
+	option = {
+		name = mdr_bal.4.a
+		custom_effect_tooltip = mdr_bal_usa_independence_tt
+		hidden_effect = {
+			set_variable = { global.mdr_kos_usa_pos = 1 }
+			if = { limit = { country_exists = KOS } KOS = { add_opinion_modifier = { target = ROOT modifier = mdr_kos_backed } } }
+			if = { limit = { country_exists = SER } SER = { add_opinion_modifier = { target = ROOT modifier = mdr_kos_opposed } } }
+		}
+		ai_chance = { base = 70 modifier = { factor = 4 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+	option = {
+		name = mdr_bal.4.b
+		custom_effect_tooltip = mdr_bal_usa_partition_tt
+		add_political_power = -15
+		hidden_effect = { set_variable = { global.mdr_kos_usa_pos = 2 } }
+		ai_chance = { base = 15 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+	option = {
+		name = mdr_bal.4.c
+		custom_effect_tooltip = mdr_bal_usa_serbia_tt
+		add_political_power = -25
+		hidden_effect = {
+			set_variable = { global.mdr_kos_usa_pos = 3 }
+			if = { limit = { country_exists = SER } SER = { add_opinion_modifier = { target = ROOT modifier = mdr_kos_backed } } }
+		}
+		ai_chance = { base = 15 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+}
+
+# Moscow's position.
+country_event = {
+	id = mdr_bal.5
+	title = mdr_bal.5.t
+	desc = mdr_bal.5.d
+	picture = GFX_UN_gen_assembly
+	is_triggered_only = yes
+
+	trigger = { has_global_flag = mdr_kos_talks NOT = { has_global_flag = mdr_kos_done } }
+
+	option = {
+		name = mdr_bal.5.a
+		custom_effect_tooltip = mdr_bal_sov_veto_tt
+		add_political_power = -10
+		hidden_effect = {
+			set_variable = { global.mdr_kos_sov_pos = 1 }
+			if = { limit = { country_exists = SER } SER = { add_opinion_modifier = { target = ROOT modifier = mdr_kos_backed } } }
+		}
+		ai_chance = { base = 70 modifier = { factor = 4 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+	option = {
+		name = mdr_bal.5.b
+		custom_effect_tooltip = mdr_bal_sov_accept_tt
+		add_political_power = 25
+		hidden_effect = {
+			set_variable = { global.mdr_kos_sov_pos = 2 }
+			if = { limit = { country_exists = SER } SER = { add_opinion_modifier = { target = ROOT modifier = mdr_kos_opposed } } }
+		}
+		ai_chance = { base = 15 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+	option = {
+		name = mdr_bal.5.c
+		custom_effect_tooltip = mdr_bal_sov_partition_tt
+		hidden_effect = { set_variable = { global.mdr_kos_sov_pos = 3 } }
+		ai_chance = { base = 15 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+}
+
+news_event = {
+	id = mdr_bal.6
+	title = mdr_bal.6.t
+	desc = {
+		text = mdr_bal.6.d_veto
+		trigger = { check_variable = { global.mdr_kos_sov_pos = 1 } }
+	}
+	desc = {
+		text = mdr_bal.6.d_open
+		trigger = { NOT = { check_variable = { global.mdr_kos_sov_pos = 1 } } }
+	}
+	picture = GFX_UN_emergency_meeting
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_bal.6.a ai_chance = { base = 1 } }
+}
+
+# Declare or wait.
+country_event = {
+	id = mdr_bal.10
+	title = mdr_bal.10.t
+	desc = mdr_bal.10.d
+	picture = GFX_Kosovo_event
+	is_triggered_only = yes
+
+	trigger = { has_idea = non_state_actor }
+
+	option = {
+		name = mdr_bal.10.a
+		custom_effect_tooltip = mdr_bal_declare_tt
+		hidden_effect = { mdr_bal_kosovo_declare = yes }
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = mdr_bal.10.b
+		add_political_power = 25
+		add_stability = -0.019
+		custom_effect_tooltip = mdr_bal_wait_tt
+		hidden_effect = { set_global_flag = mdr_kos_frozen }
+		ai_chance = { base = 10 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+}
+
+news_event = {
+	id = mdr_bal.11
+	title = mdr_bal.11.t
+	desc = mdr_bal.11.d
+	picture = GFX_UN_event_global
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_bal.11.a ai_chance = { base = 1 } }
+}
+
+news_event = {
+	id = mdr_bal.12
+	title = mdr_bal.12.t
+	desc = mdr_bal.12.d
+	picture = GFX_UN_emergency_meeting
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_bal.12.a ai_chance = { base = 1 } }
+}
+
+# Belgrade answers.
+country_event = {
+	id = mdr_bal.13
+	title = mdr_bal.13.t
+	desc = mdr_bal.13.d
+	picture = GFX_politics_protest
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_bal.13.a
+		custom_effect_tooltip = mdr_bal_icj_tt
+		add_political_power = -30
+		add_war_support = 0.013
+		hidden_effect = { set_global_flag = mdr_kos_icj }
+		ai_chance = { base = 70 modifier = { factor = 3 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+	option = {
+		name = mdr_bal.13.b
+		custom_effect_tooltip = mdr_bal_accept_fact_tt
+		add_stability = -0.067
+		add_political_power = -40
+		set_temp_variable = { modify_europeanism = 0.079 }
+		set_temp_variable = { modify_europeanism_target = SER }
+		europeanism_change = yes
+		hidden_effect = { if = { limit = { country_exists = KOS } add_opinion_modifier = { target = KOS modifier = mdr_kos_backed } } }
+		ai_chance = { base = 10 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+	option = {
+		name = mdr_bal.13.c
+		add_war_support = 0.043
+		add_stability = 0.017
+		custom_effect_tooltip = mdr_bal_protest_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = { mdr_bal_recognizes_kosovo = yes }
+				add_opinion_modifier = { target = ROOT modifier = mdr_kos_opposed }
+			}
+		}
+		ai_chance = { base = 20 modifier = { factor = 3 has_government = nationalist } }
+	}
+}
+
+# The Court in The Hague (July 2010).
+country_event = {
+	id = mdr_bal.14
+	title = mdr_bal.14.t
+	desc = mdr_bal.14.d
+	picture = GFX_treaty_rejected
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_bal.14.a
+		add_political_power = -20
+		set_temp_variable = { modify_europeanism = 0.053 }
+		set_temp_variable = { modify_europeanism_target = SER }
+		europeanism_change = yes
+		custom_effect_tooltip = mdr_bal_talk_tt
+		hidden_effect = { set_global_flag = mdr_kos_dialogue }
+		ai_chance = { base = 70 modifier = { factor = 3 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+	option = {
+		name = mdr_bal.14.b
+		add_war_support = 0.029
+		add_stability = -0.013
+		ai_chance = { base = 30 modifier = { factor = 2 has_government = nationalist } }
+	}
+}
+
+# Brussels, April 2013.
+country_event = {
+	id = mdr_bal.15
+	title = mdr_bal.15.t
+	desc = mdr_bal.15.d
+	picture = GFX_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_bal.15.a
+		add_political_power = -35
+		add_stability = -0.021
+		set_temp_variable = { modify_europeanism = 0.083 }
+		set_temp_variable = { modify_europeanism_target = SER }
+		europeanism_change = yes
+		custom_effect_tooltip = mdr_bal_brussels_tt
+		if = { limit = { country_exists = KOS }
+			add_opinion_modifier = { target = KOS modifier = mdr_kos_backed }
+			KOS = { add_opinion_modifier = { target = ROOT modifier = mdr_kos_backed } add_stability = 0.031 }
+		}
+		ai_chance = { base = 75 modifier = { factor = 3 has_game_rule = { rule = mdr_rule_world_events option = historical } } modifier = { factor = 2 has_global_flag = mdr_kos_dialogue } }
+	}
+	option = {
+		name = mdr_bal.15.b
+		add_war_support = 0.023
+		set_temp_variable = { modify_europeanism = -0.047 }
+		set_temp_variable = { modify_europeanism_target = SER }
+		europeanism_change = yes
+		ai_chance = { base = 25 }
+	}
+}
+
+# The licence plates (summer 2022).
+country_event = {
+	id = mdr_bal.16
+	title = mdr_bal.16.t
+	desc = mdr_bal.16.d
+	picture = GFX_politics_protest
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_bal.16.a
+		add_war_support = 0.017
+		add_stability = -0.023
+		custom_effect_tooltip = mdr_bal_plates_tt
+		hidden_effect = { if = { limit = { country_exists = SER } SER = { add_opinion_modifier = { target = PREV modifier = mdr_kos_opposed } } } }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = mdr_bal.16.b
+		add_political_power = -30
+		add_stability = 0.009
+		custom_effect_tooltip = mdr_bal_postpone_tt
+		ai_chance = { base = 40 }
+	}
+}
+
+# Banjska, September 2023.
+country_event = {
+	id = mdr_bal.17
+	title = mdr_bal.17.t
+	desc = mdr_bal.17.d
+	picture = GFX_KFOR_VI
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_bal.17.a
+		add_stability = -0.031
+		custom_effect_tooltip = mdr_bal_banjska_kfor_tt
+		hidden_effect = {
+			if = { limit = { country_exists = SER }
+				SER = { add_opinion_modifier = { target = PREV modifier = mdr_kos_opposed } add_stability = -0.009 }
+			}
+			if = { limit = { country_exists = USA } USA = { country_event = { id = mdr_bal.22 days = 4 } } }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+news_event = {
+	id = mdr_bal.18
+	title = mdr_bal.18.t
+	desc = mdr_bal.18.d
+	picture = GFX_UN_event_global
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_bal.18.a ai_chance = { base = 1 } }
+}
+
+news_event = {
+	id = mdr_bal.19
+	title = mdr_bal.19.t
+	desc = mdr_bal.19.d
+	picture = GFX_UN_event_global
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_bal.19.a ai_chance = { base = 1 } }
+}
+
+news_event = {
+	id = mdr_bal.20
+	title = mdr_bal.20.t
+	desc = mdr_bal.20.d
+	picture = GFX_UN_emergency_meeting
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_bal.20.a ai_chance = { base = 1 } }
+}
+
+# A human Serbia and the Montenegrin referendum.
+country_event = {
+	id = mdr_bal.21
+	title = mdr_bal.21.t
+	desc = mdr_bal.21.d
+	picture = GFX_SER_montenegro_crackdown
+	is_triggered_only = yes
+
+	trigger = { OR = { MNT = { is_subject_of = SER } SER = { owns_state = 134 } } }
+
+	option = {
+		name = mdr_bal.21.a
+		custom_effect_tooltip = mdr_bal_accept_mnt_tt
+		add_political_power = 25
+		set_temp_variable = { modify_europeanism = 0.047 }
+		set_temp_variable = { modify_europeanism_target = SER }
+		europeanism_change = yes
+		hidden_effect = { mdr_bal_free_montenegro = yes }
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = mdr_bal.21.b
+		add_political_power = -60
+		add_stability = -0.043
+		add_war_support = 0.019
+		custom_effect_tooltip = mdr_bal_refuse_mnt_tt
+		set_temp_variable = { modify_europeanism = -0.061 }
+		set_temp_variable = { modify_europeanism_target = SER }
+		europeanism_change = yes
+		hidden_effect = {
+			if = { limit = { country_exists = MNT } MNT = { add_opinion_modifier = { target = ROOT modifier = mdr_kos_opposed } add_war_support = 0.037 } }
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Washington after Banjska.
+country_event = {
+	id = mdr_bal.22
+	title = mdr_bal.22.t
+	desc = mdr_bal.22.d
+	picture = GFX_KFOR_VI
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_bal.22.a
+		add_manpower = -700
+		add_political_power = -20
+		custom_effect_tooltip = mdr_bal_reinforce_tt
+		hidden_effect = {
+			if = { limit = { country_exists = KOS } KOS = { add_stability = 0.037 add_opinion_modifier = { target = ROOT modifier = mdr_kos_backed } } }
+		}
+		ai_chance = { base = 75 }
+	}
+	option = {
+		name = mdr_bal.22.b
+		add_political_power = 10
+		ai_chance = { base = 25 }
+	}
+}
+
+# Invitation to a confederation.
+country_event = {
+	id = mdr_bal.30
+	title = mdr_bal.30.t
+	desc = mdr_bal.30.d
+	picture = GFX_bosnia_yugo_men
+	is_triggered_only = yes
+
+	trigger = { FROM = { exists = yes } NOT = { has_idea = mdr_yugo_confed } }
+
+	option = {
+		name = mdr_bal.30.a
+		custom_effect_tooltip = mdr_bal_join_tt
+		add_ideas = mdr_yugo_confed
+		if = { limit = { FROM = { NOT = { has_idea = mdr_yugo_confed } } } FROM = { add_ideas = mdr_yugo_confed } }
+		diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+		give_military_access = FROM
+		FROM = { give_military_access = PREV }
+		add_opinion_modifier = { target = FROM modifier = mdr_balkan_confederates }
+		FROM = { add_opinion_modifier = { target = PREV modifier = mdr_balkan_confederates } }
+		hidden_effect = { news_event = { id = mdr_bal.31 days = 3 } }
+		ai_chance = {
+			base = 10
+			modifier = { factor = 6 check_variable = { yugo_nostalgia > 47 } }
+			modifier = { factor = 2 has_opinion = { target = FROM value > 25 } }
+			modifier = { factor = 0.1 has_opinion = { target = FROM value < -10 } }
+			modifier = { factor = 0 has_war_with = FROM }
+		}
+	}
+	option = {
+		name = mdr_bal.30.b
+		FROM = { add_political_power = -20 }
+		custom_effect_tooltip = mdr_bal_decline_tt
+		ai_chance = { base = 40 }
+	}
+}
+
+news_event = {
+	id = mdr_bal.31
+	title = mdr_bal.31.t
+	desc = mdr_bal.31.d
+	picture = GFX_UN_emergency_meeting
+	is_triggered_only = yes
+	major = yes
+	fire_only_once = yes
+	option = { name = mdr_bal.31.a ai_chance = { base = 1 } }
+}
+
+# Eurovision 2007.
+country_event = {
+	id = mdr_bal.40
+	title = mdr_bal.40.t
+	desc = mdr_bal.40.d
+	picture = GFX_bosnia_yugo_men
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_bal.40.a
+		add_stability = 0.017
+		custom_effect_tooltip = mdr_bal_song_tt
+		hidden_effect = {
+			every_country = {
+				limit = { is_yugoslav_successor_trigger = yes NOT = { original_tag = KOS } }
+				set_temp_variable = { temp_yugo_nost_gain = 2 }
+				add_yugo_nostalgia_effect = yes
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Kumrovec, 25 May: Youth Day.
+country_event = {
+	id = mdr_bal.41
+	title = mdr_bal.41.t
+	desc = mdr_bal.41.d
+	picture = GFX_bosnia_yugo_men
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_bal.41.a
+		add_stability = 0.013
+		set_temp_variable = { temp_yugo_nost_gain = 3 }
+		add_yugo_nostalgia_effect = yes
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = mdr_bal.41.b
+		add_war_support = 0.019
+		custom_effect_tooltip = mdr_bal_ban_star_tt
+		hidden_effect = {
+			subtract_from_variable = { yugo_nostalgia = 4 }
+			clamp_variable = { var = yugo_nostalgia min = 1 max = 100 }
+		}
+		ai_chance = { base = 60 }
+	}
+}

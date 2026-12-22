@@ -1,0 +1,142 @@
+# Secondary sanctions and high-technology embargo, on top of the SWIFT expulsion (mdr_swift.txt).
+# Secondary: target flag mdr_sec_active, var mdr_sec_imposer, var mdr_sec_cuts (partners lost). Partner: var mdr_sec_target.
+# Embargo: target flag mdr_te_active, mdr_te_substituted (import substitution done), mdr_te_smuggle.
+
+# Imposer scope (ROOT of the decision), FROM the sanctioned country.
+mdr_sec_start = {
+	FROM = {
+		set_country_flag = { flag = mdr_sec_active days = 1825 value = 1 }
+		set_variable = { mdr_sec_imposer = ROOT }
+		set_variable = { mdr_sec_cuts = 0 }
+		save_global_event_target_as = mdr_sec_news_target
+	}
+	save_global_event_target_as = mdr_sec_news_imposer
+	news_event = { id = mdr_sec.3 days = 1 }
+}
+
+# Target scope.
+mdr_sec_stop = {
+	clr_country_flag = mdr_sec_active
+	set_variable = { mdr_sec_cuts = 0 }
+	mdr_sec_refresh = yes
+}
+
+# World, monthly: each trading partner of a sanctioned country is warned once every two years.
+mdr_sec_monthly = {
+	every_country = {
+		limit = { has_country_flag = mdr_sec_active }
+		every_other_country = {
+			limit = {
+				mdr_sec_is_partner = yes
+				NOT = { has_country_flag = mdr_sec_warned@PREV }
+				NOT = { has_war_with = PREV }
+				NOT = { PREV = { check_variable = { mdr_sec_imposer = PREV } } }
+			}
+			set_country_flag = { flag = mdr_sec_warned@PREV days = 730 value = 1 }
+			set_variable = { mdr_sec_target = PREV }
+			country_event = { id = mdr_sec.1 }
+		}
+	}
+	# Partners lost fade when the sanctions end.
+	every_country = {
+		limit = { has_dynamic_modifier = { modifier = mdr_sec_pressure } NOT = { has_country_flag = mdr_sec_active } }
+		set_variable = { mdr_sec_cuts = 0 }
+		mdr_sec_refresh = yes
+	}
+}
+
+# Sanctioned country: -3% exports and +0.4% consumer goods per partner that walked away (up to -27%).
+mdr_sec_refresh = {
+	if = { limit = { check_variable = { mdr_sec_cuts > 0 } has_country_flag = mdr_sec_active }
+		set_variable = { mdr_sec_p_exp = mdr_sec_cuts }
+		multiply_variable = { mdr_sec_p_exp = -0.03 }
+		clamp_variable = { var = mdr_sec_p_exp min = -0.27 max = 0 }
+		set_variable = { mdr_sec_p_cons = mdr_sec_cuts }
+		multiply_variable = { mdr_sec_p_cons = 0.004 }
+		clamp_variable = { var = mdr_sec_p_cons min = 0 max = 0.037 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = mdr_sec_pressure } } }
+			add_dynamic_modifier = { modifier = mdr_sec_pressure }
+		}
+		force_update_dynamic_modifier = yes
+	}
+	else_if = { limit = { has_dynamic_modifier = { modifier = mdr_sec_pressure } }
+		remove_dynamic_modifier = { modifier = mdr_sec_pressure }
+	}
+}
+
+# Partner scope, mdr_sec_target set: end the trade agreement (as Millennium Dawn's own diplomatic action does) and cut the ties.
+mdr_sec_partner_cut = {
+	save_event_target_as = mdr_sec_partner
+	var:mdr_sec_target = {
+		if = { limit = { has_country_flag = trade_agreement@PREV }
+			clr_country_flag = trade_agreement@PREV
+			add_to_variable = { signed_trade_agreements = -1 }
+			remove_opinion_modifier = { target = PREV modifier = mutual_trade_agreement }
+			remove_opinion_modifier = { target = PREV modifier = mutual_trade_opinion }
+			PREV = {
+				clr_country_flag = trade_agreement@PREV
+				add_to_variable = { signed_trade_agreements = -1 }
+				remove_opinion_modifier = { target = PREV modifier = mutual_trade_agreement }
+				remove_opinion_modifier = { target = PREV modifier = mutual_trade_opinion }
+			}
+		}
+		add_opinion_modifier = { target = PREV modifier = mdr_sec_cut_off }
+		add_to_variable = { mdr_sec_cuts = 1 }
+		mdr_sec_refresh = yes
+		var:mdr_sec_imposer = { add_opinion_modifier = { target = event_target:mdr_sec_partner modifier = mdr_sec_complied } }
+	}
+	add_timed_idea = { idea = mdr_sec_cut_cost days = 365 }
+}
+
+mdr_sec_partner_pay = {
+	save_event_target_as = mdr_sec_partner
+	add_timed_idea = { idea = mdr_sec_penalty days = 730 }
+	if = { limit = { check_variable = { treasury > 0 } }
+		set_temp_variable = { treasury_change = treasury }
+		multiply_temp_variable = { treasury_change = -0.017 }
+		modify_treasury_effect = yes
+	}
+	var:mdr_sec_target = {
+		add_opinion_modifier = { target = PREV modifier = mdr_sec_stood_by }
+		var:mdr_sec_imposer = { add_opinion_modifier = { target = event_target:mdr_sec_partner modifier = mdr_sec_defied } }
+	}
+}
+
+# Target scope: shows the embargo idea that matches the way out taken.
+mdr_te_refresh = {
+	remove_ideas = { mdr_te_full mdr_te_substituted_idea mdr_te_smuggled_idea }
+	if = { limit = { has_country_flag = mdr_te_active }
+		if = { limit = { has_country_flag = mdr_te_smuggle } add_ideas = mdr_te_smuggled_idea }
+		else_if = { limit = { has_country_flag = mdr_te_substituted } add_ideas = mdr_te_substituted_idea }
+		else = { add_ideas = mdr_te_full }
+	}
+}
+
+# Imposer scope (ROOT), FROM the target.
+mdr_te_start = {
+	FROM = {
+		set_country_flag = mdr_te_active
+		set_variable = { mdr_te_imposer = ROOT }
+		mdr_te_refresh = yes
+		country_event = { id = mdr_sec.10 days = 1 }
+		save_global_event_target_as = mdr_te_news_target
+	}
+	add_opinion_modifier = { target = FROM modifier = mdr_te_imposed }
+	save_global_event_target_as = mdr_te_news_imposer
+	news_event = { id = mdr_sec.12 days = 1 }
+}
+
+# Target scope.
+mdr_te_stop = {
+	clr_country_flag = mdr_te_active
+	clr_country_flag = mdr_te_smuggle
+	mdr_te_refresh = yes
+}
+
+# World, monthly: smuggling networks get discovered now and then (about one chance in 25 each month).
+mdr_te_monthly = {
+	every_country = {
+		limit = { has_country_flag = mdr_te_active has_country_flag = mdr_te_smuggle }
+		random = { chance = 4 country_event = { id = mdr_sec.11 } }
+	}
+}

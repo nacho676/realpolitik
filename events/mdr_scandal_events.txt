@@ -1,0 +1,138 @@
+add_namespace = mdr_scandal
+
+# A scandal inside the government.
+country_event = {
+	id = mdr_scandal.1
+	title = mdr_scandal.1.t
+	desc = mdr_scandal.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_scandal.investigate
+		custom_effect_tooltip = mdr_sc_investigate_tt
+		add_political_power = -60
+		add_stability = -0.02
+		hidden_effect = {
+			set_temp_variable = { mdr_sc_pop = -0.02 }
+			mdr_scandal_party_hit = yes
+			random = { chance = 37 decrease_corruption2 = yes }
+		}
+		ai_chance = {
+			base = 25
+			modifier = { factor = 2.5 has_government = democratic }
+			modifier = { factor = 1.7 has_idea = mdr_media_free }
+			modifier = { factor = 0.3 OR = { has_government = fascism has_government = communism } }
+			modifier = { factor = 0 has_political_power < 60 }
+		}
+	}
+	option = {
+		name = mdr_scandal.cover
+		custom_effect_tooltip = mdr_sc_cover_tt
+		hidden_effect = { mdr_scandal_cover_up = yes }
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0.4 has_government = democratic has_idea = mdr_media_free }
+			modifier = { factor = 2.5 OR = { has_idea = mdr_media_censored has_idea = mdr_media_total_control } }
+		}
+	}
+	option = {
+		name = mdr_scandal.sacrifice
+		custom_effect_tooltip = mdr_sc_sacrifice_tt
+		add_political_power = -30
+		add_stability = -0.01
+		ai_chance = { base = 30 }
+	}
+}
+
+# Hidden: whether the cover-up holds.
+country_event = {
+	id = mdr_scandal.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { mdr_scandal_leak_roll = yes }
+}
+
+# The cover-up leaks.
+country_event = {
+	id = mdr_scandal.3
+	title = mdr_scandal.3.t
+	desc = mdr_scandal.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_scandal.3.a
+		add_stability = -0.07
+		add_political_power = -75
+		hidden_effect = {
+			set_temp_variable = { mdr_sc_pop = -0.047 }
+			mdr_scandal_party_hit = yes
+			increase_corruption = yes
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = mdr_scandal.10
+	title = mdr_scandal.10.t
+	desc = mdr_scandal.10.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+
+	option = { name = mdr_scandal.10.a ai_chance = { base = 100 } }
+}
+
+# A government named in the Panama Papers. The AI follows what each one did.
+country_event = {
+	id = mdr_scandal.11
+	title = mdr_scandal.11.t
+	desc = mdr_scandal.11.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_scandal.investigate
+		custom_effect_tooltip = mdr_sc_investigate_tt
+		add_political_power = -60
+		add_stability = -0.02
+		hidden_effect = {
+			set_temp_variable = { mdr_sc_pop = -0.023 }
+			mdr_scandal_party_hit = yes
+			random = { chance = 37 decrease_corruption2 = yes }
+		}
+		ai_chance = {
+			base = 30
+			modifier = { factor = 10 OR = { original_tag = PAK original_tag = ARG original_tag = ENG } }
+			modifier = { factor = 0.05 OR = { original_tag = SOV original_tag = CHI original_tag = SAU original_tag = UAE } }
+		}
+	}
+	option = {
+		name = mdr_scandal.deny
+		custom_effect_tooltip = mdr_sc_deny_tt
+		if = { limit = { OR = { has_idea = mdr_media_free has_idea = mdr_media_regulated } } add_stability = -0.047 }
+		else = { add_stability = -0.01 }
+		ai_chance = {
+			base = 30
+			modifier = { factor = 10 OR = { original_tag = SOV original_tag = CHI original_tag = SAU original_tag = UAE original_tag = UKR original_tag = MLT } }
+			modifier = { factor = 0.2 OR = { original_tag = ICE original_tag = SPR original_tag = PAK original_tag = ARG original_tag = ENG } }
+		}
+	}
+	option = {
+		name = mdr_scandal.sacrifice
+		custom_effect_tooltip = mdr_sc_sacrifice_tt
+		add_political_power = -50
+		add_stability = -0.02
+		hidden_effect = {
+			set_temp_variable = { mdr_sc_pop = -0.031 }
+			mdr_scandal_party_hit = yes
+		}
+		ai_chance = {
+			base = 25
+			# Iceland's prime minister and Spain's industry minister resigned.
+			modifier = { factor = 12 OR = { original_tag = ICE original_tag = SPR } }
+		}
+	}
+}

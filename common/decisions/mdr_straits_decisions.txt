@@ -44,6 +44,7 @@ mdr_straits_category = {
 				controls_state = 230
 			}
 			has_global_flag = mdr_strait_1_closed
+			NOT = { has_global_flag = mdr_strait_1_natural } # an accident or an attack, not a closure by decree
 		}
 
 		complete_effect = {
@@ -100,6 +101,7 @@ mdr_straits_category = {
 
 		ai_will_do = {
 			base = 0
+			modifier = { factor = 0 has_global_flag = mdr_strait_1_natural }
 			modifier = {
 				add = 3
 				is_major = yes
@@ -150,6 +152,7 @@ mdr_straits_category = {
 				controls_state = 214
 			}
 			has_global_flag = mdr_strait_2_closed
+			NOT = { has_global_flag = mdr_strait_2_natural } # an accident or an attack, not a closure by decree
 		}
 
 		complete_effect = {
@@ -204,6 +207,7 @@ mdr_straits_category = {
 
 		ai_will_do = {
 			base = 0
+			modifier = { factor = 0 has_global_flag = mdr_strait_2_natural }
 			modifier = {
 				add = 3
 				is_major = yes

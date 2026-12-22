@@ -1,0 +1,76 @@
+add_namespace = mdr_alca
+
+# Washington's choice before the summit. The AI presents it, as in history.
+country_event = {
+	id = mdr_alca.1
+	title = mdr_alca.1.t
+	desc = mdr_alca.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_alca.1.a
+		custom_effect_tooltip = mdr_alca_propose_tt
+		hidden_effect = { mdr_alca_propose = yes }
+		ai_chance = {
+			base = 90
+			modifier = { factor = 100 has_game_rule = { rule = mdr_rule_world_events option = historical } }
+		}
+	}
+	option = {
+		name = mdr_alca.1.b
+		add_political_power = 25
+		ai_chance = {
+			base = 10
+			modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } }
+		}
+	}
+}
+
+# MERCOSUR and Venezuela answer. In real history all of them said no.
+country_event = {
+	id = mdr_alca.2
+	title = mdr_alca.2.t
+	desc = mdr_alca.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_alca.2.a
+		custom_effect_tooltip = mdr_alca_accept_tt
+		add_stability = -0.03
+		hidden_effect = { mdr_alca_accept = yes }
+		ai_chance = {
+			base = 25
+			modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } }
+			modifier = { factor = 2 has_government = democratic }
+			modifier = { factor = 0.1 OR = { original_tag = VEN has_government = communism } }
+			modifier = { factor = 2 has_opinion = { target = USA value > 40 } }
+		}
+	}
+	option = {
+		name = mdr_alca.2.b
+		custom_effect_tooltip = mdr_alca_reject_tt
+		add_political_power = 40
+		hidden_effect = { mdr_alca_reject = yes }
+		ai_chance = { base = 75 }
+	}
+}
+
+news_event = {
+	id = mdr_alca.10
+	title = mdr_alca.10.t
+	desc = {
+		text = mdr_alca.10.d_no
+		trigger = { NOT = { has_global_flag = mdr_alca_someone_joined } }
+	}
+	desc = {
+		text = mdr_alca.10.d_yes
+		trigger = { has_global_flag = mdr_alca_someone_joined }
+	}
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+
+	option = { name = mdr_alca.10.a ai_chance = { base = 100 } }
+}

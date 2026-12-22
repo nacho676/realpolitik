@@ -1,0 +1,39 @@
+# Making a core of a state by paying political power. State scope, ROOT = the country.
+# Cost: population in thousands / 17 (100 for 1.7 million), between 47 and 730, half with a claim.
+mdr_core_cost_calc = {
+	set_variable = { mdr_core_cost = state_population_k }
+	divide_variable = { mdr_core_cost = 17 }
+	if = { limit = { is_claimed_by = ROOT }
+		divide_variable = { mdr_core_cost = 2 }
+	}
+	clamp_variable = { var = mdr_core_cost min = 47 max = 730 }
+	round_variable = mdr_core_cost
+}
+
+mdr_core_apply = {
+	mdr_core_cost_calc = yes
+	set_temp_variable = { mdr_core_pay = mdr_core_cost }
+	multiply_temp_variable = { mdr_core_pay = -1 }
+	ROOT = { add_political_power = mdr_core_pay }
+	add_core_of = ROOT
+	clr_state_flag = mdr_core_quoted
+}
+
+# Monthly for each AI country at peace with power to spare: at most one state.
+mdr_core_ai_monthly = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_war = no
+			has_political_power > 149
+			has_stability > 0.41
+		}
+		random_owned_controlled_state = {
+			limit = { mdr_core_allowed = yes }
+			mdr_core_cost_calc = yes
+			if = { limit = { check_variable = { mdr_core_cost < ROOT.political_power } }
+				mdr_core_apply = yes
+			}
+		}
+	}
+}

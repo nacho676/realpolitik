@@ -570,6 +570,8 @@ def effects():
     o.append("# Seller scope, temp mdr_sale_cur_type: removes one ship of that type (it goes into the refit yard).")
     o.append("mdr_sale_take_one = {")
     for i, (u, *_r) in enumerate(TYPES, 1):
+        if i not in TYPE_OF_ARCH.values():
+            continue  # no hull builds it, so it can never be refitted (and destroy_ships rejects some of these)
         o.append(f"\tif = {{ limit = {{ check_variable = {{ mdr_sale_cur_type = {i} }} }} destroy_ships = {{ type = {u} count = 1 }} }}")
     o.append("}\n")
     # Hulls by type, for the hull year row of the fleet page.

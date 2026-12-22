@@ -1,0 +1,142 @@
+# Border law moves (mdr_borders.txt) and camps abroad (mdr_refugees.txt).
+mdr_borders_category = {
+	mdr_border_emergency = {
+		icon = GFX_decision_generic_police_action
+		cost = 40
+		days_remove = 180
+		fire_only_once = no
+		days_re_enable = 210
+
+		visible = { NOT = { has_idea = closed_borders } }
+		available = { mdr_border_can_tighten = yes NOT = { has_country_flag = mdr_border_emergency_on } }
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_border_emergency"
+			custom_effect_tooltip = mdr_border_emergency_tt
+			hidden_effect = { mdr_border_close_emergency = yes }
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_border_emergency ends"
+			hidden_effect = { mdr_border_reopen = yes }
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = { add = 25 mdr_border_ai_wants_closure = yes }
+		}
+	}
+
+	mdr_border_reinforce = {
+		icon = GFX_decision_generic_police_action
+		cost = 55
+		fire_only_once = no
+		days_re_enable = 365
+
+		available = { mdr_border_can_tighten = yes NOT = { has_country_flag = mdr_border_emergency_on } }
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_border_reinforce"
+			custom_effect_tooltip = mdr_border_reinforce_tt
+			hidden_effect = { mdr_border_tighten = yes }
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 12
+				has_country_flag = mdr_ref_surge
+				OR = { has_government = nationalist has_government = fascism }
+			}
+			# Walk back to the usual law once calm returns.
+			modifier = {
+				add = 8
+				NOT = { has_country_flag = mdr_ref_surge }
+				NOT = { has_country_flag = mdr_border_keep }
+				NOT = { mdr_pandemic_active_any = yes }
+				mdr_border_more_open_than_home = yes
+			}
+		}
+	}
+
+	mdr_border_humanitarian = {
+		icon = GFX_decision_generic_welfare
+		cost = 55
+		fire_only_once = no
+		days_re_enable = 365
+
+		available = { mdr_border_can_loosen = yes NOT = { has_country_flag = mdr_border_emergency_on } }
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_border_humanitarian"
+			custom_effect_tooltip = mdr_border_humanitarian_tt
+			hidden_effect = {
+				mdr_border_loosen = yes
+				add_stability = -0.009
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+			# History: Poland and its neighbours opened up to Ukrainians in 2022.
+			modifier = {
+				add = 20
+				date > 2022.3.1
+				date < 2022.9.1
+				OR = { original_tag = POL original_tag = ROM original_tag = SLO original_tag = CZE }
+				has_global_flag = mdr_ref_ukr22a
+			}
+			modifier = {
+				add = 8
+				NOT = { has_country_flag = mdr_ref_surge }
+				NOT = { has_country_flag = mdr_border_keep }
+				NOT = { mdr_pandemic_active_any = yes }
+				mdr_border_more_closed_than_home = yes
+			}
+		}
+	}
+
+	# Rich states pay for camps next to a war instead of receiving people: influence in the host.
+	mdr_ref_fund_camps = {
+		icon = GFX_decision_generic_welfare
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 180
+
+		target_array = global.mdr_ref_hosts
+		target_root_trigger = { mdr_ref_can_donate = yes }
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				check_variable = { mdr_ref_camp_k > 40 }
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		visible = { FROM = { check_variable = { mdr_ref_camp_k > 40 } } }
+		available = { FROM = { NOT = { has_country_flag = mdr_ref_camp_funded } } }
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_ref_fund_camps in [From.GetName]"
+			set_temp_variable = { treasury_change = -1.15 }
+			modify_treasury_effect = yes
+			custom_effect_tooltip = mdr_ref_fund_tt
+			hidden_effect = {
+				FROM = {
+					set_country_flag = { flag = mdr_ref_camp_funded days = 365 value = 1 }
+					add_political_power = 35
+					add_opinion_modifier = { target = ROOT modifier = mdr_ref_thanks }
+				}
+				set_temp_variable = { percent_change = 4.3 }
+				set_temp_variable = { tag_index = ROOT.id }
+				set_temp_variable = { influence_target = FROM.id }
+				change_influence_percentage = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 NOT = { OR = { original_tag = USA original_tag = GER original_tag = ENG original_tag = JAP original_tag = NRY original_tag = SWE original_tag = SAU original_tag = FRA original_tag = HOL } } }
+			modifier = { factor = 0 check_variable = { interest_rate > 8 } }
+		}
+	}
+}

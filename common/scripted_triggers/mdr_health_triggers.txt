@@ -1,0 +1,56 @@
+# Pandemic panel conditions (mdr_health.txt).
+
+mdr_pandemic_active_any = {
+	NOT = { has_game_rule = { rule = mdr_rule_covid option = disabled } }
+	OR = {
+		has_global_flag = mdr_out_sars
+		has_global_flag = mdr_out_flu
+		has_global_flag = mdr_out_ebola
+		has_global_flag = mdr_out_covid
+	}
+}
+
+mdr_pan_is_sick = {
+	exists = yes
+	OR = {
+		has_idea = COVID_pandemic_impact
+		has_idea = COVID_pandemic_origin
+		has_idea = pandemic_swine_flu_impact
+		has_idea = pandemic_swine_flu_origin
+		has_idea = pandemic_ebola_outbreak
+		has_idea = pandemic_ebola_DRC
+		has_idea = mdr_idea_sars
+		has_idea = HKG_idea_SARS_outbreak
+	}
+}
+
+mdr_pan_vaccines_available = {
+	OR = {
+		AND = {
+			OR = { has_idea = COVID_pandemic_impact has_idea = COVID_pandemic_origin }
+			OR = {
+				has_global_flag = mdr_covid_vaccines_started
+				AND = { has_global_flag = mdr_out_covid date > 2020.9.1 }
+			}
+		}
+		AND = {
+			OR = { has_idea = pandemic_swine_flu_impact has_idea = pandemic_swine_flu_origin }
+			has_global_flag = mdr_out_flu
+			NOT = { has_global_flag = mdr_pan_flu_vaccine_wait }
+		}
+	}
+}
+
+# Countries that made and exported doses.
+mdr_pan_is_producer = {
+	OR = {
+		original_tag = USA
+		original_tag = CHI
+		original_tag = SOV
+		original_tag = ENG
+		original_tag = GER
+		original_tag = RAJ
+		original_tag = CUB
+		original_tag = FRA
+	}
+}

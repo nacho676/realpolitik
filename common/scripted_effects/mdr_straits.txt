@@ -48,6 +48,8 @@ mdr_strait_close = {
 		add_opinion_modifier = { target = PREV modifier = mdr_closed_strait }
 	}
 	mdr_strait_world_effects = yes
+	# Affected countries answer, and two weeks later the closer decides (mdr_strait_pressure.txt).
+	if = { limit = { mdr_straits_on = yes } mdr_strait_pressure_start = yes }
 	set_variable = { global.mdr_strait_news_id = mdr_strait_id }
 	save_global_event_target_as = mdr_strait_news_country
 	news_event = { id = mdr_straits.1 }
@@ -114,6 +116,7 @@ mdr_straits_historical = {
 		set_global_flag = mdr_hs_2021_ever_given
 		if = { limit = { NOT = { check_variable = { mdr_dis_mute = 1 } } }
 			set_global_flag = { flag = mdr_strait_2_closed days = 6 value = 1 }
+			set_global_flag = { flag = mdr_strait_2_natural days = 6 value = 1 }
 			set_temp_variable = { mdr_strait_id = 2 }
 			set_temp_variable = { mdr_oil_spike = 1.05 }
 			mdr_strait_world_effects = yes
@@ -137,6 +140,7 @@ mdr_straits_historical = {
 		set_global_flag = mdr_hs_2023_red_sea
 		if = { limit = { NOT = { check_variable = { mdr_dis_mute = 1 } } }
 			set_global_flag = { flag = mdr_strait_1_closed days = 427 value = 1 }
+			set_global_flag = { flag = mdr_strait_1_natural days = 427 value = 1 }
 			set_temp_variable = { mdr_strait_id = 1 }
 			set_temp_variable = { mdr_oil_spike = 1.08 }
 			mdr_strait_world_effects = yes
@@ -152,6 +156,7 @@ mdr_straits_dynamic = {
 			519 = { }
 			1 = {
 				set_global_flag = { flag = mdr_strait_2_closed days = 6 value = 1 }
+				set_global_flag = { flag = mdr_strait_2_natural days = 6 value = 1 }
 				set_temp_variable = { mdr_strait_id = 2 }
 				set_temp_variable = { mdr_oil_spike = 1.05 }
 				mdr_strait_world_effects = yes

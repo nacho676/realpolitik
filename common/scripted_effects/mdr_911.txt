@@ -1,0 +1,37 @@
+# Preventing 11 September: three real warnings the United States can follow up before Millennium Dawn's roll (wot.1).
+# mdr_911_intel counts the leads followed; with all three the plot is certainly stopped (flag mdr_911_foiled).
+# The real dates: the Kuala Lumpur meeting (January 2000), the Phoenix memo (10 July 2001), Moussaoui's arrest (16 August 2001).
+
+# USA, weekly (mdr_week_pass.txt).
+mdr_911_weekly = {
+	if = {
+		limit = { NOT = { has_country_flag = USA_wot_attack_occurred } NOT = { has_country_flag = USA_wot_plot_disrupted } }
+		if = { limit = { NOT = { has_country_flag = mdr_911_lead_1 } date > 2000.1.7 date < 2001.9.1 }
+			set_country_flag = mdr_911_lead_1
+			country_event = { id = mdr_911.1 }
+		}
+		if = { limit = { NOT = { has_country_flag = mdr_911_lead_2 } date > 2001.7.9 date < 2001.9.1 }
+			set_country_flag = mdr_911_lead_2
+			country_event = { id = mdr_911.2 }
+		}
+		if = { limit = { NOT = { has_country_flag = mdr_911_lead_3 } date > 2001.8.15 date < 2001.9.1 }
+			set_country_flag = mdr_911_lead_3
+			country_event = { id = mdr_911.3 }
+		}
+	}
+}
+
+# Input: temp variable mdr_911_cost (billions).
+mdr_911_follow = {
+	if = { limit = { NOT = { has_variable = mdr_911_intel } } set_variable = { mdr_911_intel = 0 } }
+	add_to_variable = { mdr_911_intel = 1 }
+	multiply_temp_variable = { mdr_911_cost = -1 }
+	set_temp_variable = { treasury_change = mdr_911_cost }
+	modify_treasury_effect = yes
+	set_temp_variable = { wot_aq_intel_change = 10 }
+	wot_al_qaeda_intel_gain = yes
+	if = { limit = { check_variable = { mdr_911_intel > 2 } }
+		set_country_flag = mdr_911_foiled
+		country_event = { id = mdr_911.4 days = 1 }
+	}
+}

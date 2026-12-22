@@ -1,8 +1,7 @@
 # Rare earths: mined and separated by rare earth complexes (common/buildings/mdr_buildings.txt), used by microchip plants
 # (1 per plant, common/buildings/00_buildings.txt) and by production lines with electronics (herramientas/make_rare_earth_costs.py). Levels of 2000: mdr_rare_earths_start (generated).
 
-# Country scope, weekly: figures for the trade screen and export income with Millennium Dawn's formula for the other
-# resources (exported x price x export multiplier x 0.00298 per week). Only what importers bought counts as exported.
+# Country scope, weekly: figures for the trade screen.
 mdr_rare_earths_weekly = {
 	# Backup: anyone already mining rare earths has the first technology, even if the start grant missed. The project is not completed by
 	# script: that shows a "completed" popup, and the technology alone is enough to build.
@@ -15,19 +14,7 @@ mdr_rare_earths_weekly = {
 	set_variable = { mdr_ree_produced = resource_produced@rare_earths }
 	set_variable = { mdr_ree_imported = resource_imported@rare_earths }
 	set_variable = { mdr_ree_exported = resource_exported@rare_earths }
-	multiply_variable = { mdr_ree_exported = global.mdr_ree_sold_share }
-	set_variable = { mdr_ree_income = 0 }
-	if = { limit = { check_variable = { mdr_ree_exported > 0 } }
-		set_variable = { mdr_ree_income = mdr_ree_exported }
-		multiply_variable = { mdr_ree_income = global.mdr_ree_price }
-		set_temp_variable = { mdr_ree_export_mult = modifier@resource_export_multiplier_modifier }
-		add_to_temp_variable = { mdr_ree_export_mult = 1 }
-		multiply_variable = { mdr_ree_income = mdr_ree_export_mult }
-		multiply_variable = { mdr_ree_income = 298 }
-		divide_variable = { mdr_ree_income = 100000 }
-		set_temp_variable = { treasury_change = mdr_ree_income }
-		modify_treasury_effect = yes
-	}
+	# Export income is part of Millennium Dawn's resource exports (calculate_resource_sale_rate, 00_money_system.txt).
 }
 
 # Once a week for the whole world. The price starts at 1.0 and moves with how much plants and production lines consume
@@ -35,23 +22,12 @@ mdr_rare_earths_weekly = {
 mdr_rare_earths_world_market = {
 	set_temp_variable = { mdr_ree_supply = 0 }
 	set_temp_variable = { mdr_ree_demand = 0 }
-	set_temp_variable = { mdr_ree_offered = 0 }
-	set_temp_variable = { mdr_ree_bought = 0 }
 	every_country = {
 		add_to_temp_variable = { mdr_ree_supply = resource_produced@rare_earths }
 		add_to_temp_variable = { mdr_ree_demand = resource_consumed@rare_earths }
-		add_to_temp_variable = { mdr_ree_offered = resource_exported@rare_earths }
-		add_to_temp_variable = { mdr_ree_bought = resource_imported@rare_earths }
 	}
 	set_variable = { global.mdr_ree_supply = mdr_ree_supply }
 	set_variable = { global.mdr_ree_demand = mdr_ree_demand }
-	set_variable = { global.mdr_ree_sold_share = 0 }
-	if = { limit = { check_variable = { mdr_ree_offered > 0 } }
-		set_variable = { global.mdr_ree_sold_share = mdr_ree_bought }
-		divide_variable = { global.mdr_ree_sold_share = mdr_ree_offered }
-		clamp_variable = { var = global.mdr_ree_sold_share min = 0 max = 1 }
-	}
-
 	set_variable = { global.mdr_ree_price = 1 }
 	if = { limit = { check_variable = { mdr_ree_supply > 0 } }
 		set_temp_variable = { mdr_ree_ratio = mdr_ree_demand }

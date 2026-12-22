@@ -1,0 +1,309 @@
+# Refugees (events/mdr_refugee_events.txt, mdr_borders decisions). Monthly, and only over countries that send or host.
+# Millennium Dawn already has net migration (net_immigration_rate) and its migrant_event chain (slums, protests): this adds
+# people fleeing war, occupation and hunger, and never touches that rate.
+# Host scope: mdr_ref_k settled and mdr_ref_camp_k in camps (thousands), mdr_ref_from@SRC, mdr_ref_pol@SRC (1 welcome,
+# 2 camps, 3 turn away), mdr_ref_src (source of the event now shown), mdr_ref_offer (thousands asking to come in).
+# Source scope: mdr_ref_out_k (thousands abroad), flag mdr_ref_war_cause (they go back once the war is over).
+
+# Share of the offered people the border law lets in, in temp mdr_ref_door.
+mdr_ref_read_door = {
+	set_temp_variable = { mdr_ref_door = 0.67 }
+	if = { limit = { has_idea = open_borders } set_temp_variable = { mdr_ref_door = 1 } }
+	else_if = { limit = { has_idea = slightly_regulated_immigration } set_temp_variable = { mdr_ref_door = 0.86 } }
+	else_if = { limit = { has_idea = heavily_regulated_immigration } set_temp_variable = { mdr_ref_door = 0.41 } }
+	else_if = { limit = { has_idea = closed_borders } set_temp_variable = { mdr_ref_door = 0.13 } }
+}
+
+# Host scope. Caller saves global event target mdr_ref_src and sets temp mdr_ref_off (thousands).
+mdr_ref_arrive = {
+	set_variable = { mdr_ref_src = event_target:mdr_ref_src }
+	mdr_ref_read_share = yes
+	# A first wave from this source, or a huge new one, is a government decision. The rest follows the policy already taken.
+	if = {
+		limit = {
+			NOT = { has_country_flag = mdr_ref_pending }
+			OR = {
+				NOT = { has_variable = mdr_ref_pol@var:mdr_ref_src }
+				AND = {
+					check_variable = { mdr_ref_share > 1.3 }
+					NOT = { has_country_flag = mdr_ref_event_cd }
+				}
+			}
+		}
+		set_country_flag = { flag = mdr_ref_event_cd days = 420 value = 1 }
+		# One question at a time: the event reads mdr_ref_src and mdr_ref_offer.
+		set_country_flag = { flag = mdr_ref_pending days = 30 value = 1 }
+		set_variable = { mdr_ref_offer = mdr_ref_off }
+		country_event = { id = mdr_ref.1 days = 4 random_days = 9 }
+	}
+	else = {
+		# While a decision is pending (or for a later wave) the border takes them in camps unless a policy says otherwise.
+		if = { limit = { NOT = { has_variable = mdr_ref_pol@var:mdr_ref_src } } set_variable = { mdr_ref_pol@var:mdr_ref_src = 2 } }
+		mdr_ref_take = yes
+	}
+}
+
+# Offered people as a percent of the host population, temp mdr_ref_share.
+mdr_ref_read_share = {
+	set_temp_variable = { mdr_ref_pop = 10 }
+	if = { limit = { check_variable = { population_total_m > 0.4 } } set_temp_variable = { mdr_ref_pop = population_total_m } }
+	set_temp_variable = { mdr_ref_share = mdr_ref_off }
+	divide_temp_variable = { mdr_ref_share = mdr_ref_pop }
+	divide_temp_variable = { mdr_ref_share = 10 }
+}
+
+# Host scope: apply mdr_ref_pol@source to temp mdr_ref_off people.
+mdr_ref_take = {
+	set_temp_variable = { mdr_ref_in = mdr_ref_off }
+	mdr_ref_read_door = yes
+	multiply_temp_variable = { mdr_ref_in = mdr_ref_door }
+	# Turning them away still leaves one in six getting through.
+	if = { limit = { check_variable = { mdr_ref_pol@var:mdr_ref_src = 3 } } multiply_temp_variable = { mdr_ref_in = 0.17 } }
+	if = { limit = { check_variable = { mdr_ref_in > 0.1 } }
+		set_temp_variable = { mdr_ref_people = mdr_ref_in }
+		multiply_temp_variable = { mdr_ref_people = 1000 }
+		if = { limit = { check_variable = { mdr_ref_pol@var:mdr_ref_src = 1 } }
+			add_to_variable = { mdr_ref_k = mdr_ref_in }
+			capital_scope = { add_manpower = mdr_ref_people }
+		}
+		else = { add_to_variable = { mdr_ref_camp_k = mdr_ref_in } }
+		add_to_variable = { mdr_ref_from@var:mdr_ref_src = mdr_ref_in }
+		if = { limit = { NOT = { is_in_array = { global.mdr_ref_hosts = THIS } } } add_to_array = { global.mdr_ref_hosts = THIS } }
+		var:mdr_ref_src = {
+			add_to_variable = { mdr_ref_out_k = mdr_ref_in }
+			if = { limit = { NOT = { is_in_array = { global.mdr_ref_sources = THIS } } } add_to_array = { global.mdr_ref_sources = THIS } }
+			mdr_ref_remove_people = yes
+			if = { limit = { check_variable = { mdr_ref_out_k > 900 } NOT = { has_country_flag = mdr_ref_news_done } }
+				set_country_flag = mdr_ref_news_done
+				save_global_event_target_as = mdr_ref_news_src
+				news_event = { id = mdr_ref.8 days = 2 }
+			}
+		}
+		set_temp_variable = { mdr_ref_off = mdr_ref_in }
+		mdr_ref_read_share = yes
+		# A large arrival moves politics and the street.
+		if = { limit = { check_variable = { mdr_ref_share > 0.27 } NOT = { has_country_flag = mdr_ref_surge } }
+			set_country_flag = { flag = mdr_ref_surge days = 180 value = 1 }
+			mdr_ref_backlash = yes
+		}
+		mdr_ref_refresh = yes
+	}
+}
+
+# Source scope; temp mdr_ref_people (positive) left. Taken from a populous owned state.
+mdr_ref_remove_people = {
+	set_temp_variable = { mdr_ref_minus = mdr_ref_people }
+	multiply_temp_variable = { mdr_ref_minus = -1 }
+	set_temp_variable = { mdr_ref_need_k = mdr_ref_people }
+	multiply_temp_variable = { mdr_ref_need_k = 0.002 }
+	random_owned_state = {
+		limit = { check_variable = { state_population_k > mdr_ref_need_k } }
+		add_manpower = mdr_ref_minus
+	}
+}
+
+# Host scope: nationalists gain and the street fills (same party effect Millennium Dawn's migrant events use).
+mdr_ref_backlash = {
+	if = { limit = { NOT = { has_government = nationalist } }
+		set_temp_variable = { party_index = 21 }
+		set_temp_variable = { party_popularity_increase = 0.019 }
+		set_temp_variable = { temp_outlook_increase = 0.019 }
+		change_relative_party_popularity = yes
+	}
+	if = { limit = { has_variable = protest_strength }
+		add_to_variable = { protest_strength = 3.7 }
+		clamp_variable = { var = protest_strength min = 0 max = 100 }
+	}
+}
+
+# Host scope. Welfare in steps of 5% (the cost of the camps counts half), a little instability when camps pile up.
+mdr_ref_refresh = {
+	set_temp_variable = { mdr_ref_pop = 10 }
+	if = { limit = { check_variable = { population_total_m > 0.4 } } set_temp_variable = { mdr_ref_pop = population_total_m } }
+	set_temp_variable = { mdr_ref_weight = mdr_ref_camp_k }
+	multiply_temp_variable = { mdr_ref_weight = 0.5 }
+	add_to_temp_variable = { mdr_ref_weight = mdr_ref_k }
+	set_temp_variable = { mdr_ref_pct = mdr_ref_weight }
+	divide_temp_variable = { mdr_ref_pct = mdr_ref_pop }
+	divide_temp_variable = { mdr_ref_pct = 10 }
+	set_variable = { mdr_ref_welfare = 0 }
+	set_variable = { mdr_ref_health = 0 }
+	set_variable = { mdr_ref_stab = 0 }
+	if = { limit = { check_variable = { mdr_ref_pct > 0.23 } } set_variable = { mdr_ref_welfare = 0.05 } }
+	if = { limit = { check_variable = { mdr_ref_pct > 0.9 } } set_variable = { mdr_ref_welfare = 0.1 } }
+	if = { limit = { check_variable = { mdr_ref_pct > 2.7 } } set_variable = { mdr_ref_welfare = 0.15 } }
+	if = { limit = { check_variable = { mdr_ref_pct > 6.3 } } set_variable = { mdr_ref_welfare = 0.2 } }
+	if = { limit = { check_variable = { mdr_ref_camp_k > mdr_ref_k } check_variable = { mdr_ref_pct > 0.9 } }
+		set_variable = { mdr_ref_stab = -0.017 }
+		set_variable = { mdr_ref_health = 0.05 }
+	}
+	if = { limit = { check_variable = { mdr_ref_pct > 4.3 } } subtract_from_variable = { mdr_ref_stab = 0.023 } }
+	if = { limit = { check_variable = { mdr_ref_welfare > 0 } }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = mdr_refugees } } }
+			add_dynamic_modifier = { modifier = mdr_refugees }
+		}
+		force_update_dynamic_modifier = yes
+	}
+	else_if = { limit = { has_dynamic_modifier = { modifier = mdr_refugees } }
+		remove_dynamic_modifier = { modifier = mdr_refugees }
+	}
+}
+
+# Host scope; event target mdr_ref_src the source, temp mdr_ref_back_share (0-1).
+mdr_ref_send_home = {
+	set_variable = { mdr_ref_src = event_target:mdr_ref_src }
+	set_temp_variable = { mdr_ref_go = mdr_ref_from@var:mdr_ref_src }
+	multiply_temp_variable = { mdr_ref_go = mdr_ref_back_share }
+	if = { limit = { check_variable = { mdr_ref_go > 0.1 } }
+		set_temp_variable = { mdr_ref_people = mdr_ref_go }
+		multiply_temp_variable = { mdr_ref_people = 1000 }
+		set_temp_variable = { mdr_ref_minus = mdr_ref_people }
+		multiply_temp_variable = { mdr_ref_minus = -1 }
+		# Camp people go first; the settled ones leave the population too.
+		if = { limit = { check_variable = { mdr_ref_camp_k > mdr_ref_go } } subtract_from_variable = { mdr_ref_camp_k = mdr_ref_go } }
+		else = {
+			set_temp_variable = { mdr_ref_rest = mdr_ref_go }
+			subtract_from_temp_variable = { mdr_ref_rest = mdr_ref_camp_k }
+			set_variable = { mdr_ref_camp_k = 0 }
+			subtract_from_variable = { mdr_ref_k = mdr_ref_rest }
+			clamp_variable = { var = mdr_ref_k min = 0 }
+			capital_scope = { add_manpower = mdr_ref_minus }
+		}
+		subtract_from_variable = { mdr_ref_from@var:mdr_ref_src = mdr_ref_go }
+		var:mdr_ref_src = {
+			subtract_from_variable = { mdr_ref_out_k = mdr_ref_go }
+			clamp_variable = { var = mdr_ref_out_k min = 0 }
+			capital_scope = { add_manpower = mdr_ref_people }
+		}
+		mdr_ref_refresh = yes
+	}
+}
+
+# World scope, once a month (mdr_monthly_global).
+mdr_ref_monthly_world = {
+	if = { limit = { NOT = { has_global_flag = mdr_ref_started } }
+		mdr_ref_start_2000 = yes
+	}
+	if = { limit = { has_game_rule = { rule = mdr_rule_world_events option = historical } }
+		mdr_ref_historical = yes
+	}
+	# New waves from wars, occupation and famine (from mid 2000: the refugees of the 1990s are already in place).
+	if = { limit = { date > 2000.5.1 }
+		every_country = {
+			limit = { mdr_ref_is_crisis = yes NOT = { has_country_flag = mdr_ref_src_cd } NOT = { mdr_ref_history_covers = yes } }
+			mdr_ref_generic_wave = yes
+		}
+	}
+	# Who goes home, and hosts that slowly absorb them.
+	for_each_scope_loop = {
+		array = global.mdr_ref_sources
+		mdr_ref_check_peace = yes
+	}
+	for_each_scope_loop = {
+		array = global.mdr_ref_hosts
+		multiply_variable = { mdr_ref_k = 0.996 }
+		multiply_variable = { mdr_ref_camp_k = 0.994 }
+		mdr_ref_refresh = yes
+		if = { limit = { has_country_flag = mdr_ref_surge is_ai = yes mdr_border_ai_wants_closure = yes mdr_border_can_tighten = yes NOT = { has_country_flag = mdr_border_ai_cd } }
+			set_country_flag = { flag = mdr_border_ai_cd days = 400 value = 1 }
+			mdr_border_tighten = yes
+		}
+	}
+}
+
+# Source scope: a wave split among the neighbours that are not fighting it.
+mdr_ref_generic_wave = {
+	set_temp_variable = { mdr_ref_size = 8.7 }
+	if = { limit = { has_civil_war = no } set_temp_variable = { mdr_ref_size = 5.3 } }
+	if = { limit = { has_war = no } set_temp_variable = { mdr_ref_size = 3.9 } }
+	set_temp_variable = { mdr_ref_pop = 5 }
+	if = { limit = { check_variable = { population_total_m > 0.4 } } set_temp_variable = { mdr_ref_pop = population_total_m } }
+	multiply_temp_variable = { mdr_ref_size = mdr_ref_pop }
+	clamp_temp_variable = { var = mdr_ref_size max = 900 }
+	set_temp_variable = { mdr_ref_n = 0 }
+	every_neighbor_country = {
+		limit = { NOT = { has_war_with = PREV } has_capitulated = no }
+		add_to_temp_variable = { mdr_ref_n = 1 }
+	}
+	if = { limit = { check_variable = { mdr_ref_n > 0 } check_variable = { mdr_ref_size > 5 } }
+		set_country_flag = { flag = mdr_ref_src_cd days = 390 value = 1 }
+		if = { limit = { OR = { has_war = yes has_civil_war = yes } } set_country_flag = mdr_ref_war_cause }
+		save_global_event_target_as = mdr_ref_src
+		clamp_temp_variable = { var = mdr_ref_n min = 1.7 }
+		set_temp_variable = { mdr_ref_each = mdr_ref_size }
+		divide_temp_variable = { mdr_ref_each = mdr_ref_n }
+		every_neighbor_country = {
+			limit = { NOT = { has_war_with = PREV } has_capitulated = no }
+			set_temp_variable = { mdr_ref_off = mdr_ref_each }
+			mdr_ref_arrive = yes
+		}
+	}
+}
+
+# Source scope: once the war is over for three months, people head home.
+mdr_ref_check_peace = {
+	if = { limit = { has_country_flag = mdr_ref_war_cause exists = yes has_war = no has_civil_war = no has_capitulated = no check_variable = { mdr_ref_out_k > 30 } }
+		if = { limit = { NOT = { has_country_flag = mdr_ref_peace } }
+			set_country_flag = mdr_ref_peace
+		}
+		else_if = { limit = { has_country_flag = { flag = mdr_ref_peace days > 85 } NOT = { has_country_flag = mdr_ref_returned } }
+			set_country_flag = { flag = mdr_ref_returned days = 900 value = 1 }
+			clr_country_flag = mdr_ref_war_cause
+			save_global_event_target_as = mdr_ref_src
+			every_country = {
+				limit = { check_variable = { mdr_ref_from@PREV > 1 } }
+				if = { limit = { check_variable = { mdr_ref_from@PREV > 60 } }
+					set_variable = { mdr_ref_src = event_target:mdr_ref_src }
+					country_event = { id = mdr_ref.3 days = 5 random_days = 12 }
+				}
+				else = {
+					set_temp_variable = { mdr_ref_back_share = 0.37 }
+					mdr_ref_send_home = yes
+				}
+			}
+			country_event = { id = mdr_ref.4 days = 40 }
+		}
+	}
+	else_if = { limit = { has_country_flag = mdr_ref_peace } clr_country_flag = mdr_ref_peace }
+}
+
+# The refugees already abroad in January 2000 (UNHCR, thousands, rounded): no events, camp policy.
+mdr_ref_start_2000 = {
+	set_global_flag = mdr_ref_started
+	set_temp_variable = { mdr_ref_off = 0 }
+	if = { limit = { country_exists = AFG country_exists = PAK }
+		AFG = { save_global_event_target_as = mdr_ref_src set_country_flag = mdr_ref_war_cause }
+		PAK = { set_temp_variable = { mdr_ref_off = 1900 } mdr_ref_seed = yes }
+		if = { limit = { country_exists = PER } PER = { set_temp_variable = { mdr_ref_off = 1300 } mdr_ref_seed = yes } }
+	}
+	if = { limit = { country_exists = BUR country_exists = TNZ }
+		BUR = { save_global_event_target_as = mdr_ref_src set_country_flag = mdr_ref_war_cause }
+		TNZ = { set_temp_variable = { mdr_ref_off = 430 } mdr_ref_seed = yes }
+	}
+	if = { limit = { country_exists = SIE country_exists = GUI }
+		SIE = { save_global_event_target_as = mdr_ref_src set_country_flag = mdr_ref_war_cause }
+		GUI = { set_temp_variable = { mdr_ref_off = 340 } mdr_ref_seed = yes }
+	}
+	if = { limit = { country_exists = CRO country_exists = SER }
+		CRO = { save_global_event_target_as = mdr_ref_src }
+		SER = { set_temp_variable = { mdr_ref_off = 150 } mdr_ref_seed = yes }
+	}
+	if = { limit = { country_exists = BOS country_exists = SER }
+		BOS = { save_global_event_target_as = mdr_ref_src }
+		SER = { set_temp_variable = { mdr_ref_off = 110 } mdr_ref_seed = yes }
+	}
+}
+
+# Host scope: refugees already settled in camps before the game.
+mdr_ref_seed = {
+	set_variable = { mdr_ref_src = event_target:mdr_ref_src }
+	set_variable = { mdr_ref_pol@var:mdr_ref_src = 2 }
+	add_to_variable = { mdr_ref_camp_k = mdr_ref_off }
+	add_to_variable = { mdr_ref_from@var:mdr_ref_src = mdr_ref_off }
+	if = { limit = { NOT = { is_in_array = { global.mdr_ref_hosts = THIS } } } add_to_array = { global.mdr_ref_hosts = THIS } }
+	var:mdr_ref_src = {
+		add_to_variable = { mdr_ref_out_k = mdr_ref_off }
+		if = { limit = { NOT = { is_in_array = { global.mdr_ref_sources = THIS } } } add_to_array = { global.mdr_ref_sources = THIS } }
+	}
+	mdr_ref_refresh = yes
+}

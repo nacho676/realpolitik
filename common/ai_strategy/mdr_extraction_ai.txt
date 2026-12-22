@@ -1,0 +1,174 @@
+# The AI builds oil wells and ore mines only to cover a real shortage, and only with industry, money and power to spare,
+# so it never ties up its economy. It stops as soon as the shortage ends or the target number of levels is reached.
+
+mdr_ai_build_oil_well_medium = {
+	enable = {
+		has_war = no
+		num_of_civilian_factories > 24
+		num_of_civilian_factories < 80
+		num_of_available_civilian_factories > 9
+		check_variable = { energy_balance > 0 }
+		check_variable = { interest_rate < 10 }
+		OR = {
+			check_variable = { resource@oil < 1 }
+			check_variable = { resource_imported@oil > 11 }
+		}
+		any_owned_state = { check_variable = { building_level@mdr_oil_deposit > 0 } check_variable = { building_level@mdr_oil_well < 5 } }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = mdr_oil_well
+		value = 3
+	}
+}
+
+mdr_ai_build_oil_well_large = {
+	enable = {
+		has_war = no
+		num_of_civilian_factories > 79
+		num_of_available_civilian_factories > 19
+		check_variable = { energy_balance > 0 }
+		check_variable = { interest_rate < 10 }
+		OR = {
+			check_variable = { resource@oil < 1 }
+			check_variable = { resource_imported@oil > 11 }
+		}
+		any_owned_state = { check_variable = { building_level@mdr_oil_deposit > 0 } check_variable = { building_level@mdr_oil_well < 5 } }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = mdr_oil_well
+		value = 6
+	}
+}
+
+mdr_ai_build_iron_mine_medium = {
+	enable = {
+		has_war = no
+		num_of_civilian_factories > 24
+		num_of_civilian_factories < 80
+		num_of_available_civilian_factories > 9
+		check_variable = { energy_balance > 0 }
+		check_variable = { interest_rate < 10 }
+		OR = {
+			check_variable = { resource@steel < 1 }
+			check_variable = { resource_imported@steel > 11 }
+		}
+		any_owned_state = { check_variable = { building_level@mdr_iron_deposit > 0 } check_variable = { building_level@mdr_iron_mine < 5 } }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = mdr_iron_mine
+		value = 3
+	}
+}
+
+mdr_ai_build_iron_mine_large = {
+	enable = {
+		has_war = no
+		num_of_civilian_factories > 79
+		num_of_available_civilian_factories > 19
+		check_variable = { energy_balance > 0 }
+		check_variable = { interest_rate < 10 }
+		OR = {
+			check_variable = { resource@steel < 1 }
+			check_variable = { resource_imported@steel > 11 }
+		}
+		any_owned_state = { check_variable = { building_level@mdr_iron_deposit > 0 } check_variable = { building_level@mdr_iron_mine < 5 } }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = mdr_iron_mine
+		value = 6
+	}
+}
+
+mdr_ai_build_aluminium_mine_medium = {
+	enable = {
+		has_war = no
+		num_of_civilian_factories > 24
+		num_of_civilian_factories < 80
+		num_of_available_civilian_factories > 9
+		check_variable = { energy_balance > 0 }
+		check_variable = { interest_rate < 10 }
+		OR = {
+			check_variable = { resource@aluminium < 1 }
+			check_variable = { resource_imported@aluminium > 11 }
+		}
+		any_owned_state = { check_variable = { building_level@mdr_aluminium_deposit > 0 } check_variable = { building_level@mdr_aluminium_mine < 5 } }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = mdr_aluminium_mine
+		value = 3
+	}
+}
+
+mdr_ai_build_aluminium_mine_large = {
+	enable = {
+		has_war = no
+		num_of_civilian_factories > 79
+		num_of_available_civilian_factories > 19
+		check_variable = { energy_balance > 0 }
+		check_variable = { interest_rate < 10 }
+		OR = {
+			check_variable = { resource@aluminium < 1 }
+			check_variable = { resource_imported@aluminium > 11 }
+		}
+		any_owned_state = { check_variable = { building_level@mdr_aluminium_deposit > 0 } check_variable = { building_level@mdr_aluminium_mine < 5 } }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = mdr_aluminium_mine
+		value = 6
+	}
+}
+
+mdr_ai_build_tungsten_mine_medium = {
+	enable = {
+		has_war = no
+		num_of_civilian_factories > 24
+		num_of_civilian_factories < 80
+		num_of_available_civilian_factories > 9
+		check_variable = { energy_balance > 0 }
+		check_variable = { interest_rate < 10 }
+		OR = {
+			check_variable = { resource@tungsten < 1 }
+			check_variable = { resource_imported@tungsten > 11 }
+		}
+		any_owned_state = { check_variable = { building_level@mdr_tungsten_deposit > 0 } check_variable = { building_level@mdr_tungsten_mine < 5 } }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = mdr_tungsten_mine
+		value = 3
+	}
+}
+
+mdr_ai_build_tungsten_mine_large = {
+	enable = {
+		has_war = no
+		num_of_civilian_factories > 79
+		num_of_available_civilian_factories > 19
+		check_variable = { energy_balance > 0 }
+		check_variable = { interest_rate < 10 }
+		OR = {
+			check_variable = { resource@tungsten < 1 }
+			check_variable = { resource_imported@tungsten > 11 }
+		}
+		any_owned_state = { check_variable = { building_level@mdr_tungsten_deposit > 0 } check_variable = { building_level@mdr_tungsten_mine < 5 } }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = mdr_tungsten_mine
+		value = 6
+	}
+}

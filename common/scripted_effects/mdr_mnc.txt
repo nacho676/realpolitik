@@ -116,9 +116,9 @@ mdr_mnc_host_step = {
 					check_variable = { mdr_mnc_lv < 5 }
 				}
 				# Investment law: open 5%, with approval 3%, local partner 2%.
-				if = { limit = { has_idea = mdr_inv_open } random = { chance = 5 add_to_temp_variable = { mdr_mnc_lv = 1 } } }
-				else_if = { limit = { has_idea = mdr_inv_partner } random = { chance = 2 add_to_temp_variable = { mdr_mnc_lv = 1 } } }
-				else = { random = { chance = 3 add_to_temp_variable = { mdr_mnc_lv = 1 } } }
+				if = { limit = { has_idea = mdr_inv_open } random = { chance = 5 add_to_temp_variable = { mdr_mnc_lv = 1 } mdr_mnc_influence_step = yes } }
+				else_if = { limit = { has_idea = mdr_inv_partner } random = { chance = 2 add_to_temp_variable = { mdr_mnc_lv = 1 } mdr_mnc_influence_step = yes } }
+				else = { random = { chance = 3 add_to_temp_variable = { mdr_mnc_lv = 1 } mdr_mnc_influence_step = yes } }
 			}
 			else_if = {
 				limit = { has_stability < 0.21 }
@@ -129,5 +129,15 @@ mdr_mnc_host_step = {
 				}
 			}
 		}
+	}
+}
+
+# A company that grows brings its home country's influence with it (host scope; the invitation gives 2.7% from the generated code).
+mdr_mnc_influence_step = {
+	if = { limit = { check_variable = { mdr_mnc_hq_ok = 1 } }
+		set_temp_variable = { percent_change = 1.3 }
+		event_target:mdr_mnc_hq = { set_temp_variable = { tag_index = THIS.id } }
+		set_temp_variable = { influence_target = THIS.id }
+		change_influence_percentage = yes
 	}
 }

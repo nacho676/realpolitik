@@ -1,0 +1,121 @@
+add_namespace = mdr_sec
+
+# A trading partner is warned: cut the relationship or pay the price.
+country_event = {
+	id = mdr_sec.1
+	title = mdr_sec.1.t
+	desc = mdr_sec.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			var:mdr_sec_target = {
+				save_event_target_as = mdr_sec_t
+				var:mdr_sec_imposer = { save_event_target_as = mdr_sec_i }
+			}
+		}
+	}
+
+	option = {
+		name = mdr_sec.1.a
+		custom_effect_tooltip = mdr_sec_cut_tt
+		hidden_effect = { mdr_sec_partner_cut = yes }
+		ai_chance = {
+			base = 40
+			modifier = { factor = 4 OR = { is_in_faction_with = event_target:mdr_sec_i has_idea = EU_member } }
+			# Japan and South Korea cut Iranian oil; India did so in May 2019.
+			modifier = { factor = 3 OR = { original_tag = JAP original_tag = KOR } }
+			modifier = { factor = 8 original_tag = RAJ date > 2019.5.1 event_target:mdr_sec_t = { original_tag = PER } }
+			modifier = { factor = 0.1 OR = { original_tag = CHI original_tag = SOV original_tag = CUB original_tag = SYR original_tag = VEN } }
+			modifier = { factor = 0.3 OR = { original_tag = TUR original_tag = BLR original_tag = KAZ original_tag = ARM original_tag = UAE } }
+			modifier = { factor = 0.5 original_tag = RAJ date < 2019.5.1 }
+		}
+	}
+	option = {
+		name = mdr_sec.1.b
+		custom_effect_tooltip = mdr_sec_pay_tt
+		hidden_effect = { mdr_sec_partner_pay = yes }
+		ai_chance = {
+			base = 30
+			modifier = { factor = 4 OR = { original_tag = CHI original_tag = SOV } }
+			modifier = { factor = 2 OR = { original_tag = TUR original_tag = RAJ original_tag = CUB original_tag = SYR original_tag = VEN original_tag = BLR } }
+		}
+	}
+}
+
+news_event = {
+	id = mdr_sec.3
+	title = mdr_sec.3.t
+	desc = mdr_sec.3.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+
+	option = { name = mdr_sec.3.a ai_chance = { base = 100 } }
+}
+
+# Told to the embargoed country.
+country_event = {
+	id = mdr_sec.10
+	title = mdr_sec.10.t
+	desc = mdr_sec.10.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_sec.10.a
+		custom_effect_tooltip = mdr_te_ways_tt
+		ai_chance = { base = 70 }
+		add_war_support = 0.02
+	}
+	option = {
+		name = mdr_sec.10.b
+		add_stability = -0.02
+		add_political_power = 25
+		ai_chance = { base = 30 }
+	}
+}
+
+# Smuggling discovered.
+country_event = {
+	id = mdr_sec.11
+	title = mdr_sec.11.t
+	desc = mdr_sec.11.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = { has_country_flag = mdr_te_smuggle }
+
+	option = {
+		name = mdr_sec.11.a
+		set_temp_variable = { treasury_change = gdp_total }
+		multiply_temp_variable = { treasury_change = -0.0017 }
+		modify_treasury_effect = yes
+		clr_country_flag = mdr_te_smuggle
+		mdr_te_refresh = yes
+		add_stability = -0.02
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = mdr_sec.11.b
+		set_temp_variable = { treasury_change = gdp_total }
+		multiply_temp_variable = { treasury_change = -0.0031 }
+		modify_treasury_effect = yes
+		add_political_power = -40
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 OR = { original_tag = SOV original_tag = PER original_tag = NKO } }
+		}
+	}
+}
+
+news_event = {
+	id = mdr_sec.12
+	title = mdr_sec.12.t
+	desc = mdr_sec.12.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+
+	option = { name = mdr_sec.12.a ai_chance = { base = 100 } }
+}

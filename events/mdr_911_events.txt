@@ -1,0 +1,101 @@
+add_namespace = mdr_911
+
+# January 2000: the Kuala Lumpur meeting.
+country_event = {
+	id = mdr_911.1
+	title = mdr_911.1.t
+	desc = mdr_911.1.d
+	picture = GFX_bin_laden
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_911.1.a
+		trigger = { has_political_power > 25 }
+		custom_effect_tooltip = mdr_911_follow_tt
+		add_political_power = -25
+		hidden_effect = {
+			set_temp_variable = { mdr_911_cost = 0.7 }
+			mdr_911_follow = yes
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } }
+		}
+	}
+	option = {
+		name = mdr_911.no
+		add_political_power = 5
+		ai_chance = { base = 60 }
+	}
+}
+
+# July 2001: the Phoenix memo about flight schools.
+country_event = {
+	id = mdr_911.2
+	title = mdr_911.2.t
+	desc = mdr_911.2.d
+	picture = GFX_fbi
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_911.2.a
+		trigger = { has_political_power > 40 }
+		custom_effect_tooltip = mdr_911_follow_tt
+		add_political_power = -40
+		add_stability = -0.007
+		hidden_effect = {
+			set_temp_variable = { mdr_911_cost = 1.1 }
+			mdr_911_follow = yes
+		}
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } }
+		}
+	}
+	option = {
+		name = mdr_911.no
+		add_political_power = 5
+		ai_chance = { base = 70 }
+	}
+}
+
+# August 2001: the arrest of Zacarias Moussaoui.
+country_event = {
+	id = mdr_911.3
+	title = mdr_911.3.t
+	desc = mdr_911.3.d
+	picture = GFX_fbi
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_911.3.a
+		trigger = { has_political_power > 40 }
+		custom_effect_tooltip = mdr_911_follow_tt
+		add_political_power = -40
+		add_stability = -0.009
+		hidden_effect = {
+			set_temp_variable = { mdr_911_cost = 1.3 }
+			mdr_911_follow = yes
+		}
+		ai_chance = {
+			base = 35
+			modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } }
+		}
+	}
+	option = {
+		name = mdr_911.no
+		add_political_power = 5
+		ai_chance = { base = 65 }
+	}
+}
+
+# All three leads followed.
+country_event = {
+	id = mdr_911.4
+	title = mdr_911.4.t
+	desc = mdr_911.4.d
+	picture = GFX_fbi
+	is_triggered_only = yes
+
+	option = { name = mdr_911.4.a ai_chance = { base = 100 } }
+}

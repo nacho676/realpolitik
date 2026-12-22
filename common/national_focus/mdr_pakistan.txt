@@ -141,11 +141,21 @@ focus_tree = {
 		target = mdr_pak_P42
 		scroll_wheel_factor = 0.80
 	}
+	shortcut = {
+		name = mdr_pak_sc_DEF
+		target = mdr_pak_C11
+		scroll_wheel_factor = 0.80
+	}
+	shortcut = {
+		name = mdr_pak_sc_BUG
+		target = mdr_pak_B40
+		scroll_wheel_factor = 0.80
+	}
 
 	focus = {
 		id = mdr_pak_P1
 		icon = focus_generic_military_dictatorship
-		x = 11
+		x = 25
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -160,7 +170,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P2
 		icon = Focus_Parliament_Constitution
-		x = 10
+		x = 30
 		y = 1
 		cost = 10
 		prerequisite = { focus = mdr_pak_P1 }
@@ -177,7 +187,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P3
 		icon = anti_corruption
-		x = 12
+		x = 21
 		y = 1
 		cost = 10
 		prerequisite = { focus = mdr_pak_P1 }
@@ -193,7 +203,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P4
 		icon = KHM_administration
-		x = 9
+		x = 28
 		y = 2
 		cost = 10
 		prerequisite = { focus = mdr_pak_P2 }
@@ -210,10 +220,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P5
 		icon = Election
-		x = 13
+		x = 30
 		y = 2
 		cost = 10
 		prerequisite = { focus = mdr_pak_P2 }
+		mutually_exclusive = { focus = mdr_pak_P95 }
 		available = { date > 2002.3.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -227,7 +238,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P6
 		icon = constitution
-		x = 11
+		x = 32
 		y = 3
 		cost = 10
 		prerequisite = { focus = mdr_pak_P5 }
@@ -247,10 +258,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P7
 		icon = Duma_election
-		x = 11
+		x = 34
 		y = 4
 		cost = 10
-		prerequisite = { focus = mdr_pak_P6 }
+		prerequisite = { focus = mdr_pak_P6 focus = mdr_pak_P95 }
 		available = { date > 2002.10.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -272,7 +283,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P8
 		icon = const_reform_geo
-		x = 4
+		x = 22
 		y = 5
 		cost = 10
 		prerequisite = { focus = mdr_pak_P7 }
@@ -289,7 +300,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P9
 		icon = SOV_putin_dictator
-		x = 0
+		x = 24
 		y = 5
 		cost = 10
 		prerequisite = { focus = mdr_pak_P7 }
@@ -306,7 +317,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P10
 		icon = focus_junta_militar_arm
-		x = 6
+		x = 18
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_pak_P8 }
@@ -322,7 +333,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P11
 		icon = liberal_press
-		x = 11
+		x = 16
 		y = 2
 		cost = 10
 		prerequisite = { focus = mdr_pak_P3 }
@@ -338,7 +349,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P12
 		icon = television
-		x = 8
+		x = 14
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_pak_P11 }
@@ -354,7 +365,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P13
 		icon = Basrah_protests
-		x = 9
+		x = 15
 		y = 7
 		cost = 10
 		prerequisite = { focus = mdr_pak_P10 }
@@ -371,10 +382,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P14
 		icon = Russian_Emergency_Powers
-		x = 11
+		x = 15
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_pak_P13 }
+		mutually_exclusive = { focus = mdr_pak_P98 }
 		available = { date > 2007.11.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -388,11 +400,12 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P15A
 		icon = BRA_democracy_triumphant
-		x = 8
+		x = 18
 		y = 9
 		cost = 10
-		prerequisite = { focus = mdr_pak_P14 }
+		prerequisite = { focus = mdr_pak_P14 focus = mdr_pak_P98 }
 		mutually_exclusive = { focus = mdr_pak_P15B focus = mdr_pak_P15C }
+		available = { date > 2008.2.18 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P15A"
@@ -409,10 +422,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P16A
 		icon = KHM_democratic_coalition
-		x = 9
+		x = 21
 		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_pak_P15A }
+		prerequisite = { focus = mdr_pak_P96 focus = mdr_pak_P97 }
 		available = { date > 2008.3.25 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -429,7 +443,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P17A
 		icon = ARM_constitution
-		x = 10
+		x = 19
 		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_pak_P16A }
@@ -446,7 +460,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P18A
 		icon = BRA_electoral_reforms
-		x = 11
+		x = 17
 		y = 12
 		cost = 10
 		prerequisite = { focus = mdr_pak_P17A }
@@ -463,7 +477,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P19A
 		icon = BRA_the_2018_elections
-		x = 12
+		x = 16
 		y = 13
 		cost = 10
 		prerequisite = { focus = mdr_pak_P18A }
@@ -483,7 +497,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P20A
 		icon = anti_corruption
-		x = 11
+		x = 18
 		y = 14
 		cost = 10
 		prerequisite = { focus = mdr_pak_P19A }
@@ -500,7 +514,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P21A
 		icon = Election
-		x = 12
+		x = 16
 		y = 15
 		cost = 10
 		prerequisite = { focus = mdr_pak_P20A }
@@ -538,7 +552,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P23A
 		icon = reduced_administrative_pressure
-		x = 14
+		x = 13
 		y = 17
 		cost = 10
 		prerequisite = { focus = mdr_pak_P22A }
@@ -553,7 +567,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P24A
 		icon = MNT_democracy
-		x = 13
+		x = 14
 		y = 14
 		cost = 10
 		prerequisite = { focus = mdr_pak_P19A }
@@ -570,10 +584,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P15B
 		icon = geo_militar_junta
-		x = 13
+		x = 15
 		y = 9
 		cost = 10
-		prerequisite = { focus = mdr_pak_P14 }
+		prerequisite = { focus = mdr_pak_P14 focus = mdr_pak_P98 }
 		mutually_exclusive = { focus = mdr_pak_P15A focus = mdr_pak_P15C }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -587,7 +601,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P16B
 		icon = secret_police
-		x = 13
+		x = 11
 		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_pak_P15B }
@@ -603,7 +617,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P17B
 		icon = Generic_Policeman
-		x = 14
+		x = 7
 		y = 13
 		cost = 10
 		prerequisite = { focus = mdr_pak_P16B }
@@ -620,10 +634,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P18B
 		icon = focus_generic_entrenched_patriotism
-		x = 12
+		x = 10
 		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_pak_P16B }
+		mutually_exclusive = { focus = mdr_pak_P102 }
 		available = { date > 2011.10.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -640,10 +655,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P19B
 		icon = BRA_the_2018_elections
-		x = 14
+		x = 12
 		y = 12
 		cost = 10
-		prerequisite = { focus = mdr_pak_P18B }
+		prerequisite = { focus = mdr_pak_P18B focus = mdr_pak_P102 }
 		available = { date > 2018.7.25 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -660,10 +675,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P20B
 		icon = Paternal_Autocrat
-		x = 16
+		x = 14
 		y = 13
 		cost = 10
 		prerequisite = { focus = mdr_pak_P19B }
+		mutually_exclusive = { focus = mdr_pak_P103 }
 		available = { date > 2019.8.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
@@ -678,11 +694,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P21B
 		icon = press_censorship
-		x = 16
+		x = 10
 		y = 14
 		cost = 10
 		prerequisite = { focus = mdr_pak_P17B }
-		prerequisite = { focus = mdr_pak_P20B }
+		prerequisite = { focus = mdr_pak_P20B focus = mdr_pak_P103 }
 		available = { date > 2016.8.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -696,7 +712,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P22B
 		icon = focus_generic_commission
-		x = 16
+		x = 9
 		y = 15
 		cost = 10
 		prerequisite = { focus = mdr_pak_P21B }
@@ -713,7 +729,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P23B
 		icon = Generic_Corporatism
-		x = 16
+		x = 8
 		y = 16
 		cost = 10
 		prerequisite = { focus = mdr_pak_P22B }
@@ -730,8 +746,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P15C
 		icon = militaryjunta_revolut
-		x = 14
-		y = 11
+		x = 12
+		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_pak_P14 }
 		mutually_exclusive = { focus = mdr_pak_P15A focus = mdr_pak_P15B }
@@ -748,8 +764,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P16C
 		icon = Generic_Violent_Coup
-		x = 16
-		y = 12
+		x = 9
+		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_pak_P15C }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
@@ -764,8 +780,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P17C
 		icon = Paternal_Autocrat
-		x = 18
-		y = 13
+		x = 6
+		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_pak_P16C }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -780,8 +796,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P18C
 		icon = national_autocracy
-		x = 18
-		y = 14
+		x = 3
+		y = 12
 		cost = 10
 		prerequisite = { focus = mdr_pak_P17C }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
@@ -796,10 +812,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P19C
 		icon = Generic_Political_Killing
-		x = 18
-		y = 15
+		x = 0
+		y = 13
 		cost = 10
 		prerequisite = { focus = mdr_pak_P18C }
+		mutually_exclusive = { focus = mdr_pak_P104 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P19C"
@@ -812,7 +829,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P20C
 		icon = blr_referendum_belarus_2004
-		x = 18
+		x = 3
 		y = 16
 		cost = 10
 		prerequisite = { focus = mdr_pak_P19C }
@@ -828,10 +845,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P25
 		icon = focus_DEN_national_unity
-		x = 16
+		x = 7
 		y = 17
 		cost = 10
-		prerequisite = { focus = mdr_pak_P22A focus = mdr_pak_P23B focus = mdr_pak_P20C }
+		prerequisite = { focus = mdr_pak_P22A focus = mdr_pak_P23B focus = mdr_pak_P20C focus = mdr_pak_P104 }
 		available = { date > 2018.1.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -845,10 +862,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P26
 		icon = MEX_Purge_corrupt_judges
-		x = 13
+		x = 8
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_pak_P13 }
+		mutually_exclusive = { focus = mdr_pak_P100 }
 		available = { date > 2008.9.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -862,7 +880,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P27
 		icon = Focus_Parliament_Constitution
-		x = 17
+		x = 5
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_pak_P26 }
@@ -878,10 +896,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P28
 		icon = MEX_Bribe_the_judiciary
-		x = 17
+		x = 7
 		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_pak_P27 }
+		mutually_exclusive = { focus = mdr_pak_P101 }
 		available = { date > 2012.6.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
@@ -895,10 +914,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P29
 		icon = unite_the_opposition
-		x = 18
+		x = 4
 		y = 11
 		cost = 10
-		prerequisite = { focus = mdr_pak_P28 }
+		prerequisite = { focus = mdr_pak_P28 focus = mdr_pak_P101 }
 		available = { date > 2017.7.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -915,7 +934,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P30
 		icon = Election_graphics
-		x = 13
+		x = 17
 		y = 3
 		cost = 10
 		prerequisite = { focus = mdr_pak_P11 }
@@ -932,7 +951,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P31
 		icon = focus_generic_election
-		x = 13
+		x = 17
 		y = 4
 		cost = 10
 		prerequisite = { focus = mdr_pak_P30 }
@@ -949,7 +968,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P32
 		icon = Generic_Working_Class_Family
-		x = 2
+		x = 42
 		y = 5
 		cost = 10
 		prerequisite = { focus = mdr_pak_P7 }
@@ -968,7 +987,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P33
 		icon = focus_generic_welfare
-		x = 0
+		x = 42
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_pak_P32 }
@@ -990,7 +1009,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P34
 		icon = Generic_Corporatism
-		x = 6
+		x = 39
 		y = 5
 		cost = 10
 		prerequisite = { focus = mdr_pak_P7 }
@@ -1009,8 +1028,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P35
 		icon = Generic_Major_City
-		x = 11
-		y = 7
+		x = 38
+		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_pak_P34 }
 		available = { date > 2013.6.5 }
@@ -1029,7 +1048,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P36
 		icon = Generic_Socialist_Volunteers
-		x = 11
+		x = 36
 		y = 5
 		cost = 10
 		prerequisite = { focus = mdr_pak_P7 }
@@ -1049,7 +1068,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P37
 		icon = focus_generic_commission
-		x = 14
+		x = 36
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_pak_P36 }
@@ -1069,7 +1088,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P38
 		icon = Generic_Religious_Unity
-		x = 16
+		x = 48
 		y = 5
 		cost = 10
 		prerequisite = { focus = mdr_pak_P7 }
@@ -1093,7 +1112,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P39
 		icon = Generic_Urban_Partisans
-		x = 21
+		x = 33
 		y = 5
 		cost = 10
 		prerequisite = { focus = mdr_pak_P7 }
@@ -1111,29 +1130,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_P40
-		icon = Generic_Policeman
-		x = 22
-		y = 6
-		cost = 10
-		prerequisite = { focus = mdr_pak_P39 }
-		available = { date > 2013.9.1 }
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P40"
-			add_stability = 0.04
-			add_political_power = 13
-		}
-		ai_will_do = { base = 10 }
-	}
-
-	focus = {
 		id = mdr_pak_P41
 		icon = unite_the_opposition
-		x = 2
-		y = 6
+		x = 36
+		y = 7
 		cost = 10
-		prerequisite = { focus = mdr_pak_P36 focus = mdr_pak_P34 focus = mdr_pak_P32 }
+		prerequisite = { focus = mdr_pak_P33 focus = mdr_pak_P35 focus = mdr_pak_P37 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P41"
@@ -1146,7 +1148,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P42
 		icon = Focus_Parliament_Constitution
-		x = 26
+		x = 45
 		y = 5
 		cost = 10
 		prerequisite = { focus = mdr_pak_P7 }
@@ -1171,7 +1173,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P90
 		icon = unite_the_opposition
-		x = 26
+		x = 48
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_pak_P42 }
@@ -1188,8 +1190,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P91
 		icon = Generic_Infantry_Training
-		x = 28
-		y = 6
+		x = 46
+		y = 7
 		cost = 10
 		prerequisite = { focus = mdr_pak_P42 }
 		available = { date > 2004.1.1 }
@@ -1206,7 +1208,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P92
 		icon = Election_graphics
-		x = 27
+		x = 48
 		y = 7
 		cost = 10
 		prerequisite = { focus = mdr_pak_P90 }
@@ -1223,10 +1225,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P93
 		icon = focus_generic_election
-		x = 28
+		x = 47
 		y = 8
 		cost = 10
-		prerequisite = { focus = mdr_pak_P92 }
+		prerequisite = { focus = mdr_pak_P92 focus = mdr_pak_P91 }
 		available = { date > 2008.2.18 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -1244,7 +1246,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P94
 		icon = Generic_Corporatism
-		x = 29
+		x = 47
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_pak_P93 }
@@ -1264,7 +1266,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P43
 		icon = Generic_Conservatism
-		x = 4
+		x = 44
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_pak_P32 }
@@ -1288,7 +1290,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P44
 		icon = Generic_Working_Class_Family
-		x = 6
+		x = 42
 		y = 7
 		cost = 10
 		prerequisite = { focus = mdr_pak_P43 }
@@ -1305,7 +1307,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P45
 		icon = Generic_Intelligence_Gathering
-		x = 5
+		x = 41
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_pak_P44 }
@@ -1322,10 +1324,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P46
 		icon = farming_sector
-		x = 7
+		x = 45
 		y = 8
 		cost = 10
-		prerequisite = { focus = mdr_pak_P44 }
+		prerequisite = { focus = mdr_pak_P44 focus = mdr_pak_P33 }
 		available = { date > 2010.1.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -1344,10 +1346,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P47
 		icon = Generic_Conservatism
-		x = 9
-		y = 8
+		x = 44
+		y = 9
 		cost = 10
-		prerequisite = { focus = mdr_pak_P44 }
+		prerequisite = { focus = mdr_pak_P44 focus = mdr_pak_P45 }
 		available = { date > 2020.9.20 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -1364,8 +1366,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P48
 		icon = focus_DEN_national_unity
-		x = 6
-		y = 9
+		x = 44
+		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_pak_P47 }
 		available = { date > 2022.4.11 }
@@ -1382,7 +1384,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P50
 		icon = Generic_Religious_Unity
-		x = 10
+		x = 40
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_pak_P34 }
@@ -1402,7 +1404,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P51
 		icon = Election_graphics
-		x = 13
+		x = 40
 		y = 7
 		cost = 10
 		prerequisite = { focus = mdr_pak_P50 }
@@ -1422,7 +1424,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P52
 		icon = focus_generic_election
-		x = 15
+		x = 35
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_pak_P51 focus = mdr_pak_P35 }
@@ -1440,7 +1442,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P53
 		icon = nuclear_energy
-		x = 19
+		x = 35
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_pak_P52 }
@@ -1459,7 +1461,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P54
 		icon = Generic_Policeman
-		x = 15
+		x = 33
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_pak_P52 }
@@ -1480,7 +1482,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P55
 		icon = Generic_Working_Class_Family
-		x = 15
+		x = 36
 		y = 10
 		cost = 10
 		prerequisite = { focus = mdr_pak_P47 focus = mdr_pak_P54 }
@@ -1502,10 +1504,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P56
 		icon = Generic_Conservatism
-		x = 16
+		x = 32
 		y = 11
 		cost = 10
-		prerequisite = { focus = mdr_pak_P55 }
+		prerequisite = { focus = mdr_pak_P55 focus = mdr_pak_P52 }
 		available = { date > 2024.3.3 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -1523,7 +1525,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P60
 		icon = Generic_Socialist_Volunteers
-		x = 16
+		x = 32
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_pak_P36 }
@@ -1544,7 +1546,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P61
 		icon = wheat_field
-		x = 12
+		x = 34
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_pak_P36 }
@@ -1563,10 +1565,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P62
 		icon = Generic_Hammer_Star
-		x = 15
+		x = 34
 		y = 7
 		cost = 10
-		prerequisite = { focus = mdr_pak_P37 focus = mdr_pak_P60 }
+		prerequisite = { focus = mdr_pak_P37 }
+		prerequisite = { focus = mdr_pak_P60 focus = mdr_pak_P61 }
 		available = { date > 2018.8.18 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -1580,7 +1583,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P63
 		icon = focus_generic_welfare
-		x = 17
+		x = 33
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_pak_P62 }
@@ -1602,7 +1605,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P64
 		icon = Generic_Intelligence_Gathering
-		x = 19
+		x = 37
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_pak_P62 }
@@ -1622,11 +1625,12 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P65
-		icon = Generic_Mortar
-		x = 21
+		icon = Generic_Policeman
+		x = 42
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_pak_P64 }
+		mutually_exclusive = { focus = mdr_pak_P106 }
 		available = { date > 2024.1.13 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
@@ -1644,7 +1648,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P70
 		icon = islam_laws
-		x = 18
+		x = 50
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_pak_P38 }
@@ -1663,30 +1667,9 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_P71
-		icon = islamic_organization
-		x = 20
-		y = 6
-		cost = 10
-		prerequisite = { focus = mdr_pak_P38 }
-		available = { date > 2006.12.1 }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P71"
-			set_temp_variable = { party_index = 21 }
-			set_temp_variable = { party_popularity_increase = 0.03 }
-			set_temp_variable = { temp_outlook_increase = 0.03 }
-			change_relative_party_popularity = yes
-			add_political_power = 11
-			add_stability = -0.01
-		}
-		ai_will_do = { base = 10 }
-	}
-
-	focus = {
 		id = mdr_pak_P72
 		icon = Islam_start
-		x = 20
+		x = 50
 		y = 7
 		cost = 10
 		prerequisite = { focus = mdr_pak_P70 }
@@ -1706,7 +1689,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P73
 		icon = islamic_militia_01
-		x = 21
+		x = 50
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_pak_P72 }
@@ -1727,7 +1710,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P74
 		icon = Generic_Mortar
-		x = 23
+		x = 50
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_pak_P73 }
@@ -1748,7 +1731,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P80
 		icon = Generic_Urban_Partisans
-		x = 24
+		x = 30
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_pak_P39 }
@@ -1758,6 +1741,7 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P80"
 			add_political_power = -11
 			add_stability = -0.04
+			add_stability = 0.02
 		}
 		ai_will_do = { base = 8 }
 	}
@@ -1765,10 +1749,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P81
 		icon = Generic_Intelligence_Gathering
-		x = 23
+		x = 30
 		y = 7
 		cost = 10
-		prerequisite = { focus = mdr_pak_P40 }
+		prerequisite = { focus = mdr_pak_P80 }
 		available = { date > 2016.8.22 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
@@ -1786,7 +1770,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_P82
 		icon = Generic_Major_City
-		x = 23
+		x = 30
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_pak_P81 }
@@ -1808,8 +1792,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N1
 		icon = nuclear_bomb
-		x = 45
-		y = 0
+		x = 22
+		y = 20
 		cost = 5
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
@@ -1823,8 +1807,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N2
 		icon = embargo
-		x = 42
-		y = 1
+		x = 14
+		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_pak_N1 }
 		available = { date > 2001.9.20 }
@@ -1839,10 +1823,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N3
 		icon = start_nuke_prog
-		x = 38
-		y = 1
+		x = 27
+		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_pak_N1 }
+		mutually_exclusive = { focus = mdr_pak_N50 }
 		available = { date > 2000.2.1 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -1856,10 +1841,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N4
 		icon = nuclear_banned_1
-		x = 32
-		y = 2
+		x = 34
+		y = 22
 		cost = 10
-		prerequisite = { focus = mdr_pak_N3 }
+		prerequisite = { focus = mdr_pak_N3 focus = mdr_pak_N50 }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N4"
@@ -1872,8 +1857,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N5
 		icon = ahmadi_research
-		x = 44
-		y = 1
+		x = 16
+		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_pak_N1 }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
@@ -1888,8 +1873,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N6A
 		icon = circumvent_npt
-		x = 38
-		y = 2
+		x = 3
+		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_N5 }
 		mutually_exclusive = { focus = mdr_pak_N6B }
@@ -1900,6 +1885,7 @@ focus_tree = {
 			set_temp_variable = { treasury_change = 0.07 }
 			modify_treasury_effect = yes
 			add_threat = 5
+			country_event = { id = mdr_pakx.5 days = 1300 }
 		}
 		ai_will_do = {
 			base = 3
@@ -1910,8 +1896,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N6B
 		icon = abide_npt
-		x = 34
-		y = 2
+		x = 8
+		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_N5 }
 		mutually_exclusive = { focus = mdr_pak_N6A }
@@ -1928,10 +1914,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N7
 		icon = nukes_under_usa
-		x = 36
-		y = 3
+		x = 1
+		y = 24
 		cost = 10
-		prerequisite = { focus = mdr_pak_N6B }
+		prerequisite = { focus = mdr_pak_N51 focus = mdr_pak_N52 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N7"
@@ -1944,10 +1930,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N8
 		icon = guided_missile
-		x = 40
-		y = 2
+		x = 30
+		y = 22
 		cost = 10
-		prerequisite = { focus = mdr_pak_N3 }
+		prerequisite = { focus = mdr_pak_N3 focus = mdr_pak_N50 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N8"
@@ -1960,8 +1946,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N9
 		icon = indian_rocket
-		x = 40
-		y = 4
+		x = 27
+		y = 24
 		cost = 10
 		prerequisite = { focus = mdr_pak_N8 }
 		available = { date > 2004.3.1 }
@@ -1977,8 +1963,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N10
 		icon = guided_missile2
-		x = 32
-		y = 3
+		x = 25
+		y = 23
 		cost = 10
 		prerequisite = { focus = mdr_pak_N8 }
 		available = { date > 2005.8.1 }
@@ -1994,8 +1980,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N11
 		icon = SIA_missiles
-		x = 45
-		y = 5
+		x = 23
+		y = 25
 		cost = 10
 		prerequisite = { focus = mdr_pak_N9 }
 		available = { date > 2017.1.1 }
@@ -2010,8 +1996,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N12
 		icon = rosatom
-		x = 38
-		y = 4
+		x = 18
+		y = 24
 		cost = 10
 		prerequisite = { focus = mdr_pak_N10 }
 		mutually_exclusive = { focus = mdr_pak_N13 }
@@ -2028,8 +2014,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N13
 		icon = nuclear_banned_1
-		x = 32
-		y = 4
+		x = 23
+		y = 24
 		cost = 10
 		prerequisite = { focus = mdr_pak_N10 }
 		mutually_exclusive = { focus = mdr_pak_N12 }
@@ -2045,8 +2031,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N14
 		icon = generic_space
-		x = 43
-		y = 5
+		x = 15
+		y = 25
 		cost = 10
 		prerequisite = { focus = mdr_pak_N12 }
 		available = { date > 2013.1.1 }
@@ -2062,10 +2048,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N15
 		icon = army_nuclear_boom
-		x = 47
-		y = 6
+		x = 19
+		y = 26
 		cost = 10
 		prerequisite = { focus = mdr_pak_N11 focus = mdr_pak_N14 }
+		prerequisite = { focus = mdr_pak_N10 }
 		available = { date > 2017.1.1 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY }
 		completion_reward = {
@@ -2079,8 +2066,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N16
 		icon = uranium_processing
-		x = 44
-		y = 2
+		x = 10
+		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_N5 }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
@@ -2095,8 +2082,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N17
 		icon = uranium_production
-		x = 43
-		y = 3
+		x = 9
+		y = 23
 		cost = 10
 		prerequisite = { focus = mdr_pak_N16 }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
@@ -2112,8 +2099,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N18
 		icon = nuclear_rector
-		x = 46
-		y = 4
+		x = 12
+		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_N5 }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
@@ -2128,8 +2115,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N19
 		icon = nukes_in_production
-		x = 49
-		y = 5
+		x = 11
+		y = 23
 		cost = 10
 		prerequisite = { focus = mdr_pak_N18 }
 		available = { date > 2010.6.1 }
@@ -2145,8 +2132,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N20
 		icon = nuclear_science
-		x = 51
-		y = 5
+		x = 7
+		y = 23
 		cost = 10
 		prerequisite = { focus = mdr_pak_N16 }
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -2161,10 +2148,12 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N21
 		icon = bombs3
-		x = 50
-		y = 6
+		x = 3
+		y = 24
 		cost = 10
-		prerequisite = { focus = mdr_pak_N19 focus = mdr_pak_N20 }
+		prerequisite = { focus = mdr_pak_N19 }
+		prerequisite = { focus = mdr_pak_N20 }
+		mutually_exclusive = { focus = mdr_pak_N53 }
 		available = { date > 2015.1.1 }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
@@ -2178,8 +2167,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N22
 		icon = nuclear_energy
-		x = 46
-		y = 1
+		x = 18
+		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_pak_N1 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -2194,8 +2183,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N23
 		icon = nuclear_energy
-		x = 42
-		y = 2
+		x = 16
+		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_N22 }
 		available = { date > 2011.1.1 }
@@ -2211,10 +2200,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N24
 		icon = tokamak_reactor
-		x = 45
-		y = 3
+		x = 18
+		y = 23
 		cost = 10
 		prerequisite = { focus = mdr_pak_N23 }
+		prerequisite = { focus = mdr_pak_N27 }
 		available = { date > 2015.1.1 }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
@@ -2228,8 +2218,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N25
 		icon = diplomatic_treaty
-		x = 46
-		y = 2
+		x = 14
+		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_N22 }
 		available = { date > 2016.5.1 }
@@ -2245,8 +2235,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N26
 		icon = bombay_university
-		x = 48
-		y = 2
+		x = 18
+		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_N22 }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
@@ -2261,8 +2251,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N27
 		icon = energoatom
-		x = 50
-		y = 2
+		x = 20
+		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_N22 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -2277,8 +2267,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N28
 		icon = refuse_treaty
-		x = 54
-		y = 1
+		x = 25
+		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_pak_N1 }
 		mutually_exclusive = { focus = mdr_pak_N29 }
@@ -2294,8 +2284,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N29
 		icon = accept_treaty
-		x = 48
-		y = 1
+		x = 20
+		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_pak_N1 }
 		mutually_exclusive = { focus = mdr_pak_N28 }
@@ -2316,8 +2306,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N30
 		icon = treaty
-		x = 52
-		y = 2
+		x = 22
+		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_N28 }
 		mutually_exclusive = { focus = mdr_pak_N31 focus = mdr_pak_N32 }
@@ -2334,8 +2324,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N31
 		icon = treaty3
-		x = 57
-		y = 2
+		x = 25
+		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_N28 }
 		mutually_exclusive = { focus = mdr_pak_N30 focus = mdr_pak_N32 }
@@ -2357,8 +2347,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N32
 		icon = nuclear_explosion_1
-		x = 62
-		y = 2
+		x = 28
+		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_N28 }
 		mutually_exclusive = { focus = mdr_pak_N30 focus = mdr_pak_N31 }
@@ -2376,8 +2366,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N33
 		icon = refuse_treaty2
-		x = 56
-		y = 3
+		x = 23
+		y = 23
 		cost = 10
 		prerequisite = { focus = mdr_pak_N30 focus = mdr_pak_N31 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY }
@@ -2392,10 +2382,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N34
 		icon = treaty2
-		x = 36
-		y = 2
+		x = 32
+		y = 22
 		cost = 10
-		prerequisite = { focus = mdr_pak_N3 }
+		prerequisite = { focus = mdr_pak_N3 focus = mdr_pak_N50 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N34"
@@ -2408,8 +2398,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N35
 		icon = diplomatic_treaty
-		x = 34
-		y = 3
+		x = 31
+		y = 23
 		cost = 10
 		prerequisite = { focus = mdr_pak_N34 }
 		available = { date > 2005.10.1 }
@@ -2425,8 +2415,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N36
 		icon = examine_foreign_science
-		x = 38
-		y = 3
+		x = 33
+		y = 23
 		cost = 10
 		prerequisite = { focus = mdr_pak_N34 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY }
@@ -2441,8 +2431,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N37
 		icon = radar
-		x = 40
-		y = 3
+		x = 29
+		y = 23
 		cost = 10
 		prerequisite = { focus = mdr_pak_N8 }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ECONOMY }
@@ -2457,8 +2447,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N38
 		icon = generic_space
-		x = 42
-		y = 4
+		x = 29
+		y = 24
 		cost = 10
 		prerequisite = { focus = mdr_pak_N37 }
 		available = { date > 2011.8.1 }
@@ -2474,8 +2464,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N39
 		icon = international_space_station
-		x = 47
-		y = 5
+		x = 29
+		y = 25
 		cost = 10
 		prerequisite = { focus = mdr_pak_N38 }
 		available = { date > 2025.1.1 }
@@ -2491,10 +2481,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N40
 		icon = focus_generic_nuclear_development
-		x = 49
-		y = 7
+		x = 5
+		y = 27
 		cost = 10
-		prerequisite = { focus = mdr_pak_N15 focus = mdr_pak_N21 }
+		prerequisite = { focus = mdr_pak_N15 focus = mdr_pak_N42 }
+		prerequisite = { focus = mdr_pak_N21 focus = mdr_pak_N53 }
 		available = { date > 2022.1.1 }
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
@@ -2508,8 +2499,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N41
 		icon = natanz_nuclear_facility
-		x = 36
-		y = 4
+		x = 0
+		y = 25
 		cost = 10
 		prerequisite = { focus = mdr_pak_N7 }
 		available = { date > 2014.1.1 }
@@ -2525,8 +2516,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_N42
 		icon = bombs
-		x = 45
-		y = 6
+		x = 9
+		y = 26
 		cost = 10
 		prerequisite = { focus = mdr_pak_N14 }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -2541,7 +2532,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K1
 		icon = focus_RAJ_the_pakistan_movement
-		x = 7
+		x = 53
 		y = 20
 		cost = 5
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_STABILITY }
@@ -2556,7 +2547,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K2A
 		icon = align_to_india
-		x = 3
+		x = 58
 		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_pak_K1 }
@@ -2574,8 +2565,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K2B
 		icon = attack_india
-		x = 7
-		y = 26
+		x = 53
+		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_pak_K1 }
 		mutually_exclusive = { focus = mdr_pak_K2A }
@@ -2592,7 +2583,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K3
 		icon = border_war
-		x = 5
+		x = 49
 		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_pak_K1 }
@@ -2608,7 +2599,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K4
 		icon = treaty
-		x = 4
+		x = 49
 		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_K3 }
@@ -2626,7 +2617,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K5
 		icon = ISR_peace_for_iran
-		x = 3
+		x = 48
 		y = 23
 		cost = 10
 		prerequisite = { focus = mdr_pak_K4 }
@@ -2643,7 +2634,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K6
 		icon = Generic_Train
-		x = 0
+		x = 48
 		y = 24
 		cost = 10
 		prerequisite = { focus = mdr_pak_K5 }
@@ -2660,7 +2651,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K7
 		icon = diplomatic_treaty
-		x = 2
+		x = 43
 		y = 24
 		cost = 10
 		prerequisite = { focus = mdr_pak_K5 }
@@ -2678,10 +2669,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K8
 		icon = Trade_with_the_east
-		x = 0
+		x = 47
 		y = 25
 		cost = 10
-		prerequisite = { focus = mdr_pak_K6 }
+		prerequisite = { focus = mdr_pak_K6 focus = mdr_pak_K30 }
 		available = { date > 2008.10.21 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ECONOMY }
 		completion_reward = {
@@ -2696,7 +2687,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K9
 		icon = counter
-		x = 4
+		x = 51
 		y = 24
 		cost = 10
 		prerequisite = { focus = mdr_pak_K5 }
@@ -2712,23 +2703,24 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K10
 		icon = ExpandTrade
-		x = 2
+		x = 51
 		y = 25
 		cost = 10
 		prerequisite = { focus = mdr_pak_K9 }
+		mutually_exclusive = { focus = mdr_pak_K52 }
 		available = { date > 2011.11.1 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K10"
 			mdr_pak_mfn_india = yes
 		}
-		ai_will_do = { base = 14 }
+		ai_will_do = { base = 6 }
 	}
 
 	focus = {
 		id = mdr_pak_K11
 		icon = Generic_Major_City
-		x = 4
+		x = 49
 		y = 25
 		cost = 10
 		prerequisite = { focus = mdr_pak_K9 }
@@ -2745,7 +2737,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K12
 		icon = border_conflict_bunker
-		x = 4
+		x = 48
 		y = 26
 		cost = 10
 		prerequisite = { focus = mdr_pak_K11 }
@@ -2763,7 +2755,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K13
 		icon = bombingiran
-		x = 2
+		x = 47
 		y = 27
 		cost = 10
 		prerequisite = { focus = mdr_pak_K12 }
@@ -2781,8 +2773,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K14
 		icon = Generic_Redraw_Borders
-		x = 4
-		y = 27
+		x = 43
+		y = 28
 		cost = 10
 		prerequisite = { focus = mdr_pak_K12 }
 		available = { date > 2019.8.5 }
@@ -2799,10 +2791,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K15
 		icon = accept_treaty
-		x = 2
-		y = 28
+		x = 43
+		y = 29
 		cost = 10
-		prerequisite = { focus = mdr_pak_K13 focus = mdr_pak_K14 }
+		prerequisite = { focus = mdr_pak_K53 focus = mdr_pak_K14 }
 		available = { date > 2021.2.25 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -2817,10 +2809,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K16
 		icon = attack_india
-		x = 1
-		y = 29
+		x = 44
+		y = 30
 		cost = 10
 		prerequisite = { focus = mdr_pak_K15 }
+		prerequisite = { focus = mdr_pak_K47 }
 		available = { date > 2025.5.7 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
 		completion_reward = {
@@ -2833,25 +2826,9 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_K17
-		icon = Dutch_Watermanagement
-		x = 4
-		y = 28
-		cost = 10
-		prerequisite = { focus = mdr_pak_K14 }
-		available = { date > 2025.4.23 }
-		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ECONOMY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K17"
-			mdr_pak_indus_suspension = yes
-		}
-		ai_will_do = { base = 24 }
-	}
-
-	focus = {
 		id = mdr_pak_K20
 		icon = ARM_peace_policy
-		x = 7
+		x = 47
 		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_pak_K1 }
@@ -2867,7 +2844,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K21
 		icon = Focus_Liberationist
-		x = 7
+		x = 47
 		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_K20 }
@@ -2884,7 +2861,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K22
 		icon = Generic_Liberation
-		x = 6
+		x = 46
 		y = 23
 		cost = 10
 		prerequisite = { focus = mdr_pak_K21 }
@@ -2900,7 +2877,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K23
 		icon = Mountain_Top_Mining
-		x = 9
+		x = 60
 		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_pak_K1 }
@@ -2917,7 +2894,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K24
 		icon = focus_generic_improve_the_administration
-		x = 9
+		x = 61
 		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_K23 }
@@ -2933,60 +2910,9 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_K25
-		icon = Generic_Railroads
-		x = 8
-		y = 23
-		cost = 10
-		prerequisite = { focus = mdr_pak_K24 }
-		available = { date > 2010.1.1 }
-		search_filters = { FOCUS_FILTER_ECONOMY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K25"
-			421 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-			set_temp_variable = { treasury_change = 0.05 }
-			modify_treasury_effect = yes
-		}
-		ai_will_do = { base = 22 }
-	}
-
-	focus = {
-		id = mdr_pak_K26
-		icon = Generic_Hammer_Star
-		x = 10
-		y = 23
-		cost = 10
-		prerequisite = { focus = mdr_pak_K24 }
-		available = { date > 2008.6.1 }
-		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K26"
-			420 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			add_timed_idea = { idea = mdr_pak_neelum_jhelum days = 3650 }
-		}
-		ai_will_do = { base = 20 }
-	}
-
-	focus = {
-		id = mdr_pak_K27
-		icon = tokamak_reactor
-		x = 8
-		y = 24
-		cost = 10
-		prerequisite = { focus = mdr_pak_K26 }
-		search_filters = { FOCUS_FILTER_ECONOMY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K27"
-			420 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			add_political_power = 11
-		}
-		ai_will_do = { base = 14 }
-	}
-
-	focus = {
 		id = mdr_pak_K28
 		icon = focus_RAJ_mountain_guns
-		x = 11
+		x = 51
 		y = 21
 		cost = 10
 		prerequisite = { focus = mdr_pak_K1 }
@@ -3002,7 +2928,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K29
 		icon = Generic_Transport_Helicopter
-		x = 11
+		x = 52
 		y = 22
 		cost = 10
 		prerequisite = { focus = mdr_pak_K28 }
@@ -3018,7 +2944,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K30
 		icon = focus_RAJ_a_policy_of_silence
-		x = 6
+		x = 46
 		y = 24
 		cost = 10
 		prerequisite = { focus = mdr_pak_K5 }
@@ -3035,7 +2961,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K31
 		icon = focus_RAJ_a_policy_of_silence
-		x = 6
+		x = 45
 		y = 25
 		cost = 10
 		prerequisite = { focus = mdr_pak_K30 }
@@ -3051,7 +2977,7 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K32
 		icon = Trade_with_the_east
-		x = 2
+		x = 51
 		y = 26
 		cost = 10
 		prerequisite = { focus = mdr_pak_K10 }
@@ -3068,10 +2994,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K33
 		icon = anti_war_with_big_gun
-		x = 3
-		y = 29
+		x = 43
+		y = 32
 		cost = 10
-		prerequisite = { focus = mdr_pak_K15 }
+		prerequisite = { focus = mdr_pak_K15 focus = mdr_pak_K55 }
 		available = { date > 2022.1.1 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
@@ -3088,10 +3014,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K34
 		icon = focus_DEN_national_unity
-		x = 3
-		y = 30
+		x = 41
+		y = 33
 		cost = 10
-		prerequisite = { focus = mdr_pak_K33 }
+		prerequisite = { focus = mdr_pak_K33 focus = mdr_pak_K50 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K34"
@@ -3108,10 +3034,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K40
 		icon = attack_india
-		x = 6
-		y = 27
+		x = 55
+		y = 29
 		cost = 10
-		prerequisite = { focus = mdr_pak_K2B focus = mdr_pak_K12 }
+		prerequisite = { focus = mdr_pak_K2B focus = mdr_pak_K12 focus = mdr_pak_K54 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K40"
@@ -3128,8 +3054,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K41
 		icon = Generic_Soldiers_Defense
-		x = 6
-		y = 28
+		x = 57
+		y = 30
 		cost = 10
 		prerequisite = { focus = mdr_pak_K40 }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -3147,8 +3073,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K42
 		icon = Claim_Budjak
-		x = 6
-		y = 29
+		x = 58
+		y = 31
 		cost = 10
 		prerequisite = { focus = mdr_pak_K41 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ARMY_XP }
@@ -3169,8 +3095,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K43
 		icon = annex_country
-		x = 6
-		y = 30
+		x = 59
+		y = 32
 		cost = 10
 		prerequisite = { focus = mdr_pak_K42 }
 		available = { has_war = yes }
@@ -3189,10 +3115,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K44
 		icon = focus_AFG_integrate_tajik_and_uzbek_republics
-		x = 6
-		y = 31
+		x = 62
+		y = 33
 		cost = 10
 		prerequisite = { focus = mdr_pak_K43 }
+		mutually_exclusive = { focus = mdr_pak_K57 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K44"
@@ -3207,10 +3134,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K45
 		icon = focus_RAJ_the_legacy_of_babur
-		x = 6
-		y = 32
+		x = 60
+		y = 34
 		cost = 10
-		prerequisite = { focus = mdr_pak_K44 }
+		prerequisite = { focus = mdr_pak_K44 focus = mdr_pak_K57 }
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K45"
@@ -3227,8 +3154,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K46
 		icon = focus_RAJ_the_other_solution
-		x = 8
-		y = 28
+		x = 55
+		y = 30
 		cost = 10
 		prerequisite = { focus = mdr_pak_K40 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ARMY_XP }
@@ -3246,8 +3173,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_K47
 		icon = army_pzrk1
-		x = 0
-		y = 28
+		x = 45
+		y = 29
 		cost = 10
 		prerequisite = { focus = mdr_pak_K13 }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -3260,26 +3187,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_K48
-		icon = drone2
-		x = 1
-		y = 30
-		cost = 10
-		prerequisite = { focus = mdr_pak_K16 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K48"
-			add_tech_bonus = { name = mdr_pak_drones bonus = 0.5 uses = 2 category = CAT_air_drones }
-			army_experience = 10
-		}
-		ai_will_do = { base = 22 }
-	}
-
-	focus = {
 		id = mdr_pak_A1
 		icon = align_to_afghanistan
-		x = 22
-		y = 20
+		x = 12
+		y = 37
 		cost = 5
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
@@ -3293,8 +3204,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A2
 		icon = align_to_taliban
-		x = 18
-		y = 21
+		x = 16
+		y = 38
 		cost = 10
 		prerequisite = { focus = mdr_pak_A1 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY }
@@ -3309,8 +3220,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A3
 		icon = Jihadi_Fighters
-		x = 20
-		y = 21
+		x = 7
+		y = 38
 		cost = 10
 		prerequisite = { focus = mdr_pak_A1 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
@@ -3325,8 +3236,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A4A
 		icon = align_to_america
-		x = 22
-		y = 21
+		x = 14
+		y = 38
 		cost = 10
 		prerequisite = { focus = mdr_pak_A1 }
 		mutually_exclusive = { focus = mdr_pak_A4B }
@@ -3344,8 +3255,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A4B
 		icon = align_to_taliban
-		x = 27
-		y = 21
+		x = 9
+		y = 38
 		cost = 10
 		prerequisite = { focus = mdr_pak_A1 }
 		mutually_exclusive = { focus = mdr_pak_A4A }
@@ -3366,8 +3277,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A5
 		icon = air_industry
-		x = 22
-		y = 22
+		x = 10
+		y = 39
 		cost = 10
 		prerequisite = { focus = mdr_pak_A4A }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ARMY_XP }
@@ -3382,8 +3293,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A6
 		icon = ExpandTrade
-		x = 24
-		y = 22
+		x = 16
+		y = 39
 		cost = 10
 		prerequisite = { focus = mdr_pak_A4A }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_DIPLOMACY }
@@ -3397,28 +3308,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_A7
-		icon = ISA_Afghanistan
-		x = 20
-		y = 23
-		cost = 10
-		prerequisite = { focus = mdr_pak_A5 }
-		available = { date > 2004.6.1 }
-		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A7"
-			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
-			army_experience = 10
-			add_ideas = mdr_pak_major_ally
-		}
-		ai_will_do = { base = 28 }
-	}
-
-	focus = {
 		id = mdr_pak_A8
 		icon = border_patrol_increase
-		x = 23
-		y = 23
+		x = 14
+		y = 40
 		cost = 10
 		prerequisite = { focus = mdr_pak_A5 }
 		available = { date > 2004.3.1 }
@@ -3434,10 +3327,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A9
 		icon = treaty2
-		x = 24
-		y = 24
+		x = 10
+		y = 41
 		cost = 10
-		prerequisite = { focus = mdr_pak_A8 }
+		prerequisite = { focus = mdr_pak_A8 focus = mdr_pak_A62 }
+		mutually_exclusive = { focus = mdr_pak_A63 }
 		available = { date > 2006.9.5 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
@@ -3450,10 +3344,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A10
 		icon = Generic_Urban_Partisans
-		x = 22
-		y = 25
+		x = 12
+		y = 42
 		cost = 10
-		prerequisite = { focus = mdr_pak_A9 }
+		prerequisite = { focus = mdr_pak_A9 focus = mdr_pak_A63 focus = mdr_pak_A61 }
 		available = { date > 2007.7.3 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
@@ -3466,8 +3360,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A11
 		icon = chechen_jihad
-		x = 20
-		y = 26
+		x = 12
+		y = 43
 		cost = 10
 		prerequisite = { focus = mdr_pak_A10 }
 		available = { date > 2007.12.14 }
@@ -3483,8 +3377,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A12
 		icon = afghan_na_offensive
-		x = 18
-		y = 27
+		x = 12
+		y = 44
 		cost = 10
 		prerequisite = { focus = mdr_pak_A11 }
 		available = { date > 2009.5.1 }
@@ -3500,8 +3394,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A13
 		icon = attack_taliban
-		x = 17
-		y = 28
+		x = 11
+		y = 45
 		cost = 10
 		prerequisite = { focus = mdr_pak_A12 }
 		available = { date > 2009.10.1 }
@@ -3517,10 +3411,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A14A
 		icon = drone
-		x = 15
-		y = 24
+		x = 5
+		y = 40
 		cost = 10
-		prerequisite = { focus = mdr_pak_A7 }
+		prerequisite = { focus = mdr_pak_A5 }
 		mutually_exclusive = { focus = mdr_pak_A14B }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
@@ -3533,10 +3427,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A14B
 		icon = army_antiair
-		x = 20
-		y = 24
+		x = 0
+		y = 40
 		cost = 10
-		prerequisite = { focus = mdr_pak_A7 }
+		prerequisite = { focus = mdr_pak_A5 focus = mdr_pak_A60 }
 		mutually_exclusive = { focus = mdr_pak_A14A }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
@@ -3554,8 +3448,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A15
 		icon = counter
-		x = 16
-		y = 29
+		x = 13
+		y = 46
 		cost = 10
 		prerequisite = { focus = mdr_pak_A13 }
 		available = { date > 2011.5.2 }
@@ -3570,8 +3464,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A16
 		icon = refuse_treaty
-		x = 15
-		y = 30
+		x = 11
+		y = 47
 		cost = 10
 		prerequisite = { focus = mdr_pak_A15 }
 		available = { date > 2011.11.26 }
@@ -3580,6 +3474,7 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A16"
 			mdr_pak_nato_route_closed = yes
 			add_war_support = 0.05
+			country_event = { id = mdr_pak.20 }
 		}
 		ai_will_do = { base = 28 }
 	}
@@ -3587,10 +3482,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A17
 		icon = accept_treaty
-		x = 14
-		y = 31
+		x = 11
+		y = 48
 		cost = 10
 		prerequisite = { focus = mdr_pak_A16 }
+		mutually_exclusive = { focus = mdr_pak_A66 }
 		available = { date > 2012.7.3 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ECONOMY }
 		completion_reward = {
@@ -3605,10 +3501,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A18
 		icon = border_war
-		x = 18
-		y = 29
+		x = 7
+		y = 46
 		cost = 10
 		prerequisite = { focus = mdr_pak_A13 }
+		prerequisite = { focus = mdr_pak_A14A focus = mdr_pak_A14B }
 		available = { date > 2014.6.15 }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
@@ -3623,8 +3520,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A19
 		icon = SSNP_Militias_skull
-		x = 17
-		y = 30
+		x = 9
+		y = 47
 		cost = 10
 		prerequisite = { focus = mdr_pak_A18 }
 		available = { date > 2014.12.16 }
@@ -3639,8 +3536,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A20
 		icon = bul_special_forces
-		x = 16
-		y = 31
+		x = 5
+		y = 48
 		cost = 10
 		prerequisite = { focus = mdr_pak_A19 }
 		available = { date > 2017.2.22 }
@@ -3656,10 +3553,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A21
 		icon = focus_AFG_border_guards
-		x = 19
-		y = 30
+		x = 2
+		y = 47
 		cost = 10
 		prerequisite = { focus = mdr_pak_A18 }
+		mutually_exclusive = { focus = mdr_pak_A67 }
 		available = { date > 2017.3.1 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
@@ -3673,10 +3571,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A22
 		icon = focus_generic_improve_the_administration
-		x = 20
-		y = 31
+		x = 3
+		y = 48
 		cost = 10
-		prerequisite = { focus = mdr_pak_A21 }
+		prerequisite = { focus = mdr_pak_A21 focus = mdr_pak_A67 }
 		available = { date > 2018.5.31 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
@@ -3690,8 +3588,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A23
 		icon = Generic_Redraw_Borders
-		x = 18
-		y = 32
+		x = 3
+		y = 49
 		cost = 10
 		prerequisite = { focus = mdr_pak_A22 }
 		available = { date > 2018.9.1 }
@@ -3709,8 +3607,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A24
 		icon = Generic_Railroads
-		x = 26
-		y = 23
+		x = 18
+		y = 40
 		cost = 10
 		prerequisite = { focus = mdr_pak_A6 }
 		available = { date > 2010.10.1 }
@@ -3726,8 +3624,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A25
 		icon = Great_northern_railway
-		x = 26
-		y = 24
+		x = 19
+		y = 41
 		cost = 10
 		prerequisite = { focus = mdr_pak_A24 }
 		available = { date > 2012.1.1 }
@@ -3744,8 +3642,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A26
 		icon = Generic_Hammer_Star
-		x = 28
-		y = 24
+		x = 17
+		y = 41
 		cost = 10
 		prerequisite = { focus = mdr_pak_A24 }
 		available = { date > 2015.12.1 }
@@ -3761,10 +3659,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A27
 		icon = focus_AFG_education_reform
-		x = 22
-		y = 24
+		x = 16
+		y = 40
 		cost = 10
-		prerequisite = { focus = mdr_pak_A7 }
+		prerequisite = { focus = mdr_pak_A5 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A27"
@@ -3777,10 +3675,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A28
 		icon = Generic_Mortar
-		x = 20
-		y = 32
+		x = 7
+		y = 48
 		cost = 10
-		prerequisite = { focus = mdr_pak_A22 }
+		prerequisite = { focus = mdr_pak_A19 }
 		available = { date > 2014.12.20 }
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -3794,10 +3692,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A29
 		icon = ban_islamic_schools
-		x = 18
-		y = 31
+		x = 10
+		y = 49
 		cost = 10
-		prerequisite = { focus = mdr_pak_A19 }
+		prerequisite = { focus = mdr_pak_A19 focus = mdr_pak_A28 }
 		available = { date > 2015.1.1 }
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -3811,8 +3709,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A30
 		icon = Generic_Political_Purge
-		x = 19
-		y = 33
+		x = 8
+		y = 49
 		cost = 10
 		prerequisite = { focus = mdr_pak_A28 }
 		available = { date > 2018.6.1 }
@@ -3828,9 +3726,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A31
 		icon = focus_RAJ_clamp_down_on_corruption
-		x = 18
-		y = 34
+		x = 9
+		y = 50
 		cost = 10
+		prerequisite = { focus = mdr_pak_A29 }
 		prerequisite = { focus = mdr_pak_A30 }
 		available = { date > 2022.10.21 }
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_ECONOMY }
@@ -3846,10 +3745,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A32
 		icon = afghan_war_ends
-		x = 22
-		y = 32
+		x = 6
+		y = 49
 		cost = 10
-		prerequisite = { focus = mdr_pak_A22 }
+		prerequisite = { focus = mdr_pak_A22 focus = mdr_pak_A28 }
 		available = { date > 2018.9.1 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -3863,8 +3762,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A33
 		icon = Afghan_on_the_world_stage
-		x = 21
-		y = 33
+		x = 7
+		y = 50
 		cost = 10
 		prerequisite = { focus = mdr_pak_A32 }
 		available = { date > 2021.8.15 }
@@ -3879,8 +3778,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A34
 		icon = attack_taliban
-		x = 20
-		y = 34
+		x = 10
+		y = 51
 		cost = 10
 		prerequisite = { focus = mdr_pak_A33 }
 		available = { date > 2022.11.28 }
@@ -3896,10 +3795,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A35
 		icon = border_conflict_bunker
-		x = 18
-		y = 35
+		x = 10
+		y = 52
 		cost = 10
 		prerequisite = { focus = mdr_pak_A34 }
+		mutually_exclusive = { focus = mdr_pak_A68 }
 		available = { date > 2023.10.1 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
@@ -3913,8 +3813,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A36
 		icon = afghan_forces
-		x = 18
-		y = 36
+		x = 8
+		y = 52
 		cost = 10
 		prerequisite = { focus = mdr_pak_A34 }
 		available = { date > 2024.6.22 }
@@ -3930,10 +3830,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A37
 		icon = border_war
-		x = 16
-		y = 36
+		x = 10
+		y = 53
 		cost = 10
-		prerequisite = { focus = mdr_pak_A35 }
+		prerequisite = { focus = mdr_pak_A35 focus = mdr_pak_A36 }
 		available = { date > 2025.10.9 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
@@ -3948,10 +3848,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A38
 		icon = treaty
-		x = 17
-		y = 37
+		x = 12
+		y = 54
 		cost = 10
-		prerequisite = { focus = mdr_pak_A36 focus = mdr_pak_A37 }
+		prerequisite = { focus = mdr_pak_A37 focus = mdr_pak_A68 }
 		available = { date > 2025.10.19 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
@@ -3965,9 +3865,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A40
-		icon = Generic_Volunteer_Corps
-		x = 20
-		y = 27
+		icon = Generic_Mortar
+		x = 14
+		y = 44
 		cost = 10
 		prerequisite = { focus = mdr_pak_A11 }
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_ARMY_XP }
@@ -3982,8 +3882,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A41
 		icon = border_guard_nss
-		x = 19
-		y = 28
+		x = 13
+		y = 45
 		cost = 10
 		prerequisite = { focus = mdr_pak_A40 }
 		available = { date > 2015.1.1 }
@@ -3999,8 +3899,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A42
 		icon = counter
-		x = 21
-		y = 28
+		x = 15
+		y = 45
 		cost = 10
 		prerequisite = { focus = mdr_pak_A40 }
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
@@ -4015,8 +3915,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A43
 		icon = focus_generic_commission
-		x = 16
-		y = 32
+		x = 11
+		y = 50
 		cost = 10
 		prerequisite = { focus = mdr_pak_A29 }
 		available = { date > 2019.1.1 }
@@ -4032,8 +3932,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A50
 		icon = attack_taliban
-		x = 15
-		y = 37
+		x = 10
+		y = 54
 		cost = 10
 		prerequisite = { focus = mdr_pak_A37 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_DIPLOMACY }
@@ -4055,8 +3955,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_A51
 		icon = focus_AFG_confederation_with_pakistan
-		x = 15
-		y = 38
+		x = 10
+		y = 55
 		cost = 10
 		prerequisite = { focus = mdr_pak_A50 }
 		available = { has_war = no }
@@ -4074,8 +3974,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C1
 		icon = IMF_Bailout_Focus_Icon
-		x = 44
-		y = 20
+		x = 36
+		y = 37
 		cost = 5
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
@@ -4090,10 +3990,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C2
 		icon = money
-		x = 37
-		y = 21
+		x = 45
+		y = 38
 		cost = 10
 		prerequisite = { focus = mdr_pak_C1 }
+		mutually_exclusive = { focus = mdr_pak_C70 }
 		available = { date > 2001.12.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
@@ -4108,16 +4009,17 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C3
 		icon = modern_refinery_industry
-		x = 34
-		y = 22
+		x = 44
+		y = 39
 		cost = 10
-		prerequisite = { focus = mdr_pak_C2 }
+		prerequisite = { focus = mdr_pak_C2 focus = mdr_pak_C70 }
 		available = { date > 2004.8.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C3"
 			add_ideas = mdr_pak_privatisation
 			increase_economic_growth = yes
+			if = { limit = { has_idea = mdr_pak_defaulter } remove_ideas = mdr_pak_defaulter }
 		}
 		ai_will_do = { base = 30 }
 	}
@@ -4125,10 +4027,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C4
 		icon = focus_RAJ_issue_bonds_on_the_stock_market
-		x = 31
-		y = 23
+		x = 47
+		y = 40
 		cost = 10
 		prerequisite = { focus = mdr_pak_C3 }
+		mutually_exclusive = { focus = mdr_pak_C71 }
 		available = { date > 2005.12.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
@@ -4136,6 +4039,7 @@ focus_tree = {
 			set_temp_variable = { treasury_change = 0.29 }
 			modify_treasury_effect = yes
 			add_ideas = mdr_pak_ptcl_sale
+			country_event = { id = mdr_pakx.12 days = 900 }
 		}
 		ai_will_do = { base = 24 }
 	}
@@ -4143,8 +4047,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C5
 		icon = Generic_Loadsamoney
-		x = 33
-		y = 23
+		x = 36
+		y = 40
 		cost = 10
 		prerequisite = { focus = mdr_pak_C3 }
 		available = { date > 2003.1.1 }
@@ -4161,8 +4065,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C6
 		icon = focus_generic_currency_reforms
-		x = 35
-		y = 23
+		x = 45
+		y = 40
 		cost = 10
 		prerequisite = { focus = mdr_pak_C3 }
 		available = { date > 2002.1.1 }
@@ -4171,6 +4075,7 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C6"
 			add_ideas = mdr_pak_islamic_banking
 			add_timed_idea = { idea = mdr_pak_banking_boom days = 1825 }
+			mdr_pak_islamic_banking = yes
 		}
 		ai_will_do = { base = 22 }
 	}
@@ -4178,8 +4083,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C7
 		icon = economic_tech
-		x = 33
-		y = 24
+		x = 37
+		y = 41
 		cost = 10
 		prerequisite = { focus = mdr_pak_C5 }
 		available = { date > 2008.10.1 }
@@ -4192,28 +4097,13 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_C8
-		icon = economic_hard_glass_factory
-		x = 34
-		y = 25
-		cost = 10
-		prerequisite = { focus = mdr_pak_C7 }
-		available = { date > 2009.1.1 }
-		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C8"
-			mdr_pak_energy_crisis = yes
-		}
-		ai_will_do = { base = 26 }
-	}
-
-	focus = {
 		id = mdr_pak_C9
 		icon = IMF_Bailout_Focus_Icon
-		x = 36
-		y = 26
+		x = 39
+		y = 42
 		cost = 10
-		prerequisite = { focus = mdr_pak_C8 }
+		prerequisite = { focus = mdr_pak_C7 }
+		mutually_exclusive = { focus = mdr_pak_C72 }
 		available = { date > 2013.9.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
@@ -4228,10 +4118,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C10
 		icon = focus_generic_stockpile_currency
-		x = 37
-		y = 27
+		x = 35
+		y = 43
 		cost = 10
-		prerequisite = { focus = mdr_pak_C9 }
+		prerequisite = { focus = mdr_pak_C9 focus = mdr_pak_C72 }
 		available = { date > 2016.9.30 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
@@ -4246,10 +4136,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C11
 		icon = IMF_Bailout_Focus_Icon
-		x = 38
-		y = 28
+		x = 30
+		y = 44
 		cost = 10
 		prerequisite = { focus = mdr_pak_C10 }
+		mutually_exclusive = { focus = mdr_pak_C73 }
 		available = { date > 2019.7.3 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
@@ -4265,10 +4156,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C12
 		icon = focus_generic_arms_trade
-		x = 39
-		y = 29
+		x = 30
+		y = 45
 		cost = 10
-		prerequisite = { focus = mdr_pak_C11 }
+		prerequisite = { focus = mdr_pak_C11 focus = mdr_pak_C73 }
 		available = { date > 2022.6.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
@@ -4276,6 +4167,7 @@ focus_tree = {
 			mdr_pak_gulf_deposits = yes
 			set_temp_variable = { treasury_change = 0.19 }
 			modify_treasury_effect = yes
+			if = { limit = { has_idea = mdr_pak_defaulter } remove_ideas = mdr_pak_defaulter }
 		}
 		ai_will_do = { base = 26 }
 	}
@@ -4283,10 +4175,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C13
 		icon = focus_generic_steel_mill
-		x = 39
-		y = 30
+		x = 30
+		y = 48
 		cost = 10
 		prerequisite = { focus = mdr_pak_C12 }
+		prerequisite = { focus = mdr_pak_C52 }
 		available = { date > 2023.6.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -4300,10 +4193,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C14
 		icon = economic_blue_print
-		x = 39
-		y = 31
+		x = 31
+		y = 46
 		cost = 10
-		prerequisite = { focus = mdr_pak_C11 focus = mdr_pak_C13 }
+		prerequisite = { focus = mdr_pak_C12 }
 		available = { date > 2019.1.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
@@ -4317,8 +4210,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C20
 		icon = economic_silk_factory
-		x = 39
-		y = 21
+		x = 36
+		y = 38
 		cost = 10
 		prerequisite = { focus = mdr_pak_C1 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
@@ -4331,27 +4224,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_C21
-		icon = Generic_Cotton_Farming
-		x = 36
-		y = 22
-		cost = 10
-		prerequisite = { focus = mdr_pak_C20 }
-		search_filters = { FOCUS_FILTER_ECONOMY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C21"
-			add_timed_idea = { idea = mdr_pak_cotton_expansion days = 1825 }
-			set_temp_variable = { treasury_change = 0.05 }
-			modify_treasury_effect = yes
-		}
-		ai_will_do = { base = 22 }
-	}
-
-	focus = {
 		id = mdr_pak_C22
 		icon = economic_civil_industry
-		x = 38
-		y = 22
+		x = 37
+		y = 39
 		cost = 10
 		prerequisite = { focus = mdr_pak_C20 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
@@ -4367,8 +4243,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C23
 		icon = Wheat_Industry
-		x = 41
-		y = 21
+		x = 34
+		y = 38
 		cost = 10
 		prerequisite = { focus = mdr_pak_C1 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
@@ -4383,9 +4259,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C24
-		icon = focus_generic_steel_mill
-		x = 40
-		y = 22
+		icon = Generic_Hammer_Star
+		x = 35
+		y = 39
 		cost = 10
 		prerequisite = { focus = mdr_pak_C20 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
@@ -4398,45 +4274,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_C25
-		icon = ExpandTrade
-		x = 45
-		y = 21
-		cost = 10
-		prerequisite = { focus = mdr_pak_C1 }
-		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_DIPLOMACY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C25"
-			add_ideas = mdr_pak_remittances
-			set_temp_variable = { treasury_change = 0.11 }
-			modify_treasury_effect = yes
-		}
-		ai_will_do = { base = 28 }
-	}
-
-	focus = {
-		id = mdr_pak_C26
-		icon = focus_generic_currency_reforms
-		x = 44
-		y = 22
-		cost = 10
-		prerequisite = { focus = mdr_pak_C25 }
-		available = { date > 2020.9.1 }
-		search_filters = { FOCUS_FILTER_ECONOMY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C26"
-			mdr_pak_roshan = yes
-			set_temp_variable = { treasury_change = 0.07 }
-			modify_treasury_effect = yes
-		}
-		ai_will_do = { base = 16 }
-	}
-
-	focus = {
 		id = mdr_pak_C27
 		icon = economic_it
-		x = 43
-		y = 21
+		x = 30
+		y = 38
 		cost = 10
 		prerequisite = { focus = mdr_pak_C1 }
 		available = { date > 2003.1.1 }
@@ -4452,8 +4293,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C28
 		icon = economic_machina_tools_factory
-		x = 42
-		y = 22
+		x = 30
+		y = 39
 		cost = 10
 		prerequisite = { focus = mdr_pak_C27 }
 		available = { date > 2012.1.1 }
@@ -4470,8 +4311,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C29
 		icon = economic_sciencer
-		x = 41
-		y = 23
+		x = 27
+		y = 40
 		cost = 10
 		prerequisite = { focus = mdr_pak_C28 }
 		available = { date > 2019.1.1 }
@@ -4487,8 +4328,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C30
 		icon = aden_port
-		x = 47
-		y = 21
+		x = 32
+		y = 38
 		cost = 10
 		prerequisite = { focus = mdr_pak_C1 }
 		available = { date > 2002.3.1 }
@@ -4504,8 +4345,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C31
 		icon = Trade_with_the_east
-		x = 46
-		y = 22
+		x = 32
+		y = 39
 		cost = 10
 		prerequisite = { focus = mdr_pak_C30 }
 		available = { date > 2013.2.1 }
@@ -4521,10 +4362,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C32
 		icon = focus_RAJ_tryst_with_destiny_PAK
-		x = 43
-		y = 23
+		x = 29
+		y = 40
 		cost = 10
 		prerequisite = { focus = mdr_pak_C31 }
+		mutually_exclusive = { focus = mdr_pak_C75 }
 		available = { date > 2015.4.20 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
@@ -4541,10 +4383,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C33
 		icon = Generic_Railroads
-		x = 37
-		y = 24
+		x = 33
+		y = 41
 		cost = 10
-		prerequisite = { focus = mdr_pak_C32 }
+		prerequisite = { focus = mdr_pak_C32 focus = mdr_pak_C75 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C33"
@@ -4558,10 +4400,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C34
 		icon = Coal_Power_Plant
-		x = 39
-		y = 24
+		x = 31
+		y = 41
 		cost = 10
-		prerequisite = { focus = mdr_pak_C32 }
+		prerequisite = { focus = mdr_pak_C32 focus = mdr_pak_C75 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C34"
@@ -4574,10 +4416,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C35
 		icon = economic_community
-		x = 41
-		y = 24
+		x = 35
+		y = 41
 		cost = 10
-		prerequisite = { focus = mdr_pak_C32 }
+		prerequisite = { focus = mdr_pak_C32 focus = mdr_pak_C75 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C35"
@@ -4589,26 +4431,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_C36
-		icon = windmills
-		x = 40
-		y = 25
-		cost = 10
-		prerequisite = { focus = mdr_pak_C34 }
-		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_ENVIRONMENT }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C36"
-			426 = { add_building_construction = { type = renewable_energy_infra level = 1 instant_build = yes } }
-			add_political_power = 11
-		}
-		ai_will_do = { base = 20 }
-	}
-
-	focus = {
 		id = mdr_pak_C37
-		icon = focus_generic_aluminum
-		x = 43
-		y = 24
+		icon = focus_generic_steel_mill
+		x = 27
+		y = 41
 		cost = 10
 		prerequisite = { focus = mdr_pak_C32 }
 		available = { date > 2019.1.1 }
@@ -4624,11 +4450,12 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C38
 		icon = focus_RAJ_special_economic_zones
-		x = 45
-		y = 24
+		x = 32
+		y = 42
 		cost = 10
-		prerequisite = { focus = mdr_pak_C32 }
-		available = { date > 2020.1.1 }
+		prerequisite = { focus = mdr_pak_C33 }
+		prerequisite = { focus = mdr_pak_C35 }
+		available = { date > 2020.1.1 has_completed_focus = mdr_pak_C32 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C38"
@@ -4642,8 +4469,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C39
 		icon = money
-		x = 38
-		y = 25
+		x = 30
+		y = 42
 		cost = 10
 		prerequisite = { focus = mdr_pak_C33 focus = mdr_pak_C34 }
 		available = { date > 2019.1.1 }
@@ -4659,8 +4486,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C40
 		icon = economic_it
-		x = 47
-		y = 24
+		x = 29
+		y = 41
 		cost = 10
 		prerequisite = { focus = mdr_pak_C32 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_ARMY_XP }
@@ -4675,8 +4502,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C45
 		icon = PB_Generic_Mining_Industry
-		x = 49
-		y = 21
+		x = 28
+		y = 38
 		cost = 10
 		prerequisite = { focus = mdr_pak_C1 }
 		available = { date > 2002.1.1 }
@@ -4692,45 +4519,30 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C46
 		icon = focus_generic_expand_gold_mining
-		x = 48
-		y = 22
+		x = 23
+		y = 39
 		cost = 10
 		prerequisite = { focus = mdr_pak_C45 }
-		available = { date > 2011.7.1 }
+		mutually_exclusive = { focus = mdr_pak_C78 }
+		available = { date > 2011.11.15 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESOURCE }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C46"
 			mdr_pak_reko_diq = yes
 			set_temp_variable = { treasury_change = 0.07 }
 			modify_treasury_effect = yes
+			country_event = { id = mdr_pakx.15 days = 2900 }
 		}
 		ai_will_do = { base = 24 }
 	}
 
 	focus = {
-		id = mdr_pak_C47
-		icon = coal_mining
-		x = 50
-		y = 22
-		cost = 10
-		prerequisite = { focus = mdr_pak_C45 }
-		available = { date > 2008.1.1 }
-		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESOURCE }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C47"
-			426 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			add_resource = { type = oil amount = 4 state = 426 }
-		}
-		ai_will_do = { base = 22 }
-	}
-
-	focus = {
 		id = mdr_pak_C48
 		icon = geo_goldmine
-		x = 45
-		y = 23
+		x = 23
+		y = 40
 		cost = 10
-		prerequisite = { focus = mdr_pak_C46 }
+		prerequisite = { focus = mdr_pak_C46 focus = mdr_pak_C78 }
 		available = { date > 2022.3.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESOURCE }
 		completion_reward = {
@@ -4745,10 +4557,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C49
 		icon = economic_machina_tools_factory
-		x = 47
-		y = 23
+		x = 25
+		y = 40
 		cost = 10
-		prerequisite = { focus = mdr_pak_C46 }
+		prerequisite = { focus = mdr_pak_C46 focus = mdr_pak_C78 }
 		available = { date > 2024.1.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESOURCE }
 		completion_reward = {
@@ -4762,8 +4574,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C50
 		icon = construct_factory
-		x = 51
-		y = 21
+		x = 38
+		y = 38
 		cost = 10
 		prerequisite = { focus = mdr_pak_C1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_INDUSTRY }
@@ -4778,8 +4590,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C51
 		icon = economic_civil_industry
-		x = 52
-		y = 22
+		x = 39
+		y = 39
 		cost = 10
 		prerequisite = { focus = mdr_pak_C50 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_INDUSTRY }
@@ -4794,11 +4606,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C52
 		icon = focus_generic_aluminum
-		x = 39
-		y = 32
+		x = 31
+		y = 47
 		cost = 10
 		prerequisite = { focus = mdr_pak_C14 }
-		available = { date > 2019.1.1 }
+		available = { date > 2023.1.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C52"
@@ -4811,8 +4623,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C60A
 		icon = focus_RAJ_just_good_business
-		x = 37
-		y = 23
+		x = 38
+		y = 40
 		cost = 10
 		prerequisite = { focus = mdr_pak_C3 }
 		mutually_exclusive = { focus = mdr_pak_C60B }
@@ -4828,10 +4640,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C60B
 		icon = Generic_Socialist_Industry
-		x = 35
-		y = 27
+		x = 43
+		y = 40
 		cost = 10
-		prerequisite = { focus = mdr_pak_C3 focus = mdr_pak_C9 }
+		prerequisite = { focus = mdr_pak_C3 }
 		mutually_exclusive = { focus = mdr_pak_C60A }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
@@ -4845,8 +4657,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C61
 		icon = focus_RAJ_special_economic_zones
-		x = 35
-		y = 24
+		x = 39
+		y = 41
 		cost = 10
 		prerequisite = { focus = mdr_pak_C60A }
 		search_filters = { FOCUS_FILTER_ECONOMY }
@@ -4862,8 +4674,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_C62
 		icon = economic_comitee
-		x = 35
-		y = 28
+		x = 43
+		y = 41
 		cost = 10
 		prerequisite = { focus = mdr_pak_C60B }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_INDUSTRY }
@@ -4878,8 +4690,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B1
 		icon = focus_RAJ_provincial_autonomy
-		x = 17
-		y = 41
+		x = 21
+		y = 58
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -4893,8 +4705,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B2
 		icon = Generic_Volunteer_Corps
-		x = 11
-		y = 42
+		x = 15
+		y = 59
 		cost = 10
 		prerequisite = { focus = mdr_pak_B1 }
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INTERNAL_AFFAIRS }
@@ -4908,9 +4720,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B3
-		icon = Generic_Partisan
-		x = 6
-		y = 43
+		icon = Generic_Volunteer_Corps
+		x = 9
+		y = 60
 		cost = 10
 		prerequisite = { focus = mdr_pak_B2 }
 		available = { date > 2004.12.1 }
@@ -4926,10 +4738,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B4A
 		icon = focus_generic_welfare
-		x = 0
-		y = 44
+		x = 12
+		y = 62
 		cost = 10
-		prerequisite = { focus = mdr_pak_B3 }
+		prerequisite = { focus = mdr_pak_B40 focus = mdr_pak_B41 }
 		mutually_exclusive = { focus = mdr_pak_B4B }
 		available = { date > 2009.11.24 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
@@ -4945,10 +4757,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B4B
 		icon = Generic_Soldiers_Defense
-		x = 5
-		y = 44
+		x = 7
+		y = 62
 		cost = 10
-		prerequisite = { focus = mdr_pak_B3 }
+		prerequisite = { focus = mdr_pak_B40 }
 		mutually_exclusive = { focus = mdr_pak_B4A }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
@@ -4963,8 +4775,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B5
 		icon = Generic_Partisan
-		x = 2
-		y = 45
+		x = 11
+		y = 63
 		cost = 10
 		prerequisite = { focus = mdr_pak_B4A focus = mdr_pak_B4B }
 		available = { date > 2015.1.1 }
@@ -4980,10 +4792,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B6
 		icon = Generic_Redraw_Borders
-		x = 7
-		y = 44
+		x = 5
+		y = 62
 		cost = 10
-		prerequisite = { focus = mdr_pak_B3 }
+		prerequisite = { focus = mdr_pak_B40 }
 		available = { date > 2011.3.1 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
@@ -4998,9 +4810,9 @@ focus_tree = {
 		id = mdr_pak_B7
 		icon = Generic_Liberalism
 		x = 9
-		y = 44
+		y = 63
 		cost = 10
-		prerequisite = { focus = mdr_pak_B3 }
+		prerequisite = { focus = mdr_pak_B4A focus = mdr_pak_B4B }
 		available = { date > 2013.6.7 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -5014,8 +4826,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B8
 		icon = economic_water_supply
-		x = 10
-		y = 45
+		x = 11
+		y = 64
 		cost = 10
 		prerequisite = { focus = mdr_pak_B7 }
 		available = { date > 2013.9.1 }
@@ -5032,8 +4844,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B9
 		icon = focus_generic_aluminum
-		x = 10
-		y = 46
+		x = 14
+		y = 65
 		cost = 10
 		prerequisite = { focus = mdr_pak_B8 }
 		available = { date > 2015.1.1 }
@@ -5048,9 +4860,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B10
-		icon = focus_generic_africa_factory
-		x = 11
-		y = 44
+		icon = focus_generic_aluminum
+		x = 4
+		y = 61
 		cost = 10
 		prerequisite = { focus = mdr_pak_B3 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESOURCE }
@@ -5065,10 +4877,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B11
 		icon = Generic_Violent_Coup
-		x = 13
-		y = 44
+		x = 3
+		y = 62
 		cost = 10
-		prerequisite = { focus = mdr_pak_B3 }
+		prerequisite = { focus = mdr_pak_B40 }
 		available = { date > 2006.4.1 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
@@ -5082,8 +4894,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B12
 		icon = Generic_Partisan
-		x = 13
-		y = 45
+		x = 0
+		y = 63
 		cost = 10
 		prerequisite = { focus = mdr_pak_B11 }
 		available = { date > 2018.11.1 }
@@ -5099,8 +4911,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B13
 		icon = border_conflict_bunker
-		x = 12
-		y = 46
+		x = 0
+		y = 64
 		cost = 10
 		prerequisite = { focus = mdr_pak_B12 }
 		available = { date > 2025.3.11 }
@@ -5117,8 +4929,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B14
 		icon = focus_generic_africa_factory
-		x = 13
-		y = 42
+		x = 17
+		y = 59
 		cost = 10
 		prerequisite = { focus = mdr_pak_B1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
@@ -5133,8 +4945,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B15
 		icon = Wheat_Industry
-		x = 8
-		y = 43
+		x = 13
+		y = 60
 		cost = 10
 		prerequisite = { focus = mdr_pak_B14 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
@@ -5150,8 +4962,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B16
 		icon = focus_generic_low_cost_housing
-		x = 10
-		y = 43
+		x = 15
+		y = 60
 		cost = 10
 		prerequisite = { focus = mdr_pak_B14 }
 		available = { date > 2013.1.1 }
@@ -5167,8 +4979,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B20
 		icon = focus_generic_africa_factory
-		x = 15
-		y = 42
+		x = 19
+		y = 59
 		cost = 10
 		prerequisite = { focus = mdr_pak_B1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
@@ -5182,9 +4994,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B21
-		icon = Generic_Morale_Bonus_Focus
-		x = 16
-		y = 43
+		icon = Generic_Partisan
+		x = 17
+		y = 60
 		cost = 10
 		prerequisite = { focus = mdr_pak_B20 }
 		available = { date > 2008.5.1 }
@@ -5200,8 +5012,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B22A
 		icon = Generic_Morale_Bonus_Focus
-		x = 15
-		y = 44
+		x = 13
+		y = 61
 		cost = 10
 		prerequisite = { focus = mdr_pak_B21 }
 		mutually_exclusive = { focus = mdr_pak_B22B }
@@ -5218,8 +5030,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B22B
 		icon = Generic_Liberalism
-		x = 20
-		y = 44
+		x = 18
+		y = 61
 		cost = 10
 		prerequisite = { focus = mdr_pak_B21 }
 		mutually_exclusive = { focus = mdr_pak_B22A }
@@ -5237,11 +5049,12 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B23
-		icon = Generic_Socialist_Industry
-		x = 17
-		y = 45
+		icon = Generic_Railroads
+		x = 18
+		y = 62
 		cost = 10
 		prerequisite = { focus = mdr_pak_B22A focus = mdr_pak_B22B }
+		prerequisite = { focus = mdr_pak_B24 }
 		available = { date > 2014.1.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
@@ -5255,8 +5068,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B24
 		icon = Dutch_Watermanagement
-		x = 12
-		y = 43
+		x = 19
+		y = 60
 		cost = 10
 		prerequisite = { focus = mdr_pak_B20 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_ENVIRONMENT }
@@ -5265,47 +5078,14 @@ focus_tree = {
 			mdr_pak_k4_water = yes
 			426 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 		}
-		ai_will_do = { base = 16 }
-	}
-
-	focus = {
-		id = mdr_pak_B25
-		icon = Generic_Socialist_Industry
-		x = 14
-		y = 43
-		cost = 10
-		prerequisite = { focus = mdr_pak_B20 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_B25"
-			426 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			add_political_power = 7
-		}
-		ai_will_do = { base = 18 }
-	}
-
-	focus = {
-		id = mdr_pak_B26
-		icon = focus_generic_currency_reforms
-		x = 17
-		y = 42
-		cost = 10
-		prerequisite = { focus = mdr_pak_B1 }
-		available = { date > 2010.1.1 }
-		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_B26"
-			mdr_pak_thar = yes
-			426 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-		}
-		ai_will_do = { base = 18 }
+		ai_will_do = { base = 12 }
 	}
 
 	focus = {
 		id = mdr_pak_B27
 		icon = Focus_Liberationist
-		x = 15
-		y = 45
+		x = 21
+		y = 64
 		cost = 10
 		prerequisite = { focus = mdr_pak_B1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -5319,9 +5099,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B28
-		icon = Generic_Train
-		x = 14
-		y = 46
+		icon = focus_generic_africa_factory
+		x = 18
+		y = 65
 		cost = 10
 		prerequisite = { focus = mdr_pak_B27 }
 		available = { date > 2009.12.1 }
@@ -5339,8 +5119,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B30
 		icon = Wheat_Industry
-		x = 21
-		y = 42
+		x = 25
+		y = 59
 		cost = 10
 		prerequisite = { focus = mdr_pak_B1 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
@@ -5355,8 +5135,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B31A
 		icon = focus_RAJ_punjab_autonomy
-		x = 18
-		y = 43
+		x = 25
+		y = 60
 		cost = 10
 		prerequisite = { focus = mdr_pak_B30 }
 		mutually_exclusive = { focus = mdr_pak_B31B }
@@ -5375,8 +5155,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B31B
 		icon = focus_RAJ_provincial_autonomy
-		x = 23
-		y = 43
+		x = 30
+		y = 60
 		cost = 10
 		prerequisite = { focus = mdr_pak_B30 }
 		mutually_exclusive = { focus = mdr_pak_B31A }
@@ -5391,9 +5171,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B32
-		icon = Generic_Train
-		x = 25
-		y = 43
+		icon = Generic_Socialist_Industry
+		x = 23
+		y = 60
 		cost = 10
 		prerequisite = { focus = mdr_pak_B30 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
@@ -5409,8 +5189,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B33
 		icon = Generic_Liberalism
-		x = 26
-		y = 42
+		x = 31
+		y = 59
 		cost = 10
 		prerequisite = { focus = mdr_pak_B1 }
 		available = { date > 2010.4.15 }
@@ -5425,9 +5205,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B34
-		icon = focus_generic_central_planning
-		x = 27
-		y = 43
+		icon = Generic_Socialist_Industry
+		x = 32
+		y = 60
 		cost = 10
 		prerequisite = { focus = mdr_pak_B33 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
@@ -5441,9 +5221,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B35
-		icon = focus_generic_central_planning
-		x = 29
-		y = 43
+		icon = focus_generic_currency_reforms
+		x = 34
+		y = 60
 		cost = 10
 		prerequisite = { focus = mdr_pak_B33 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
@@ -5458,8 +5238,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B36
 		icon = Generic_Veggies
-		x = 31
-		y = 43
+		x = 36
+		y = 60
 		cost = 10
 		prerequisite = { focus = mdr_pak_B33 }
 		available = { date > 2009.8.1 }
@@ -5475,10 +5255,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B37
 		icon = economic_community
-		x = 29
-		y = 44
+		x = 35
+		y = 61
 		cost = 10
 		prerequisite = { focus = mdr_pak_B35 }
+		prerequisite = { focus = mdr_pak_B36 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_B37"
@@ -5492,8 +5273,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_B38
 		icon = Generic_State_Socialism
-		x = 22
-		y = 44
+		x = 28
+		y = 61
 		cost = 10
 		prerequisite = { focus = mdr_pak_B31A focus = mdr_pak_B31B }
 		available = { date > 2015.1.1 }
@@ -5509,9 +5290,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B39
-		icon = focus_generic_central_planning
-		x = 12
-		y = 47
+		icon = focus_generic_currency_reforms
+		x = 16
+		y = 66
 		cost = 10
 		prerequisite = { focus = mdr_pak_B28 focus = mdr_pak_B9 }
 		available = { date > 2016.1.1 }
@@ -5529,7 +5310,7 @@ focus_tree = {
 		id = mdr_pak_M1
 		icon = Pakistani_Army
 		x = 30
-		y = 50
+		y = 69
 		cost = 5
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_ARMY }
 		completion_reward = {
@@ -5543,8 +5324,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M2
 		icon = Generic_Command_Power
-		x = 14
-		y = 51
+		x = 38
+		y = 70
 		cost = 10
 		prerequisite = { focus = mdr_pak_M1 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_ARMY }
@@ -5559,8 +5340,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M3
 		icon = Generic_Refit_Tanks
-		x = 4
-		y = 52
+		x = 31
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M2 }
 		available = { date > 2001.6.1 }
@@ -5576,8 +5357,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M4
 		icon = Focus_Examine_Foreign_Tanks
-		x = 6
-		y = 52
+		x = 30
+		y = 72
 		cost = 10
 		prerequisite = { focus = mdr_pak_M2 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_ARMY }
@@ -5591,8 +5372,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M5
 		icon = Generic_Tank_through_Wall
-		x = 0
-		y = 53
+		x = 32
+		y = 72
 		cost = 10
 		prerequisite = { focus = mdr_pak_M3 }
 		available = { date > 2005.1.1 }
@@ -5608,10 +5389,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M6
 		icon = tank_production
-		x = 0
-		y = 54
+		x = 31
+		y = 73
 		cost = 10
-		prerequisite = { focus = mdr_pak_M5 }
+		prerequisite = { focus = mdr_pak_M5 focus = mdr_pak_M4 }
 		available = { date > 2020.1.1 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_ARMY }
 		completion_reward = {
@@ -5625,8 +5406,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M7
 		icon = Generic_Artillery_Barrel
-		x = 12
-		y = 52
+		x = 33
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M2 }
 		available = { date > 2013.1.1 }
@@ -5642,8 +5423,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M8
 		icon = Generic_MLRS
-		x = 12
-		y = 53
+		x = 34
+		y = 72
 		cost = 10
 		prerequisite = { focus = mdr_pak_M7 }
 		available = { date > 2021.1.1 }
@@ -5659,8 +5440,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M9
 		icon = Generic_Attack_Helicopter
-		x = 8
-		y = 52
+		x = 51
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M2 }
 		available = { date > 2015.1.1 }
@@ -5676,8 +5457,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M10A
 		icon = Generic_Soldier_Aiming
-		x = 10
-		y = 52
+		x = 44
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M2 }
 		mutually_exclusive = { focus = mdr_pak_M10B }
@@ -5694,8 +5475,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M10B
 		icon = Generic_Barricade
-		x = 14
-		y = 52
+		x = 49
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M2 }
 		mutually_exclusive = { focus = mdr_pak_M10A }
@@ -5712,8 +5493,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M11
 		icon = Generic_ENG_SAS
-		x = 16
-		y = 52
+		x = 35
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M2 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_ARMY }
@@ -5728,8 +5509,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M12
 		icon = Generic_Soldiers_Defense
-		x = 18
-		y = 52
+		x = 53
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M2 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
@@ -5744,8 +5525,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M20
 		icon = Pakistani_Air_Force
-		x = 28
-		y = 51
+		x = 23
+		y = 70
 		cost = 5
 		prerequisite = { focus = mdr_pak_M1 }
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP }
@@ -5760,8 +5541,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M21
 		icon = Jet_Fighters
-		x = 26
-		y = 52
+		x = 22
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M20 }
 		available = { date > 2003.8.25 }
@@ -5777,10 +5558,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M22
 		icon = Generic_Pilots
-		x = 28
-		y = 52
+		x = 15
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M20 }
+		mutually_exclusive = { focus = mdr_pak_M70 }
 		available = { date > 2005.9.1 }
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
@@ -5794,8 +5576,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M23
 		icon = army_radar
-		x = 23
-		y = 53
+		x = 20
+		y = 72
 		cost = 10
 		prerequisite = { focus = mdr_pak_M21 }
 		available = { date > 2009.1.1 }
@@ -5811,8 +5593,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M24
 		icon = Drones
-		x = 25
-		y = 53
+		x = 24
+		y = 72
 		cost = 10
 		prerequisite = { focus = mdr_pak_M21 }
 		available = { date > 2015.9.7 }
@@ -5828,10 +5610,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M25
 		icon = focus_generic_cas_aircraft
-		x = 29
-		y = 53
+		x = 18
+		y = 72
 		cost = 10
-		prerequisite = { focus = mdr_pak_M21 focus = mdr_pak_M22 }
+		prerequisite = { focus = mdr_pak_M21 focus = mdr_pak_M22 focus = mdr_pak_M70 }
 		available = { date > 2022.3.11 }
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
@@ -5845,10 +5627,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M26
 		icon = focus_generic_daytime_bombing
-		x = 27
-		y = 54
+		x = 19
+		y = 73
 		cost = 10
 		prerequisite = { focus = mdr_pak_M25 }
+		prerequisite = { focus = mdr_pak_M23 }
 		available = { date > 2025.6.1 }
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
@@ -5865,8 +5648,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M27
 		icon = air_training
-		x = 27
-		y = 53
+		x = 22
+		y = 72
 		cost = 10
 		prerequisite = { focus = mdr_pak_M21 }
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP }
@@ -5881,8 +5664,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M30
 		icon = Pakistani_Navy
-		x = 30
-		y = 51
+		x = 55
+		y = 70
 		cost = 5
 		prerequisite = { focus = mdr_pak_M1 }
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_ARMY_XP }
@@ -5897,8 +5680,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M31
 		icon = Generic_Submarine1
-		x = 22
-		y = 52
+		x = 57
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M30 }
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_ARMY_XP }
@@ -5913,8 +5696,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M32
 		icon = Generic_CIWS
-		x = 30
-		y = 52
+		x = 55
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M30 }
 		available = { date > 2009.7.1 }
@@ -5930,10 +5713,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M33
 		icon = Generic_Submarine3
-		x = 31
-		y = 53
+		x = 58
+		y = 72
 		cost = 10
-		prerequisite = { focus = mdr_pak_M32 }
+		prerequisite = { focus = mdr_pak_M31 focus = mdr_pak_M32 }
 		available = { date > 2022.4.26 }
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
@@ -5947,8 +5730,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M34
 		icon = Generic_Maritime
-		x = 33
-		y = 53
+		x = 54
+		y = 72
 		cost = 10
 		prerequisite = { focus = mdr_pak_M32 }
 		available = { date > 2021.5.1 }
@@ -5964,8 +5747,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M35
 		icon = Generic_Naval_Helicopter
-		x = 35
-		y = 53
+		x = 56
+		y = 72
 		cost = 10
 		prerequisite = { focus = mdr_pak_M32 }
 		available = { date > 2021.8.1 }
@@ -5981,10 +5764,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M36
 		icon = Generic_Naval_Treaty
-		x = 21
-		y = 53
+		x = 60
+		y = 72
 		cost = 10
-		prerequisite = { focus = mdr_pak_M31 focus = mdr_pak_M32 }
+		prerequisite = { focus = mdr_pak_M31 }
+		prerequisite = { focus = mdr_pak_M37 }
 		available = { date > 2012.12.1 }
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
@@ -5997,8 +5781,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M37
 		icon = focus_generic_naval_invasion
-		x = 32
-		y = 52
+		x = 59
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M30 }
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_ARMY_XP }
@@ -6013,8 +5797,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M38
 		icon = Generic_Volunteer_Corps
-		x = 34
-		y = 52
+		x = 63
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M30 }
 		available = { date > 2008.1.1 }
@@ -6030,8 +5814,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M39
 		icon = Generic_Support_Equipment
-		x = 36
-		y = 52
+		x = 61
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M30 }
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_STABILITY }
@@ -6046,8 +5830,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M40
 		icon = Generic_Cincinnatus
-		x = 38
-		y = 51
+		x = 10
+		y = 70
 		cost = 10
 		prerequisite = { focus = mdr_pak_M1 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
@@ -6062,10 +5846,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M41
 		icon = Generic_Military_Equipment
-		x = 38
-		y = 52
+		x = 6
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M40 }
+		mutually_exclusive = { focus = mdr_pak_M71 }
 		available = { date > 2025.5.20 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -6079,8 +5864,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M42
 		icon = Generic_Command_Power
-		x = 40
-		y = 53
+		x = 7
+		y = 72
 		cost = 10
 		prerequisite = { focus = mdr_pak_M41 }
 		available = { date > 2025.11.13 }
@@ -6100,8 +5885,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M43
 		icon = Generic_Infantry_Training
-		x = 40
-		y = 52
+		x = 4
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M40 }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -6115,8 +5900,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M44
 		icon = Generic_Morale_Bonus_Focus
-		x = 42
-		y = 52
+		x = 13
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M40 }
 		available = { date > 2008.1.1 }
@@ -6132,8 +5917,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M45
 		icon = Generic_Transport_Aircraft
-		x = 44
-		y = 52
+		x = 0
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M40 }
 		available = { date > 2002.1.1 }
@@ -6149,8 +5934,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M46
 		icon = Generic_Crouched_Soldier
-		x = 46
-		y = 52
+		x = 2
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M40 }
 		available = { date > 2007.2.1 }
@@ -6166,8 +5951,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M50A
 		icon = Generic_Socialist_Soldier
-		x = 20
-		y = 52
+		x = 42
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M2 }
 		mutually_exclusive = { focus = mdr_pak_M50B }
@@ -6187,8 +5972,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M50B
 		icon = focus_generic_buy_guns
-		x = 24
-		y = 52
+		x = 37
+		y = 71
 		cost = 10
 		prerequisite = { focus = mdr_pak_M2 }
 		mutually_exclusive = { focus = mdr_pak_M50A }
@@ -6205,10 +5990,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M60
 		icon = Generic_Artillery_Barrel
-		x = 21
-		y = 54
+		x = 35
+		y = 73
 		cost = 10
-		prerequisite = { focus = mdr_pak_M8 focus = mdr_pak_M36 }
+		prerequisite = { focus = mdr_pak_M8 }
 		available = { date > 2025.8.13 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_ARMY }
 		completion_reward = {
@@ -6224,9 +6009,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M61
-		icon = Generic_Digital_Agriculture
-		x = 40
-		y = 51
+		icon = Generic_Train
+		x = 26
+		y = 70
 		cost = 10
 		prerequisite = { focus = mdr_pak_M1 }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
@@ -6241,8 +6026,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M62
 		icon = Generic_Underground_Factories
-		x = 48
-		y = 52
+		x = 28
+		y = 72
 		cost = 10
 		prerequisite = { focus = mdr_pak_M61 }
 		available = { date > 2005.1.1 }
@@ -6258,8 +6043,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M63
 		icon = focus_generic_arms_trade
-		x = 37
-		y = 53
+		x = 26
+		y = 72
 		cost = 10
 		prerequisite = { focus = mdr_pak_M61 focus = mdr_pak_M21 }
 		available = { date > 2018.1.1 }
@@ -6276,9 +6061,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_M64
 		icon = Generic_Support_Equipment
-		x = 37
-		y = 54
+		x = 27
+		y = 73
 		cost = 10
+		prerequisite = { focus = mdr_pak_M62 }
 		prerequisite = { focus = mdr_pak_M63 }
 		available = { date > 2022.1.1 }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
@@ -6293,8 +6079,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I1
 		icon = Generic_Religious_Unity
-		x = 13
-		y = 57
+		x = 14
+		y = 76
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -6308,8 +6094,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I2
 		icon = Generic_State_Socialism
-		x = 16
-		y = 58
+		x = 6
+		y = 77
 		cost = 10
 		prerequisite = { focus = mdr_pak_I1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -6324,8 +6110,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I3
 		icon = islam_laws
-		x = 15
-		y = 59
+		x = 4
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_I2 }
 		available = { date > 2022.4.28 }
@@ -6340,8 +6126,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I10A
 		icon = Generic_Piety
-		x = 9
-		y = 58
+		x = 8
+		y = 77
 		cost = 10
 		prerequisite = { focus = mdr_pak_I1 }
 		mutually_exclusive = { focus = mdr_pak_I10B focus = mdr_pak_I10C }
@@ -6365,8 +6151,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I10B
 		icon = Generic_Public_Works
-		x = 4
-		y = 58
+		x = 14
+		y = 77
 		cost = 10
 		prerequisite = { focus = mdr_pak_I1 }
 		mutually_exclusive = { focus = mdr_pak_I10A focus = mdr_pak_I10C }
@@ -6384,8 +6170,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I10C
 		icon = Generic_Liberty_Calling
-		x = 14
-		y = 58
+		x = 11
+		y = 77
 		cost = 10
 		prerequisite = { focus = mdr_pak_I1 }
 		mutually_exclusive = { focus = mdr_pak_I10A focus = mdr_pak_I10B }
@@ -6413,10 +6199,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I11
 		icon = Generic_Working_Women
-		x = 6
-		y = 59
+		x = 10
+		y = 78
 		cost = 10
-		prerequisite = { focus = mdr_pak_I10B }
+		prerequisite = { focus = mdr_pak_I10B focus = mdr_pak_I10C }
 		available = { date > 2002.10.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -6430,8 +6216,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I12
 		icon = focus_generic_childcare
-		x = 2
-		y = 60
+		x = 13
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_I11 }
 		available = { date > 2006.12.1 }
@@ -6447,8 +6233,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I13
 		icon = focus_generic_court
-		x = 0
-		y = 61
+		x = 13
+		y = 80
 		cost = 10
 		prerequisite = { focus = mdr_pak_I12 }
 		available = { date > 2016.10.6 }
@@ -6464,8 +6250,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I14
 		icon = Generic_Woman
-		x = 2
-		y = 61
+		x = 15
+		y = 80
 		cost = 10
 		prerequisite = { focus = mdr_pak_I12 }
 		available = { date > 2011.12.1 }
@@ -6481,8 +6267,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I15
 		icon = focus_generic_university_1
-		x = 4
-		y = 60
+		x = 15
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_I11 }
 		available = { date > 2018.5.9 }
@@ -6498,9 +6284,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I20
-		icon = Generic_Sun_Tzu
-		x = 9
-		y = 59
+		icon = Generic_Morale_Bonus_Focus
+		x = 8
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_I10A focus = mdr_pak_I10B focus = mdr_pak_I10C }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
@@ -6515,8 +6301,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I21
 		icon = islamic_organization
-		x = 6
-		y = 60
+		x = 7
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_I20 }
 		available = { date > 2005.1.1 }
@@ -6533,8 +6319,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I22
 		icon = Generic_Sun_Tzu
-		x = 8
-		y = 60
+		x = 3
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_I20 }
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_STABILITY }
@@ -6549,8 +6335,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I23
 		icon = Generic_Sun_Tzu
-		x = 7
-		y = 61
+		x = 0
+		y = 80
 		cost = 10
 		prerequisite = { focus = mdr_pak_I22 }
 		available = { date > 2013.2.17 }
@@ -6567,8 +6353,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I24
 		icon = islamic_college
-		x = 10
-		y = 60
+		x = 9
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_I20 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
@@ -6584,8 +6370,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I25
 		icon = ban_quran
-		x = 12
-		y = 60
+		x = 5
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_I20 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
@@ -6600,10 +6386,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I26
 		icon = Generic_Female_Commander
-		x = 11
-		y = 61
+		x = 5
+		y = 81
 		cost = 10
-		prerequisite = { focus = mdr_pak_I25 }
+		prerequisite = { focus = mdr_pak_I50 focus = mdr_pak_I51 }
 		available = { date > 2018.10.31 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
@@ -6618,7 +6404,7 @@ focus_tree = {
 		id = mdr_pak_I27
 		icon = focus_generic_conspiracy
 		x = 9
-		y = 61
+		y = 80
 		cost = 10
 		prerequisite = { focus = mdr_pak_I24 }
 		available = { date > 2010.5.28 }
@@ -6634,8 +6420,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I28
 		icon = Generic_Red_Crescent
-		x = 14
-		y = 60
+		x = 11
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_I20 }
 		available = { date > 2020.5.1 }
@@ -6651,8 +6437,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I29
 		icon = Generic_Taj_Mahal
-		x = 13
-		y = 61
+		x = 11
+		y = 80
 		cost = 10
 		prerequisite = { focus = mdr_pak_I28 }
 		available = { date > 2019.11.9 }
@@ -6668,8 +6454,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I30
 		icon = focus_generic_university_2
-		x = 18
-		y = 58
+		x = 17
+		y = 77
 		cost = 10
 		prerequisite = { focus = mdr_pak_I1 }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
@@ -6684,8 +6470,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I31
 		icon = focus_generic_university_3
-		x = 13
-		y = 59
+		x = 21
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_I30 }
 		available = { date > 2002.9.1 }
@@ -6703,8 +6489,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I32
 		icon = focus_generic_university_1
-		x = 16
-		y = 60
+		x = 21
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_I31 }
 		available = { date > 2005.1.1 }
@@ -6720,10 +6506,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I33
 		icon = aid_quran
-		x = 11
-		y = 59
+		x = 19
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_I30 }
+		mutually_exclusive = { focus = mdr_pak_I52 }
 		available = { date > 2020.8.16 }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -6737,8 +6524,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I34
 		icon = Generic_Red_Cross
-		x = 19
-		y = 59
+		x = 23
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_I30 }
 		available = { date > 2012.10.9 }
@@ -6753,30 +6540,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_I35
-		icon = Generic_Loadsamoney
-		x = 17
-		y = 59
-		cost = 10
-		prerequisite = { focus = mdr_pak_I30 }
-		available = { date > 2002.9.1 }
-		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_INTERNAL_AFFAIRS }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_I35"
-			mdr_pak_islamic_banking = yes
-			set_temp_variable = { treasury_change = 0.04 }
-			modify_treasury_effect = yes
-		}
-		ai_will_do = { base = 14 }
-	}
-
-	focus = {
 		id = mdr_pak_I36
 		icon = Generic_Piety
-		x = 18
-		y = 60
+		x = 1
+		y = 79
 		cost = 10
-		prerequisite = { focus = mdr_pak_I35 focus = mdr_pak_I3 }
+		prerequisite = { focus = mdr_pak_I3 }
 		available = { date > 2022.4.28 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -6795,8 +6564,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I40
 		icon = focus_generic_democratic_asia
-		x = 22
-		y = 58
+		x = 24
+		y = 77
 		cost = 10
 		prerequisite = { focus = mdr_pak_I1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -6811,8 +6580,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I41
 		icon = Generic_Female_Commander
-		x = 21
-		y = 59
+		x = 25
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_I40 }
 		available = { date > 2009.3.3 }
@@ -6828,10 +6597,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I42
 		icon = Generic_Crown_Kaiser
-		x = 22
-		y = 60
+		x = 26
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_I41 }
+		prerequisite = { focus = mdr_pak_I43 }
 		available = { date > 2016.2.4 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 		completion_reward = {
@@ -6846,8 +6616,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I43
 		icon = Focus_Generic_Consumer_Goods
-		x = 23
-		y = 59
+		x = 27
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_I40 }
 		available = { date > 2008.6.1 }
@@ -6861,29 +6631,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_I44
-		icon = Generic_Public_Works
-		x = 25
-		y = 59
-		cost = 10
-		prerequisite = { focus = mdr_pak_I40 }
-		available = { date > 2018.4.1 }
-		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_INTERNAL_AFFAIRS }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_I44"
-			set_temp_variable = { treasury_change = 0.06 }
-			modify_treasury_effect = yes
-			add_stability = 0.02
-			421 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-		}
-		ai_will_do = { base = 14 }
-	}
-
-	focus = {
 		id = mdr_pak_I45
 		icon = focus_generic_democratic_asia
-		x = 27
-		y = 59
+		x = 29
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_I40 }
 		available = { date > 2007.10.18 }
@@ -6900,8 +6651,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_I46
 		icon = Generic_Working_Women
-		x = 20
-		y = 60
+		x = 23
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_I34 }
 		available = { date > 2012.10.9 }
@@ -6918,7 +6669,7 @@ focus_tree = {
 		id = mdr_pak_E1
 		icon = water_dam
 		x = 49
-		y = 57
+		y = 76
 		cost = 5
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESOURCE }
 		completion_reward = {
@@ -6932,8 +6683,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E2
 		icon = Generic_Public_Works
-		x = 41
-		y = 58
+		x = 54
+		y = 77
 		cost = 10
 		prerequisite = { focus = mdr_pak_E1 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
@@ -6948,8 +6699,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E3
 		icon = focus_focus_generic_build_dam
-		x = 34
-		y = 59
+		x = 59
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_E2 }
 		available = { date > 2013.1.1 }
@@ -6967,10 +6718,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E4
 		icon = hydroelectric
-		x = 30
-		y = 60
+		x = 60
+		y = 79
 		cost = 10
-		prerequisite = { focus = mdr_pak_E3 }
+		prerequisite = { focus = mdr_pak_E3 focus = mdr_pak_E50 }
 		available = { date > 2020.1.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESOURCE }
 		completion_reward = {
@@ -6985,11 +6736,11 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E5
-		icon = Generic_Digital_Agriculture
-		x = 32
-		y = 60
+		icon = Generic_Public_Works
+		x = 58
+		y = 79
 		cost = 10
-		prerequisite = { focus = mdr_pak_E3 }
+		prerequisite = { focus = mdr_pak_E3 focus = mdr_pak_E50 }
 		available = { date > 2017.1.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
@@ -7004,8 +6755,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E6
 		icon = Generic_State_Socialism
-		x = 45
-		y = 58
+		x = 48
+		y = 77
 		cost = 10
 		prerequisite = { focus = mdr_pak_E1 }
 		mutually_exclusive = { focus = mdr_pak_E7 }
@@ -7025,8 +6776,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E7
 		icon = Dutch_Watermanagement
-		x = 49
-		y = 58
+		x = 43
+		y = 77
 		cost = 10
 		prerequisite = { focus = mdr_pak_E1 }
 		mutually_exclusive = { focus = mdr_pak_E6 }
@@ -7043,9 +6794,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E10
-		icon = Generic_Workers_Democracy
-		x = 39
-		y = 59
+		icon = Generic_Train
+		x = 55
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_E2 }
 		available = { date > 2007.5.1 }
@@ -7054,6 +6805,7 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_E10"
 			add_ideas = mdr_pak_circular_debt
 			add_political_power = -9
+			mdr_pak_energy_crisis = yes
 		}
 		ai_will_do = { base = 18 }
 	}
@@ -7061,8 +6813,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E11
 		icon = Generic_Loadsamoney
-		x = 34
-		y = 60
+		x = 42
+		y = 80
 		cost = 10
 		prerequisite = { focus = mdr_pak_E10 }
 		available = { date > 2013.6.28 }
@@ -7079,8 +6831,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E12
 		icon = Coal_Power_Plant
-		x = 38
-		y = 60
+		x = 50
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_E10 }
 		available = { date > 2016.1.1 }
@@ -7089,6 +6841,7 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_E12"
 			426 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			573 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			mdr_pak_thar = yes
 		}
 		ai_will_do = { base = 16 }
 	}
@@ -7096,8 +6849,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E13
 		icon = Generic_Maritime
-		x = 36
-		y = 60
+		x = 52
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_E10 }
 		available = { date > 2015.3.1 }
@@ -7114,8 +6867,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E14
 		icon = solar_bill
-		x = 42
-		y = 60
+		x = 54
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_E10 }
 		available = { date > 2015.5.1 }
@@ -7132,11 +6885,12 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E15
-		icon = Generic_Workers_Democracy
-		x = 37
-		y = 61
+		icon = focus_generic_central_planning
+		x = 51
+		y = 80
 		cost = 10
 		prerequisite = { focus = mdr_pak_E14 }
+		mutually_exclusive = { focus = mdr_pak_E53 }
 		available = { date > 2025.3.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -7148,28 +6902,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_E16
-		icon = Eu_nuclear_power
-		x = 40
-		y = 60
-		cost = 10
-		prerequisite = { focus = mdr_pak_E10 }
-		available = { date > 2017.1.1 }
-		search_filters = { FOCUS_FILTER_ECONOMY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_E16"
-			563 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			set_temp_variable = { treasury_change = 0.05 }
-			modify_treasury_effect = yes
-		}
-		ai_will_do = { base = 14 }
-	}
-
-	focus = {
 		id = mdr_pak_E17
-		icon = Generic_Workers_Democracy
-		x = 44
-		y = 60
+		icon = focus_generic_central_planning
+		x = 56
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_E10 }
 		available = { date > 2009.3.1 }
@@ -7188,10 +6924,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E18A
 		icon = Coal_Power_Plant
-		x = 39
-		y = 61
+		x = 44
+		y = 80
 		cost = 10
-		prerequisite = { focus = mdr_pak_E12 focus = mdr_pak_E16 }
+		prerequisite = { focus = mdr_pak_E12 focus = mdr_pak_E13 }
 		mutually_exclusive = { focus = mdr_pak_E18B }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESOURCE }
 		completion_reward = {
@@ -7208,8 +6944,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E18B
 		icon = sov_nord_wind
-		x = 44
-		y = 61
+		x = 49
+		y = 80
 		cost = 10
 		prerequisite = { focus = mdr_pak_E14 }
 		mutually_exclusive = { focus = mdr_pak_E18A }
@@ -7229,10 +6965,11 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E19
 		icon = Generic_Support_Equipment
-		x = 40
-		y = 62
+		x = 45
+		y = 81
 		cost = 10
 		prerequisite = { focus = mdr_pak_E18A focus = mdr_pak_E18B }
+		prerequisite = { focus = mdr_pak_E11 }
 		available = { date > 2019.1.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -7246,9 +6983,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E20
-		icon = focus_generic_court
-		x = 47
-		y = 58
+		icon = focus_generic_central_planning
+		x = 52
+		y = 77
 		cost = 10
 		prerequisite = { focus = mdr_pak_E1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESOURCE }
@@ -7263,8 +7000,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E21
 		icon = Generic_Veggies
-		x = 41
-		y = 59
+		x = 53
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_E20 }
 		available = { date > 2005.1.1 }
@@ -7280,8 +7017,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E22
 		icon = focus_generic_steel_mill
-		x = 43
-		y = 59
+		x = 51
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_E20 }
 		available = { date > 2012.1.1 }
@@ -7297,8 +7034,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E23
 		icon = Generic_Underground_Factories
-		x = 45
-		y = 59
+		x = 49
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_E20 }
 		available = { date > 2011.1.1 }
@@ -7314,9 +7051,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E30
-		icon = focus_generic_court
-		x = 51
-		y = 58
+		icon = Generic_Digital_Agriculture
+		x = 50
+		y = 77
 		cost = 10
 		prerequisite = { focus = mdr_pak_E1 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
@@ -7331,8 +7068,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E31
 		icon = focus_generic_agricultural_subsidies
-		x = 47
-		y = 59
+		x = 43
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_E30 }
 		available = { date > 2000.6.1 }
@@ -7350,8 +7087,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E32
 		icon = mechanized_agriculture
-		x = 53
-		y = 59
+		x = 45
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_E30 }
 		available = { date > 2004.1.1 }
@@ -7368,8 +7105,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E33
 		icon = Generic_Cotton_Farming
-		x = 49
-		y = 59
+		x = 47
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_E30 }
 		available = { date > 2010.1.1 }
@@ -7384,29 +7121,13 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_E34
-		icon = Generic_Tea_Farming
-		x = 51
-		y = 59
-		cost = 10
-		prerequisite = { focus = mdr_pak_E30 }
-		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_POLICY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_E34"
-			set_temp_variable = { treasury_change = 0.05 }
-			modify_treasury_effect = yes
-			add_political_power = 7
-		}
-		ai_will_do = { base = 14 }
-	}
-
-	focus = {
 		id = mdr_pak_E35
 		icon = Generic_Digital_Agriculture
-		x = 53
-		y = 60
+		x = 46
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_E32 }
+		prerequisite = { focus = mdr_pak_E33 }
 		available = { date > 2019.1.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
@@ -7421,8 +7142,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E36
 		icon = frente_agricultura
-		x = 55
-		y = 59
+		x = 41
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_E30 }
 		available = { date > 2020.2.1 }
@@ -7437,11 +7158,11 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E37A
-		icon = focus_generic_conference
-		x = 46
-		y = 60
+		icon = Generic_Digital_Agriculture
+		x = 44
+		y = 79
 		cost = 10
-		prerequisite = { focus = mdr_pak_E31 }
+		prerequisite = { focus = mdr_pak_E31 focus = mdr_pak_E32 }
 		mutually_exclusive = { focus = mdr_pak_E37B }
 		available = { date > 2023.1.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_POLITICAL }
@@ -7459,8 +7180,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E37B
 		icon = Farm_national_movement
-		x = 51
-		y = 60
+		x = 39
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_E31 }
 		mutually_exclusive = { focus = mdr_pak_E37A }
@@ -7482,8 +7203,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E40
 		icon = water_conservation
-		x = 53
-		y = 58
+		x = 41
+		y = 77
 		cost = 10
 		prerequisite = { focus = mdr_pak_E1 }
 		search_filters = { FOCUS_FILTER_ENVIRONMENT FOCUS_FILTER_STABILITY }
@@ -7498,8 +7219,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E41
 		icon = Generic_Red_Crescent
-		x = 57
-		y = 59
+		x = 38
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_E40 }
 		available = { date > 2010.8.1 }
@@ -7515,8 +7236,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E42
 		icon = Generic_Red_Cross
-		x = 57
-		y = 60
+		x = 36
+		y = 79
 		cost = 10
 		prerequisite = { focus = mdr_pak_E41 }
 		available = { date > 2011.6.1 }
@@ -7533,9 +7254,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E43
-		icon = Generic_Political_Purge
-		x = 57
-		y = 61
+		icon = Generic_Workers_Democracy
+		x = 34
+		y = 80
 		cost = 10
 		prerequisite = { focus = mdr_pak_E42 }
 		available = { date > 2022.9.1 }
@@ -7550,9 +7271,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E44
-		icon = Generic_Political_Purge
-		x = 57
-		y = 62
+		icon = Generic_Loadsamoney
+		x = 33
+		y = 81
 		cost = 10
 		prerequisite = { focus = mdr_pak_E43 }
 		available = { date > 2023.1.9 }
@@ -7570,8 +7291,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_E45
 		icon = Generic_Maritime
-		x = 55
-		y = 58
+		x = 56
+		y = 77
 		cost = 10
 		prerequisite = { focus = mdr_pak_E1 }
 		available = { date > 2025.4.23 }
@@ -7580,6 +7301,7 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_E45"
 			country_event = { id = mdr_pak.19 }
 			add_political_power = -9
+			mdr_pak_indus_suspension = yes
 		}
 		ai_will_do = {
 			base = 14
@@ -7589,9 +7311,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E46
-		icon = Generic_Liberty_Calling
-		x = 59
-		y = 59
+		icon = Generic_Workers_Democracy
+		x = 61
+		y = 78
 		cost = 10
 		prerequisite = { focus = mdr_pak_E45 }
 		available = { date > 2025.4.24 }
@@ -7609,8 +7331,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D1
 		icon = Generic_Secret_Meeting
-		x = 20
-		y = 65
+		x = 12
+		y = 84
 		cost = 5
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -7624,8 +7346,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D2
 		icon = focus_generic_approach_the_west
-		x = 3
-		y = 66
+		x = 23
+		y = 85
 		cost = 10
 		prerequisite = { focus = mdr_pak_D1 }
 		available = { date > 2004.5.22 }
@@ -7641,8 +7363,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D3
 		icon = Generic_Outside_Aid
-		x = 5
-		y = 66
+		x = 4
+		y = 85
 		cost = 10
 		prerequisite = { focus = mdr_pak_D1 }
 		available = { date > 2004.6.1 }
@@ -7658,30 +7380,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_D4
-		icon = Generic_Liberty_Calling
-		x = 2
-		y = 67
-		cost = 10
-		prerequisite = { focus = mdr_pak_D3 }
-		available = { date > 2005.1.1 }
-		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ECONOMY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_D4"
-			set_temp_variable = { treasury_change = 0.11 }
-			modify_treasury_effect = yes
-			add_stability = 0.01
-		}
-		ai_will_do = { base = 16 }
-	}
-
-	focus = {
 		id = mdr_pak_D5
 		icon = Generic_Outside_Aid
-		x = 1
-		y = 68
+		x = 8
+		y = 86
 		cost = 10
-		prerequisite = { focus = mdr_pak_D4 }
+		prerequisite = { focus = mdr_pak_D3 }
 		available = { date > 2009.10.15 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -7693,29 +7397,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_D6
-		icon = focus_generic_arms_trade
-		x = 1
-		y = 69
-		cost = 10
-		prerequisite = { focus = mdr_pak_D5 }
-		available = { date > 2011.11.26 }
-		search_filters = { FOCUS_FILTER_DIPLOMACY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_D6"
-			country_event = { id = mdr_pak.20 }
-			add_political_power = -5
-		}
-		ai_will_do = { base = 10 }
-	}
-
-	focus = {
 		id = mdr_pak_D7
 		icon = focus_generic_armed_neutrality
-		x = 0
-		y = 70
+		x = 11
+		y = 87
 		cost = 10
-		prerequisite = { focus = mdr_pak_D6 }
+		prerequisite = { focus = mdr_pak_D5 }
 		available = { date > 2018.1.1 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
@@ -7731,8 +7418,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D8
 		icon = Generic_Secret_Meeting
-		x = 0
-		y = 71
+		x = 14
+		y = 88
 		cost = 10
 		prerequisite = { focus = mdr_pak_D7 }
 		available = { date > 2019.7.22 }
@@ -7749,9 +7436,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D9
-		icon = Generic_Espionage02
-		x = 0
-		y = 72
+		icon = Generic_Workers_Democracy
+		x = 15
+		y = 89
 		cost = 10
 		prerequisite = { focus = mdr_pak_D8 }
 		available = { date > 2025.7.31 }
@@ -7771,8 +7458,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D10A
 		icon = focus_generic_democratic_europe
-		x = 4
-		y = 67
+		x = 6
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D3 }
 		mutually_exclusive = { focus = mdr_pak_D10B focus = mdr_pak_D10C }
@@ -7793,8 +7480,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D10B
 		icon = CHI_focus_j10
-		x = 7
-		y = 66
+		x = 0
+		y = 85
 		cost = 10
 		prerequisite = { focus = mdr_pak_D1 }
 		mutually_exclusive = { focus = mdr_pak_D10A focus = mdr_pak_D10C }
@@ -7813,8 +7500,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D10C
 		icon = focus_generic_armed_neutrality
-		x = 12
-		y = 66
+		x = 3
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D1 }
 		mutually_exclusive = { focus = mdr_pak_D10A focus = mdr_pak_D10B }
@@ -7831,8 +7518,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D11
 		icon = CHI_south_chinese_sea
-		x = 6
-		y = 67
+		x = 1
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D10B }
 		available = { date > 2010.6.1 }
@@ -7849,8 +7536,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D12
 		icon = CHI_xinjiang
-		x = 5
-		y = 68
+		x = 3
+		y = 87
 		cost = 10
 		prerequisite = { focus = mdr_pak_D11 }
 		available = { date > 2017.1.1 }
@@ -7864,29 +7551,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = mdr_pak_D13
-		icon = focus_generic_camel_corps
-		x = 7
-		y = 68
-		cost = 10
-		prerequisite = { focus = mdr_pak_D11 }
-		available = { date > 2016.1.1 }
-		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_D13"
-			add_political_power = 9
-			army_experience = 7
-		}
-		ai_will_do = { base = 14 }
-	}
-
-	focus = {
 		id = mdr_pak_D14
 		icon = Generic_Naval_Treaty
-		x = 5
-		y = 69
+		x = 6
+		y = 88
 		cost = 10
-		prerequisite = { focus = mdr_pak_D12 }
+		prerequisite = { focus = mdr_pak_D12 focus = mdr_pak_D11 }
 		available = { date > 2017.6.8 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
@@ -7899,8 +7569,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D20
 		icon = Generic_Arabia
-		x = 14
-		y = 66
+		x = 19
+		y = 85
 		cost = 10
 		prerequisite = { focus = mdr_pak_D1 }
 		available = { date > 2018.10.1 }
@@ -7917,8 +7587,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D21
 		icon = Generic_Colonial_Soldier
-		x = 8
-		y = 67
+		x = 21
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D20 }
 		available = { date > 2017.1.1 }
@@ -7934,8 +7604,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D22A
 		icon = focus_generic_armed_neutrality
-		x = 10
-		y = 67
+		x = 14
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D20 }
 		mutually_exclusive = { focus = mdr_pak_D22B }
@@ -7952,8 +7622,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D22B
 		icon = Generic_Invasion
-		x = 15
-		y = 67
+		x = 19
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D20 }
 		mutually_exclusive = { focus = mdr_pak_D22A }
@@ -7975,9 +7645,9 @@ focus_tree = {
 		id = mdr_pak_D23
 		icon = Generic_Soldier_Aiming
 		x = 17
-		y = 67
+		y = 87
 		cost = 10
-		prerequisite = { focus = mdr_pak_D20 }
+		prerequisite = { focus = mdr_pak_D22A focus = mdr_pak_D22B }
 		available = { date > 2025.9.17 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
@@ -7993,9 +7663,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D24
-		icon = focus_generic_camel_corps
-		x = 16
-		y = 66
+		icon = Generic_Sun_Tzu
+		x = 34
+		y = 85
 		cost = 10
 		prerequisite = { focus = mdr_pak_D1 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_INTERNAL_AFFAIRS }
@@ -8010,8 +7680,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D25
 		icon = focus_generic_camel_corps
-		x = 19
-		y = 67
+		x = 35
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D24 }
 		available = { date > 2024.1.18 }
@@ -8030,8 +7700,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D26
 		icon = focus_generic_conference
-		x = 18
-		y = 66
+		x = 17
+		y = 85
 		cost = 10
 		prerequisite = { focus = mdr_pak_D1 }
 		available = { date > 2009.1.1 }
@@ -8046,9 +7716,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D27
-		icon = focus_generic_buy_guns
-		x = 23
-		y = 67
+		icon = focus_generic_camel_corps
+		x = 10
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D26 }
 		available = { date > 2018.1.1 }
@@ -8063,8 +7733,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D28
 		icon = Generic_Secret_Meeting
-		x = 21
-		y = 67
+		x = 12
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D20 focus = mdr_pak_D26 }
 		available = { date > 2008.1.1 }
@@ -8081,8 +7751,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D30
 		icon = focus_generic_conference
-		x = 22
-		y = 66
+		x = 25
+		y = 85
 		cost = 10
 		prerequisite = { focus = mdr_pak_D1 }
 		available = { date > 2014.11.20 }
@@ -8097,8 +7767,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D31
 		icon = Generic_Naval_Treaty
-		x = 25
-		y = 67
+		x = 31
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D30 }
 		available = { date > 2022.2.24 }
@@ -8114,8 +7784,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D32
 		icon = Generic_Red_Cross
-		x = 26
-		y = 66
+		x = 36
+		y = 85
 		cost = 10
 		prerequisite = { focus = mdr_pak_D1 }
 		available = { date > 2003.1.1 }
@@ -8131,8 +7801,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D33
 		icon = islamic_organization
-		x = 27
-		y = 67
+		x = 37
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D32 }
 		available = { date > 2008.1.1 }
@@ -8147,8 +7817,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D34
 		icon = EU_TUR
-		x = 20
-		y = 66
+		x = 8
+		y = 85
 		cost = 10
 		prerequisite = { focus = mdr_pak_D1 }
 		available = { date > 2014.1.1 }
@@ -8165,10 +7835,10 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D35
 		icon = Generic_Outside_Aid
-		x = 24
-		y = 66
+		x = 33
+		y = 86
 		cost = 10
-		prerequisite = { focus = mdr_pak_D1 }
+		prerequisite = { focus = mdr_pak_D50 focus = mdr_pak_D51 }
 		available = { date > 2024.11.1 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -8184,9 +7854,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D36
-		icon = Generic_Espionage02
-		x = 28
-		y = 66
+		icon = focus_generic_conference
+		x = 6
+		y = 85
 		cost = 10
 		prerequisite = { focus = mdr_pak_D1 }
 		available = { date > 2004.1.6 }
@@ -8201,8 +7871,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D37A
 		icon = Abraham
-		x = 30
-		y = 66
+		x = 15
+		y = 85
 		cost = 10
 		prerequisite = { focus = mdr_pak_D1 }
 		mutually_exclusive = { focus = mdr_pak_D37B }
@@ -8222,8 +7892,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D37B
 		icon = Generic_Piety
-		x = 35
-		y = 66
+		x = 10
+		y = 85
 		cost = 10
 		prerequisite = { focus = mdr_pak_D1 }
 		mutually_exclusive = { focus = mdr_pak_D37A }
@@ -8242,9 +7912,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D40
-		icon = Generic_Espionage02
-		x = 37
-		y = 66
+		icon = focus_generic_court
+		x = 21
+		y = 85
 		cost = 5
 		prerequisite = { focus = mdr_pak_D1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_POLITICAL }
@@ -8253,32 +7923,35 @@ focus_tree = {
 			mdr_pak_remittances = yes
 			set_temp_variable = { treasury_change = 0.08 }
 			modify_treasury_effect = yes
+			add_ideas = mdr_pak_remittances
 		}
 		ai_will_do = { base = 30 }
 	}
 
 	focus = {
 		id = mdr_pak_D41
-		icon = Generic_Espionage04
-		x = 34
-		y = 67
+		icon = focus_generic_court
+		x = 26
+		y = 87
 		cost = 10
-		prerequisite = { focus = mdr_pak_D40 }
+		prerequisite = { focus = mdr_pak_D43 }
+		prerequisite = { focus = mdr_pak_D44 }
 		available = { date > 2020.9.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_D41"
 			set_temp_variable = { treasury_change = 0.07 }
 			modify_treasury_effect = yes
+			mdr_pak_roshan = yes
 		}
 		ai_will_do = { base = 14 }
 	}
 
 	focus = {
 		id = mdr_pak_D42
-		icon = Generic_Espionage04
-		x = 36
-		y = 67
+		icon = Generic_Political_Purge
+		x = 29
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D40 }
 		available = { date > 2018.1.1 }
@@ -8293,8 +7966,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D43
 		icon = focus_generic_democratic_asia
-		x = 38
-		y = 67
+		x = 27
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D40 }
 		available = { date > 2016.5.5 }
@@ -8310,8 +7983,8 @@ focus_tree = {
 	focus = {
 		id = mdr_pak_D44
 		icon = focus_generic_university_1
-		x = 40
-		y = 67
+		x = 25
+		y = 86
 		cost = 10
 		prerequisite = { focus = mdr_pak_D40 }
 		available = { date > 2005.1.1 }
@@ -8322,6 +7995,1518 @@ focus_tree = {
 			add_political_power = 7
 		}
 		ai_will_do = { base = 14 }
+	}
+
+	focus = {
+		id = mdr_pak_P95
+		icon = BRA_democracy_triumphant
+		x = 35
+		y = 2
+		cost = 10
+		prerequisite = { focus = mdr_pak_P2 }
+		mutually_exclusive = { focus = mdr_pak_P5 }
+		available = { date > 2002.3.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P95"
+			add_stability = 0.05
+			add_political_power = -37
+			if = { limit = { has_idea = mdr_pak_double_hat } remove_ideas = mdr_pak_double_hat }
+			set_temp_variable = { party_index = 3 }
+			set_temp_variable = { party_popularity_increase = 0.04 }
+			set_temp_variable = { temp_outlook_increase = 0.04 }
+			change_relative_party_popularity = yes
+			set_temp_variable = { party_index = 6 }
+			set_temp_variable = { party_popularity_increase = 0.04 }
+			set_temp_variable = { temp_outlook_increase = 0.04 }
+			change_relative_party_popularity = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_P96
+		icon = Generic_Political_Purge
+		x = 31
+		y = 5
+		cost = 2
+		prerequisite = { focus = mdr_pak_P7 }
+		mutually_exclusive = { focus = mdr_pak_P97 }
+		available = { date > 2007.10.4 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P96"
+			add_political_power = 19
+			set_temp_variable = { party_index = 3 }
+			set_temp_variable = { party_popularity_increase = 0.04 }
+			set_temp_variable = { temp_outlook_increase = 0.04 }
+			change_relative_party_popularity = yes
+			increase_corruption = yes
+			set_country_flag = mdr_pak_nro
+			country_event = { id = mdr_pakx.1 days = 800 }
+		}
+		ai_will_do = { base = 60 }
+	}
+
+	focus = {
+		id = mdr_pak_P97
+		icon = Generic_Barricade
+		x = 26
+		y = 5
+		cost = 10
+		prerequisite = { focus = mdr_pak_P7 }
+		mutually_exclusive = { focus = mdr_pak_P96 }
+		available = { date > 2007.9.10 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P97"
+			add_political_power = 31
+			add_stability = -0.04
+			set_temp_variable = { party_index = 22 }
+			set_temp_variable = { party_popularity_increase = 0.05 }
+			set_temp_variable = { temp_outlook_increase = 0.05 }
+			change_relative_party_popularity = yes
+			decrease_corruption = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_P99
+		icon = HK_police_department
+		x = 28
+		y = 6
+		cost = 3
+		prerequisite = { focus = mdr_pak_P96 }
+		available = { date > 2007.10.19 date < 2007.12.26 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P99"
+			set_country_flag = mdr_pak_h_bhutto
+			add_political_power = -19
+			add_stability = 0.03
+			set_temp_variable = { party_index = 3 }
+			set_temp_variable = { party_popularity_increase = 0.09 }
+			set_temp_variable = { temp_outlook_increase = 0.09 }
+			change_relative_party_popularity = yes
+			country_event = { id = mdr_pakx.2 days = 60 }
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_P98
+		icon = Generic_Liberty_Calling
+		x = 20
+		y = 8
+		cost = 10
+		prerequisite = { focus = mdr_pak_P13 }
+		mutually_exclusive = { focus = mdr_pak_P14 }
+		available = { date > 2007.9.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P98"
+			if = { limit = { has_idea = mdr_pak_double_hat } remove_ideas = mdr_pak_double_hat }
+			add_stability = 0.05
+			add_political_power = -29
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_P100
+		icon = alg_judge
+		x = 13
+		y = 8
+		cost = 10
+		prerequisite = { focus = mdr_pak_P13 }
+		mutually_exclusive = { focus = mdr_pak_P26 }
+		available = { date > 2007.11.3 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P100"
+			add_political_power = 27
+			add_stability = -0.04
+			add_ideas = mdr_pak_pco_court
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_P101
+		icon = USA_Letter_of_Resignation
+		x = 2
+		y = 10
+		cost = 10
+		prerequisite = { focus = mdr_pak_P27 }
+		mutually_exclusive = { focus = mdr_pak_P28 }
+		available = { date > 2010.1.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P101"
+			add_political_power = -13
+			decrease_corruption = yes
+			set_temp_variable = { party_index = 3 }
+			set_temp_variable = { party_popularity_increase = -0.03 }
+			set_temp_variable = { temp_outlook_increase = -0.03 }
+			change_relative_party_popularity = yes
+			add_stability = 0.03
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_P102
+		icon = elections_01
+		x = 15
+		y = 11
+		cost = 10
+		prerequisite = { focus = mdr_pak_P16B }
+		mutually_exclusive = { focus = mdr_pak_P18B }
+		available = { date > 2011.10.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P102"
+			set_temp_variable = { party_index = 3 }
+			set_temp_variable = { party_popularity_increase = 0.03 }
+			set_temp_variable = { temp_outlook_increase = 0.03 }
+			change_relative_party_popularity = yes
+			set_temp_variable = { party_index = 6 }
+			set_temp_variable = { party_popularity_increase = 0.03 }
+			set_temp_variable = { temp_outlook_increase = 0.03 }
+			change_relative_party_popularity = yes
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_P103
+		icon = Pakistani_Army
+		x = 9
+		y = 13
+		cost = 10
+		prerequisite = { focus = mdr_pak_P19B }
+		mutually_exclusive = { focus = mdr_pak_P20B }
+		available = { date > 2019.8.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P103"
+			add_stability = 0.03
+			add_political_power = -23
+			army_experience = 7
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_P104
+		icon = MEX_Defend_the_constitution
+		x = 5
+		y = 13
+		cost = 10
+		prerequisite = { focus = mdr_pak_P18C }
+		mutually_exclusive = { focus = mdr_pak_P19C }
+		available = { has_stability > 0.4 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P104"
+			if = { limit = { has_idea = mdr_pak_martial_law } remove_ideas = mdr_pak_martial_law }
+			if = { limit = { has_idea = mdr_pak_nsc_rule } remove_ideas = mdr_pak_nsc_rule }
+			add_stability = 0.07
+			add_political_power = -43
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_P105
+		icon = generic_mail
+		x = 16
+		y = 16
+		cost = 10
+		prerequisite = { focus = mdr_pak_P21A }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P105"
+			set_temp_variable = { party_index = 20 }
+			set_temp_variable = { party_popularity_increase = 0.09 }
+			set_temp_variable = { temp_outlook_increase = 0.09 }
+			change_relative_party_popularity = yes
+			add_stability = -0.05
+			add_political_power = 23
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_15 } } }
+			country_event = { id = mdr_pakx.3 days = 400 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	focus = {
+		id = mdr_pak_P106
+		icon = Generic_Liberty_Calling
+		x = 37
+		y = 9
+		cost = 10
+		prerequisite = { focus = mdr_pak_P64 }
+		mutually_exclusive = { focus = mdr_pak_P65 }
+		available = { date > 2022.11.3 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P106"
+			add_stability = 0.06
+			add_political_power = -31
+			set_temp_variable = { party_index = 20 }
+			set_temp_variable = { party_popularity_increase = 0.03 }
+			set_temp_variable = { temp_outlook_increase = 0.03 }
+			change_relative_party_popularity = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_P107
+		icon = Focus_Dice_Roll
+		x = 35
+		y = 12
+		cost = 10
+		prerequisite = { focus = mdr_pak_P56 }
+		mutually_exclusive = { focus = mdr_pak_P108 }
+		available = { date > 2024.2.9 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P107"
+			add_political_power = 29
+			add_stability = -0.05
+			set_temp_variable = { party_index = 20 }
+			set_temp_variable = { party_popularity_increase = 0.05 }
+			set_temp_variable = { temp_outlook_increase = 0.05 }
+			change_relative_party_popularity = yes
+			set_country_flag = mdr_pak_form47
+			country_event = { id = mdr_pakx.4 days = 210 }
+		}
+		ai_will_do = { base = 25 }
+	}
+
+	focus = {
+		id = mdr_pak_P108
+		icon = goal_JAP_ballot_simulation
+		x = 30
+		y = 12
+		cost = 10
+		prerequisite = { focus = mdr_pak_P56 }
+		mutually_exclusive = { focus = mdr_pak_P107 }
+		available = { date > 2024.2.9 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P108"
+			add_stability = 0.05
+			add_political_power = -37
+			decrease_corruption = yes
+			set_temp_variable = { party_index = 20 }
+			set_temp_variable = { party_popularity_increase = 0.07 }
+			set_temp_variable = { temp_outlook_increase = 0.07 }
+			change_relative_party_popularity = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_P109
+		icon = Generic_Espionage02
+		x = 32
+		y = 13
+		cost = 10
+		prerequisite = { focus = mdr_pak_P107 focus = mdr_pak_P108 }
+		available = { date > 2024.10.20 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P109"
+			add_political_power = 33
+			add_stability = -0.02
+			mdr_pak_judicial_activism = yes
+		}
+		ai_will_do = { base = 25 }
+	}
+
+	focus = {
+		id = mdr_pak_N50
+		icon = nuclear_banned_1
+		x = 32
+		y = 21
+		cost = 10
+		prerequisite = { focus = mdr_pak_N1 }
+		mutually_exclusive = { focus = mdr_pak_N3 }
+		available = { date > 2000.2.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N50"
+			add_stability = 0.03
+			add_political_power = -27
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
+			add_ideas = mdr_pak_civil_button
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_N51
+		icon = Generic_Espionage02
+		x = 0
+		y = 23
+		cost = 10
+		prerequisite = { focus = mdr_pak_N6B }
+		mutually_exclusive = { focus = mdr_pak_N52 }
+		available = { date > 2004.2.4 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N51"
+			add_political_power = 17
+			set_temp_variable = { party_index = 12 }
+			set_temp_variable = { party_popularity_increase = 0.03 }
+			set_temp_variable = { temp_outlook_increase = 0.03 }
+			change_relative_party_popularity = yes
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_15 } } }
+			country_event = { id = mdr_pakx.6 days = 1830 }
+		}
+		ai_will_do = { base = 35 }
+	}
+
+	focus = {
+		id = mdr_pak_N52
+		icon = icc_justice_court
+		x = 5
+		y = 23
+		cost = 10
+		prerequisite = { focus = mdr_pak_N6B }
+		mutually_exclusive = { focus = mdr_pak_N51 }
+		available = { date > 2004.2.4 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N52"
+			add_stability = -0.05
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_50 } } }
+			add_political_power = -29
+			set_temp_variable = { party_index = 12 }
+			set_temp_variable = { party_popularity_increase = 0.05 }
+			set_temp_variable = { temp_outlook_increase = 0.05 }
+			change_relative_party_popularity = yes
+			if = { limit = { has_idea = mdr_pak_sanctions_1998 } remove_ideas = mdr_pak_sanctions_1998 }
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_N53
+		icon = nuclear_science
+		x = 8
+		y = 24
+		cost = 10
+		prerequisite = { focus = mdr_pak_N19 }
+		mutually_exclusive = { focus = mdr_pak_N21 }
+		available = { date > 2011.1.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N53"
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
+			if = { limit = { country_exists = RAJ } RAJ = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_15 } } }
+			set_temp_variable = { treasury_change = 0.09 }
+			modify_treasury_effect = yes
+			add_political_power = -19
+			add_ideas = mdr_pak_minimum_deterrence
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_N54
+		icon = focus_generic_financial_agreement
+		x = 14
+		y = 26
+		cost = 10
+		prerequisite = { focus = mdr_pak_N14 }
+		available = { date > 2015.4.1 }
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N54"
+			if = { limit = { country_exists = SAU } SAU = { country_event = { id = mdr_pakx.7 days = 5 } } }
+			add_political_power = -7
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	focus = {
+		id = mdr_pak_K50
+		icon = USA_CHI_research_treaty
+		x = 38
+		y = 25
+		cost = 10
+		prerequisite = { focus = mdr_pak_K7 }
+		mutually_exclusive = { focus = mdr_pak_K51 }
+		available = { date > 2007.1.1 date < 2008.11.26 }
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K50"
+			if = { limit = { country_exists = RAJ } RAJ = { country_event = { id = mdr_pakx.8 days = 7 } } }
+			add_political_power = -23
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_K51
+		icon = Generic_Pawns
+		x = 43
+		y = 25
+		cost = 10
+		prerequisite = { focus = mdr_pak_K7 }
+		mutually_exclusive = { focus = mdr_pak_K50 }
+		available = { date > 2007.3.9 }
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K51"
+			add_political_power = 19
+			add_war_support = 0.02
+			if = { limit = { has_idea = mdr_pak_four_point } remove_ideas = mdr_pak_four_point }
+		}
+		ai_will_do = { base = 25 }
+	}
+
+	focus = {
+		id = mdr_pak_K52
+		icon = Generic_Tear_Paper
+		x = 56
+		y = 25
+		cost = 10
+		prerequisite = { focus = mdr_pak_K9 }
+		mutually_exclusive = { focus = mdr_pak_K10 }
+		available = { date > 2011.11.2 }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K52"
+			add_political_power = 11
+			set_temp_variable = { party_index = 12 }
+			set_temp_variable = { party_popularity_increase = 0.02 }
+			set_temp_variable = { temp_outlook_increase = 0.02 }
+			change_relative_party_popularity = yes
+			add_stability = 0.01
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = mdr_pak_K53
+		icon = Generic_Espionage02
+		x = 47
+		y = 28
+		cost = 10
+		prerequisite = { focus = mdr_pak_K13 }
+		mutually_exclusive = { focus = mdr_pak_K54 }
+		available = { date > 2019.2.28 }
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K53"
+			add_stability = 0.04
+			add_political_power = 29
+			if = { limit = { country_exists = RAJ } RAJ = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_15 } } }
+			set_country_flag = mdr_pak_pilot_back
+		}
+		ai_will_do = { base = 35 }
+	}
+
+	focus = {
+		id = mdr_pak_K54
+		icon = Generic_Execution
+		x = 52
+		y = 28
+		cost = 10
+		prerequisite = { focus = mdr_pak_K13 }
+		mutually_exclusive = { focus = mdr_pak_K53 }
+		available = { date > 2019.2.28 }
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K54"
+			add_war_support = 0.07
+			add_stability = -0.04
+			if = { limit = { country_exists = RAJ } RAJ = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_50 } } }
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_25 } } }
+			add_threat = 4
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_K55
+		icon = nuclear_bull
+		x = 44
+		y = 31
+		cost = 10
+		prerequisite = { focus = mdr_pak_K16 }
+		available = { date > 2025.5.9 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K55"
+			add_stability = 0.05
+			add_political_power = 31
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
+			army_experience = 9
+		}
+		ai_will_do = { base = 35 }
+	}
+
+	focus = {
+		id = mdr_pak_K56
+		icon = a_land_of_mountains
+		x = 52
+		y = 23
+		cost = 10
+		prerequisite = { focus = mdr_pak_K29 }
+		available = { date > 2012.4.7 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K56"
+			add_stability = 0.04
+			set_temp_variable = { treasury_change = 0.07 }
+			modify_treasury_effect = yes
+			if = { limit = { has_idea = mdr_pak_siachen } remove_ideas = mdr_pak_siachen }
+			if = { limit = { country_exists = RAJ } RAJ = { country_event = { id = mdr_pakx.9 days = 5 } } }
+		}
+		ai_will_do = { base = 6 }
+	}
+
+	focus = {
+		id = mdr_pak_K57
+		icon = elections_01
+		x = 57
+		y = 33
+		cost = 10
+		prerequisite = { focus = mdr_pak_K43 }
+		mutually_exclusive = { focus = mdr_pak_K44 }
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K57"
+			add_stability = 0.07
+			add_political_power = -31
+			if = { limit = { country_exists = RAJ } RAJ = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
+			if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_A60
+		icon = ExpandTrade
+		x = 7
+		y = 39
+		cost = 10
+		prerequisite = { focus = mdr_pak_A4B }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A60"
+			set_temp_variable = { treasury_change = -0.11 }
+			modify_treasury_effect = yes
+			add_stability = -0.05
+			add_ideas = mdr_pak_defiant
+			set_temp_variable = { party_index = 12 }
+			set_temp_variable = { party_popularity_increase = 0.07 }
+			set_temp_variable = { temp_outlook_increase = 0.07 }
+			change_relative_party_popularity = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	focus = {
+		id = mdr_pak_A61
+		icon = islamic_emirate_of_syria1
+		x = 7
+		y = 40
+		cost = 10
+		prerequisite = { focus = mdr_pak_A60 }
+		mutually_exclusive = { focus = mdr_pak_A62 }
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_INTERNAL_AFFAIRS }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A61"
+			add_war_support = 0.05
+			add_stability = -0.05
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_50 } } }
+			if = { limit = { country_exists = PAK country_exists = AFG } set_temp_variable = { percent_change = 7.3 } set_temp_variable = { tag_index = PAK.id } set_temp_variable = { influence_target = AFG.id } change_influence_percentage = yes }
+			add_threat = 4
+			country_event = { id = mdr_pakx.10 days = 700 }
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	focus = {
+		id = mdr_pak_A62
+		icon = focus_generic_buy_guns
+		x = 12
+		y = 40
+		cost = 10
+		prerequisite = { focus = mdr_pak_A60 }
+		mutually_exclusive = { focus = mdr_pak_A61 }
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_INTERNAL_AFFAIRS }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A62"
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
+			add_political_power = 23
+			if = { limit = { country_exists = PAK country_exists = AFG } set_temp_variable = { percent_change = 4.1 } set_temp_variable = { tag_index = PAK.id } set_temp_variable = { influence_target = AFG.id } change_influence_percentage = yes }
+			if = { limit = { has_idea = mdr_pak_defiant } remove_ideas = mdr_pak_defiant }
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	focus = {
+		id = mdr_pak_A63
+		icon = forceful_treaty
+		x = 15
+		y = 41
+		cost = 10
+		prerequisite = { focus = mdr_pak_A8 }
+		mutually_exclusive = { focus = mdr_pak_A9 }
+		available = { date > 2006.9.1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A63"
+			army_experience = 11
+			add_stability = -0.03
+			add_political_power = 17
+			set_temp_variable = { treasury_change = -0.07 }
+			modify_treasury_effect = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_A64
+		icon = goal_JAP_newspaper_nowar
+		x = 13
+		y = 47
+		cost = 10
+		prerequisite = { focus = mdr_pak_A15 }
+		mutually_exclusive = { focus = mdr_pak_A65 }
+		available = { date > 2013.1.4 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A64"
+			decrease_corruption = yes
+			add_political_power = -31
+			add_stability = -0.02
+			set_temp_variable = { party_index = 20 }
+			set_temp_variable = { party_popularity_increase = 0.03 }
+			set_temp_variable = { temp_outlook_increase = 0.03 }
+			change_relative_party_popularity = yes
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_15 } } }
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_A65
+		icon = goal_JAP_newspaper_handcuffs
+		x = 18
+		y = 47
+		cost = 10
+		prerequisite = { focus = mdr_pak_A15 }
+		mutually_exclusive = { focus = mdr_pak_A64 }
+		available = { date > 2013.1.4 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A65"
+			add_political_power = 19
+			country_event = { id = mdr_pakx.11 days = 190 }
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = mdr_pak_A66
+		icon = focus_generic_financial_agreement
+		x = 16
+		y = 48
+		cost = 10
+		prerequisite = { focus = mdr_pak_A16 }
+		mutually_exclusive = { focus = mdr_pak_A17 }
+		available = { date > 2012.5.1 }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A66"
+			set_temp_variable = { treasury_change = 0.23 }
+			modify_treasury_effect = yes
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_25 } } }
+			add_political_power = 13
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_A67
+		icon = focus_IRQ_approach_tribes_for_support
+		x = 7
+		y = 47
+		cost = 10
+		prerequisite = { focus = mdr_pak_A18 }
+		mutually_exclusive = { focus = mdr_pak_A21 }
+		available = { date > 2017.3.1 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A67"
+			add_stability = 0.03
+			if = { limit = { country_exists = AFG } AFG = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
+			add_political_power = -13
+			add_ideas = mdr_pak_open_durand
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_A68
+		icon = refugees
+		x = 15
+		y = 52
+		cost = 10
+		prerequisite = { focus = mdr_pak_A34 }
+		mutually_exclusive = { focus = mdr_pak_A35 }
+		available = { date > 2023.10.1 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A68"
+			add_stability = 0.02
+			add_manpower = 7000
+			set_temp_variable = { treasury_change = -0.05 }
+			modify_treasury_effect = yes
+			if = { limit = { country_exists = AFG } AFG = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
+			add_ideas = mdr_pak_afghan_papers
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_C70
+		icon = focus_generic_reduce_unneccessary_expenditure
+		x = 40
+		y = 38
+		cost = 10
+		prerequisite = { focus = mdr_pak_C1 }
+		mutually_exclusive = { focus = mdr_pak_C2 }
+		available = { date > 2001.6.1 }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C70"
+			set_temp_variable = { treasury_change = 0.17 }
+			modify_treasury_effect = yes
+			add_stability = -0.04
+			add_ideas = mdr_pak_defaulter
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_15 } } }
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_C71
+		icon = focus_RAJ_issue_bonds_on_the_stock_market
+		x = 52
+		y = 40
+		cost = 10
+		prerequisite = { focus = mdr_pak_C3 }
+		mutually_exclusive = { focus = mdr_pak_C4 }
+		available = { date > 2005.6.1 }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C71"
+			set_temp_variable = { treasury_change = 0.11 }
+			modify_treasury_effect = yes
+			add_stability = 0.03
+			add_ideas = mdr_pak_small_shareholders
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_C72
+		icon = generic_banks
+		x = 34
+		y = 42
+		cost = 10
+		prerequisite = { focus = mdr_pak_C7 }
+		mutually_exclusive = { focus = mdr_pak_C9 }
+		available = { date > 2013.6.1 }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C72"
+			set_temp_variable = { treasury_change = -0.05 }
+			modify_treasury_effect = yes
+			add_stability = -0.03
+			add_political_power = 27
+			add_ideas = mdr_pak_own_plan
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_C73
+		icon = Danger_Focus_Alt2
+		x = 35
+		y = 44
+		cost = 10
+		prerequisite = { focus = mdr_pak_C10 }
+		mutually_exclusive = { focus = mdr_pak_C11 }
+		available = { custom_trigger_tooltip = { tooltip = mdr_pak_tt_crisis OR = { has_idea = recession has_idea = depression has_active_mission = bankruptcy_incoming_collapse check_variable = { treasury < 0 } check_variable = { interest_rate > 13 } } } }
+		search_filters = { FOCUS_FILTER_ECONOMY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C73"
+			set_temp_variable = { treasury_change = 0.21 }
+			modify_treasury_effect = yes
+			add_stability = -0.09
+			add_ideas = mdr_pak_defaulter
+			add_political_power = -17
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_C74
+		icon = construct_factory
+		x = 32
+		y = 48
+		cost = 10
+		prerequisite = { focus = mdr_pak_C52 }
+		available = { date > 2024.10.31 }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C74"
+			country_event = { id = mdr_pakx.13 }
+		}
+		ai_will_do = { base = 25 }
+	}
+
+	focus = {
+		id = mdr_pak_C75
+		icon = integrated_economies
+		x = 34
+		y = 40
+		cost = 10
+		prerequisite = { focus = mdr_pak_C31 }
+		mutually_exclusive = { focus = mdr_pak_C32 }
+		available = { date > 2015.4.20 }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C75"
+			set_temp_variable = { treasury_change = 0.09 }
+			modify_treasury_effect = yes
+			if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_25 } } }
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_15 } } }
+			decrease_corruption = yes
+			426 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_ideas = mdr_pak_open_corridor
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_C76
+		icon = Generic_Espionage04
+		x = 28
+		y = 43
+		cost = 10
+		prerequisite = { focus = mdr_pak_C39 }
+		mutually_exclusive = { focus = mdr_pak_C77 }
+		available = { custom_trigger_tooltip = { tooltip = mdr_pak_tt_debt check_variable = { debt_ratio > 0.57 } } }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C76"
+			set_temp_variable = { treasury_change = 0.37 }
+			modify_treasury_effect = yes
+			if = { limit = { country_exists = CHI country_exists = PAK } set_temp_variable = { percent_change = 9.7 } set_temp_variable = { tag_index = CHI.id } set_temp_variable = { influence_target = PAK.id } change_influence_percentage = yes }
+			add_stability = -0.05
+			add_political_power = -29
+			if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_50 } } }
+			country_event = { id = mdr_pakx.14 days = 1100 }
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_C77
+		icon = negotiations_about_gas_price
+		x = 33
+		y = 43
+		cost = 10
+		prerequisite = { focus = mdr_pak_C39 }
+		mutually_exclusive = { focus = mdr_pak_C76 }
+		available = { date > 2024.7.1 }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C77"
+			set_temp_variable = { treasury_change = 0.09 }
+			modify_treasury_effect = yes
+			if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_15 } } }
+			add_stability = 0.02
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = mdr_pak_C78
+		icon = Open_Cast_Mining
+		x = 28
+		y = 39
+		cost = 10
+		prerequisite = { focus = mdr_pak_C45 }
+		mutually_exclusive = { focus = mdr_pak_C46 }
+		available = { date > 2011.7.1 }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESOURCE }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C78"
+			set_temp_variable = { treasury_change = 0.17 }
+			modify_treasury_effect = yes
+			if = { limit = { country_exists = CAN } CAN = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
+			417 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			add_stability = -0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_B40
+		icon = Generic_Political_Killing
+		x = 6
+		y = 61
+		cost = 10
+		prerequisite = { focus = mdr_pak_B3 }
+		mutually_exclusive = { focus = mdr_pak_B41 }
+		available = { date > 2006.8.25 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_B40"
+			army_experience = 9
+			add_stability = -0.06
+			add_war_support = 0.03
+			country_event = { id = mdr_pakx.16 days = 1460 }
+		}
+		ai_will_do = { base = 35 }
+	}
+
+	focus = {
+		id = mdr_pak_B41
+		icon = focus_CHL_mapuche_reconcilliation_campaigns_export
+		x = 11
+		y = 61
+		cost = 10
+		prerequisite = { focus = mdr_pak_B3 }
+		mutually_exclusive = { focus = mdr_pak_B40 }
+		available = { date > 2005.3.1 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_B41"
+			add_stability = 0.05
+			set_temp_variable = { treasury_change = -0.07 }
+			modify_treasury_effect = yes
+			add_political_power = -19
+			add_ideas = mdr_pak_bugti_deal
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_B42
+		icon = Generic_Woman
+		x = 2
+		y = 63
+		cost = 10
+		prerequisite = { focus = mdr_pak_B6 }
+		mutually_exclusive = { focus = mdr_pak_B43 }
+		available = { date > 2023.12.20 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INTERNAL_AFFAIRS }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_B42"
+			add_stability = 0.04
+			add_political_power = -23
+			decrease_corruption = yes
+			if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_15 } } }
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_B43
+		icon = focus_generic_buy_guns
+		x = 7
+		y = 63
+		cost = 10
+		prerequisite = { focus = mdr_pak_B6 }
+		mutually_exclusive = { focus = mdr_pak_B42 }
+		available = { date > 2023.12.20 }
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_B43"
+			add_political_power = 17
+			add_stability = -0.05
+			country_event = { id = mdr_pakx.17 days = 270 }
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = mdr_pak_B44
+		icon = focus_generic_industrialists
+		x = 22
+		y = 61
+		cost = 10
+		prerequisite = { focus = mdr_pak_B24 }
+		available = { date > 2016.1.1 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_CORRUPTION }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_B44"
+			add_stability = 0.04
+			decrease_corruption = yes
+			add_political_power = -17
+			set_temp_variable = { treasury_change = 0.05 }
+			modify_treasury_effect = yes
+		}
+		ai_will_do = { base = 18 }
+	}
+
+	focus = {
+		id = mdr_pak_B45
+		icon = focus_RAJ_punjab_autonomy
+		x = 26
+		y = 61
+		cost = 10
+		prerequisite = { focus = mdr_pak_B31A }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_B45"
+			add_stability = 0.02
+			set_temp_variable = { treasury_change = -0.05 }
+			modify_treasury_effect = yes
+			add_political_power = -13
+			573 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_ideas = mdr_pak_seraiki
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	focus = {
+		id = mdr_pak_M70
+		icon = align_to_china
+		x = 20
+		y = 71
+		cost = 10
+		prerequisite = { focus = mdr_pak_M20 }
+		mutually_exclusive = { focus = mdr_pak_M22 }
+		available = { date > 2005.3.1 }
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M70"
+			air_experience = 11
+			if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_15 } } }
+			set_temp_variable = { treasury_change = 0.05 }
+			modify_treasury_effect = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_M71
+		icon = Generic_Enough
+		x = 11
+		y = 71
+		cost = 10
+		prerequisite = { focus = mdr_pak_M40 }
+		mutually_exclusive = { focus = mdr_pak_M41 }
+		available = { date > 2022.11.29 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M71"
+			add_stability = 0.03
+			add_political_power = -17
+			army_experience = 9
+			decrease_corruption = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_M72
+		icon = focus_generic_arms_trade
+		x = 27
+		y = 71
+		cost = 10
+		prerequisite = { focus = mdr_pak_M61 }
+		available = { date > 2022.8.1 country_exists = UKR UKR = { has_war = yes } }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M72"
+			set_temp_variable = { treasury_change = 0.23 }
+			modify_treasury_effect = yes
+			country_event = { id = mdr_pakx.18 days = 1 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	focus = {
+		id = mdr_pak_I50
+		icon = alg_judge
+		x = 2
+		y = 80
+		cost = 10
+		prerequisite = { focus = mdr_pak_I25 }
+		mutually_exclusive = { focus = mdr_pak_I51 }
+		available = { date > 2010.11.8 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_I50"
+			add_stability = 0.02
+			add_political_power = -43
+			set_temp_variable = { party_index = 12 }
+			set_temp_variable = { party_popularity_increase = 0.05 }
+			set_temp_variable = { temp_outlook_increase = 0.05 }
+			change_relative_party_popularity = yes
+			set_temp_variable = { party_index = 3 }
+			set_temp_variable = { party_popularity_increase = 0.03 }
+			set_temp_variable = { temp_outlook_increase = 0.03 }
+			change_relative_party_popularity = yes
+			country_event = { id = mdr_pakx.19 days = 60 }
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_I51
+		icon = Generic_Espionage04
+		x = 7
+		y = 80
+		cost = 10
+		prerequisite = { focus = mdr_pak_I25 }
+		mutually_exclusive = { focus = mdr_pak_I50 }
+		available = { date > 2010.11.8 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_I51"
+			add_political_power = 13
+			set_temp_variable = { party_index = 12 }
+			set_temp_variable = { party_popularity_increase = 0.03 }
+			set_temp_variable = { temp_outlook_increase = 0.03 }
+			change_relative_party_popularity = yes
+			add_stability = -0.02
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = mdr_pak_I52
+		icon = focus_RAJ_provincial_autonomy
+		x = 14
+		y = 78
+		cost = 10
+		prerequisite = { focus = mdr_pak_I30 }
+		mutually_exclusive = { focus = mdr_pak_I33 }
+		available = { date > 2010.4.19 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_I52"
+			add_stability = 0.03
+			add_political_power = -11
+			add_ideas = mdr_pak_mother_tongue
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_I53
+		icon = Generic_Espionage04
+		x = 12
+		y = 78
+		cost = 10
+		prerequisite = { focus = mdr_pak_I30 }
+		available = { date > 2004.1.1 }
+		search_filters = { FOCUS_FILTER_CORRUPTION FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_I53"
+			decrease_corruption = yes
+			set_temp_variable = { treasury_change = 0.05 }
+			modify_treasury_effect = yes
+			add_stability = 0.02
+			add_political_power = -9
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	focus = {
+		id = mdr_pak_E50
+		icon = water_dam
+		x = 57
+		y = 78
+		cost = 10
+		prerequisite = { focus = mdr_pak_E2 }
+		available = { date > 2018.7.6 }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_E50"
+			set_temp_variable = { treasury_change = 0.07 }
+			modify_treasury_effect = yes
+			add_political_power = 17
+			add_stability = 0.01
+			country_event = { id = mdr_pakx.20 days = 900 }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	focus = {
+		id = mdr_pak_E51
+		icon = syunik_pipeline
+		x = 58
+		y = 80
+		cost = 10
+		prerequisite = { focus = mdr_pak_E17 }
+		mutually_exclusive = { focus = mdr_pak_E52 }
+		available = { date > 2013.3.11 }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_E51"
+			set_temp_variable = { treasury_change = -0.13 }
+			modify_treasury_effect = yes
+			if = { limit = { country_exists = PER } PER = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_50 } } }
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_25 } } }
+			mdr_pak_ipi = yes
+			add_ideas = mdr_pak_iran_gas
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_E52
+		icon = negotiations_about_gas_price
+		x = 63
+		y = 80
+		cost = 10
+		prerequisite = { focus = mdr_pak_E17 }
+		mutually_exclusive = { focus = mdr_pak_E51 }
+		available = { date > 2014.1.1 }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_E52"
+			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_15 } } }
+			if = { limit = { country_exists = PER } PER = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_15 } } }
+			country_event = { id = mdr_pakx.21 days = 2100 }
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = mdr_pak_E53
+		icon = windmills
+		x = 56
+		y = 80
+		cost = 10
+		prerequisite = { focus = mdr_pak_E14 }
+		mutually_exclusive = { focus = mdr_pak_E15 }
+		available = { date > 2025.3.1 }
+		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_E53"
+			add_stability = 0.03
+			set_temp_variable = { treasury_change = -0.05 }
+			modify_treasury_effect = yes
+			add_ideas = mdr_pak_free_roofs
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_E54
+		icon = focus_AFG_helmand_river_authority
+		x = 35
+		y = 81
+		cost = 10
+		prerequisite = { focus = mdr_pak_E43 }
+		available = { date > 2022.9.3 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ENVIRONMENT }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_E54"
+			country_event = { id = mdr_pakx.22 }
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = mdr_pak_D50
+		icon = Generic_Tear_Paper
+		x = 27
+		y = 85
+		cost = 10
+		prerequisite = { focus = mdr_pak_D1 }
+		mutually_exclusive = { focus = mdr_pak_D51 }
+		available = { date > 2002.7.29 }
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_D50"
+			if = { limit = { country_exists = BAN } BAN = { country_event = { id = mdr_pakx.23 days = 4 } } }
+			add_political_power = -21
+			add_stability = -0.02
+			set_temp_variable = { party_index = 12 }
+			set_temp_variable = { party_popularity_increase = 0.02 }
+			set_temp_variable = { temp_outlook_increase = 0.02 }
+			change_relative_party_popularity = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+		}
+	}
+
+	focus = {
+		id = mdr_pak_D51
+		icon = Generic_Pawns
+		x = 32
+		y = 85
+		cost = 10
+		prerequisite = { focus = mdr_pak_D1 }
+		mutually_exclusive = { focus = mdr_pak_D50 }
+		available = { date > 2002.7.29 }
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_D51"
+			add_political_power = 11
+			if = { limit = { country_exists = BAN } BAN = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_15 } } }
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = mdr_pak_D52
+		icon = focus_generic_camel_corps
+		x = 23
+		y = 86
+		cost = 10
+		prerequisite = { focus = mdr_pak_D20 }
+		available = { date > 2015.8.19 }
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_ENVIRONMENT }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_D52"
+			set_temp_variable = { treasury_change = 0.09 }
+			modify_treasury_effect = yes
+			add_stability = -0.02
+			if = { limit = { country_exists = SAU } SAU = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
+			set_temp_variable = { party_index = 20 }
+			set_temp_variable = { party_popularity_increase = 0.01 }
+			set_temp_variable = { temp_outlook_increase = 0.01 }
+			change_relative_party_popularity = yes
+		}
+		ai_will_do = { base = 15 }
 	}
 
 }

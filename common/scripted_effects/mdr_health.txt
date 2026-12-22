@@ -1,0 +1,298 @@
+# Pandemic response (events/mdr_health_events.txt, mdr_health_decisions.txt). Outbreaks: SARS 2003 (ours), swine flu 2009
+# and Ebola 2014 (Millennium Dawn's pandemic_events, gated and re-scheduled in our copy of events/pandemics.txt) and
+# COVID-19 (mdr_covid.txt). MD's pandemic ideas cost stability and output but kill nobody: the deaths here are the only
+# count, so nothing is counted twice. Country scope: mdr_pan_dead_k (thousands). World: global.mdr_pan_dead_world_k.
+# Global flags: mdr_out_sars, mdr_out_flu, mdr_out_ebola (timed), mdr_out_covid (set here while COVID runs).
+
+# World scope, once a month (mdr_monthly_global).
+mdr_pan_monthly_world = {
+	if = { limit = { NOT = { has_game_rule = { rule = mdr_rule_covid option = disabled } } }
+		if = { limit = { NOT = { has_variable = global.mdr_pan_dead_world_k } } set_variable = { global.mdr_pan_dead_world_k = 0 } }
+		if = { limit = { NOT = { has_variable = global.mdr_pan_sev } } set_variable = { global.mdr_pan_sev = 1 } }
+		mdr_pan_start_outbreaks = yes
+		# COVID runs from the first confirmed cluster until mid 2022 (historical) or two years after vaccines.
+		if = { limit = { has_global_flag = COVID_start_of_pandemic NOT = { has_global_flag = mdr_pan_covid_over } NOT = { has_global_flag = mdr_out_covid } }
+			set_global_flag = mdr_out_covid
+			mdr_pan_covid_began = yes
+		}
+		if = { limit = { has_global_flag = mdr_covid_vaccines_started NOT = { has_global_flag = mdr_pan_vaccine_clock } }
+			set_global_flag = mdr_pan_vaccine_clock
+			set_global_flag = { flag = mdr_pan_covid_tail days = 550 value = 1 }
+		}
+		if = { limit = { has_global_flag = mdr_out_covid has_global_flag = mdr_pan_vaccine_clock NOT = { has_global_flag = mdr_pan_covid_tail } }
+			clr_global_flag = mdr_out_covid
+			set_global_flag = mdr_pan_covid_over
+			news_event = { id = mdr_pan.33 days = 3 }
+		}
+		if = { limit = { has_global_flag = mdr_out_covid has_game_rule = { rule = mdr_rule_covid option = historical } }
+			if = { limit = { date > 2021.5.1 NOT = { has_global_flag = mdr_pan_delta } }
+				set_global_flag = { flag = mdr_pan_delta days = 180 value = 1 }
+				news_event = { id = mdr_pan.34 days = 5 }
+			}
+			if = { limit = { date > 2021.12.1 NOT = { has_global_flag = mdr_pan_omicron } }
+				set_global_flag = { flag = mdr_pan_omicron days = 150 value = 1 }
+				news_event = { id = mdr_pan.35 days = 3 }
+			}
+		}
+		if = { limit = { mdr_pandemic_active_any = yes }
+			mdr_pan_country_monthly = yes
+		}
+		if = { limit = { has_global_flag = mdr_pan_was_active NOT = { mdr_pandemic_active_any = yes } }
+			clr_global_flag = mdr_pan_was_active
+			every_country = {
+				limit = { has_country_flag = mdr_pan_touched }
+				clr_country_flag = mdr_pan_touched
+				mdr_pan_close_books = yes
+			}
+		}
+		# China's permanent SARS spirit from Millennium Dawn's Hong Kong event ends with the outbreak.
+		if = { limit = { has_global_flag = mdr_pan_sars_ended NOT = { has_global_flag = mdr_pan_sars_cleanup } country_exists = CHI }
+			set_global_flag = mdr_pan_sars_cleanup
+			CHI = { if = { limit = { has_idea = HKG_idea_SARS_outbreak } remove_ideas = HKG_idea_SARS_outbreak } }
+		}
+	}
+}
+
+# Historical dates, or in the dynamic mode a monthly die.
+mdr_pan_start_outbreaks = {
+	if = { limit = { has_game_rule = { rule = mdr_rule_covid option = historical } }
+		if = { limit = { date > 2002.11.15 date < 2003.3.1 NOT = { has_global_flag = mdr_pan_sars_began } }
+			mdr_pan_start_sars = yes
+		}
+		if = { limit = { date > 2003.7.1 has_global_flag = mdr_pan_sars_began NOT = { has_global_flag = mdr_pan_sars_ended } }
+			mdr_pan_end_sars = yes
+		}
+	}
+	else_if = { limit = { has_game_rule = { rule = mdr_rule_covid option = dynamic } }
+		if = { limit = { date > 2001.6.1 date < 2014.1.1 NOT = { has_global_flag = mdr_pan_sars_began } }
+			random = { chance = 1 mdr_pan_start_sars = yes }
+		}
+		if = { limit = { date > 2006.1.1 date < 2020.1.1 NOT = { has_global_flag = mdr_pan_flu_now } NOT = { has_global_flag = mdr_pan_flu_began } country_exists = MEX }
+			random = { chance = 1
+				set_global_flag = mdr_pan_flu_now
+				MEX = { country_event = { id = pandemic_events.1 days = 20 random_days = 20 } }
+			}
+		}
+		if = { limit = { date > 2010.1.1 date < 2025.1.1 NOT = { has_global_flag = mdr_pan_ebola_now } NOT = { has_global_flag = mdr_pan_ebola_began } country_exists = GUI }
+			random = { chance = 1
+				set_global_flag = mdr_pan_ebola_now
+				GUI = { country_event = { id = pandemic_events.4 days = 20 random_days = 20 } }
+			}
+		}
+		if = { limit = { has_global_flag = mdr_pan_sars_began NOT = { has_global_flag = mdr_out_sars } NOT = { has_global_flag = mdr_pan_sars_ended } }
+			mdr_pan_end_sars = yes
+		}
+	}
+}
+
+mdr_pan_severity_roll = {
+	set_variable = { global.mdr_pan_sev = 1 }
+	if = { limit = { has_game_rule = { rule = mdr_rule_covid option = dynamic } }
+		random_list = {
+			30 = { set_variable = { global.mdr_pan_sev = 0.73 } }
+			45 = { set_variable = { global.mdr_pan_sev = 1 } }
+			25 = { set_variable = { global.mdr_pan_sev = 1.37 } }
+		}
+	}
+}
+
+mdr_pan_start_sars = {
+	set_global_flag = mdr_pan_sars_began
+	set_global_flag = { flag = mdr_out_sars days = 240 value = 1 }
+	set_global_flag = mdr_pan_was_active
+	mdr_pan_severity_roll = yes
+	if = { limit = { country_exists = CHI } CHI = { country_event = { id = mdr_pan.1 days = 60 } } }
+	# Hong Kong's own event is Millennium Dawn's; the wave reaches Vietnam, Singapore, Canada and Taiwan.
+	if = { limit = { country_exists = VIE } VIE = { country_event = { id = mdr_pan.5 days = 100 } } }
+	if = { limit = { country_exists = SIN } SIN = { country_event = { id = mdr_pan.5 days = 107 } } }
+	if = { limit = { country_exists = CAN } CAN = { country_event = { id = mdr_pan.5 days = 116 } } }
+	if = { limit = { country_exists = TAI } TAI = { country_event = { id = mdr_pan.5 days = 130 } } }
+	if = { limit = { has_game_rule = { rule = mdr_rule_covid option = dynamic } }
+		random_other_country = { limit = { is_neighbor_of = CHI NOT = { original_tag = VIE } } country_event = { id = mdr_pan.5 days = 125 } }
+	}
+	news_event = { id = mdr_pan.30 days = 115 }
+}
+
+mdr_pan_end_sars = {
+	set_global_flag = mdr_pan_sars_ended
+	clr_global_flag = mdr_out_sars
+	news_event = { id = mdr_pan.31 days = 4 }
+}
+
+mdr_pan_start_flu = {
+	set_global_flag = mdr_pan_flu_began
+	set_global_flag = { flag = mdr_out_flu days = 450 value = 1 }
+	set_global_flag = mdr_pan_was_active
+	mdr_pan_severity_roll = yes
+	set_global_flag = { flag = mdr_pan_flu_vaccine_wait days = 180 value = 1 }
+	if = { limit = { country_exists = MEX } MEX = { country_event = { id = mdr_pan.15 days = 14 } } }
+	if = { limit = { country_exists = EGY } EGY = { country_event = { id = mdr_pan.14 days = 30 } } }
+}
+
+mdr_pan_start_ebola = {
+	set_global_flag = mdr_pan_ebola_began
+	set_global_flag = { flag = mdr_out_ebola days = 760 value = 1 }
+	set_global_flag = mdr_pan_was_active
+	mdr_pan_severity_roll = yes
+	# Lagos (contained), then the doctors: Washington and Havana.
+	if = { limit = { country_exists = NIG } NIG = { country_event = { id = mdr_pan.16 days = 110 random_days = 30 } } }
+	if = { limit = { country_exists = USA } USA = { country_event = { id = mdr_pan.17 days = 170 } } }
+	if = { limit = { country_exists = CUB } CUB = { country_event = { id = mdr_pan.13 days = 185 } } }
+	news_event = { id = mdr_pan.32 days = 130 }
+}
+
+# COVID's first month: the countries that shut their borders early take note.
+mdr_pan_covid_began = {
+	set_global_flag = mdr_pan_was_active
+	mdr_pan_severity_roll = yes
+	every_country = {
+		limit = {
+			is_ai = yes
+			OR = {
+				original_tag = AST
+				original_tag = NZL
+				original_tag = TAI
+				original_tag = VIE
+				original_tag = CHI
+				original_tag = MON
+			}
+		}
+		set_country_flag = { flag = mdr_pan_ai_closer days = 700 value = 1 }
+	}
+}
+
+# World: everybody currently touched, and the pool that needs vaccines or doctors.
+mdr_pan_country_monthly = {
+	clear_array = global.mdr_pan_needy
+	every_country = {
+		limit = { mdr_pan_is_sick = yes }
+		set_country_flag = mdr_pan_touched
+		mdr_pan_deaths = yes
+		if = { limit = { check_variable = { gdp_per_capita < 8 } }
+			add_to_array = { global.mdr_pan_needy = THIS }
+		}
+		if = { limit = { has_country_flag = { flag = mdr_pan_hard_since days > 150 } NOT = { has_country_flag = mdr_pan_fatigue_cd } }
+			set_country_flag = { flag = mdr_pan_fatigue_cd days = 400 value = 1 }
+			country_event = { id = mdr_pan.10 days = 3 }
+		}
+	}
+}
+
+# Country scope: this month's dead, from the ideas it carries.
+mdr_pan_deaths = {
+	set_temp_variable = { mdr_pan_pop = 5 }
+	if = { limit = { check_variable = { population_total_m > 0.4 } } set_temp_variable = { mdr_pan_pop = population_total_m } }
+	set_temp_variable = { mdr_pan_month = 0 }
+	# COVID: 0.095 thousand per million inhabitants a month at full strength.
+	if = { limit = { OR = { has_idea = COVID_pandemic_impact has_idea = COVID_pandemic_origin } }
+		set_temp_variable = { mdr_pan_add = mdr_pan_pop }
+		multiply_temp_variable = { mdr_pan_add = 95 }
+		divide_temp_variable = { mdr_pan_add = 1000 }
+		if = { limit = { has_global_flag = mdr_pan_delta } multiply_temp_variable = { mdr_pan_add = 1.37 } }
+		if = { limit = { has_global_flag = mdr_pan_omicron } multiply_temp_variable = { mdr_pan_add = 0.73 } }
+		add_to_temp_variable = { mdr_pan_month = mdr_pan_add }
+	}
+	if = { limit = { OR = { has_idea = pandemic_swine_flu_impact has_idea = pandemic_swine_flu_origin } }
+		set_temp_variable = { mdr_pan_add = mdr_pan_pop }
+		multiply_temp_variable = { mdr_pan_add = 3 }
+		divide_temp_variable = { mdr_pan_add = 1000 }
+		add_to_temp_variable = { mdr_pan_month = mdr_pan_add }
+	}
+	if = { limit = { OR = { has_idea = pandemic_ebola_outbreak has_idea = pandemic_ebola_DRC } }
+		set_temp_variable = { mdr_pan_add = mdr_pan_pop }
+		multiply_temp_variable = { mdr_pan_add = 47 }
+		divide_temp_variable = { mdr_pan_add = 1000 }
+		add_to_temp_variable = { mdr_pan_month = mdr_pan_add }
+	}
+	if = { limit = { OR = { has_idea = mdr_idea_sars has_idea = HKG_idea_SARS_outbreak } }
+		add_to_temp_variable = { mdr_pan_month = 0.05 }
+	}
+	if = { limit = { check_variable = { mdr_pan_month > 0 } }
+		mdr_pan_death_factor = yes
+		multiply_temp_variable = { mdr_pan_month = mdr_pan_factor }
+		multiply_temp_variable = { mdr_pan_month = global.mdr_pan_sev }
+		if = { limit = { check_variable = { mdr_pan_month > 0.005 } }
+			add_to_variable = { mdr_pan_dead_k = mdr_pan_month }
+			add_to_variable = { global.mdr_pan_dead_world_k = mdr_pan_month }
+			set_temp_variable = { mdr_pan_people = mdr_pan_month }
+			multiply_temp_variable = { mdr_pan_people = -1000 }
+			capital_scope = { add_manpower = mdr_pan_people }
+		}
+	}
+}
+
+# Response and health system: temp mdr_pan_factor (1 = nothing done, average health).
+mdr_pan_death_factor = {
+	set_temp_variable = { mdr_pan_factor = 1 }
+	if = { limit = { has_idea = mdr_quarantine_1 } set_temp_variable = { mdr_pan_factor = 0.83 } }
+	else_if = { limit = { has_idea = mdr_quarantine_2 } set_temp_variable = { mdr_pan_factor = 0.61 } }
+	else_if = { limit = { has_idea = mdr_quarantine_3 } set_temp_variable = { mdr_pan_factor = 0.43 } }
+	if = { limit = { has_country_flag = mdr_pan_closed_early } multiply_temp_variable = { mdr_pan_factor = 0.81 } }
+	else_if = { limit = { has_country_flag = mdr_pan_closed } multiply_temp_variable = { mdr_pan_factor = 0.96 } }
+	if = { limit = { has_country_flag = mdr_pan_prepared } multiply_temp_variable = { mdr_pan_factor = 0.73 } }
+	if = { limit = { has_country_flag = mdr_pan_brigade } multiply_temp_variable = { mdr_pan_factor = 0.67 } }
+	if = { limit = { has_variable = health_law }
+		# Health law 1 to 6: from +20% deaths to -30%.
+		set_temp_variable = { mdr_pan_health = health_law }
+		multiply_temp_variable = { mdr_pan_health = -0.1 }
+		add_to_temp_variable = { mdr_pan_health = 1.3 }
+		multiply_temp_variable = { mdr_pan_factor = mdr_pan_health }
+	}
+	set_temp_variable = { mdr_pan_res = 1 }
+	subtract_from_temp_variable = { mdr_pan_res = modifier@mdr_pandemic_resilience }
+	clamp_temp_variable = { var = mdr_pan_res min = 0.4 max = 1 }
+	multiply_temp_variable = { mdr_pan_factor = mdr_pan_res }
+}
+
+# After every outbreak: a commission looks at what was done.
+mdr_pan_close_books = {
+	if = { limit = { check_variable = { mdr_pan_dead_k > 0.2 } is_ai = no }
+		country_event = { id = mdr_pan.11 days = 45 random_days = 45 }
+	}
+	else_if = { limit = { check_variable = { mdr_pan_dead_k > 5 } }
+		country_event = { id = mdr_pan.11 days = 45 random_days = 45 }
+	}
+	clr_country_flag = mdr_pan_closed_early
+	clr_country_flag = mdr_pan_closed
+	clr_country_flag = mdr_pan_hard_since
+	if = { limit = { has_idea = mdr_quarantine_1 } remove_ideas = mdr_quarantine_1 }
+	if = { limit = { has_idea = mdr_quarantine_2 } remove_ideas = mdr_quarantine_2 }
+	if = { limit = { has_idea = mdr_quarantine_3 } remove_ideas = mdr_quarantine_3 }
+}
+
+# Country scope: set the quarantine (temp mdr_pan_grade 0 to 3).
+mdr_pan_set_quarantine = {
+	if = { limit = { has_idea = mdr_quarantine_1 } remove_ideas = mdr_quarantine_1 }
+	if = { limit = { has_idea = mdr_quarantine_2 } remove_ideas = mdr_quarantine_2 }
+	if = { limit = { has_idea = mdr_quarantine_3 } remove_ideas = mdr_quarantine_3 }
+	clr_country_flag = mdr_pan_hard_since
+	if = { limit = { check_variable = { mdr_pan_grade = 1 } } add_ideas = mdr_quarantine_1 }
+	else_if = { limit = { check_variable = { mdr_pan_grade = 2 } } add_ideas = mdr_quarantine_2 set_country_flag = mdr_pan_hard_since }
+	else_if = { limit = { check_variable = { mdr_pan_grade = 3 } } add_ideas = mdr_quarantine_3 set_country_flag = mdr_pan_hard_since }
+}
+
+# Country scope: was the door shut in time? Closing or locking down before the wave counts.
+mdr_pan_shield_ready = {
+	if = { limit = { OR = { has_country_flag = { flag = mdr_pan_closed days > 15 } has_idea = mdr_quarantine_3 has_idea = mdr_quarantine_2 } }
+		set_country_flag = mdr_pan_shielded
+		if = { limit = { has_country_flag = mdr_pan_closed } set_country_flag = mdr_pan_closed_early }
+	}
+}
+
+# Country scope; ROOT pays for a vaccine campaign against whatever is loose (see mdr_health_decisions.txt).
+mdr_pan_vaccinate = {
+	if = { limit = { OR = { has_idea = COVID_pandemic_impact has_idea = COVID_pandemic_origin } }
+		country_event = { id = mdr_covid.1 days = 30 }
+	}
+	else_if = { limit = { OR = { has_idea = pandemic_swine_flu_impact has_idea = pandemic_swine_flu_origin } }
+		country_event = { id = mdr_pan.4 days = 30 }
+	}
+	set_country_flag = { flag = mdr_pan_vaccine_ordered days = 400 value = 1 }
+}
+
+# Country scope; price of doses for this country, temp mdr_pan_price (billions).
+mdr_pan_read_price = {
+	set_temp_variable = { mdr_pan_price = 0.3 }
+	if = { limit = { check_variable = { population_total_m > 0.4 } } set_temp_variable = { mdr_pan_price = population_total_m } multiply_temp_variable = { mdr_pan_price = 0.011 } }
+	clamp_temp_variable = { var = mdr_pan_price min = 0.2 max = 6.5 }
+}

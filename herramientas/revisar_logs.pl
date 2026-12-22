@@ -2,7 +2,7 @@
 # the in-game diagnostic results (MDR DIAG lines) and whether the game log ends cleanly.
 # Run from the mod folder: perl herramientas/revisar_logs.pl
 use strict; use warnings;
-my $LOGS = '../../logs';
+my $LOGS = $ENV{MDR_LOGS} // '../../logs';   # MDR_LOGS and MDR_OUT: to try the report on other logs
 sub slurp { open my $h, '<:raw', $_[0] or return ''; local $/; my $t = <$h>; close $h; $t // '' }
 
 my $err = slurp("$LOGS/error.log");
@@ -22,7 +22,7 @@ my %sys = (
 	mdr_economy=>'Economia', mdr_economic=>'Economia', mdr_shock=>'Shocks', mdr_trade=>'Comercio', mdr_strait=>'Estrechos', mdr_disaster=>'Desastres',
 	mdr_covid=>'COVID', mdr_treat=>'Tratados', mdr_military=>'Militar', mdr_nuclear=>'Nuclear',
 	mdr_pow=>'Prisioneros', mdr_prison=>'Prisioneros', mdr_sale=>'Venta de barcos', mdr_ship=>'Venta de barcos', mdr_sell=>'Venta de barcos',
-	mdr_space=>'Espacio', mdr_alert=>'Alertas', mdr_demo=>'Demografia', mdr_diag=>'Diagnostico', mdr_arctic=>'Mapa', mdr_rule=>'Reglas', mdr_ai=>'IA',
+	mdr_space=>'Espacio', mdr_alert=>'Alertas', mdr_demo=>'Demografia', mdr_diag=>'Diagnostico', mdr_arctic=>'Mapa', mdr_rule=>'Reglas', mdr_ai=>'IA', mdr_dpais=>'Paises: prueba automatica',
 );
 sub system_of { my $l = shift; for my $k (sort { length $b <=> length $a } keys %sys) { return $sys{$k} if $l =~ /\b$k/i; } 'Otros de Realpolitik' }
 
@@ -87,6 +87,8 @@ if (grep { /MDR DIAG AUTO/ } @auto) {
 	push @out, "== Modo automatico: $runs controles completos, ".scalar(@fa)." fallas distintas, ".scalar(@av)." avisos distintos";
 	push @out, "-- Fallas (xN = cuantas veces se repitio)", (map { "  x$n{$_}  $_" } @fa), '' if @fa;
 	push @out, "-- Avisos (pueden ser casualidad; mirarlos)", (map { "  x$n{$_}  $_" } @av), '' if @av;
+	my %det; for (@diag) { next unless /DETALLE (.+?): (.+?)(?: suma ([\d.]+))?\s*$/; $det{$1}{$2}[0]++; $det{$1}{$2}[1] = $3 }
+	push @out, "-- Que paises (controles en que aparecen)", (map { my $k = $_; "  $k: ".join(', ', map { my $d = $det{$k}{$_}; "$_ x$d->[0]".(defined $d->[1] ? " (suma $d->[1])" : '') } sort { $det{$k}{$b}[0] <=> $det{$k}{$a}[0] } keys %{$det{$k}}) } sort keys %det), '' if %det;
 	push @out, "-- Pruebas que corrieron", (map { "  $_" } @pr), '';
 }
 if (@diag) {
@@ -99,6 +101,63 @@ if (@diag) {
 	push @out, "-- Datos", (map { "  $_" } @info), '' if @info;
 }
 else { push @out, "== Autodiagnostico: no se corrio en esta sesion (decision Diagnostico completo).", ''; }
+
+# Countries with a tree of our own. Forced run (make_diag_countries.py): what had to run against what ran, and the errors of each one with
+# the focus or event they belong to. Before it, or without it: which roads the AI took by itself, and whether any is an alternative one.
+{
+	my %c = (argentina=>'ARG', mongolia=>'MON', pakistan=>'PAK', mexico=>'MEX', taiwan=>'TAI', sudafrica=>'SAF', vietnam=>'VIE', filipinas=>'PHI');
+	my ($forced, $done) = (0, 0); my (%before, %after, %opt, %na, @bad, $lastp);
+	for my $l (@tail) {
+		$forced = 1 if $l =~ /MDR PAIS INICIO/; $done++ if $l =~ /MDR PAIS FIN/;
+		$lastp = $l if $l =~ /MDR PAIS|Focus mdr_/;
+		if ($l =~ /Focus (mdr_\w+)/) { $forced ? $after{$1}++ : ($before{$1} //= ($l =~ /^\[[^\]]*\]\[(\d+\.\d+)/ ? $1 : '?')) }
+		if ($l =~ /MDR PAIS opcion (\S+) no corresponde/) { $na{$1}++ } elsif ($l =~ /MDR PAIS opcion (\S+)/) { $opt{$1}++ }
+		if ($l =~ /(MDR PAIS FALLA .*)/) { push @bad, $1 }
+	}
+	my $plan = slurp('common/scripted_effects/mdr_diag_countries.txt') . slurp('events/mdr_diag_countries_events.txt');
+	my %inplan = map { $_ => 1 } $plan =~ /complete_national_focus = (mdr_\w+)/g;
+	my %block;   # file -> [line, id] of every focus and event
+	push @out, "== Paises con arbol propio: ".($forced ? "corrida automatica".($done >= keys %c ? ' completa' : " SIN TERMINAR ($done de ".(keys %c)." paises; dejar correr hasta el dia 235)") : "la corrida automatica no empezo (regla de diagnostico, dia 163)");
+	push @out, "  Ultima prueba antes del cierre: ".substr($lastp, 0, 160) if $crash && $forced && $lastp && -e "$LOGS/game.log" && -M $crash <= -M "$LOGS/game.log";
+	for my $n (sort keys %c) {
+		my @files = ("common/national_focus/mdr_$n.txt", glob("events/mdr_${n}*events.txt"));
+		my $tree = slurp($files[0]); my (@ids, %alt);
+		for my $b (split /\n\tfocus = \{/, $tree) { my ($i) = $b =~ /^\r?\n\t\tid = (\w+)/ or next; push @ids, $i; $alt{$i} = 1 if $b =~ /ai_will_do = \{.*mdr_ai_hist_war_blocked/s; }
+		my %where;
+		for my $f (@files) { my $i = 0; for (split /\n/, slurp($f)) { $i++; push @{$block{$f}}, [$i, $1] if /^\t{1,2}id = ([\w.]+)/; } }
+		my (%e, $en);
+		for my $l (split /\r?\n/, $err) {
+			my ($f) = $l =~ m{((?:common/national_focus|events|common/ideas|common/scripted_effects|common/scripted_triggers)/mdr_$n\w*\.txt)} or next;
+			my ($ln) = $l =~ /line\s*:?\s*(\d+)|\.txt:(\d+)/ ? ($1 // $2) : 0; my $id = '';
+			for (@{$block{$f} // []}) { last if $_->[0] > $ln; $id = $_->[1] }
+			(my $m = $l) =~ s/^(?:\[[^\]]*\])+:?\s*//; $e{($id ? "$id: " : '').$m}++; $en++;
+		}
+		my $line = sprintf "  %-10s %d enfoques", $n, scalar @ids;
+		if ($forced) {
+			my @miss = grep { !$after{$_} && !$before{$_} } @ids; my @stale = grep { !$inplan{$_} } @ids;
+			my %o = map { $_ => 1 } join("\n", map { slurp($_) } @files[1..$#files]) =~ /\n\t\tname = (mdr_\w+\.\d+\.\w+)/g;
+			my @om = grep { !$opt{$_} && !$na{$_} && $plan =~ /\Q$_\E / } sort keys %o;
+			push @out, "$line, ".(@ids - @miss)." corrieron; ".scalar(keys %o)." opciones, ".(scalar(grep { $opt{$_} } keys %o))." corrieron, ".(scalar(grep { $na{$_} && !$opt{$_} } keys %o))." no correspondian; ".scalar(keys %e)." errores distintos";
+			push @out, "    Enfoques que NO corrieron: ".join(' ', @miss) if @miss;
+			push @out, "    Opciones que NO corrieron: ".join(' ', @om) if @om;
+			push @out, "    El arbol cambio: volver a correr python herramientas/make_diag_countries.py" if @stale;
+		}
+		else { push @out, "$line; ".scalar(keys %e)." errores distintos" }
+		push @out, map { "    ERROR x$e{$_}  ".substr($_, 0, 220) } sort keys %e;
+		my @own = grep { $before{$_} } @ids; my @odd = grep { $alt{$_} } @own;
+		push @out, "    Sin forzar: ".scalar(@own)." enfoques tomados en la partida".(@odd ? "; caminos ALTERNATIVOS (normal si lo juega una persona, raro en la IA): ".join(' ', map { "$_ ($before{$_})" } @odd) : ", ninguno alternativo") if @own;
+	}
+	# Errors inside the batches: every option is one line of that file, so the line says which one it was.
+	my @lot = split /\n/, slurp('events/mdr_diag_countries_events.txt'); my %le;
+	for my $l (split /\r?\n/, $err) {
+		next unless $l =~ /mdr_diag_countries/; my $ln = $l =~ /line\s*:?\s*(\d+)|\.txt:(\d+)/ ? ($1 // $2) : 0;
+		my ($id) = ($lot[$ln - 1] // '') =~ /(?:opcion|enfoque|complete_national_focus =) (mdr_[\w.]+)/;
+		(my $m = $l) =~ s/^(?:\[[^\]]*\])+:?\s*//; $le{($id ? "$id: " : '').$m}++;
+	}
+	push @out, map { "    ERROR en un lote x$le{$_}  ".substr($_, 0, 220) } sort keys %le;
+	my %u; push @out, map { "    $_" } grep { !$u{$_}++ } @bad;
+	push @out, '';
+}
 
 # AI at war (MDR AI lines, monthly with the diagnostics rule): first and last month per country.
 my (%war, @worder);
@@ -136,7 +195,7 @@ if (%copy) { push @out, "== En archivos de MD que copiamos (mirar si tambien pas
 my @mdl = sort { $md{$b} <=> $md{$a} } keys %md;
 push @out, "== De Millennium Dawn o del juego (las 25 mas repetidas; no son nuestras salvo que digan lo contrario)";
 push @out, map { "  x$md{$_}  ".substr($_,0,170) } grep { defined } @mdl[0..24];
-open my $o, '>:raw', 'herramientas/informe_logs.txt' or die; print $o join("\n",@out), "\n"; close $o;
+open my $o, '>:raw', $ENV{MDR_OUT} // 'herramientas/informe_logs.txt' or die; print $o join("\n",@out), "\n"; close $o;
 print join("\n", @out[0..1]), "\n";
 print map { sprintf "%-24s %d\n", $_, scalar keys %{$ours{$_}} } sort keys %ours;
-print map { "$_\n" } grep { /Autodiagnostico|ATENCION|IA en guerra/ } @out;
+print map { "$_\n" } grep { /Autodiagnostico|ATENCION|IA en guerra|Paises con arbol|errores distintos/ } @out;

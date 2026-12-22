@@ -1,0 +1,35 @@
+# Military nuclear programs (mdr_ultimatum.txt). Countries that already have the bomb at the start are marked and left alone.
+
+mdr_ult_nuke_mark_start = {
+	set_global_flag = mdr_ult_nuke_marked
+	every_country = {
+		limit = { mdr_ult_new_nuke = yes }
+		set_country_flag = mdr_ult_nuke_known
+	}
+}
+
+# World, monthly.
+mdr_ult_nuke_monthly = {
+	if = { limit = { NOT = { has_global_flag = mdr_ult_nuke_marked } } mdr_ult_nuke_mark_start = yes }
+	# One program a month: two alarms at once would overwrite each other in the powers' mdr_ult_nuc.
+	random_country = {
+		limit = { mdr_ult_new_nuke = yes }
+		set_country_flag = mdr_ult_nuke_known
+		mdr_ult_nuke_alarm = yes
+	}
+}
+
+# Scope: the country with the new program.
+mdr_ult_nuke_alarm = {
+	save_event_target_as = mdr_ult_news_agg
+	news_event = { id = mdr_ult.26 days = 1 }
+	every_other_country = {
+		limit = {
+			mdr_ult_is_power = yes
+			NOT = { is_in_faction_with = PREV }
+			NOT = { has_war_with = PREV }
+		}
+		set_variable = { mdr_ult_nuc = PREV }
+		country_event = { id = mdr_ult.10 days = 3 }
+	}
+}

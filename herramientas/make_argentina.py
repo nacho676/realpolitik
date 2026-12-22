@@ -105,6 +105,12 @@ def antarctic(body):
 F = []
 IDEAS = []      # spirits made by idea_def, written to mdr_argentina_ideas_gen.txt
 SHORTCUTS = []  # (key, target focus id, es, en): the guide buttons at the bottom left of the tree
+TEXTS = {}      # extra texts (conditions and effects explained in words): key -> (es, en)
+
+
+def txt(key, es, en):
+    assert TEXTS.get(key, (es, en)) == (es, en), key
+    TEXTS[key] = (es, en)
 
 
 def idea_def(iid, picture, mods, es, en, des, den):
@@ -143,88 +149,18 @@ IND, RES, RSC, ENV = "FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_RESEARCH", "FOCUS_FI
 
 
 # ---------- layout ----------
-# Branches are stacked in bands (rows of branches). Inside a branch every focus hangs under its deepest parent of the
-# same branch, children centred under the parent, so subtrees never overlap.
-BANDS = [["P", "E"], ["A", "N"], ["M", "F", "T"], ["X", "S", "I"]]
-ORDER = [b for band in BANDS for b in band]
-BAND_GAP = 2
-BRANCH_GAP = 3
-
-
-def layout_old():
-    by = {x["id"]: x for x in F}
-    band_of = {b: i for i, band in enumerate(BANDS) for b in band}
-    depth = {}
-
-    def d(fid):
-        if fid in depth:
-            return depth[fid]
-        fo = by[fid]
-        ps = [p for g in fo["pre"] for p in g
-              if by[p]["branch"] == fo["branch"] or band_of[by[p]["branch"]] == band_of[fo["branch"]]]
-        depth[fid] = 0 if not ps else 1 + max(d(p) for p in ps)
-        return depth[fid]
-
-    for x in F:
-        d(x["id"])
-    pos, y0 = {}, 0
-    max_x = 0
-    band_ids = []
-    band_w = []
-    for band in BANDS:
-        x0, band_h = 0, 0
-        for br in band:
-            items = [x for x in F if x["branch"] == br]
-            if not items:
-                continue
-            kids = {x["id"]: [] for x in items}
-            roots = []
-            for it in items:
-                ps = [p for g in it["pre"] for p in g if by[p]["branch"] == br]
-                if ps:
-                    kids[max(ps, key=lambda p: (depth[p], -items.index(by[p])))].append(it["id"])
-                else:
-                    roots.append(it["id"])
-            width, col = {}, {}
-
-            def w(n):
-                width[n] = max(2, sum(w(c) for c in kids[n]))
-                return width[n]
-
-            def place(n, left):
-                if not kids[n]:
-                    col[n] = left + width[n] / 2 - 1
-                    return
-                cur = left
-                for c in kids[n]:
-                    place(c, cur)
-                    cur += width[c]
-                col[n] = (col[kids[n][0]] + col[kids[n][-1]]) / 2
-
-            cur = x0
-            for r in roots:
-                w(r)
-                place(r, cur)
-                cur += width[r]
-            for it in items:
-                pos[it["id"]] = (int(round(col[it["id"]])), y0 + depth[it["id"]])
-                band_ids.append((len(band_w), it["id"]))
-                band_h = max(band_h, depth[it["id"]] + 1)
-            x0 = cur + BRANCH_GAP
-        max_x = max(max_x, x0 - BRANCH_GAP)
-        band_w.append(x0 - BRANCH_GAP)
-        y0 += band_h + BAND_GAP
-    for bi, fid in band_ids:  # centre each band
-        px, py = pos[fid]
-        pos[fid] = (px + (max_x - band_w[bi]) // 2, py)
-    return pos, max_x
+# Reading order of the branches on the shelves (herramientas/arg_layout.py places the focuses).
+ORDER = ["P", "E", "X", "F", "N", "A", "S", "M", "T", "I"]
 
 
 def layout():
-    import sys, pathlib
-    sys.path.insert(0, str(pathlib.Path(__file__).parent))
-    from layout_compacto import compact_layout
-    return compact_layout(F, BANDS)
+    import sys
+    sys.path.insert(0, str(Path(__file__).parent))
+    import arg_layout
+    pos, max_x, report = arg_layout.layout(F, ORDER)
+    for br, n, w, h, nc, ap, over in report:
+        print(f"  branch {br}: {n} focuses, {w} x {h}, {nc} crossings, {ap} exclusive pairs apart, {over} lines over a focus")
+    return pos, max_x
 
 
 def gen_tree(icons):
@@ -253,6 +189,8 @@ def gen_tree(icons):
             out.append("\t\tmutually_exclusive = { " + " ".join(f"focus = {m}" for m in x["mutex"]) + " }")
         if x["avail"]:
             out.append(f"\t\tavailable = {{ {x['avail']} }}")
+        if x["bypass"]:
+            out.append(f"\t\tbypass = {{ {x['bypass']} }}")
         out.append("\t\tsearch_filters = { " + " ".join(x["filt"]) + " }")
         out.append("\t\tcompletion_reward = {")
         out.append(f"\t\t\tlog = \"[GetDateText]: [Root.GetName]: Focus {x['id']}\"")
@@ -275,13 +213,14 @@ def gen_tree(icons):
 
 def gen_loc(lang):
     es = lang == "spanish"
-    out = [f"l_{lang}:", f' mdr_argentina_focus: "{"Mongolia" if es else "Mongolia"}"']
+    out = [f"l_{lang}:", f' mdr_argentina_focus: "Argentina"']
     for key, _t, ses, sen in SHORTCUTS:
         out.append(f' mdr_arg_sc_{key}: "{(ses if es else sen).replace(chr(34), chr(39))}"')
     for x in F:
         name = (x["es"] if es else x["en"]).replace('"', "'")
         desc = (x["des"] if es else x["den"]).replace('"', "'")
         out += [f' {x["id"]}: "{name}"', f' {x["id"]}_desc: "{desc}"']
+    out += [f' {k}: "{v[0 if es else 1]}"' for k, v in TEXTS.items()]
     return "\n".join(out) + "\n"
 
 
@@ -331,13 +270,19 @@ def main():
     ids = [x["id"] for x in F]
     assert len(ids) == len(set(ids)), "duplicate focus id"
     known = set(ids)
+    kids = {p for x in F for g in x["pre"] for p in g}
+    roots = [x["id"] for x in F if not x["pre"]]
+    assert len(roots) == len(ORDER), ("focus without a parent", roots)
     for x in F:
         for g in x["pre"]:
             for p in g:
                 assert p in known, (x["id"], p)
         for m in x["mutex"]:
             assert m in known, (x["id"], m)
-    (ROOT / "common/national_focus/mdr_argentina.txt").write_text(__import__("focus_layout").repack(tree, "mdr_argentina_focus", 64), encoding="utf-8", newline="\n")
+    (ROOT / "common/national_focus/mdr_argentina.txt").write_text(tree, encoding="utf-8", newline="\n")
+    __import__("focus_layout")._set_offset("mdr_argentina_focus", int(max_x) + 4)
+    import argentina_eventos
+    argentina_eventos.write()
     for lang in ("spanish", "english"):
         (ROOT / f"localisation/{lang}/mdr_argentina_focus_l_{lang}.yml").write_text(gen_loc(lang), encoding="utf-8-sig", newline="\n")
     (ROOT / "common/ideas/mdr_argentina_ideas_gen.txt").write_text(gen_ideas(), encoding="utf-8", newline="\n")
@@ -349,6 +294,9 @@ def main():
     rep = [(k, v) for k, v in Counter(x["icon"] for x in F).items() if v > 3]
     if rep:
         print("icons used more than 3 times:", rep)
+    joins = sum(len(x["pre"]) > 1 for x in F)
+    alts = sum(any(len(g) > 1 for g in x["pre"]) for x in F)
+    print(f"{joins} joins, {alts} with alternatives, {sum(bool(x['mutex']) for x in F)} exclusive, {len(F) - len(kids)} ends")
     print(f"{len(F)} focuses, tree width {max_x}, {len(IDEAS)} spirits, {len(SHORTCUTS)} guides")
 
 

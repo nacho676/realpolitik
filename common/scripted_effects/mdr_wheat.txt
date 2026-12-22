@@ -54,19 +54,41 @@ mdr_wheat_read = {
 	multiply_variable = { mdr_wheat_exported = global.mdr_wheat_sold_share }
 }
 
-# Country scope, weekly from mdr_food_weekly: export income with Millennium Dawn's formula for the other resources
-# (calculate_resource_sale_rate): exported x price x export multiplier x 0.00298 per week.
-mdr_wheat_pay_exports = {
-	set_variable = { mdr_wheat_income = 0 }
-	if = { limit = { check_variable = { mdr_wheat_exported > 0 } }
-		set_variable = { mdr_wheat_income = mdr_wheat_exported }
-		multiply_variable = { mdr_wheat_income = global.mdr_wheat_price }
-		set_temp_variable = { mdr_wheat_export_mult = modifier@resource_export_multiplier_modifier }
-		add_to_temp_variable = { mdr_wheat_export_mult = 1 }
-		multiply_variable = { mdr_wheat_income = mdr_wheat_export_mult }
-		multiply_variable = { mdr_wheat_income = 298 }
-		divide_variable = { mdr_wheat_income = 100000 }
-		set_temp_variable = { treasury_change = mdr_wheat_income }
-		modify_treasury_effect = yes
+# Country scope, from mdr_food_calc. Food is a script stockpile, so the engine would see no use for grain and neither the AI nor
+# auto-import would ever buy it. This registers the consumption as a resource cost (mdr_wheat_demand_modifier). A country that
+# grows enough shows its consumption and no deficit; one that does not shows the missing grain, capped so importing it takes at
+# most about 17% of its civilian factories (8 units a factory). The money market of mdr_food_weekly covers the rest.
+mdr_wheat_demand = {
+	# Missing grain in units (100 kt a year): consumption - what stays at home - fish.
+	set_temp_variable = { mdr_wheat_missing = mdr_food_need }
+	subtract_from_temp_variable = { mdr_wheat_missing = modifier@mdr_fishing_food }
+	divide_temp_variable = { mdr_wheat_missing = 100 }
+	subtract_from_temp_variable = { mdr_wheat_missing = mdr_wheat_produced }
+	add_to_temp_variable = { mdr_wheat_missing = mdr_wheat_exported }
+	set_temp_variable = { mdr_wheat_cap = num_of_civilian_factories }
+	multiply_temp_variable = { mdr_wheat_cap = 1.36 }
+	clamp_temp_variable = { var = mdr_wheat_missing min = 0 max = mdr_wheat_cap }
+	# What the engine leaves at home: production minus everything the trade law puts on the market.
+	set_temp_variable = { mdr_wheat_home = mdr_wheat_produced }
+	set_temp_variable = { mdr_wheat_offer = resource_exported@wheat }
+	subtract_from_temp_variable = { mdr_wheat_home = mdr_wheat_offer }
+	clamp_temp_variable = { var = mdr_wheat_home min = 0 }
+	if = { limit = { check_variable = { mdr_wheat_missing > 0 } }
+		set_variable = { mdr_wheat_cost = mdr_wheat_home }
+		add_to_variable = { mdr_wheat_cost = mdr_wheat_missing }
+	}
+	else = {
+		set_variable = { mdr_wheat_cost = mdr_food_need }
+		divide_variable = { mdr_wheat_cost = 100 }
+		clamp_variable = { var = mdr_wheat_cost max = mdr_wheat_home }
+	}
+	round_variable = mdr_wheat_cost
+	if = { limit = { check_variable = { mdr_wheat_cost > 0 } }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = mdr_wheat_demand_modifier } } }
+			add_dynamic_modifier = { modifier = mdr_wheat_demand_modifier }
+		}
+	}
+	else_if = { limit = { has_dynamic_modifier = { modifier = mdr_wheat_demand_modifier } }
+		remove_dynamic_modifier = { modifier = mdr_wheat_demand_modifier }
 	}
 }

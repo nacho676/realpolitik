@@ -334,7 +334,11 @@ def nat_avail(hq, sec, ind):
 
 
 def nat_effect(cid, hq, ind):
-    return [f"{ind}add_to_variable = {{ mdr_mnc_{cid}_nat = mdr_mnc_{cid} }}",
+    c = next(c for c in COMPANIES if c[0] == cid)
+    pw = per_level(c[4], c[5])
+    return [f"{ind}set_temp_variable = {{ mdr_rep_loss = mdr_mnc_{cid} }}",
+            f"{ind}multiply_temp_variable = {{ mdr_rep_loss = {pw} }}",
+            f"{ind}add_to_variable = {{ mdr_mnc_{cid}_nat = mdr_mnc_{cid} }}",
             f"{ind}set_variable = {{ mdr_mnc_{cid} = 0 }}",
             f"{ind}set_variable = {{ mdr_mnc_{cid}_frz = 0 }}",
             f"{ind}set_country_flag = {{ flag = mdr_mnc_{cid}_out days = 3650 value = 1 }}",
@@ -342,7 +346,8 @@ def nat_effect(cid, hq, ind):
             f"{ind}add_stability = 0.023",
             f"{ind}add_timed_idea = {{ idea = mdr_mnc_expropriation_risk days = 1825 }}",
             f"{ind}if = {{ limit = {{ country_exists = {hq} }}",
-            f"{ind}\t{hq} = {{ add_opinion_modifier = {{ target = ROOT modifier = mdr_mnc_expropriated }} }}",
+            # PREV, not ROOT: the monthly AI pass runs inside every_country. The headquarters then answers (mdr_reprisals.txt).
+            f"{ind}\t{hq} = {{ add_opinion_modifier = {{ target = PREV modifier = mdr_mnc_expropriated }} mdr_reprisal_open = yes }}",
             f"{ind}}}"]
 
 
@@ -368,7 +373,12 @@ def inv_conds(cid, hq, sec, ind):
 
 
 def inv_effect(cid, ind):
-    return [f"{ind}set_variable = {{ mdr_mnc_{cid} = 1 }}",
+    hq = next(c[2] for c in COMPANIES if c[0] == cid)
+    return [f"{ind}set_temp_variable = {{ percent_change = 2.7 }}",
+            f"{ind}set_temp_variable = {{ tag_index = {hq}.id }}",
+            f"{ind}set_temp_variable = {{ influence_target = THIS.id }}",
+            f"{ind}change_influence_percentage = yes",
+            f"{ind}set_variable = {{ mdr_mnc_{cid} = 1 }}",
             f"{ind}set_variable = {{ mdr_mnc_{cid}_frz = 0 }}",
             f"{ind}set_country_flag = {{ flag = mdr_mnc_{cid}_new days = 1095 value = 1 }}",
             f"{ind}if = {{ limit = {{ NOT = {{ is_in_array = {{ array = global.mdr_mnc_{cid}_h value = THIS }} }} }}",

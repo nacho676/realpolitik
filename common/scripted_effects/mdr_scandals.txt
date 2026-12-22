@@ -1,0 +1,116 @@
+# Corruption scandals and leaks (events/mdr_scandal_events.txt). Uses Millennium Dawn's corruption levels and our media law:
+# the freer the press, the likelier a scandal surfaces.
+
+# Country scope, monthly. A country has at most one scandal every three years.
+mdr_scandal_monthly = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = mdr_scandal_cd }
+			date > 2000.3.1
+			is_subject = no
+			OR = {
+				has_idea = corruption_level_02
+				has_idea = corruption_level_03
+				has_idea = corruption_level_04
+				has_idea = corruption_level_05
+				has_idea = corruption_level_06
+				has_idea = corruption_level_07
+				has_idea = corruption_level_08
+				has_idea = corruption_level_09
+				has_idea = corruption_level_10
+			}
+		}
+		# About one in 150 a month for middling corruption with a free press: once every dozen years.
+		random_list = {
+			1000 = { }
+			7 = {
+				modifier = { factor = 0.4 OR = { has_idea = corruption_level_02 has_idea = corruption_level_03 } }
+				modifier = { factor = 1.6 OR = { has_idea = corruption_level_07 has_idea = corruption_level_08 } }
+				modifier = { factor = 2.1 OR = { has_idea = corruption_level_09 has_idea = corruption_level_10 } }
+				modifier = { factor = 0.8 has_idea = mdr_media_regulated }
+				modifier = { factor = 0.5 has_idea = mdr_media_pressured }
+				modifier = { factor = 0.2 has_idea = mdr_media_censored }
+				modifier = { factor = 0.05 has_idea = mdr_media_total_control }
+				set_country_flag = { flag = mdr_scandal_cd days = 1095 value = 1 }
+				country_event = { id = mdr_scandal.1 }
+			}
+		}
+	}
+}
+
+# Country scope: the ruling party pays in popularity. Input: temp variable mdr_sc_pop (negative).
+mdr_scandal_party_hit = {
+	set_party_index_to_ruling_party = yes
+	set_temp_variable = { party_popularity_increase = mdr_sc_pop }
+	set_temp_variable = { temp_outlook_increase = mdr_sc_pop }
+	change_relative_party_popularity = yes
+	hidden_effect = { recalculate_party = yes }
+}
+
+# Country scope: cover up. Six months later it may leak (media law).
+mdr_scandal_cover_up = {
+	set_country_flag = mdr_scandal_hidden
+	country_event = { id = mdr_scandal.2 days = 180 random_days = 90 }
+}
+
+mdr_scandal_leak_roll = {
+	if = {
+		limit = { has_country_flag = mdr_scandal_hidden }
+		clr_country_flag = mdr_scandal_hidden
+		set_temp_variable = { mdr_sc_leak = 55 }
+		if = { limit = { has_idea = mdr_media_regulated } set_temp_variable = { mdr_sc_leak = 45 } }
+		else_if = { limit = { has_idea = mdr_media_pressured } set_temp_variable = { mdr_sc_leak = 25 } }
+		else_if = { limit = { has_idea = mdr_media_censored } set_temp_variable = { mdr_sc_leak = 10 } }
+		else_if = { limit = { has_idea = mdr_media_total_control } set_temp_variable = { mdr_sc_leak = 3 } }
+		if = {
+			limit = { check_variable = { mdr_sc_leak > 49 } }
+			random = { chance = 55 country_event = { id = mdr_scandal.3 } }
+		}
+		else_if = {
+			limit = { check_variable = { mdr_sc_leak > 39 } }
+			random = { chance = 45 country_event = { id = mdr_scandal.3 } }
+		}
+		else_if = {
+			limit = { check_variable = { mdr_sc_leak > 19 } }
+			random = { chance = 25 country_event = { id = mdr_scandal.3 } }
+		}
+		else_if = {
+			limit = { check_variable = { mdr_sc_leak > 7 } }
+			random = { chance = 10 country_event = { id = mdr_scandal.3 } }
+		}
+		else = {
+			random = { chance = 3 country_event = { id = mdr_scandal.3 } }
+		}
+	}
+}
+
+# World, weekly: the Panama Papers, April 2016 (historical date; any year after 2014 in the dynamic mode).
+mdr_panama_weekly_global = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = mdr_panama_done }
+			date > 2014.1.1
+		}
+		if = {
+			limit = { has_game_rule = { rule = mdr_rule_world_events option = historical } date > 2016.4.2 date < 2016.6.1 }
+			mdr_panama_break = yes
+		}
+		else_if = {
+			limit = { has_game_rule = { rule = mdr_rule_world_events option = dynamic } }
+			random_list = {
+				399 = { }
+				1 = { mdr_panama_break = yes }
+			}
+		}
+	}
+}
+
+mdr_panama_break = {
+	set_global_flag = mdr_panama_done
+	random_country = { news_event = { id = mdr_scandal.10 } }
+	every_country = {
+		limit = { mdr_panama_is_named = yes }
+		set_country_flag = { flag = mdr_scandal_cd days = 1095 value = 1 }
+		country_event = { id = mdr_scandal.11 days = 2 random_days = 5 }
+	}
+}

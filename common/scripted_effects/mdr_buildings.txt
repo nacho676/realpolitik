@@ -14,6 +14,10 @@
 # fishing port          11.2     0.21   0.022
 # uranium mine          12.4     0.5    0.052
 # rare earth complex    11.8     1.5    0.156
+# oil well              17.3     0.7    0.073
+# iron mine             18.6     0.5    0.052
+# aluminium mine        16.2     0.6    0.063
+# tungsten mine         14.4     0.6    0.063
 # support list below (thousands): spaceport 73.4, early warning 4.1; science campus 88.6 and ammo depot 1.5 are province modifiers.
 # Cropland is in 00_money_system.txt (workers_per_mdr_cropland, 7.5 thousand per level).
 
@@ -27,6 +31,10 @@ mdr_buildings_totals = {
 	set_variable = { mdr_smart_grid_total = { value = 0 every_collection = { named_collection = controlled_states_collection add = building_level@mdr_smart_grid_center } } }
 	set_variable = { mdr_uranium_mine_total = { value = 0 every_collection = { named_collection = controlled_states_collection add = building_level@mdr_uranium_mine } } }
 	set_variable = { mdr_ree_complex_total = { value = 0 every_collection = { named_collection = controlled_states_collection add = building_level@mdr_rare_earth_complex } } }
+	set_variable = { mdr_oil_well_total = { value = 0 every_collection = { named_collection = controlled_states_collection add = building_level@mdr_oil_well } } }
+	set_variable = { mdr_iron_mine_total = { value = 0 every_collection = { named_collection = controlled_states_collection add = building_level@mdr_iron_mine } } }
+	set_variable = { mdr_aluminium_mine_total = { value = 0 every_collection = { named_collection = controlled_states_collection add = building_level@mdr_aluminium_mine } } }
+	set_variable = { mdr_tungsten_mine_total = { value = 0 every_collection = { named_collection = controlled_states_collection add = building_level@mdr_tungsten_mine } } }
 	# State buildings that need few people: thousands of workers per level, kept in thousands because the game keeps three decimals.
 	set_variable = {
 		mdr_support_workers_k = {
@@ -80,8 +88,12 @@ mdr_buildings_employment = {
 			add = { value = mdr_fishing_total multiply = 11.2 }
 			add = { value = mdr_uranium_mine_total multiply = 12.4 multiply = mdr_uranium_mine_employment_var }
 			add = { value = mdr_ree_complex_total multiply = 11.8 multiply = mdr_rare_earth_employment_var }
+			add = { value = mdr_oil_well_total multiply = 17.3 }
+			add = { value = mdr_iron_mine_total multiply = 18.6 }
+			add = { value = mdr_aluminium_mine_total multiply = 16.2 }
+			add = { value = mdr_tungsten_mine_total multiply = 14.4 }
 			add = { value = mdr_support_workers_k }
-			add = { value = modifier@mdr_province_workers_k }
+			add = { value = modifier@mdr_province_workers_k divide = 1000 }
 			divide = 1000
 			multiply = worker_requirement_gdp_multiplier
 			multiply = {
@@ -130,6 +142,10 @@ mdr_buildings_gdp = {
 			add = { value = mdr_fishing_total multiply = 0.21 }
 			add = { value = mdr_uranium_mine_total multiply = 0.5 multiply = mdr_uranium_mine_employment_var }
 			add = { value = mdr_ree_complex_total multiply = 1.5 multiply = mdr_rare_earth_employment_var }
+			add = { value = mdr_oil_well_total multiply = 0.7 }
+			add = { value = mdr_iron_mine_total multiply = 0.5 }
+			add = { value = mdr_aluminium_mine_total multiply = 0.6 }
+			add = { value = mdr_tungsten_mine_total multiply = 0.6 }
 			multiply = mdr_buildings_manpower_fulfillment
 		}
 	}
@@ -150,6 +166,10 @@ mdr_buildings_tax = {
 			add = { value = mdr_fishing_total multiply = 0.022 }
 			add = { value = mdr_uranium_mine_total multiply = 0.052 multiply = mdr_uranium_mine_employment_var }
 			add = { value = mdr_ree_complex_total multiply = 0.156 multiply = mdr_rare_earth_employment_var }
+			add = { value = mdr_oil_well_total multiply = 0.073 }
+			add = { value = mdr_iron_mine_total multiply = 0.052 }
+			add = { value = mdr_aluminium_mine_total multiply = 0.063 }
+			add = { value = mdr_tungsten_mine_total multiply = 0.063 }
 			multiply = mdr_buildings_manpower_fulfillment
 			multiply = unified_building_multiplier
 			clamp = { min = 0 max = 100000000 }
@@ -205,6 +225,10 @@ mdr_buildings_weekly = {
 					add = { value = building_level@mdr_recycling_plant multiply = 0.09 }
 					add = { value = building_level@mdr_regional_university multiply = 0.05 }
 					add = { value = building_level@mdr_uranium_mine multiply = 0.03 }
+					add = { value = building_level@mdr_oil_well multiply = 0.07 }
+					add = { value = building_level@mdr_iron_mine multiply = 0.05 }
+					add = { value = building_level@mdr_aluminium_mine multiply = 0.06 }
+					add = { value = building_level@mdr_tungsten_mine multiply = 0.05 }
 					add = { value = building_level@mdr_rare_earth_complex multiply = 0.11 }
 					multiply = 0.15
 					clamp = { min = 0 max = 1.25 }

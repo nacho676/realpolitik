@@ -1,0 +1,205 @@
+# Diagnostics rule only: force each crisis of the third batch (refugees and borders, pandemics, postwar, Balkans).
+mdr_diagnostics_category = {
+	mdr_diag_ref_wave = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { any_neighbor_country = { exists = yes } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced a refugee wave from a neighbour"
+			random_neighbor_country = {
+				save_global_event_target_as = mdr_ref_src
+				set_country_flag = mdr_ref_war_cause
+			}
+			clr_country_flag = mdr_ref_pending
+			clr_country_flag = mdr_ref_event_cd
+			set_temp_variable = { mdr_ref_off = 350 }
+			mdr_ref_arrive = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_ref_camp_story = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { check_variable = { mdr_ref_camp_k > 5 } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced a refugee camp event"
+			clr_country_flag = mdr_ref_camp_funded
+			country_event = { id = mdr_ref.5 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_ref_home = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { check_variable = { mdr_ref_camp_k > 1 } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced a return event"
+			country_event = { id = mdr_ref.3 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_ref_history = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { country_exists = SYR country_exists = GER }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced the 2015 refugee summer"
+			SYR = { save_global_event_target_as = mdr_ref_src }
+			set_temp_variable = { mdr_ref_off = 430 }
+			GER = { mdr_ref_arrive = yes country_event = { id = mdr_ref.11 days = 2 } }
+			if = { limit = { country_exists = HUN } HUN = { country_event = { id = mdr_ref.10 days = 4 } } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_pan_sars = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { NOT = { has_game_rule = { rule = mdr_rule_covid option = disabled } } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced SARS"
+			clr_global_flag = mdr_pan_sars_ended
+			mdr_pan_start_sars = yes
+			country_event = { id = mdr_pan.5 days = 3 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_pan_flu = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { country_exists = MEX NOT = { has_game_rule = { rule = mdr_rule_covid option = disabled } } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced swine flu"
+			set_global_flag = mdr_pan_flu_now
+			MEX = { country_event = { id = pandemic_events.1 days = 1 } }
+			country_event = { id = mdr_pan.2 days = 20 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_pan_ebola = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { country_exists = GUI NOT = { has_game_rule = { rule = mdr_rule_covid option = disabled } } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced Ebola"
+			set_global_flag = mdr_pan_ebola_now
+			GUI = { country_event = { id = pandemic_events.4 days = 1 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_pan_covid_here = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { NOT = { has_game_rule = { rule = mdr_rule_covid option = disabled } } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced a COVID wave here"
+			set_global_flag = mdr_out_covid
+			set_global_flag = mdr_pan_was_active
+			if = { limit = { NOT = { has_global_flag = COVID_start_of_pandemic } } set_global_flag = COVID_start_of_pandemic }
+			country_event = { id = mdr_pan.6 days = 1 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_pan_month = {
+		icon = generic_decision
+		fire_only_once = no
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics ran a pandemic month"
+			if = { limit = { NOT = { has_variable = global.mdr_pan_sev } } mdr_pan_severity_roll = yes }
+			mdr_pan_monthly_world = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_post_win = {
+		icon = generic_decision
+		fire_only_once = no
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics pretended we defeated a neighbour"
+			random_neighbor_country = {
+				limit = { NOT = { has_war_with = ROOT } }
+				set_variable = { mdr_post_victor = ROOT }
+				set_country_flag = { flag = mdr_post_pending days = 1460 value = 1 }
+				add_to_array = { global.mdr_post_list = THIS }
+				mdr_post_check_peace = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_post_incident = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { has_country_flag = mdr_post_occupying }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced an occupation incident"
+			country_event = { id = mdr_post.8 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_post_month = {
+		icon = generic_decision
+		fire_only_once = no
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics ran a postwar month"
+			mdr_post_monthly_world = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_kos_talks = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { country_exists = SER country_exists = KOS }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics opened the Kosovo talks"
+			clr_global_flag = mdr_kos_done
+			mdr_bal_open_talks = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_kos_resolve = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { has_global_flag = mdr_kos_talks NOT = { has_global_flag = mdr_kos_done } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics closed the Kosovo talks"
+			mdr_bal_kosovo_resolve = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_montenegro = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { country_exists = SER }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced the Montenegro referendum"
+			SER = { country_event = { id = mdr_bal.21 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_diag_confed = {
+		icon = generic_decision
+		fire_only_once = no
+		visible = { is_yugoslav_successor_trigger = yes }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: MDR diagnostics raised yugonostalgia"
+			every_country = {
+				limit = { is_yugoslav_successor_trigger = yes }
+				set_variable = { yugo_nostalgia = 80 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+}

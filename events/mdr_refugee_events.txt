@@ -1,0 +1,571 @@
+add_namespace = mdr_ref
+
+# Refugees at the border (mdr_refugees.txt): welcome them, put them in camps or turn them away. The policy is kept for
+# later waves from the same source. Host variables: mdr_ref_src, mdr_ref_offer.
+country_event = {
+	id = mdr_ref.1
+	title = mdr_ref.1.t
+	desc = {
+		text = mdr_ref.1.d_hard
+		trigger = { OR = { has_government = nationalist has_government = fascism has_government = communism } }
+	}
+	desc = {
+		text = mdr_ref.1.d_neighbor
+		trigger = { NOT = { OR = { has_government = nationalist has_government = fascism has_government = communism } } var:mdr_ref_src = { is_neighbor_of = ROOT } }
+	}
+	desc = {
+		text = mdr_ref.1.d_far
+		trigger = { NOT = { OR = { has_government = nationalist has_government = fascism has_government = communism } } var:mdr_ref_src = { NOT = { is_neighbor_of = ROOT } } }
+	}
+	picture = GFX_african_refugee_camp
+	is_triggered_only = yes
+
+	immediate = { hidden_effect = { clr_country_flag = mdr_ref_pending } }
+
+	option = {
+		name = mdr_ref.1.a
+		custom_effect_tooltip = mdr_ref_welcome_tt
+		add_political_power = -25
+		hidden_effect = {
+			set_variable = { mdr_ref_pol@var:mdr_ref_src = 1 }
+			set_temp_variable = { mdr_ref_off = mdr_ref_offer }
+			mdr_ref_take = yes
+			var:mdr_ref_src = { add_opinion_modifier = { target = ROOT modifier = mdr_ref_thanks } }
+			# The long game: a second generation three years on.
+			if = { limit = { NOT = { has_country_flag = mdr_ref_gen_cd } }
+				set_country_flag = { flag = mdr_ref_gen_cd days = 1800 value = 1 }
+				country_event = { id = mdr_ref.6 days = 1100 random_days = 200 }
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = { factor = 3 has_government = democratic check_variable = { gdp_per_capita > 14 } }
+			modifier = { factor = 4 has_game_rule = { rule = mdr_rule_world_events option = historical } original_tag = POL var:mdr_ref_src = { original_tag = UKR } }
+			modifier = { factor = 3 original_tag = TUR }
+			modifier = { factor = 0.2 OR = { has_government = nationalist has_government = fascism } }
+			modifier = { factor = 0.4 has_idea = closed_borders }
+		}
+	}
+	option = {
+		name = mdr_ref.1.b
+		custom_effect_tooltip = mdr_ref_camps_tt
+		add_political_power = -10
+		hidden_effect = {
+			set_variable = { mdr_ref_pol@var:mdr_ref_src = 2 }
+			set_temp_variable = { mdr_ref_off = mdr_ref_offer }
+			mdr_ref_take = yes
+			if = { limit = { NOT = { has_country_flag = mdr_ref_camp_cd } }
+				set_country_flag = { flag = mdr_ref_camp_cd days = 640 value = 1 }
+				country_event = { id = mdr_ref.5 days = 210 random_days = 240 }
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 2 var:mdr_ref_src = { is_neighbor_of = ROOT } check_variable = { gdp_per_capita < 14 } }
+		}
+	}
+	option = {
+		name = mdr_ref.1.c
+		custom_effect_tooltip = mdr_ref_reject_tt
+		add_stability = -0.017
+		var:mdr_ref_src = { add_opinion_modifier = { target = ROOT modifier = mdr_ref_rejected } }
+		hidden_effect = {
+			set_variable = { mdr_ref_pol@var:mdr_ref_src = 3 }
+			set_temp_variable = { mdr_ref_off = mdr_ref_offer }
+			mdr_ref_take = yes
+			if = { limit = { NOT = { has_country_flag = mdr_ref_border_cd } }
+				set_country_flag = { flag = mdr_ref_border_cd days = 720 value = 1 }
+				country_event = { id = mdr_ref.7 days = 40 random_days = 70 }
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = { factor = 6 OR = { has_government = nationalist has_government = fascism } }
+			modifier = { factor = 3 has_idea = closed_borders }
+			modifier = { factor = 0.3 has_government = democratic }
+		}
+	}
+}
+
+# The war is over: what do our guests do now?
+country_event = {
+	id = mdr_ref.3
+	title = mdr_ref.3.t
+	desc = mdr_ref.3.d
+	picture = GFX_2005_migrant_crisis
+	is_triggered_only = yes
+
+	trigger = { check_variable = { mdr_ref_from@var:mdr_ref_src > 1 } }
+
+	option = {
+		name = mdr_ref.3.a
+		set_temp_variable = { treasury_change = -0.65 }
+		modify_treasury_effect = yes
+		custom_effect_tooltip = mdr_ref_return_paid_tt
+		var:mdr_ref_src = { add_opinion_modifier = { target = ROOT modifier = mdr_ref_thanks } }
+		hidden_effect = {
+			var:mdr_ref_src = { save_global_event_target_as = mdr_ref_src }
+			set_temp_variable = { mdr_ref_back_share = 0.63 }
+			mdr_ref_send_home = yes
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 check_variable = { treasury < 3 } }
+		}
+	}
+	option = {
+		name = mdr_ref.3.b
+		custom_effect_tooltip = mdr_ref_return_free_tt
+		hidden_effect = {
+			var:mdr_ref_src = { save_global_event_target_as = mdr_ref_src }
+			set_temp_variable = { mdr_ref_back_share = 0.37 }
+			mdr_ref_send_home = yes
+		}
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = mdr_ref.3.c
+		trigger = { check_variable = { mdr_ref_pol@var:mdr_ref_src = 1 } }
+		custom_effect_tooltip = mdr_ref_return_stay_tt
+		add_political_power = -30
+		add_stability = -0.013
+		hidden_effect = {
+			mdr_ref_backlash = yes
+			country_event = { id = mdr_ref.6 days = 700 }
+		}
+		ai_chance = {
+			base = 20
+			modifier = { factor = 2 has_government = democratic check_variable = { gdp_per_capita > 22 } }
+			modifier = { factor = 0 OR = { has_government = nationalist has_government = fascism } }
+		}
+	}
+}
+
+# At home: the houses of those who left have new occupants.
+country_event = {
+	id = mdr_ref.4
+	title = mdr_ref.4.t
+	desc = mdr_ref.4.d
+	picture = GFX_shanty_town
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_ref.4.a
+		custom_effect_tooltip = mdr_ref_restitution_tt
+		add_political_power = -40
+		set_temp_variable = { treasury_change = -0.85 }
+		modify_treasury_effect = yes
+		hidden_effect = { country_event = { id = mdr_ref.9 days = 420 } }
+		ai_chance = {
+			base = 35
+			modifier = { factor = 2 has_government = democratic }
+			modifier = { factor = 0 check_variable = { treasury < 2 } }
+		}
+	}
+	option = {
+		name = mdr_ref.4.b
+		add_stability = -0.023
+		add_political_power = 25
+		custom_effect_tooltip = mdr_ref_occupants_tt
+		ai_chance = {
+			base = 30
+			modifier = { factor = 2 OR = { has_government = nationalist has_government = communism } }
+		}
+	}
+	option = {
+		name = mdr_ref.4.c
+		add_stability = -0.011
+		add_war_support = 0.013
+		ai_chance = { base = 35 }
+	}
+}
+
+# Restitution pays off (or not) a year later.
+country_event = {
+	id = mdr_ref.9
+	title = mdr_ref.9.t
+	desc = mdr_ref.9.d
+	picture = GFX_UN_gen_assembly
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_ref.9.a
+		add_stability = 0.031
+		add_political_power = 20
+		ai_chance = { base = 1 }
+	}
+}
+
+# Months in the camp. One of three stories, picked when it fires (mdr_ref_camp_story).
+country_event = {
+	id = mdr_ref.5
+	title = mdr_ref.5.t
+	desc = {
+		text = mdr_ref.5.d1
+		trigger = { check_variable = { mdr_ref_camp_story = 1 } }
+	}
+	desc = {
+		text = mdr_ref.5.d2
+		trigger = { check_variable = { mdr_ref_camp_story = 2 } }
+	}
+	desc = {
+		text = mdr_ref.5.d3
+		trigger = { check_variable = { mdr_ref_camp_story = 3 } }
+	}
+	picture = GFX_african_refugee_camp
+	is_triggered_only = yes
+
+	trigger = { check_variable = { mdr_ref_camp_k > 5 } NOT = { has_country_flag = mdr_ref_camp_funded } }
+
+	immediate = {
+		hidden_effect = {
+			random_list = {
+				40 = { set_variable = { mdr_ref_camp_story = 1 } }
+				35 = { set_variable = { mdr_ref_camp_story = 2 } }
+				25 = { set_variable = { mdr_ref_camp_story = 3 } }
+			}
+		}
+	}
+
+	# Radicalisation: recruiters in the camp.
+	option = {
+		name = mdr_ref.5.a
+		trigger = { check_variable = { mdr_ref_camp_story = 1 } }
+		add_political_power = -40
+		set_temp_variable = { treasury_change = -0.45 }
+		modify_treasury_effect = yes
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = mdr_ref.5.b
+		trigger = { check_variable = { mdr_ref_camp_story = 1 } }
+		add_stability = -0.031
+		add_war_support = 0.011
+		hidden_effect = {
+			if = { limit = { has_variable = protest_strength }
+				add_to_variable = { protest_strength = 2.3 }
+				clamp_variable = { var = protest_strength min = 0 max = 100 }
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+	# Cholera.
+	option = {
+		name = mdr_ref.5.c
+		trigger = { check_variable = { mdr_ref_camp_story = 2 } }
+		set_temp_variable = { treasury_change = -0.7 }
+		modify_treasury_effect = yes
+		add_stability = 0.011
+		ai_chance = { base = 60 modifier = { factor = 0.2 check_variable = { treasury < 2 } } }
+	}
+	option = {
+		name = mdr_ref.5.d
+		trigger = { check_variable = { mdr_ref_camp_story = 2 } }
+		add_stability = -0.027
+		capital_scope = { add_manpower = -2300 }
+		ai_chance = { base = 40 }
+	}
+	# A school under a tarpaulin.
+	option = {
+		name = mdr_ref.5.e
+		trigger = { check_variable = { mdr_ref_camp_story = 3 } }
+		set_temp_variable = { treasury_change = -0.25 }
+		modify_treasury_effect = yes
+		add_political_power = 35
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = mdr_ref.5.f
+		trigger = { check_variable = { mdr_ref_camp_story = 3 } }
+		add_political_power = 10
+		ai_chance = { base = 30 }
+	}
+}
+
+# Three years after opening the door.
+country_event = {
+	id = mdr_ref.6
+	title = mdr_ref.6.t
+	desc = {
+		text = mdr_ref.6.d_nat
+		trigger = { OR = { has_government = nationalist has_government = fascism } }
+	}
+	desc = {
+		text = mdr_ref.6.d
+		trigger = { NOT = { OR = { has_government = nationalist has_government = fascism } } }
+	}
+	picture = GFX_German_migrant
+	is_triggered_only = yes
+
+	trigger = { check_variable = { mdr_ref_k > 20 } }
+
+	option = {
+		name = mdr_ref.6.a
+		set_temp_variable = { treasury_change = -0.55 }
+		modify_treasury_effect = yes
+		add_stability = 0.019
+		capital_scope = { add_extra_state_shared_building_slots = 1 }
+		custom_effect_tooltip = mdr_ref_integration_tt
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.3 check_variable = { treasury < 3 } }
+		}
+	}
+	option = {
+		name = mdr_ref.6.b
+		add_political_power = 20
+		hidden_effect = { mdr_ref_backlash = yes }
+		ai_chance = {
+			base = 25
+			modifier = { factor = 3 OR = { has_government = nationalist has_government = fascism } }
+		}
+	}
+}
+
+# Deaths at the closed border.
+country_event = {
+	id = mdr_ref.7
+	title = mdr_ref.7.t
+	desc = mdr_ref.7.d
+	picture = GFX_2005_migrant_crisis
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_ref.7.a
+		add_political_power = -45
+		add_stability = -0.011
+		custom_effect_tooltip = mdr_ref_apology_tt
+		ai_chance = { base = 40 modifier = { factor = 2 has_government = democratic } }
+	}
+	option = {
+		name = mdr_ref.7.b
+		add_war_support = 0.019
+		hidden_effect = {
+			mdr_ref_backlash = yes
+			every_other_country = {
+				limit = { has_government = democratic check_variable = { gdp_per_capita > 25 } }
+				add_opinion_modifier = { target = ROOT modifier = mdr_ref_rejected }
+			}
+		}
+		ai_chance = { base = 25 modifier = { factor = 3 OR = { has_government = nationalist has_government = fascism } } }
+	}
+}
+
+# World news: a million people on the road.
+news_event = {
+	id = mdr_ref.8
+	title = mdr_ref.8.t
+	desc = mdr_ref.8.d
+	picture = GFX_AfghanNewsEventRefugeesBack
+	is_triggered_only = yes
+	major = yes
+
+	option = { name = mdr_ref.8.a ai_chance = { base = 1 } }
+}
+
+# Hungary, September 2015: the fence on the Serbian border.
+country_event = {
+	id = mdr_ref.10
+	title = mdr_ref.10.t
+	desc = mdr_ref.10.d
+	picture = GFX_2005_migrant_crisis
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_ref.10.a
+		custom_effect_tooltip = mdr_ref_fence_tt
+		add_political_power = 40
+		if = { limit = { mdr_border_can_tighten = yes } mdr_border_tighten = yes }
+		hidden_effect = { set_country_flag = { flag = mdr_border_keep days = 2200 value = 1 } }
+		every_other_country = {
+			limit = { has_idea = EU_member }
+			add_opinion_modifier = { target = ROOT modifier = mdr_ref_rejected }
+		}
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = mdr_ref.10.b
+		add_stability = -0.023
+		add_political_power = -40
+		hidden_effect = {
+			if = { limit = { country_exists = SYR }
+				SYR = { save_global_event_target_as = mdr_ref_src }
+				set_temp_variable = { mdr_ref_off = 35 }
+				set_variable = { mdr_ref_pol@SYR = 1 }
+				mdr_ref_arrive = yes
+			}
+		}
+		ai_chance = { base = 20 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+}
+
+# Germany, late summer 2015.
+country_event = {
+	id = mdr_ref.11
+	title = mdr_ref.11.t
+	desc = mdr_ref.11.d
+	picture = GFX_German_migrant
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_ref.11.a
+		custom_effect_tooltip = mdr_ref_open_doors_tt
+		add_political_power = -50
+		if = { limit = { mdr_border_can_loosen = yes } mdr_border_loosen = yes }
+		hidden_effect = {
+			if = { limit = { country_exists = SYR }
+				SYR = { save_global_event_target_as = mdr_ref_src }
+				set_temp_variable = { mdr_ref_off = 190 }
+				set_variable = { mdr_ref_pol@SYR = 1 }
+				mdr_ref_arrive = yes
+			}
+			mdr_ref_backlash = yes
+			country_event = { id = mdr_ref.6 days = 900 }
+		}
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = mdr_ref.11.b
+		add_political_power = 25
+		add_stability = -0.013
+		custom_effect_tooltip = mdr_ref_balkan_route_tt
+		if = { limit = { mdr_border_can_tighten = yes } mdr_border_tighten = yes }
+		hidden_effect = { set_country_flag = { flag = mdr_border_keep days = 1500 value = 1 } }
+		ai_chance = { base = 20 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+}
+
+# March 2016: money for keeping them.
+country_event = {
+	id = mdr_ref.12
+	title = mdr_ref.12.t
+	desc = mdr_ref.12.d
+	picture = GFX_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_ref.12.a
+		set_temp_variable = { treasury_change = 6.4 }
+		modify_treasury_effect = yes
+		custom_effect_tooltip = mdr_ref_eu_deal_tt
+		hidden_effect = {
+			if = { limit = { country_exists = GER } GER = { set_temp_variable = { treasury_change = -1.7 } modify_treasury_effect = yes add_opinion_modifier = { target = ROOT modifier = mdr_ref_thanks } } }
+			if = { limit = { country_exists = FRA } FRA = { set_temp_variable = { treasury_change = -1.3 } modify_treasury_effect = yes } }
+			if = { limit = { country_exists = ITA } ITA = { set_temp_variable = { treasury_change = -0.9 } modify_treasury_effect = yes } }
+			news_event = { id = mdr_ref.16 days = 2 }
+		}
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = mdr_ref.12.b
+		add_war_support = 0.017
+		custom_effect_tooltip = mdr_ref_open_gates_tt
+		hidden_effect = {
+			if = { limit = { country_exists = GRE }
+				save_global_event_target_as = mdr_ref_src
+				set_temp_variable = { mdr_ref_off = 310 }
+				GRE = { mdr_ref_arrive = yes }
+				GRE = { add_opinion_modifier = { target = ROOT modifier = mdr_ref_rejected } }
+			}
+		}
+		ai_chance = { base = 20 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+}
+
+# Colombia, February 2021: ten years of legal status for Venezuelans.
+country_event = {
+	id = mdr_ref.13
+	title = mdr_ref.13.t
+	desc = mdr_ref.13.d
+	picture = GFX_2005_migrant_crisis
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_ref.13.a
+		custom_effect_tooltip = mdr_ref_status_tt
+		add_political_power = -40
+		add_stability = 0.017
+		capital_scope = { add_extra_state_shared_building_slots = 1 }
+		every_other_country = {
+			limit = { has_government = democratic check_variable = { gdp_per_capita > 25 } }
+			add_opinion_modifier = { target = ROOT modifier = mdr_ref_thanks }
+		}
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = mdr_ref.13.b
+		add_political_power = 20
+		hidden_effect = { mdr_ref_backlash = yes }
+		ai_chance = { base = 20 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+}
+
+# Pakistan, October 2023: the deportation order.
+country_event = {
+	id = mdr_ref.14
+	title = mdr_ref.14.t
+	desc = mdr_ref.14.d
+	picture = GFX_AfghanNewsEventRefugeesBack
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_ref.14.a
+		custom_effect_tooltip = mdr_ref_deport_tt
+		add_political_power = 30
+		if = { limit = { country_exists = AFG }
+			AFG = { add_opinion_modifier = { target = ROOT modifier = mdr_ref_rejected } }
+		}
+		hidden_effect = {
+			if = { limit = { country_exists = AFG }
+				AFG = { save_global_event_target_as = mdr_ref_src }
+				set_temp_variable = { mdr_ref_back_share = 0.47 }
+				mdr_ref_send_home = yes
+			}
+		}
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = mdr_ref.14.b
+		add_political_power = -35
+		add_stability = -0.011
+		if = { limit = { country_exists = AFG } AFG = { add_opinion_modifier = { target = ROOT modifier = mdr_ref_thanks } } }
+		ai_chance = { base = 20 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+	}
+}
+
+# Zaatari, Jordan: a camp that became a city.
+country_event = {
+	id = mdr_ref.15
+	title = mdr_ref.15.t
+	desc = mdr_ref.15.d
+	picture = GFX_african_refugee_camp
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_ref.15.a
+		custom_effect_tooltip = mdr_ref_bazaar_tt
+		add_political_power = -15
+		set_temp_variable = { treasury_change = 0.19 }
+		modify_treasury_effect = yes
+		add_stability = 0.007
+		hidden_effect = { set_country_flag = { flag = mdr_ref_camp_funded days = 500 value = 1 } }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = mdr_ref.15.b
+		add_political_power = 15
+		add_stability = -0.009
+		ai_chance = { base = 40 }
+	}
+}
+
+news_event = {
+	id = mdr_ref.16
+	title = mdr_ref.16.t
+	desc = mdr_ref.16.d
+	picture = GFX_AfghanNewsEventRefugeesBack
+	is_triggered_only = yes
+	major = yes
+
+	option = { name = mdr_ref.16.a ai_chance = { base = 1 } }
+}

@@ -1,0 +1,314 @@
+add_namespace = mdr_ult
+
+# Hidden, on the aggressor a few days after it declared war.
+country_event = {
+	id = mdr_ult.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = { mdr_ult_call_powers = yes }
+}
+
+# A power answers an offensive war. The AI sends an ultimatum only when its own ally is attacked and it is far stronger,
+# never against another permanent power: in real history nobody did it to the United States, Russia or China.
+country_event = {
+	id = mdr_ult.2
+	title = mdr_ult.2.t
+	desc = mdr_ult.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			# FROM is the aggressor: read from it, not from this power's variables, which a second war would overwrite.
+			FROM = { save_event_target_as = mdr_ult_a }
+			var:FROM.mdr_ult_def = { save_event_target_as = mdr_ult_d }
+		}
+	}
+	trigger = { FROM = { has_war_with = var:mdr_ult_def } }
+
+	option = {
+		name = mdr_ult.2.a
+		trigger = { NOT = { has_country_flag = mdr_ult_cd } }
+		custom_effect_tooltip = mdr_ult_send_tt
+		add_political_power = -75
+		hidden_effect = {
+			set_country_flag = { flag = mdr_ult_cd days = 540 value = 1 }
+			save_event_target_as = mdr_ult_news_sender
+			set_temp_variable = { mdr_ult_q_nuke = 0 }
+			event_target:mdr_ult_a = { save_event_target_as = mdr_ult_news_agg mdr_ult_receive = yes }
+			news_event = { id = mdr_ult.21 }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 30
+				event_target:mdr_ult_d = { is_in_faction_with = ROOT }
+				event_target:mdr_ult_a = { strength_ratio = { tag = ROOT ratio < 0.35 } NOT = { mdr_ult_is_power = yes } }
+			}
+			modifier = { factor = 0 has_political_power < 100 }
+			modifier = { factor = 0 has_war = yes has_game_rule = { rule = mdr_rule_world_events option = historical } }
+		}
+	}
+	option = {
+		name = mdr_ult.2.b
+		trigger = { is_on_un_sec_council = yes }
+		custom_effect_tooltip = mdr_ult_council_tt
+		add_political_power = -40
+		hidden_effect = { event_target:mdr_ult_a = { ROOT = { set_variable = { mdr_ult_agg = PREV } } } mdr_ult_to_council = yes }
+		ai_chance = {
+			base = 20
+			modifier = { factor = 2 event_target:mdr_ult_d = { has_government = democratic } }
+			modifier = { factor = 0.2 has_opinion = { target = event_target:mdr_ult_a value > 25 } }
+			modifier = { factor = 0 has_political_power < 60 }
+		}
+	}
+	option = {
+		name = mdr_ult.2.c
+		add_political_power = -15
+		event_target:mdr_ult_a = { add_opinion_modifier = { target = ROOT modifier = mdr_ult_condemned } }
+		add_opinion_modifier = { target = event_target:mdr_ult_a modifier = mdr_ult_condemned }
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 event_target:mdr_ult_d = { has_government = democratic } has_government = democratic }
+			modifier = { factor = 0.1 has_opinion = { target = event_target:mdr_ult_a value > 25 } }
+		}
+	}
+	option = {
+		name = mdr_ult.2.d_nothing
+		ai_chance = {
+			base = 30
+			modifier = { factor = 5 has_opinion = { target = event_target:mdr_ult_a value > 25 } }
+		}
+	}
+}
+
+# The ultimatum reaches the aggressor, one at a time (mdr_ult_next takes it from the queue with its own sender).
+# The AI gives way only to a much stronger power.
+country_event = {
+	id = mdr_ult.3
+	title = mdr_ult.3.t
+	desc = {
+		text = mdr_ult.3.d
+		trigger = { NOT = { has_country_flag = mdr_ult_nuke_case } }
+	}
+	desc = {
+		text = mdr_ult.3.d_nuke
+		trigger = { has_country_flag = mdr_ult_nuke_case }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			var:mdr_ult_sender = { save_event_target_as = mdr_ult_s }
+			if = { limit = { NOT = { has_country_flag = mdr_ult_nuke_case } } var:mdr_ult_def = { save_event_target_as = mdr_ult_d } }
+		}
+	}
+
+	option = {
+		name = mdr_ult.3.a
+		custom_effect_tooltip = mdr_ult_accept_tt
+		add_stability = -0.07
+		add_war_support = -0.06
+		add_political_power = -50
+		hidden_effect = {
+			save_event_target_as = mdr_ult_news_agg
+			event_target:mdr_ult_s = { save_event_target_as = mdr_ult_news_sender }
+			news_event = { id = mdr_ult.22 }
+			# Giving way answers every other ultimatum over the same matter.
+			if = { limit = { has_country_flag = mdr_ult_nuke_case }
+				add_timed_idea = { idea = mdr_ult_inspections days = 1825 }
+				set_temp_variable = { mdr_ult_q_nuke = 1 }
+			}
+			else = {
+				mdr_ult_withdraw = yes
+				set_temp_variable = { mdr_ult_q_nuke = 0 }
+			}
+			mdr_ult_drop_matter = yes
+			mdr_ult_next = yes
+		}
+		ai_chance = {
+			base = 3
+			modifier = { add = 45 event_target:mdr_ult_s = { strength_ratio = { tag = ROOT ratio > 4 } } }
+			modifier = { factor = 0 mdr_ult_is_power = yes }
+			modifier = { factor = 0 OR = { original_tag = NKO original_tag = PER } has_country_flag = mdr_ult_nuke_case }
+		}
+	}
+	option = {
+		name = mdr_ult.3.b
+		custom_effect_tooltip = mdr_ult_reject_tt
+		add_war_support = 0.05
+		hidden_effect = {
+			event_target:mdr_ult_s = {
+				save_event_target_as = mdr_ult_news_sender
+				set_variable = { mdr_ult_target = ROOT }
+				set_country_flag = { flag = mdr_ult_wg_pending days = 200 value = 1 }
+				create_wargoal = { type = topple_government target = ROOT expire = 180 }
+				country_event = { id = mdr_ult.5 days = 181 }
+				country_event = { id = mdr_ult.6 days = 1 }
+			}
+			save_event_target_as = mdr_ult_news_agg
+			news_event = { id = mdr_ult.23 }
+			mdr_ult_next = yes
+		}
+		ai_chance = { base = 60 }
+	}
+}
+
+# Deadline of the war goal (hidden): unused, it costs prestige.
+country_event = {
+	id = mdr_ult.5
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = mdr_ult_wg_pending NOT = { has_war_with = var:mdr_ult_target } }
+			add_political_power = -90
+			add_stability = -0.02
+			add_war_support = -0.04
+			save_event_target_as = mdr_ult_news_sender
+			var:mdr_ult_target = { save_event_target_as = mdr_ult_news_agg }
+			news_event = { id = mdr_ult.27 }
+		}
+		clr_country_flag = mdr_ult_wg_pending
+	}
+}
+
+# The sender is told the ultimatum was rejected.
+country_event = {
+	id = mdr_ult.6
+	title = mdr_ult.6.t
+	desc = mdr_ult.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = { hidden_effect = { var:mdr_ult_target = { save_event_target_as = mdr_ult_a } } }
+
+	option = { name = mdr_ult.6.a ai_chance = { base = 100 } }
+}
+
+# A new military nuclear program.
+country_event = {
+	id = mdr_ult.10
+	title = mdr_ult.10.t
+	desc = mdr_ult.10.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	immediate = { hidden_effect = { var:mdr_ult_nuc = { save_event_target_as = mdr_ult_a } } }
+
+	option = {
+		name = mdr_ult.2.a
+		trigger = { NOT = { has_country_flag = mdr_ult_cd } }
+		custom_effect_tooltip = mdr_ult_send_nuke_tt
+		add_political_power = -75
+		hidden_effect = {
+			set_country_flag = { flag = mdr_ult_cd days = 540 value = 1 }
+			save_event_target_as = mdr_ult_news_sender
+			set_temp_variable = { mdr_ult_q_nuke = 1 }
+			event_target:mdr_ult_a = { save_event_target_as = mdr_ult_news_agg mdr_ult_receive = yes }
+			news_event = { id = mdr_ult.21 }
+		}
+		# Historically the Council and sanctions were used against North Korea (2006) and Iran, never a war ultimatum.
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 10
+				event_target:mdr_ult_a = { strength_ratio = { tag = ROOT ratio < 0.2 } }
+				has_game_rule = { rule = mdr_rule_world_events option = dynamic }
+			}
+			modifier = { factor = 0 has_opinion = { target = event_target:mdr_ult_a value > -25 } }
+		}
+	}
+	option = {
+		name = mdr_ult.2.b
+		trigger = { is_on_un_sec_council = yes }
+		custom_effect_tooltip = mdr_ult_council_tt
+		add_political_power = -40
+		hidden_effect = { event_target:mdr_ult_a = { ROOT = { set_variable = { mdr_ult_agg = PREV } } } mdr_ult_to_council = yes }
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0 has_opinion = { target = event_target:mdr_ult_a value > 25 } }
+		}
+	}
+	option = {
+		name = mdr_ult.2.c
+		add_political_power = -15
+		add_opinion_modifier = { target = event_target:mdr_ult_a modifier = mdr_ult_condemned }
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = mdr_ult.2.d_nothing
+		ai_chance = {
+			base = 20
+			modifier = { factor = 6 has_opinion = { target = event_target:mdr_ult_a value > 25 } }
+		}
+	}
+}
+
+# News.
+news_event = {
+	id = mdr_ult.21
+	title = mdr_ult.21.t
+	desc = mdr_ult.21.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_ult.news.a ai_chance = { base = 100 } }
+}
+news_event = {
+	id = mdr_ult.22
+	title = mdr_ult.22.t
+	desc = mdr_ult.22.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_ult.news.a ai_chance = { base = 100 } }
+}
+news_event = {
+	id = mdr_ult.23
+	title = mdr_ult.23.t
+	desc = mdr_ult.23.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_ult.news.a ai_chance = { base = 100 } }
+}
+news_event = {
+	id = mdr_ult.24
+	title = mdr_ult.24.t
+	desc = mdr_ult.24.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_ult.news.a ai_chance = { base = 100 } }
+}
+news_event = {
+	id = mdr_ult.25
+	title = mdr_ult.25.t
+	desc = mdr_ult.25.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_ult.news.a ai_chance = { base = 100 } }
+}
+news_event = {
+	id = mdr_ult.26
+	title = mdr_ult.26.t
+	desc = mdr_ult.26.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_ult.news.a ai_chance = { base = 100 } }
+}
+news_event = {
+	id = mdr_ult.27
+	title = mdr_ult.27.t
+	desc = mdr_ult.27.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_ult.news.a ai_chance = { base = 100 } }
+}

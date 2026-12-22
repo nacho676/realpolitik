@@ -1,0 +1,51 @@
+# Veterans' pensions (task of the welfare budget): wounded who return (mdr_military.txt) become pensioners, and war
+# exhaustion (mdr_war_exhaustion.txt) adds the cost of demobilisation and bereaved families. Both raise Millennium Dawn's
+# social spending (social_cost_multiplier_modifier) through the dynamic modifier mdr_veteran_pensions.
+# mdr_vet_k: veterans drawing a pension, in thousands. mdr_vet_pct: the extra welfare cost, as a fraction.
+
+mdr_veterans_monthly = {
+	if = {
+		limit = {
+			OR = {
+				check_variable = { mdr_vet_k > 0 }
+				check_variable = { mdr_wnd_back_k > 0 }
+				check_variable = { mdr_wex > 0 }
+				has_dynamic_modifier = { modifier = mdr_veteran_pensions }
+			}
+		}
+		if = { limit = { NOT = { has_variable = mdr_vet_k } } set_variable = { mdr_vet_k = 0 } }
+		add_to_variable = { mdr_vet_k = mdr_wnd_back_k }
+		# In peace the bill shrinks by 1.7% a month (about 19% a year); at war it barely moves.
+		if = { limit = { has_war = no } multiply_variable = { mdr_vet_k = 0.983 } }
+		else = { multiply_variable = { mdr_vet_k = 0.997 } }
+		if = { limit = { check_variable = { mdr_vet_k < 0.05 } } set_variable = { mdr_vet_k = 0 } }
+
+		set_temp_variable = { mdr_vet_pop = 1 }
+		if = { limit = { check_variable = { population_total_m > 1 } } set_temp_variable = { mdr_vet_pop = population_total_m } }
+		# Thousands of pensioners per million people x 0.19: 1 per thousand inhabitants raises welfare by 19%.
+		set_temp_variable = { mdr_vet_share = mdr_vet_k }
+		multiply_temp_variable = { mdr_vet_share = 19 }
+		divide_temp_variable = { mdr_vet_share = mdr_vet_pop }
+		divide_temp_variable = { mdr_vet_share = 100 }
+		# War exhaustion: 0.33% of welfare per point (at 30, about 10%).
+		set_temp_variable = { mdr_vet_weary = mdr_wex }
+		multiply_temp_variable = { mdr_vet_weary = 0.33 }
+		divide_temp_variable = { mdr_vet_weary = 100 }
+		set_variable = { mdr_vet_pct = mdr_vet_share }
+		add_to_variable = { mdr_vet_pct = mdr_vet_weary }
+		clamp_variable = { var = mdr_vet_pct min = 0 max = 0.27 }
+
+		if = { limit = { check_variable = { mdr_vet_pct > 0.004 } }
+			if = { limit = { NOT = { has_dynamic_modifier = { modifier = mdr_veteran_pensions } } }
+				add_dynamic_modifier = { modifier = mdr_veteran_pensions }
+			}
+			force_update_dynamic_modifier = yes
+		}
+		else = {
+			set_variable = { mdr_vet_pct = 0 }
+			if = { limit = { has_dynamic_modifier = { modifier = mdr_veteran_pensions } }
+				remove_dynamic_modifier = { modifier = mdr_veteran_pensions }
+			}
+		}
+	}
+}

@@ -1,0 +1,37 @@
+# Kaliningrad transit (events/mdr_kaliningrad_events.txt), run weekly for the whole world (mdr_weekly_global).
+# 1: EU enlargement, visas for Russian transit through Lithuania (2002; the Facilitated Transit Document of 2003).
+# 2: from June 2022, Lithuania restricts the transit of sanctioned goods.
+# Millennium Dawn has Kaliningrad investment events (sov_liberals.22) and a Polish category, but no transit crisis.
+
+mdr_kaliningrad_weekly = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = mdr_kal_visas }
+			date > 2002.8.31
+			date < 2004.5.1
+			country_exists = LIT
+			country_exists = SOV
+			642 = { is_owned_by = SOV }
+		}
+		set_global_flag = mdr_kal_visas
+		LIT = { country_event = { id = mdr_kal.1 days = 3 } }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = mdr_kal_blockade }
+			date > 2022.6.17
+			country_exists = LIT
+			country_exists = SOV
+			642 = { is_owned_by = SOV }
+			LIT = { has_idea = EU_member NOT = { has_war_with = SOV } }
+			SOV = {
+				OR = {
+					has_war_with = UKR
+					mdr_is_under_western_sanctions = yes
+				}
+			}
+		}
+		set_global_flag = mdr_kal_blockade
+		LIT = { country_event = { id = mdr_kal.10 days = 2 } }
+	}
+}

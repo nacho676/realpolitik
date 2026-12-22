@@ -1,0 +1,17 @@
+# Oil wells and iron, aluminium and tungsten mines (common/buildings/mdr_buildings.txt): mark the states that have the resource, once at game start.
+mdr_extraction_start = {
+	every_state = {
+		if = { limit = { has_resources_amount = { resource = oil amount > 0 } check_variable = { building_level@mdr_oil_deposit < 1 } }
+			add_building_construction = { type = mdr_oil_deposit level = 1 instant_build = yes }
+		}
+		if = { limit = { has_resources_amount = { resource = steel amount > 0 } check_variable = { building_level@mdr_iron_deposit < 1 } }
+			add_building_construction = { type = mdr_iron_deposit level = 1 instant_build = yes }
+		}
+		if = { limit = { has_resources_amount = { resource = aluminium amount > 0 } check_variable = { building_level@mdr_aluminium_deposit < 1 } }
+			add_building_construction = { type = mdr_aluminium_deposit level = 1 instant_build = yes }
+		}
+		if = { limit = { has_resources_amount = { resource = tungsten amount > 0 } check_variable = { building_level@mdr_tungsten_deposit < 1 } }
+			add_building_construction = { type = mdr_tungsten_deposit level = 1 instant_build = yes }
+		}
+	}
+}

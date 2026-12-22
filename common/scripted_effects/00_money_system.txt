@@ -4547,6 +4547,14 @@ calculate_resource_sale_rate = {
 	clamp_variable = { var = microchip_exports min = 0 }
 	clamp_variable = { var = composite_exports min = 0 }
 
+	# Realpolitik: uranium, grain and rare earths (common/resources/mdr_resources.txt), same formula as the resources above.
+	set_variable = { mdr_uranium_income = { value = resource_exported@uranium multiply = global.mdr_uranium_price multiply = resource_export_multiplier multiply = @resource_sale_rate_constant } }
+	set_variable = { mdr_wheat_income = { value = resource_exported@wheat multiply = global.mdr_wheat_price multiply = resource_export_multiplier multiply = @resource_sale_rate_constant } }
+	set_variable = { mdr_ree_income = { value = resource_exported@rare_earths multiply = global.mdr_ree_price multiply = resource_export_multiplier multiply = @resource_sale_rate_constant } }
+	clamp_variable = { var = mdr_uranium_income min = 0 }
+	clamp_variable = { var = mdr_wheat_income min = 0 }
+	clamp_variable = { var = mdr_ree_income min = 0 }
+
 	#Add total cost
 	set_variable = { resource_sale_rate = {
 		value = oil_exports
@@ -4557,6 +4565,9 @@ calculate_resource_sale_rate = {
 		add = rubber_exports
 		add = microchip_exports
 		add = composite_exports
+		add = mdr_uranium_income
+		add = mdr_wheat_income
+		add = mdr_ree_income
 		clamp = { min = 0 max = @math_expressions_max }
 	} }
 }

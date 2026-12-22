@@ -1,0 +1,49 @@
+# Who people flee from (mdr_refugees.txt).
+
+# War or breakdown inside the country itself.
+mdr_ref_is_violent = {
+	OR = {
+		has_civil_war = yes
+		has_capitulated = yes
+		AND = { has_war = yes capital_scope = { NOT = { is_controlled_by = PREV } } }
+	}
+}
+
+mdr_ref_is_crisis = {
+	exists = yes
+	any_owned_state = { always = yes }
+	OR = {
+		mdr_ref_is_violent = yes
+		AND = { mdr_food_on = yes check_variable = { mdr_food_unfed > 17 } }
+	}
+}
+
+# With historical events the big crises are written by hand (mdr_refugees_history.txt): no automatic wave on top.
+mdr_ref_history_covers = {
+	has_game_rule = { rule = mdr_rule_world_events option = historical }
+	OR = {
+		AND = { original_tag = AFG date < 2003.1.1 }
+		AND = { original_tag = IRQ date > 2003.1.1 date < 2008.6.1 }
+		AND = { original_tag = SUD date > 2003.6.1 date < 2005.1.1 }
+		AND = { original_tag = SYR date > 2011.1.1 date < 2016.6.1 }
+		AND = { original_tag = SSU date > 2013.12.1 date < 2017.9.1 }
+		AND = { original_tag = UKR date > 2022.1.1 date < 2023.1.1 }
+		AND = { original_tag = VEN date < 2022.1.1 }
+	}
+}
+
+# Venezuela's exodus came from the economy, not from a war.
+mdr_ref_ven_crisis = {
+	OR = {
+		is_ai = yes
+		has_idea = recession
+		has_idea = depression
+		has_stability < 0.45
+	}
+}
+
+# Rich enough to pay for camps abroad.
+mdr_ref_can_donate = {
+	check_variable = { gdp_per_capita > 17 }
+	check_variable = { treasury > 6 }
+}

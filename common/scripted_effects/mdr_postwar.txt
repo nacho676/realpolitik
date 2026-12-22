@@ -1,0 +1,197 @@
+# Postwar reconstruction (events/mdr_postwar_events.txt, mdr_postwar_decisions.txt). The peace conference is untouched:
+# once a defeated country that still exists is at peace with the victor, the victor chooses between paying for its
+# reconstruction, a cheap occupation or going home; the defeated accept or resist. Iraq, Afghanistan and the Taliban are
+# left to mdr_wot_push and Millennium Dawn; ultimatums (mdr_ultimatum.txt) never capitulate anyone.
+# Winner: mdr_post_target, flags mdr_post_financing / mdr_post_occupying. Loser: mdr_post_victor, mdr_post_aided /
+# mdr_post_occupied. Array global.mdr_post_list holds every loser with something pending or running.
+
+# From on_capitulation: ROOT the loser, FROM the victor.
+mdr_post_on_capitulation = {
+	if = {
+		limit = {
+			mdr_post_eligible = yes
+			NOT = { has_country_flag = mdr_post_done }
+		}
+		set_variable = { mdr_post_victor = FROM }
+		set_country_flag = { flag = mdr_post_pending days = 1460 value = 1 }
+		if = { limit = { NOT = { is_in_array = { global.mdr_post_list = THIS } } } add_to_array = { global.mdr_post_list = THIS } }
+	}
+}
+
+# World scope, once a month (mdr_monthly_global). Only the countries in the list.
+mdr_post_monthly_world = {
+	for_each_scope_loop = {
+		array = global.mdr_post_list
+		if = { limit = { has_country_flag = mdr_post_pending } mdr_post_check_peace = yes }
+		else_if = { limit = { has_country_flag = mdr_post_aided } mdr_post_aid_month = yes }
+		else_if = { limit = { has_country_flag = mdr_post_occupied } mdr_post_occupation_month = yes }
+	}
+	# Losers with nothing left running leave the list.
+	for_each_scope_loop = {
+		array = global.mdr_post_list
+		if = { limit = { NOT = { OR = { has_country_flag = mdr_post_pending has_country_flag = mdr_post_aided has_country_flag = mdr_post_occupied } } }
+			remove_from_array = { global.mdr_post_list = THIS }
+		}
+	}
+}
+
+# Loser scope: has the war ended?
+mdr_post_check_peace = {
+	if = {
+		limit = {
+			exists = yes
+			has_capitulated = no
+			var:mdr_post_victor = { exists = yes has_capitulated = no NOT = { has_war_with = PREV } }
+		}
+		clr_country_flag = mdr_post_pending
+		set_country_flag = { flag = mdr_post_done days = 1825 value = 1 }
+		var:mdr_post_victor = {
+			if = { limit = { NOT = { has_country_flag = mdr_post_financing } NOT = { has_country_flag = mdr_post_occupying } }
+				set_variable = { mdr_post_target = PREV }
+				country_event = { id = mdr_post.1 days = 10 random_days = 20 }
+			}
+		}
+	}
+	else_if = { limit = { OR = { NOT = { exists = yes } NOT = { var:mdr_post_victor = { exists = yes } } } }
+		clr_country_flag = mdr_post_pending
+	}
+}
+
+# Winner scope, mdr_post_target set: offer money and engineers.
+mdr_post_offer_aid = {
+	var:mdr_post_target = {
+		set_variable = { mdr_post_victor = PREV }
+		save_global_event_target_as = mdr_post_loser
+		PREV = { save_global_event_target_as = mdr_post_winner }
+		country_event = { id = mdr_post.2 days = 7 }
+	}
+}
+
+# Loser scope, mdr_post_victor set: the aid starts.
+mdr_post_start_aid = {
+	set_country_flag = mdr_post_aided
+	set_variable = { mdr_post_months = 60 }
+	if = { limit = { NOT = { is_in_array = { global.mdr_post_list = THIS } } } add_to_array = { global.mdr_post_list = THIS } }
+	add_ideas = mdr_post_rebuilding
+	var:mdr_post_victor = {
+		set_country_flag = mdr_post_financing
+		set_variable = { mdr_post_target = PREV }
+		PREV = { give_military_access = PREV add_opinion_modifier = { target = PREV modifier = mdr_post_rebuilder } }
+	}
+}
+
+# Loser scope: monthly instalment, paid by the victor. 2.9% of the loser's GDP a year.
+mdr_post_aid_month = {
+	if = { limit = { OR = { NOT = { exists = yes } NOT = { var:mdr_post_victor = { exists = yes } } var:mdr_post_victor = { has_war_with = PREV } } }
+		mdr_post_end_aid = yes
+	}
+	else = {
+		set_temp_variable = { mdr_post_cost = 0.05 }
+		if = { limit = { check_variable = { gdp_total > 1 } } set_temp_variable = { mdr_post_cost = gdp_total } multiply_temp_variable = { mdr_post_cost = 0.0024 } }
+		clamp_temp_variable = { var = mdr_post_cost min = 0.03 max = 2.3 }
+		var:mdr_post_victor = {
+			set_temp_variable = { treasury_change = mdr_post_cost }
+			multiply_temp_variable = { treasury_change = -1 }
+			modify_treasury_effect = yes
+			if = { limit = { check_variable = { treasury < 0 } NOT = { has_country_flag = mdr_post_dry_cd } }
+				set_country_flag = { flag = mdr_post_dry_cd days = 420 value = 1 }
+				country_event = { id = mdr_post.5 }
+			}
+		}
+		subtract_from_variable = { mdr_post_months = 1 }
+		# A year of work: roads somewhere.
+		if = { limit = { OR = { check_variable = { mdr_post_months = 48 } check_variable = { mdr_post_months = 36 } check_variable = { mdr_post_months = 24 } check_variable = { mdr_post_months = 12 } } }
+			random_owned_controlled_state = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			set_temp_variable = { percent_change = 2.3 }
+			var:mdr_post_victor = { set_temp_variable = { tag_index = THIS.id } }
+			set_temp_variable = { influence_target = THIS.id }
+			change_influence_percentage = yes
+		}
+		if = { limit = { check_variable = { mdr_post_months = 35 } }
+			var:mdr_post_victor = { country_event = { id = mdr_post.7 } }
+		}
+		if = { limit = { check_variable = { mdr_post_months < 0.5 } }
+			var:mdr_post_victor = { country_event = { id = mdr_post.6 } }
+			country_event = { id = mdr_post.9 }
+			mdr_post_end_aid = yes
+		}
+	}
+}
+
+# Loser scope.
+mdr_post_end_aid = {
+	clr_country_flag = mdr_post_aided
+	if = { limit = { has_idea = mdr_post_rebuilding } remove_ideas = mdr_post_rebuilding }
+	var:mdr_post_victor = { clr_country_flag = mdr_post_financing }
+}
+
+# Winner scope, mdr_post_target set: soldiers stay, money does not.
+mdr_post_start_occupation = {
+	set_country_flag = mdr_post_occupying
+	add_ideas = mdr_post_garrison
+	var:mdr_post_target = {
+		set_variable = { mdr_post_victor = PREV }
+		save_global_event_target_as = mdr_post_loser
+		PREV = { save_global_event_target_as = mdr_post_winner }
+		set_country_flag = mdr_post_occupied
+		set_variable = { mdr_post_risk = 6 }
+		set_variable = { mdr_post_months = 0 }
+		add_ideas = mdr_post_occupation
+		give_military_access = PREV
+		add_opinion_modifier = { target = PREV modifier = mdr_post_occupier }
+		if = { limit = { NOT = { is_in_array = { global.mdr_post_list = THIS } } } add_to_array = { global.mdr_post_list = THIS } }
+		country_event = { id = mdr_post.3 days = 14 }
+	}
+}
+
+# Loser scope.
+mdr_post_occupation_month = {
+	if = { limit = { OR = { NOT = { exists = yes } NOT = { var:mdr_post_victor = { exists = yes } } var:mdr_post_victor = { has_war_with = PREV } } }
+		mdr_post_end_occupation = yes
+	}
+	else = {
+		add_to_variable = { mdr_post_months = 1 }
+		if = { limit = { NOT = { has_country_flag = mdr_post_incident_cd } }
+			random = {
+				chance = 7
+				set_country_flag = { flag = mdr_post_incident_cd days = 150 value = 1 }
+				var:mdr_post_victor = { country_event = { id = mdr_post.8 } }
+			}
+		}
+		if = { limit = { check_variable = { mdr_post_risk > 9 } NOT = { has_country_flag = mdr_post_incident_cd } }
+			random = {
+				chance = 6
+				set_country_flag = { flag = mdr_post_incident_cd days = 150 value = 1 }
+				var:mdr_post_victor = { country_event = { id = mdr_post.8 } }
+			}
+		}
+		if = { limit = { check_variable = { mdr_post_months > 71 } NOT = { has_country_flag = mdr_post_long_asked } }
+			set_country_flag = { flag = mdr_post_long_asked days = 730 value = 1 }
+			var:mdr_post_victor = { country_event = { id = mdr_post.11 } }
+		}
+	}
+}
+
+# Loser scope.
+mdr_post_end_occupation = {
+	clr_country_flag = mdr_post_occupied
+	if = { limit = { has_idea = mdr_post_occupation } remove_ideas = mdr_post_occupation }
+	var:mdr_post_victor = {
+		clr_country_flag = mdr_post_occupying
+		if = { limit = { has_idea = mdr_post_garrison } remove_ideas = mdr_post_garrison }
+	}
+}
+
+# Winner scope, mdr_post_target set: leave them to it.
+mdr_post_withdraw = {
+	add_political_power = 25
+	if = { limit = { has_variable = mdr_wex check_variable = { mdr_wex > 2 } } subtract_from_variable = { mdr_wex = 2.3 } }
+	var:mdr_post_target = {
+		if = { limit = { exists = yes }
+			add_opinion_modifier = { target = PREV modifier = mdr_post_abandoned }
+			add_timed_idea = { idea = mdr_post_chaos days = 540 }
+		}
+	}
+}

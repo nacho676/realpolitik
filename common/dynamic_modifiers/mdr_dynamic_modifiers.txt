@@ -17,6 +17,12 @@ mdr_uranium_modifier = {
 	nuclear_reactor_fuel_production_factor = mdr_uranium_shortfall
 }
 
+# Grain eaten by the population (mdr_wheat_demand): makes the engine, the AI and auto-import trade grain like any resource.
+mdr_wheat_demand_modifier = {
+	icon = GFX_idea_agriculture
+	country_resource_cost_wheat = mdr_wheat_cost
+}
+
 # Soil quality of a state with arable land, placed by mdr_cropland_start (black earth, Pampas, Corn Belt... or dry and thin soils).
 mdr_soil_rich = {
 	icon = GFX_idea_agriculture
@@ -187,4 +193,34 @@ mdr_radiation_world = {
 mdr_mnc_host = {
 	icon = GFX_idea_foreign_capital
 	productivity_growth_modifier = mdr_mnc_prod
+}
+
+# Veterans' pensions (mdr_veterans.txt): extra social spending.
+mdr_veteran_pensions = {
+	icon = GFX_idea_generic_protest
+	social_cost_multiplier_modifier = mdr_vet_pct
+}
+
+# Partners that walked away under secondary sanctions (mdr_sanctions.txt).
+mdr_sec_pressure = {
+	icon = GFX_idea_generic_diplomatic_treaty
+	resource_export_multiplier_modifier = mdr_sec_p_exp
+	consumer_goods_factor = mdr_sec_p_cons
+}
+
+# Gas cut off (mdr_gas.txt). energy_gain_multiplier feeds Millennium Dawn's energy balance.
+mdr_gas_shortage = {
+	icon = GFX_idea_generic_diplomatic_treaty
+	stability_factor = mdr_gas_stab
+	industrial_capacity_factory = mdr_gas_ind
+	energy_gain_multiplier = mdr_gas_energy
+	consumer_goods_factor = mdr_gas_cons
+}
+
+# Refugees hosted (mdr_refugees.txt): welfare in steps of 5%, health and order when camps pile up.
+mdr_refugees = {
+	icon = GFX_idea_generic_protest
+	social_cost_multiplier_modifier = mdr_ref_welfare
+	health_cost_multiplier_modifier = mdr_ref_health
+	stability_factor = mdr_ref_stab
 }

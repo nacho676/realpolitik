@@ -1,0 +1,254 @@
+add_namespace = mdr_kal
+
+# 2002: Lithuania joins the EU and Russians need visas to cross it to Kaliningrad.
+country_event = {
+	id = mdr_kal.1
+	title = mdr_kal.1.t
+	desc = mdr_kal.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_kal.1.a
+		SOV = { country_event = { id = mdr_kal.2 days = 14 } }
+		add_political_power = -20
+		ai_chance = {
+			base = 25
+			modifier = { factor = 4 has_game_rule = { rule = mdr_rule_world_events option = historical } }
+		}
+	}
+	option = {
+		name = mdr_kal.1.b
+		SOV = { country_event = { id = mdr_kal.3 days = 14 } }
+		add_political_power = 15
+		ai_chance = { base = 25 }
+	}
+}
+
+country_event = {
+	id = mdr_kal.2
+	title = mdr_kal.2.t
+	desc = mdr_kal.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_kal.2.a
+		add_opinion_modifier = { target = LIT modifier = mdr_kal_deal }
+		LIT = { add_opinion_modifier = { target = SOV modifier = mdr_kal_deal } }
+		add_political_power = 10
+		news_event = { id = mdr_kal.4 days = 2 }
+		ai_chance = {
+			base = 60
+			modifier = { factor = 5 has_game_rule = { rule = mdr_rule_world_events option = historical } }
+		}
+	}
+	option = {
+		name = mdr_kal.2.b
+		add_war_support = 0.02
+		add_opinion_modifier = { target = LIT modifier = mdr_kal_tension }
+		LIT = { add_opinion_modifier = { target = SOV modifier = mdr_kal_tension } country_event = { id = mdr_kal.5 days = 7 } }
+		ai_chance = {
+			base = 15
+			modifier = { factor = 2 has_government = nationalist }
+		}
+	}
+}
+
+country_event = {
+	id = mdr_kal.3
+	title = mdr_kal.3.t
+	desc = mdr_kal.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_kal.3.a
+		add_war_support = 0.02
+		add_opinion_modifier = { target = LIT modifier = mdr_kal_tension }
+		LIT = { add_opinion_modifier = { target = SOV modifier = mdr_kal_tension } }
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = mdr_kal.3.b
+		add_political_power = -25
+		LIT = { country_event = { id = mdr_kal.5 days = 30 } }
+		ai_chance = { base = 60 }
+	}
+}
+
+news_event = {
+	id = mdr_kal.4
+	title = mdr_kal.4.t
+	desc = mdr_kal.4.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+
+	option = { name = mdr_kal.4.a ai_chance = { base = 100 } }
+}
+
+# Lithuania, after Russia rejected its terms: keep or soften.
+country_event = {
+	id = mdr_kal.5
+	title = mdr_kal.5.t
+	desc = mdr_kal.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_kal.5.a
+		add_stability = -0.01
+		add_opinion_modifier = { target = SOV modifier = mdr_kal_deal }
+		SOV = { add_opinion_modifier = { target = LIT modifier = mdr_kal_deal } }
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = mdr_kal.5.b
+		add_war_support = 0.02
+		ai_chance = { base = 30 }
+	}
+}
+
+# June 2022: Lithuania applies EU sanctions to the goods crossing its territory to Kaliningrad.
+country_event = {
+	id = mdr_kal.10
+	title = mdr_kal.10.t
+	desc = mdr_kal.10.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_kal.10.a
+		add_political_power = 25
+		add_opinion_modifier = { target = SOV modifier = mdr_kal_tension }
+		SOV = {
+			add_opinion_modifier = { target = LIT modifier = mdr_kal_tension }
+			country_event = { id = mdr_kal.11 days = 4 }
+		}
+		news_event = { id = mdr_kal.16 days = 2 }
+		if = { limit = { country_exists = POL } POL = { country_event = { id = mdr_kal.14 days = 6 } } }
+		ai_chance = {
+			base = 75
+			modifier = { factor = 3 has_game_rule = { rule = mdr_rule_world_events option = historical } }
+		}
+	}
+	option = {
+		name = mdr_kal.10.b
+		add_political_power = -40
+		add_opinion_modifier = { target = SOV modifier = mdr_kal_deal }
+		SOV = { add_opinion_modifier = { target = LIT modifier = mdr_kal_deal } }
+		ai_chance = { base = 25 }
+	}
+}
+
+country_event = {
+	id = mdr_kal.11
+	title = mdr_kal.11.t
+	desc = mdr_kal.11.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_kal.11.a
+		add_political_power = -15
+		LIT = { country_event = { id = mdr_kal.12 days = 20 } }
+		ai_chance = {
+			base = 70
+			modifier = { factor = 3 has_game_rule = { rule = mdr_rule_world_events option = historical } }
+		}
+	}
+	option = {
+		name = mdr_kal.11.b
+		add_war_support = 0.03
+		LIT = { country_event = { id = mdr_kal.13 days = 3 } }
+		ai_chance = {
+			base = 25
+			modifier = { factor = 2 has_government = nationalist }
+		}
+	}
+}
+
+# The EU rules that rail transit of sanctioned goods is allowed within usual volumes (July 2022).
+country_event = {
+	id = mdr_kal.12
+	title = mdr_kal.12.t
+	desc = mdr_kal.12.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_kal.12.a
+		add_opinion_modifier = { target = SOV modifier = mdr_kal_deal }
+		SOV = { add_opinion_modifier = { target = LIT modifier = mdr_kal_deal } add_political_power = 15 }
+		news_event = { id = mdr_kal.17 days = 2 }
+		ai_chance = { base = 100 }
+	}
+}
+
+# Russia retaliates: it cuts the power and energy link.
+country_event = {
+	id = mdr_kal.13
+	title = mdr_kal.13.t
+	desc = mdr_kal.13.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_kal.13.a
+		set_temp_variable = { treasury_change = -0.35 }
+		modify_treasury_effect = yes
+		add_stability = -0.02
+		add_war_support = 0.03
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = mdr_kal.13.b
+		add_political_power = -35
+		SOV = { country_event = { id = mdr_kal.11 days = 10 } }
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = mdr_kal.14
+	title = mdr_kal.14.t
+	desc = mdr_kal.14.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_kal.14.a
+		add_political_power = -20
+		add_war_support = 0.02
+		add_opinion_modifier = { target = LIT modifier = mdr_kal_deal }
+		ai_chance = { base = 65 }
+	}
+	option = {
+		name = mdr_kal.14.b
+		add_political_power = 10
+		ai_chance = { base = 35 }
+	}
+}
+
+news_event = {
+	id = mdr_kal.16
+	title = mdr_kal.16.t
+	desc = mdr_kal.16.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+
+	option = { name = mdr_kal.16.a ai_chance = { base = 100 } }
+}
+
+news_event = {
+	id = mdr_kal.17
+	title = mdr_kal.17.t
+	desc = mdr_kal.17.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+
+	option = { name = mdr_kal.17.a ai_chance = { base = 100 } }
+}

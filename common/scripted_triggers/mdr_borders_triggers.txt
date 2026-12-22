@@ -1,0 +1,51 @@
+# Conditions of Millennium Dawn's migration_laws that Realpolitik's border decisions must respect (mdr_borders_decisions.txt).
+
+# Tightening by one level is allowed: not already closed, not blocked, and not against the IMF loan.
+mdr_border_can_tighten = {
+	NOT = { has_idea = closed_borders }
+	NOT = { migration_law_increase_blocked = yes }
+	NOT = {
+		AND = {
+			has_active_mission = cheap_loan_from_the_imf_mission
+			OR = { has_idea = open_borders has_idea = slightly_regulated_immigration }
+		}
+	}
+}
+
+# Loosening by one level: not already open, not blocked, and no open borders under nationalists or fascists.
+mdr_border_can_loosen = {
+	NOT = { has_idea = open_borders }
+	NOT = { migration_law_decrease_blocked = yes }
+	NOT = {
+		AND = {
+			has_idea = slightly_regulated_immigration
+			OR = { has_government = nationalist has_government = fascism }
+		}
+	}
+}
+
+# AI: reasons to slam the door for half a year (pandemic closures use the health panel).
+mdr_border_ai_wants_closure = {
+	has_country_flag = mdr_ref_surge
+	OR = { has_government = nationalist has_government = fascism has_government = communism }
+}
+
+mdr_border_more_open_than_home = {
+	has_variable = mdr_border_home
+	OR = {
+		AND = { has_idea = open_borders check_variable = { mdr_border_home > 1 } }
+		AND = { has_idea = slightly_regulated_immigration check_variable = { mdr_border_home > 2 } }
+		AND = { has_idea = regulated_immigration check_variable = { mdr_border_home > 3 } }
+		AND = { has_idea = heavily_regulated_immigration check_variable = { mdr_border_home > 4 } }
+	}
+}
+
+mdr_border_more_closed_than_home = {
+	has_variable = mdr_border_home
+	OR = {
+		AND = { has_idea = slightly_regulated_immigration check_variable = { mdr_border_home < 2 } }
+		AND = { has_idea = regulated_immigration check_variable = { mdr_border_home < 3 } }
+		AND = { has_idea = heavily_regulated_immigration check_variable = { mdr_border_home < 4 } }
+		AND = { has_idea = closed_borders check_variable = { mdr_border_home < 5 } }
+	}
+}

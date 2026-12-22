@@ -1,0 +1,368 @@
+add_namespace = mdr_post
+
+# The victor, once the war is over (mdr_postwar.txt, var mdr_post_target the defeated).
+country_event = {
+	id = mdr_post.1
+	title = mdr_post.1.t
+	desc = {
+		text = mdr_post.1.d_dem
+		trigger = { has_government = democratic }
+	}
+	desc = {
+		text = mdr_post.1.d_auth
+		trigger = { NOT = { has_government = democratic } }
+	}
+	picture = GFX_USA_afghanistan_end_of_mission
+	is_triggered_only = yes
+
+	trigger = { var:mdr_post_target = { exists = yes NOT = { has_war_with = PREV } } }
+
+	option = {
+		name = mdr_post.1.a
+		custom_effect_tooltip = mdr_post_aid_tt
+		add_political_power = -40
+		hidden_effect = { mdr_post_offer_aid = yes }
+		ai_chance = {
+			base = 25
+			modifier = { factor = 4 has_government = democratic check_variable = { gdp_per_capita > 18 } }
+			modifier = { factor = 2 check_variable = { treasury > 20 } }
+			modifier = { factor = 0.1 check_variable = { treasury < 3 } }
+			modifier = { factor = 0.3 check_variable = { interest_rate > 7 } }
+			modifier = { factor = 0.3 has_government = nationalist }
+		}
+	}
+	option = {
+		name = mdr_post.1.b
+		custom_effect_tooltip = mdr_post_occupy_tt
+		add_war_support = 0.011
+		hidden_effect = { mdr_post_start_occupation = yes }
+		ai_chance = {
+			base = 25
+			modifier = { factor = 2.7 OR = { has_government = communism has_government = fascism has_government = nationalist } }
+			modifier = { factor = 1.7 var:mdr_post_target = { is_neighbor_of = ROOT } }
+			modifier = { factor = 0.3 check_variable = { mdr_wex > 9 } }
+		}
+	}
+	option = {
+		name = mdr_post.1.c
+		custom_effect_tooltip = mdr_post_leave_tt
+		hidden_effect = { mdr_post_withdraw = yes }
+		ai_chance = {
+			base = 25
+			modifier = { factor = 2.3 check_variable = { mdr_wex > 9 } }
+			modifier = { factor = 2 var:mdr_post_target = { NOT = { is_neighbor_of = ROOT } } }
+		}
+	}
+}
+
+# The defeated: an offer of reconstruction (mdr_post_victor).
+country_event = {
+	id = mdr_post.2
+	title = mdr_post.2.t
+	desc = mdr_post.2.d
+	picture = GFX_treaty
+	is_triggered_only = yes
+
+	trigger = { var:mdr_post_victor = { exists = yes } }
+
+	option = {
+		name = mdr_post.2.a
+		custom_effect_tooltip = mdr_post_accept_tt
+		add_stability = 0.011
+		hidden_effect = {
+			mdr_post_start_aid = yes
+			var:mdr_post_victor = { add_political_power = 15 country_event = { id = mdr_post.4 days = 2 } }
+		}
+		ai_chance = {
+			base = 75
+			modifier = { factor = 0.3 OR = { has_government = nationalist has_government = fascism } }
+			modifier = { factor = 2 check_variable = { treasury < 3 } }
+		}
+	}
+	option = {
+		name = mdr_post.2.b
+		add_stability = -0.013
+		add_war_support = 0.029
+		custom_effect_tooltip = mdr_post_refuse_tt
+		hidden_effect = {
+			var:mdr_post_victor = { country_event = { id = mdr_post.12 days = 3 } }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# The defeated under occupation.
+country_event = {
+	id = mdr_post.3
+	title = mdr_post.3.t
+	desc = mdr_post.3.d
+	picture = GFX_Iraqi_Insurgency
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = mdr_post_occupied }
+
+	option = {
+		name = mdr_post.3.a
+		add_stability = 0.013
+		custom_effect_tooltip = mdr_post_cooperate_tt
+		hidden_effect = { set_variable = { mdr_post_risk = 4 } var:mdr_post_victor = { add_political_power = 20 } }
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.3 OR = { has_government = nationalist has_government = fascism } }
+			modifier = { factor = 0.6 has_war_support > 0.55 }
+		}
+	}
+	option = {
+		name = mdr_post.3.b
+		add_war_support = 0.043
+		add_stability = -0.019
+		custom_effect_tooltip = mdr_post_resist_tt
+		hidden_effect = { set_variable = { mdr_post_risk = 11 } }
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = mdr_post.4
+	title = mdr_post.4.t
+	desc = mdr_post.4.d
+	picture = GFX_treaty
+	is_triggered_only = yes
+	option = { name = mdr_post.4.a ai_chance = { base = 1 } }
+}
+
+# The money runs out.
+country_event = {
+	id = mdr_post.5
+	title = mdr_post.5.t
+	desc = mdr_post.5.d
+	picture = GFX_politics_protest
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = mdr_post_financing var:mdr_post_target = { has_country_flag = mdr_post_aided } }
+
+	option = {
+		name = mdr_post.5.a
+		custom_effect_tooltip = mdr_post_cut_tt
+		add_political_power = -35
+		hidden_effect = {
+			var:mdr_post_target = {
+				add_opinion_modifier = { target = PREV modifier = mdr_post_abandoned }
+				mdr_post_end_aid = yes
+			}
+		}
+		ai_chance = { base = 55 modifier = { factor = 0.3 has_government = democratic check_variable = { gdp_per_capita > 20 } } }
+	}
+	option = {
+		name = mdr_post.5.b
+		add_stability = -0.013
+		custom_effect_tooltip = mdr_post_borrow_tt
+		ai_chance = { base = 45 }
+	}
+}
+
+# Five years on: the work is done.
+country_event = {
+	id = mdr_post.6
+	title = mdr_post.6.t
+	desc = mdr_post.6.d
+	picture = GFX_UN_gen_assembly
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_post.6.a
+		add_political_power = 65
+		add_stability = 0.019
+		ai_chance = { base = 1 }
+	}
+}
+
+# Contracts that went somewhere else.
+country_event = {
+	id = mdr_post.7
+	title = mdr_post.7.t
+	desc = mdr_post.7.d
+	picture = GFX_politics_protest
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = mdr_post_financing var:mdr_post_target = { has_country_flag = mdr_post_aided } }
+
+	option = {
+		name = mdr_post.7.a
+		add_political_power = -45
+		custom_effect_tooltip = mdr_post_audit_tt
+		hidden_effect = {
+			var:mdr_post_target = {
+				add_to_variable = { mdr_post_months = 6 }
+				add_opinion_modifier = { target = PREV modifier = mdr_post_rebuilder }
+			}
+		}
+		ai_chance = { base = 50 modifier = { factor = 2 has_government = democratic } }
+	}
+	option = {
+		name = mdr_post.7.b
+		add_stability = -0.007
+		custom_effect_tooltip = mdr_post_look_away_tt
+		hidden_effect = {
+			var:mdr_post_target = {
+				add_stability = -0.031
+				add_opinion_modifier = { target = PREV modifier = mdr_post_abandoned }
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# An ambush at a checkpoint.
+country_event = {
+	id = mdr_post.8
+	title = mdr_post.8.t
+	desc = {
+		text = mdr_post.8.d1
+		trigger = { var:mdr_post_target = { check_variable = { mdr_post_months < 24 } } }
+	}
+	desc = {
+		text = mdr_post.8.d2
+		trigger = { var:mdr_post_target = { check_variable = { mdr_post_months > 23.5 } } }
+	}
+	picture = GFX_Iraqi_Insurgency
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = mdr_post_occupying var:mdr_post_target = { has_country_flag = mdr_post_occupied } }
+
+	immediate = {
+		hidden_effect = {
+			add_manpower = -340
+			if = { limit = { has_variable = mdr_wex } add_to_variable = { mdr_wex = 0.73 } }
+			var:mdr_post_target = { add_stability = -0.013 }
+		}
+	}
+
+	option = {
+		name = mdr_post.8.a
+		add_political_power = -35
+		add_manpower = -900
+		custom_effect_tooltip = mdr_post_crack_tt
+		hidden_effect = { var:mdr_post_target = { subtract_from_variable = { mdr_post_risk = 3 } add_war_support = 0.019 } }
+		ai_chance = { base = 45 modifier = { factor = 2 OR = { has_government = communism has_government = fascism has_government = nationalist } } }
+	}
+	option = {
+		name = mdr_post.8.b
+		add_political_power = -50
+		set_temp_variable = { treasury_change = -0.6 }
+		modify_treasury_effect = yes
+		custom_effect_tooltip = mdr_post_talks_tt
+		hidden_effect = { var:mdr_post_target = { set_variable = { mdr_post_risk = 4 } add_opinion_modifier = { target = PREV modifier = mdr_post_rebuilder } } }
+		ai_chance = { base = 35 modifier = { factor = 2 has_government = democratic } modifier = { factor = 0 check_variable = { treasury < 2 } } }
+	}
+	option = {
+		name = mdr_post.8.c
+		custom_effect_tooltip = mdr_post_leave_tt
+		add_stability = -0.009
+		hidden_effect = {
+			var:mdr_post_target = { mdr_post_end_occupation = yes }
+			mdr_post_withdraw = yes
+			news_event = { id = mdr_post.13 days = 1 }
+		}
+		ai_chance = { base = 20 modifier = { factor = 3 check_variable = { mdr_wex > 9 } } }
+	}
+}
+
+country_event = {
+	id = mdr_post.9
+	title = mdr_post.9.t
+	desc = mdr_post.9.d
+	picture = GFX_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = mdr_post.9.a
+		add_stability = 0.023
+		ai_chance = { base = 1 }
+	}
+}
+
+# Six years of soldiers in someone else's streets.
+country_event = {
+	id = mdr_post.11
+	title = mdr_post.11.t
+	desc = mdr_post.11.d
+	picture = GFX_USA_afghanistan_end_of_mission
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = mdr_post_occupying var:mdr_post_target = { has_country_flag = mdr_post_occupied } }
+
+	option = {
+		name = mdr_post.11.a
+		custom_effect_tooltip = mdr_post_leave_tt
+		add_political_power = 30
+		hidden_effect = {
+			var:mdr_post_target = { mdr_post_end_occupation = yes add_opinion_modifier = { target = PREV modifier = mdr_post_rebuilder } }
+		}
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = mdr_post.11.b
+		add_stability = -0.017
+		ai_chance = { base = 30 modifier = { factor = 2 OR = { has_government = communism has_government = nationalist } } }
+	}
+}
+
+# Aid refused: occupy or go home.
+country_event = {
+	id = mdr_post.12
+	title = mdr_post.12.t
+	desc = mdr_post.12.d
+	picture = GFX_treaty_rejected
+	is_triggered_only = yes
+
+	trigger = { var:mdr_post_target = { exists = yes } NOT = { has_country_flag = mdr_post_occupying } }
+
+	option = {
+		name = mdr_post.12.a
+		custom_effect_tooltip = mdr_post_occupy_tt
+		hidden_effect = { mdr_post_start_occupation = yes }
+		ai_chance = { base = 30 modifier = { factor = 3 OR = { has_government = communism has_government = fascism has_government = nationalist } } }
+	}
+	option = {
+		name = mdr_post.12.b
+		custom_effect_tooltip = mdr_post_leave_tt
+		hidden_effect = { mdr_post_withdraw = yes }
+		ai_chance = { base = 70 }
+	}
+}
+
+news_event = {
+	id = mdr_post.13
+	title = mdr_post.13.t
+	desc = mdr_post.13.d
+	picture = GFX_AfghanNewsEventRefugeesBack
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_post.13.a ai_chance = { base = 1 } }
+}
+
+# The defeated asks the soldiers to go (decision mdr_post_ask_leave).
+country_event = {
+	id = mdr_post.14
+	title = mdr_post.14.t
+	desc = mdr_post.14.d
+	picture = GFX_politics_protest
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = mdr_post_occupying var:mdr_post_target = { has_country_flag = mdr_post_occupied } }
+
+	option = {
+		name = mdr_post.14.a
+		custom_effect_tooltip = mdr_post_leave_tt
+		add_political_power = 15
+		hidden_effect = { var:mdr_post_target = { mdr_post_end_occupation = yes add_stability = 0.031 add_opinion_modifier = { target = PREV modifier = mdr_post_rebuilder } } }
+		ai_chance = { base = 30 modifier = { factor = 2.5 has_government = democratic } modifier = { factor = 2 check_variable = { mdr_wex > 9 } } }
+	}
+	option = {
+		name = mdr_post.14.b
+		custom_effect_tooltip = mdr_post_stay_tt
+		hidden_effect = { var:mdr_post_target = { set_variable = { mdr_post_risk = 11 } add_war_support = 0.019 add_stability = -0.019 } }
+		ai_chance = { base = 70 }
+	}
+}

@@ -1,0 +1,127 @@
+# Confederation, KFOR and Kosovo (mdr_balkans.txt). The AI never proposes the confederation and restores nothing.
+mdr_balkans_category = {
+	mdr_bal_propose_confed = {
+		icon = GFX_decision_generic_form_nation
+		cost = 90
+		fire_only_once = no
+		days_re_enable = 365
+		visible = {
+			is_yugoslav_successor_trigger = yes
+			NOT = { has_idea = mdr_yugo_confed }
+			NOT = { has_global_flag = GLOBAL_yugoslavia_restored }
+		}
+		available = {
+			is_subject = no
+			has_war = no
+			check_variable = { yugo_nostalgia > 67 }
+			any_other_country = { mdr_bal_confed_partner = yes check_variable = { yugo_nostalgia > 47 } }
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_bal_propose_confed"
+			custom_effect_tooltip = mdr_bal_propose_tt
+			hidden_effect = {
+				every_other_country = {
+					limit = { mdr_bal_confed_partner = yes }
+					country_event = { id = mdr_bal.30 days = 5 }
+				}
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	mdr_bal_leave_confed = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = no
+		visible = { has_idea = mdr_yugo_confed }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_bal_leave_confed"
+			custom_effect_tooltip = mdr_bal_leave_tt
+			remove_ideas = mdr_yugo_confed
+			hidden_effect = {
+				every_other_country = {
+					limit = { has_idea = mdr_yugo_confed }
+					diplomatic_relation = { country = ROOT relation = non_aggression_pact active = no }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 20 any_enemy_country = { has_idea = mdr_yugo_confed } }
+			modifier = { add = 3 check_variable = { yugo_nostalgia < 20 } }
+		}
+	}
+
+	mdr_bal_call_referendum = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 730
+		visible = { original_tag = MNT MNT = { is_subject_of = SER } }
+		available = { date > 2003.2.4 has_war = no }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_bal_call_referendum"
+			custom_effect_tooltip = mdr_bal_referendum_tt
+			hidden_effect = { SER = { country_event = { id = mdr_bal.21 days = 30 } } }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 10 date > 2006.6.1 has_game_rule = { rule = mdr_rule_world_events option = dynamic } }
+		}
+	}
+
+	mdr_bal_declare_independence = {
+		icon = GFX_decision_generic_form_nation
+		cost = 75
+		fire_only_once = no
+		visible = { original_tag = KOS has_global_flag = mdr_kos_frozen has_idea = non_state_actor }
+		available = { has_war = no is_subject = no }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_bal_declare_independence"
+			custom_effect_tooltip = mdr_bal_declare_tt
+			hidden_effect = { mdr_bal_kosovo_declare = yes }
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { add = 8 date > 2008.2.10 has_game_rule = { rule = mdr_rule_world_events option = historical } }
+		}
+	}
+
+	mdr_bal_kfor_reinforce = {
+		icon = GFX_decision_generic_police_action
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 365
+		visible = { OR = { original_tag = USA original_tag = ENG original_tag = GER original_tag = ITA original_tag = FRA } KOS = { has_idea = mdr_kfor } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_bal_kfor_reinforce"
+			add_manpower = -450
+			custom_effect_tooltip = mdr_bal_reinforce_tt
+			hidden_effect = { KOS = { add_stability = 0.031 add_opinion_modifier = { target = ROOT modifier = mdr_kos_backed } } }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 3 KOS = { has_stability < 0.35 } }
+		}
+	}
+
+	mdr_bal_kfor_leave = {
+		icon = GFX_decision_generic_police_action
+		cost = 50
+		fire_only_once = yes
+		visible = { original_tag = USA KOS = { has_idea = mdr_kfor } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_bal_kfor_leave"
+			custom_effect_tooltip = mdr_bal_kfor_leave_tt
+			hidden_effect = {
+				KOS = { remove_ideas = mdr_kfor add_opinion_modifier = { target = ROOT modifier = mdr_kos_opposed } }
+				diplomatic_relation = { country = KOS relation = guarantee active = no }
+				if = { limit = { country_exists = SER } SER = { add_opinion_modifier = { target = ROOT modifier = mdr_kos_backed } } }
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 1 date > 2018.1.1 has_game_rule = { rule = mdr_rule_world_events option = dynamic } SER = { has_government = democratic } }
+		}
+	}
+}

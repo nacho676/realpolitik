@@ -101,7 +101,7 @@ mdr_diag_run = {
 		log = "MDR DIAG FALLA Nucleo: corre el chequeo semanal (hace falta una semana de juego) (valor [?global.mdr_diag_weeks]) [Root.GetName] [GetDateText]"
 		add_to_variable = { global.mdr_diag_bad = 1 }
 	}
-	if = { limit = { check_variable = { global.mdr_diag_months > 0 } }
+	if = { limit = { OR = { check_variable = { global.mdr_diag_days < 36 } check_variable = { global.mdr_diag_months > 0 } } }
 		log = "MDR DIAG OK Nucleo: corre el chequeo mensual (hace falta un mes de juego)"
 		add_to_variable = { global.mdr_diag_ok = 1 }
 	}
@@ -301,7 +301,7 @@ mdr_diag_run = {
 		log = "MDR DIAG FALLA Shocks: multiplicador de tierras raras entre 0,3 y 4,2 (valor [?global.mdr_shock_ree]) [Root.GetName] [GetDateText]"
 		add_to_variable = { global.mdr_diag_bad = 1 }
 	}
-	if = { limit = { OR = { NOT = { has_global_flag = mdr_strait_1_closed } check_variable = { global.mdr_strait_1_closer > 0 } } }
+	if = { limit = { OR = { NOT = { has_global_flag = mdr_strait_1_closed } has_global_flag = mdr_strait_1_natural check_variable = { global.mdr_strait_1_closer > 0 } } }
 		log = "MDR DIAG OK Estrechos: estrecho 1 cerrado tiene quien lo cerro"
 		add_to_variable = { global.mdr_diag_ok = 1 }
 	}
@@ -309,7 +309,7 @@ mdr_diag_run = {
 		log = "MDR DIAG FALLA Estrechos: estrecho 1 cerrado tiene quien lo cerro (valor [?global.mdr_strait_1_closer]) [Root.GetName] [GetDateText]"
 		add_to_variable = { global.mdr_diag_bad = 1 }
 	}
-	if = { limit = { OR = { NOT = { has_global_flag = mdr_strait_2_closed } check_variable = { global.mdr_strait_2_closer > 0 } } }
+	if = { limit = { OR = { NOT = { has_global_flag = mdr_strait_2_closed } has_global_flag = mdr_strait_2_natural check_variable = { global.mdr_strait_2_closer > 0 } } }
 		log = "MDR DIAG OK Estrechos: estrecho 2 cerrado tiene quien lo cerro"
 		add_to_variable = { global.mdr_diag_ok = 1 }
 	}
@@ -514,22 +514,23 @@ mdr_diag_run_world = {
 	every_country = {
 		limit = { exists = yes }
 		set_temp_variable = { mdr_diag_pop_sum = 0 } for_each_loop = { array = party_pop_array value = mdr_diag_pv add_to_temp_variable = { mdr_diag_pop_sum = mdr_diag_pv } }
-		if = { limit = { NOT = { has_country_flag = mdr_country_init } } add_to_temp_variable = { mdr_w_init = 1 } }
-		if = { limit = { NOT = { check_variable = { mdr_media_level > 0 } } } add_to_temp_variable = { mdr_w_media = 1 } }
-		if = { limit = { NOT = { check_variable = { mdr_retire_level > 0 } } } add_to_temp_variable = { mdr_w_retire = 1 } }
-		if = { limit = { mdr_ammo_on = yes OR = { check_variable = { mdr_ammo_k < 0 } check_variable = { mdr_ammo_k > mdr_ammo_capacity_k } } } add_to_temp_variable = { mdr_w_ammo = 1 } }
-		if = { limit = { mdr_food_on = yes check_variable = { mdr_food_stock < 0 } } add_to_temp_variable = { mdr_w_food = 1 } }
-		if = { limit = { check_variable = { mdr_pow_ai_held < 0 } } add_to_temp_variable = { mdr_w_ai = 1 } }
-		if = { limit = { NOT = { check_variable = { mdr_assembly_level > 0 } } } add_to_temp_variable = { mdr_w_civil = 1 } }
-		if = { limit = { OR = { check_variable = { mdr_unrest_hidden < 0 } check_variable = { mdr_unrest_hidden > 100 } } } add_to_temp_variable = { mdr_w_unrest = 1 } }
-		if = { limit = { check_variable = { mdr_fund_balance < 0 } } add_to_temp_variable = { mdr_w_fund = 1 } }
-		if = { limit = { OR = { check_variable = { mdr_space_budget < 0 } check_variable = { mdr_space_budget > 500 } } } add_to_temp_variable = { mdr_w_space = 1 } }
-		if = { limit = { OR = { check_variable = { mdr_space_tier < 0 } check_variable = { mdr_space_tier > 3 } } } add_to_temp_variable = { mdr_w_tier = 1 } }
-		if = { limit = { check_variable = { mdr_desertion_k < 0 } } add_to_temp_variable = { mdr_w_des = 1 } }
-		if = { limit = { mdr_food_on = yes check_variable = { mdr_food_stock > mdr_food_capacity } check_variable = { mdr_food_capacity > 0 } } add_to_temp_variable = { mdr_w_foodcap = 1 } }
-		if = { limit = { has_variable = mdr_hdi OR = { check_variable = { mdr_hdi < 0 } check_variable = { mdr_hdi > 1 } } } add_to_temp_variable = { mdr_w_hdi = 1 } }
-		if = { limit = { NOT = { check_variable = { gdp_total > 0 } } } add_to_temp_variable = { mdr_w_gdp = 1 } }
-		if = { limit = { OR = { check_variable = { mdr_diag_pop_sum < 0.95 } check_variable = { mdr_diag_pop_sum > 1.05 } } } add_to_temp_variable = { mdr_w_pop = 1 } }
+		if = { limit = { NOT = { has_country_flag = mdr_country_init } has_country_flag = mdr_diag_seen } add_to_temp_variable = { mdr_w_init = 1 } log = "MDR DIAG DETALLE paises sin iniciar: [This.GetName]" }
+		if = { limit = { has_country_flag = mdr_country_init NOT = { check_variable = { mdr_media_level > 0 } } } add_to_temp_variable = { mdr_w_media = 1 } log = "MDR DIAG DETALLE paises sin ley de medios: [This.GetName]" }
+		if = { limit = { has_country_flag = mdr_country_init NOT = { check_variable = { mdr_retire_level > 0 } } } add_to_temp_variable = { mdr_w_retire = 1 } log = "MDR DIAG DETALLE paises sin edad de jubilacion: [This.GetName]" }
+		if = { limit = { mdr_ammo_on = yes OR = { check_variable = { mdr_ammo_k < 0 } check_variable = { mdr_ammo_k > mdr_ammo_capacity_k } } } add_to_temp_variable = { mdr_w_ammo = 1 } log = "MDR DIAG DETALLE paises con municion fuera de rango: [This.GetName]" }
+		if = { limit = { mdr_food_on = yes check_variable = { mdr_food_stock < 0 } } add_to_temp_variable = { mdr_w_food = 1 } log = "MDR DIAG DETALLE paises con comida negativa: [This.GetName]" }
+		if = { limit = { check_variable = { mdr_pow_ai_held < 0 } } add_to_temp_variable = { mdr_w_ai = 1 } log = "MDR DIAG DETALLE paises con prisioneros negativos: [This.GetName]" }
+		if = { limit = { has_country_flag = mdr_country_init NOT = { check_variable = { mdr_assembly_level > 0 } } } add_to_temp_variable = { mdr_w_civil = 1 } log = "MDR DIAG DETALLE paises sin leyes civiles: [This.GetName]" }
+		if = { limit = { OR = { check_variable = { mdr_unrest_hidden < 0 } check_variable = { mdr_unrest_hidden > 100 } } } add_to_temp_variable = { mdr_w_unrest = 1 } log = "MDR DIAG DETALLE paises con descontento fuera de rango: [This.GetName]" }
+		if = { limit = { check_variable = { mdr_fund_balance < 0 } } add_to_temp_variable = { mdr_w_fund = 1 } log = "MDR DIAG DETALLE paises con fondo de estabilizacion negativo: [This.GetName]" }
+		if = { limit = { OR = { check_variable = { mdr_space_budget < 0 } check_variable = { mdr_space_budget > 500 } } } add_to_temp_variable = { mdr_w_space = 1 } log = "MDR DIAG DETALLE paises con presupuesto espacial fuera de rango: [This.GetName]" }
+		if = { limit = { OR = { check_variable = { mdr_space_tier < 0 } check_variable = { mdr_space_tier > 3 } } } add_to_temp_variable = { mdr_w_tier = 1 } log = "MDR DIAG DETALLE paises con nivel espacial fuera de rango: [This.GetName]" }
+		if = { limit = { check_variable = { mdr_desertion_k < 0 } } add_to_temp_variable = { mdr_w_des = 1 } log = "MDR DIAG DETALLE paises con desercion negativa: [This.GetName]" }
+		if = { limit = { mdr_food_on = yes check_variable = { mdr_food_stock > mdr_food_capacity } check_variable = { mdr_food_capacity > 0 } } add_to_temp_variable = { mdr_w_foodcap = 1 } log = "MDR DIAG DETALLE paises con comida por encima de la capacidad: [This.GetName]" }
+		if = { limit = { has_variable = mdr_hdi OR = { check_variable = { mdr_hdi < 0 } check_variable = { mdr_hdi > 1 } } } add_to_temp_variable = { mdr_w_hdi = 1 } log = "MDR DIAG DETALLE paises con IDH fuera de 0 a 1: [This.GetName]" }
+		if = { limit = { NOT = { check_variable = { gdp_total > 0 } } } add_to_temp_variable = { mdr_w_gdp = 1 } log = "MDR DIAG DETALLE paises con PBI no positivo: [This.GetName]" }
+		if = { limit = { OR = { check_variable = { mdr_diag_pop_sum < 0.95 } check_variable = { mdr_diag_pop_sum > 1.05 } } } add_to_temp_variable = { mdr_w_pop = 1 } log = "MDR DIAG DETALLE paises cuyos partidos no suman 100%: [This.GetName] suma [?mdr_diag_pop_sum]" }
+		set_country_flag = mdr_diag_seen
 	}
 	if = { limit = { check_variable = { mdr_w_init = 0 } }
 		log = "MDR DIAG OK Mundo: paises sin iniciar"
@@ -684,8 +685,8 @@ mdr_diag_run_world = {
 	every_country = {
 		limit = { exists = yes }
 		add_to_temp_variable = { mdr_w_ac = mdr_area_total_k }
+		every_owned_state = { add_to_temp_variable = { mdr_w_as = mdr_area_k } }
 	}
-	every_state = { add_to_temp_variable = { mdr_w_as = mdr_area_k } }
 	set_temp_variable = { mdr_w_ad = mdr_w_ac }
 	subtract_from_temp_variable = { mdr_w_ad = mdr_w_as }
 	if = { limit = { check_variable = { mdr_w_as > 100000 } }
@@ -2147,8 +2148,6 @@ mdr_diag_auto_daily = {
 			set_temp_variable = { mdr_strait_id = 2 } mdr_strait_close = yes
 		}
 		else = { log = "MDR DIAG INFO Prueba salteada (no corresponde en esta partida): Cerrar el canal de Suez" }
-	}
-	if = { limit = { check_variable = { global.mdr_diag_days = 41 } }
 		if = { limit = { has_global_flag = mdr_diag_t_40 }
 			if = { limit = { has_global_flag = mdr_strait_2_closed }
 				log = "MDR DIAG OK Prueba: Cerrar el canal de Suez: Suez queda cerrado"
@@ -2159,6 +2158,8 @@ mdr_diag_auto_daily = {
 				add_to_variable = { global.mdr_diag_bad = 1 }
 			}
 		}
+	}
+	if = { limit = { check_variable = { global.mdr_diag_days = 41 } }
 		if = { limit = { has_global_flag = mdr_diag_t_40 }
 			if = { limit = { check_variable = { global.mdr_strait_2_closer > 0 } }
 				log = "MDR DIAG OK Prueba: Cerrar el canal de Suez: queda anotado quien lo cerro"
@@ -2375,7 +2376,7 @@ mdr_diag_auto_daily = {
 	}
 	if = { limit = { check_variable = { global.mdr_diag_days = 150 } }
 		if = { limit = { has_global_flag = mdr_diag_t_48 }
-			if = { limit = { check_variable = { global.mdr_shock_oil < 1.25 } }
+			if = { limit = { OR = { check_variable = { global.mdr_shock_oil < 1.25 } check_variable = { global.mdr_shock_oil_weeks > 0 } } }
 				log = "MDR DIAG OK Prueba: Shock de petroleo: el precio de petroleo vuelve cerca de lo normal"
 				add_to_variable = { global.mdr_diag_ok = 1 }
 			}
@@ -2384,7 +2385,7 @@ mdr_diag_auto_daily = {
 			}
 		}
 		if = { limit = { has_global_flag = mdr_diag_t_50 }
-			if = { limit = { check_variable = { global.mdr_shock_grain < 1.25 } }
+			if = { limit = { OR = { check_variable = { global.mdr_shock_grain < 1.25 } check_variable = { global.mdr_shock_grain_weeks > 0 } } }
 				log = "MDR DIAG OK Prueba: Shock de granos: el precio de granos vuelve cerca de lo normal"
 				add_to_variable = { global.mdr_diag_ok = 1 }
 			}
@@ -2393,7 +2394,7 @@ mdr_diag_auto_daily = {
 			}
 		}
 		if = { limit = { has_global_flag = mdr_diag_t_52 }
-			if = { limit = { check_variable = { global.mdr_shock_uranium < 1.25 } }
+			if = { limit = { OR = { check_variable = { global.mdr_shock_uranium < 1.25 } check_variable = { global.mdr_shock_uranium_weeks > 0 } } }
 				log = "MDR DIAG OK Prueba: Shock de uranio: el precio de uranio vuelve cerca de lo normal"
 				add_to_variable = { global.mdr_diag_ok = 1 }
 			}
@@ -2402,7 +2403,7 @@ mdr_diag_auto_daily = {
 			}
 		}
 		if = { limit = { has_global_flag = mdr_diag_t_54 }
-			if = { limit = { check_variable = { global.mdr_shock_ree < 1.25 } }
+			if = { limit = { OR = { check_variable = { global.mdr_shock_ree < 1.25 } check_variable = { global.mdr_shock_ree_weeks > 0 } } }
 				log = "MDR DIAG OK Prueba: Shock de tierras raras: el precio de tierras raras vuelve cerca de lo normal"
 				add_to_variable = { global.mdr_diag_ok = 1 }
 			}

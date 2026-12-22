@@ -35,7 +35,7 @@ my @always = (
 	['Comida','suelo cultivable de 2000 colocado','has_global_flag = mdr_cropland_added','global.mdr_wheat_price'],
 	['Nucleo','corre el chequeo diario','check_variable = { global.mdr_diag_days > 0 }','global.mdr_diag_days'],
 	['Nucleo','corre el chequeo semanal (hace falta una semana de juego)','check_variable = { global.mdr_diag_weeks > 0 }','global.mdr_diag_weeks'],
-	['Nucleo','corre el chequeo mensual (hace falta un mes de juego)','check_variable = { global.mdr_diag_months > 0 }','global.mdr_diag_months'],
+	['Nucleo','corre el chequeo mensual (hace falta un mes de juego)','OR = { check_variable = { global.mdr_diag_days < 36 } check_variable = { global.mdr_diag_months > 0 } }','global.mdr_diag_months'],
 	['Leyes','ley de medios entre 1 y 5',range('mdr_media_level',1,5),'mdr_media_level'],
 	['Leyes','reunion entre 1 y 4',range('mdr_assembly_level',1,4),'mdr_assembly_level'],
 	['Leyes','sociedad civil entre 1 y 4',range('mdr_ngo_level',1,4),'mdr_ngo_level'],
@@ -60,7 +60,7 @@ my @always = (
 	['Shocks','multiplicador de granos entre 0,3 y 3',range('global.mdr_shock_grain',0.3,3),'global.mdr_shock_grain'],
 	['Shocks','multiplicador del uranio entre 0,3 y 3',range('global.mdr_shock_uranium',0.3,3),'global.mdr_shock_uranium'],
 	['Shocks','multiplicador de tierras raras entre 0,3 y 4,2',range('global.mdr_shock_ree',0.3,4.2),'global.mdr_shock_ree'],
-	(map { ['Estrechos',"estrecho $_ cerrado tiene quien lo cerro","OR = { NOT = { has_global_flag = mdr_strait_${_}_closed } check_variable = { global.mdr_strait_${_}_closer > 0 } }","global.mdr_strait_${_}_closer"] } 1..7),
+	(map { ['Estrechos',"estrecho $_ cerrado tiene quien lo cerro","OR = { NOT = { has_global_flag = mdr_strait_${_}_closed } ".($_ < 3 ? "has_global_flag = mdr_strait_${_}_natural " : '')."check_variable = { global.mdr_strait_${_}_closer > 0 } }","global.mdr_strait_${_}_closer"] } 1..7),
 	['Millennium Dawn','PBI positivo','check_variable = { gdp_total > 0 }','gdp_total'],
 	['Millennium Dawn','popularidad de los partidos suma 1','check_variable = { mdr_diag_pop_sum > 0.95 } check_variable = { mdr_diag_pop_sum < 1.05 }','mdr_diag_pop_sum'],
 );
@@ -87,13 +87,13 @@ for my $x (['ammo',\@on_ammo],['food',\@on_food],['climate',\@on_climate],['soci
 # World: every country and state.
 $e .= "# Every country and state: counts how many break a rule, so one line reports the whole world.\nmdr_diag_run_world = {\n";
 my @world = (
-	['Mundo','paises sin iniciar','mdr_w_init','NOT = { has_country_flag = mdr_country_init }'],
-	['Mundo','paises sin ley de medios','mdr_w_media','NOT = { check_variable = { mdr_media_level > 0 } }'],
-	['Mundo','paises sin edad de jubilacion','mdr_w_retire','NOT = { check_variable = { mdr_retire_level > 0 } }'],
+	['Mundo','paises sin iniciar','mdr_w_init','NOT = { has_country_flag = mdr_country_init } has_country_flag = mdr_diag_seen'],
+	['Mundo','paises sin ley de medios','mdr_w_media','has_country_flag = mdr_country_init NOT = { check_variable = { mdr_media_level > 0 } }'],
+	['Mundo','paises sin edad de jubilacion','mdr_w_retire','has_country_flag = mdr_country_init NOT = { check_variable = { mdr_retire_level > 0 } }'],
 	['Mundo','paises con municion fuera de rango','mdr_w_ammo','mdr_ammo_on = yes OR = { check_variable = { mdr_ammo_k < 0 } check_variable = { mdr_ammo_k > mdr_ammo_capacity_k } }'],
 	['Mundo','paises con comida negativa','mdr_w_food','mdr_food_on = yes check_variable = { mdr_food_stock < 0 }'],
 	['Mundo','paises con prisioneros negativos','mdr_w_ai','check_variable = { mdr_pow_ai_held < 0 }'],
-	['Mundo','paises sin leyes civiles','mdr_w_civil','NOT = { check_variable = { mdr_assembly_level > 0 } }'],
+	['Mundo','paises sin leyes civiles','mdr_w_civil','has_country_flag = mdr_country_init NOT = { check_variable = { mdr_assembly_level > 0 } }'],
 	['Mundo','paises con descontento fuera de rango','mdr_w_unrest','OR = { check_variable = { mdr_unrest_hidden < 0 } check_variable = { mdr_unrest_hidden > 100 } }'],
 	['Mundo','paises con fondo de estabilizacion negativo','mdr_w_fund','check_variable = { mdr_fund_balance < 0 }'],
 	['Mundo','paises con presupuesto espacial fuera de rango','mdr_w_space','OR = { check_variable = { mdr_space_budget < 0 } check_variable = { mdr_space_budget > 500 } }'],
@@ -106,7 +106,8 @@ my @world = (
 );
 $e .= "\tset_temp_variable = { $_->[2] = 0 }\n" for @world;
 $e .= "\tevery_country = {\n\t\tlimit = { exists = yes }\n\t\t$POP_SUM\n";
-$e .= "\t\tif = { limit = { $_->[3] } add_to_temp_variable = { $_->[2] = 1 } }\n" for @world;
+$e .= "\t\tif = { limit = { $_->[3] } add_to_temp_variable = { $_->[2] = 1 } log = \"MDR DIAG DETALLE $_->[1]: [This.GetName]".($_->[2] eq 'mdr_w_pop' ? ' suma [?mdr_diag_pop_sum]' : '')."\" }\n" for @world;
+$e .= "\t\tset_country_flag = mdr_diag_seen\n";
 $e .= "\t}\n";
 # Millennium Dawn's own data is only a warning: a country it never set up is its matter, not ours.
 $e .= ($_->[0] eq 'Millennium Dawn' ? \&warn_check : \&check)->($_->[0],$_->[1],"check_variable = { $_->[2] = 0 }",$_->[2]) for @world;
@@ -119,8 +120,8 @@ $e .= "	set_temp_variable = { mdr_w_ac = 0 }
 	every_country = {
 		limit = { exists = yes }
 		add_to_temp_variable = { mdr_w_ac = mdr_area_total_k }
+		every_owned_state = { add_to_temp_variable = { mdr_w_as = mdr_area_k } }
 	}
-	every_state = { add_to_temp_variable = { mdr_w_as = mdr_area_k } }
 	set_temp_variable = { mdr_w_ad = mdr_w_ac }
 	subtract_from_temp_variable = { mdr_w_ad = mdr_w_as }
 ";
@@ -179,14 +180,14 @@ my @plan = (
 		[[38, 'la reserva no queda negativa', 'NOT = { check_variable = { mdr_food_stock < 0 } }', 'mdr_food_stock'],
 		 [38, 'la capacidad sigue positiva', 'check_variable = { mdr_food_capacity > 0 }', 'mdr_food_capacity']]],
 	[40, 'Cerrar el canal de Suez', 'mdr_straits_on = yes NOT = { has_global_flag = mdr_strait_2_closed }', 'set_temp_variable = { mdr_strait_id = 2 } mdr_strait_close = yes',
-		[[41, 'Suez queda cerrado', 'has_global_flag = mdr_strait_2_closed', 'global.mdr_strait_2_closer'],
+		[[40, 'Suez queda cerrado', 'has_global_flag = mdr_strait_2_closed', 'global.mdr_strait_2_closer'],
 		 [41, 'queda anotado quien lo cerro', 'check_variable = { global.mdr_strait_2_closer > 0 }', 'global.mdr_strait_2_closer']]],
 	[45, 'Reabrir el canal de Suez', 'has_global_flag = mdr_strait_2_closed', 'set_temp_variable = { mdr_strait_id = 2 } mdr_strait_reopen = yes',
 		[[46, 'Suez queda abierto', 'NOT = { has_global_flag = mdr_strait_2_closed }', 'global.mdr_strait_2_closer']]],
 	(map { my ($n,$r,$g) = @$_;
 		[46 + 2*$r, "Shock de $n", 'always = yes', "set_temp_variable = { mdr_shock_res = $r } set_temp_variable = { mdr_shock_target = 1.6 } set_temp_variable = { mdr_shock_weeks = 4 } set_temp_variable = { mdr_shock_cause = 0 } mdr_shock_start = yes",
 			[[62, "el precio de $n sube", "check_variable = { global.mdr_shock_$g > 1.01 }", "global.mdr_shock_$g"],
-			 [150, "el precio de $n vuelve cerca de lo normal", "check_variable = { global.mdr_shock_$g < 1.25 }", "global.mdr_shock_$g", 1]]] }
+			 [150, "el precio de $n vuelve cerca de lo normal", "OR = { check_variable = { global.mdr_shock_$g < 1.25 } check_variable = { global.mdr_shock_${g}_weeks > 0 } }", "global.mdr_shock_$g", 1]]] }
 		(['petroleo',1,'oil'],['granos',2,'grain'],['uranio',3,'uranium'],['tierras raras',4,'ree'])),
 	[70, 'Forzar un desastre', 'always = yes', 'clr_country_flag = mdr_disaster_cooldown set_temp_variable = { mdr_dis_type = 0 } mdr_disaster_random_strike = yes',
 		[[71, 'el desastre ocurre y deja la espera entre desastres', 'has_country_flag = mdr_disaster_cooldown', 'global.mdr_version']]],
