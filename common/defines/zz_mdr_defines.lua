@@ -35,8 +35,8 @@ NDefines.NGraphics.COUNTER_MODE_ALLEGIANCE_ENEMY = { 1.0, 0.22, 0.22, 1.0 }
 -- of the map from its top, so zooming out leaves it over the same place, and each pole is just past the last row (see MdrGlobeLat0).
 -- With zoom close the margin shows past the map: seven frames each way in map/ambient_object.txt cover it.
 -- SETTINGS.txt: with the globe off these two lines are commented out (herramientas/settings_apply.ps1), so Millennium Dawn's 100 applies.
-NDefines.NGraphics.CAMERA_OUTSIDE_MAP_DISTANCE_TOP = 1300.0
-NDefines.NGraphics.CAMERA_OUTSIDE_MAP_DISTANCE_BOTTOM = 1280.0
+-- NDefines.NGraphics.CAMERA_OUTSIDE_MAP_DISTANCE_TOP = 1300.0
+-- NDefines.NGraphics.CAMERA_OUTSIDE_MAP_DISTANCE_BOTTOM = 1280.0
 
 -- AI (MEJORAR IA.md, stage 1): fewer reckless attacks, fewer encirclements, motorize supply earlier.
 -- ATTACK_HEAVILY_DEFENDED_LIMIT (MD 1.2, vanilla 0.5) is already cautious and is left alone.

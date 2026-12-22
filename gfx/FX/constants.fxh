@@ -223,7 +223,7 @@ static const float RIVER_BANK_FADE = 1.0f; // 1 = banks give way to water as the
 static const float RIVER_WIDEN_FAR = 1.6f; // extra half width from afar; if rivers get thinner when zooming out, make this negative
 // Realpolitik: lakes without the country color (pdxmap.shader). Colormap water is (79, 102, 142): blue - red = 0.25.
 static const float LAKE_BLUE_FROM = 0.13f;
-static const float LAKE_KEEP_WATER = 0.93f; // share of the lake that shows water instead of the country color
+static const float LAKE_KEEP_WATER = 0.0f; // share of the lake that shows water instead of the country color
 static const float3 LAKE_COLOR = float3( 0.045f, 0.15f, 0.31f ); // a little lighter than the open sea (MDR_GLOBE_SEA_COLOR)
 static const float LAKE_WATER_HEIGHT = 0.9248f; // pdxwater.shader: water height / water level. Sea 0.9195 (88), lakes from 0.930 (89)
 
@@ -269,7 +269,7 @@ static const float3 BORDER_SUN_DIRECTION = float3(-0.2, 0.9, 0.1);
 // ------------------    GLOBE (Realpolitik)  -------------------
 // --------------------------------------------------------------
 // MdrGlobePos in standardfuncsgfx.fxh. The camera goes up to CAMERA_MAX_HEIGHT (zz_mdr_defines.lua).
-static const float MDR_GLOBE_ON = 1.0f; // 0 turns the globe off. Do not edit by hand: SETTINGS.txt + SETTINGS_APPLY.bat set it, and the camera margin in zz_mdr_defines.lua
+static const float MDR_GLOBE_ON = 0.0f; // 0 turns the globe off. Do not edit by hand: SETTINGS.txt + SETTINGS_APPLY.bat set it, and the camera margin in zz_mdr_defines.lua
 static const float MDR_GLOBE_CAM_START = 1800.0f; // the map starts to roll, very slowly: at 2000 it is still almost flat
 static const float MDR_GLOBE_SPREAD = 1.37f; // the game draws about +-2425 of the +-2816 around the camera at its top. Near a pole all of it shows, so the terrain's mesh spreads this much. More than needed costs nothing: what passes the back of the globe is clipped
 static const float MDR_GLOBE_PAST_POLE = 0.00207f; // how much the globe keeps turning per row once the camera looks past the map's end (radians), as much as in the last rows: if it stopped at the pole, the camera would go on with nothing moving
