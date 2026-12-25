@@ -242,6 +242,8 @@ function Set-Map($on) {
         $rels = New-Object System.Collections.Generic.List[string]
         foreach ($rel in @(Get-Relative 'map') + @(Get-Relative 'history\states')) {
             if ($mapKeep -contains $rel) { continue }
+            # Millennium Dawn's own states with our 2020 block (make_scenario_2020.py): they fit both maps, so they stay.
+            if ($rel -like 'history\states\*' -and [IO.File]::ReadAllText((Join-Path $root $rel)).Contains('# Realpolitik 2020 start')) { continue }
             $m = Join-Path $md $rel
             if ((-not (Test-Path -LiteralPath $m)) -or (-not (Test-Same (Join-Path $root $rel) $m))) { $rels.Add($rel) }
         }

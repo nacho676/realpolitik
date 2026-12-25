@@ -22,7 +22,7 @@ idea_def("mdr_twn_status_quo", "democracy", {"stability_factor": 0.05, "politica
          "Mantener el statu quo", "Maintaining the Status Quo", "Ni independencia ni unificación: la posición de casi todos los taiwaneses.", "Neither independence nor unification: the view of nearly all Taiwanese.")
 idea_def("mdr_twn_taiwan_republic", "freedom", {"stability_factor": -0.02, "war_support_factor": 0.11, "political_power_gain": 0.07},
          "República de Taiwán", "Republic of Taiwan", "El Estado se declara independiente y entra en una crisis permanente.", "The state declares itself independent and enters a permanent crisis.")
-idea_def("mdr_twn_new_constitution", "CHI_constitution", {"stability_factor": 0.03, "political_power_gain": 0.04},
+idea_def("mdr_twn_new_constitution", "constitutional_changes", {"stability_factor": 0.03, "political_power_gain": 0.04},
          "Constitución nueva", "New Constitution", "Una carta escrita para Taiwán y no para toda China.", "A charter written for Taiwan and not for all of China.")
 idea_def("mdr_twn_sar_status", "CHI_the_republic_restored", {"stability_factor": -0.05, "political_power_factor": -0.11, "trade_opinion_factor": 0.07},
          "Región administrativa especial", "Special Administrative Region", "Un país, dos sistemas: autonomía a cambio de la unificación.", "One country, two systems: autonomy in exchange for unification.")

@@ -1,0 +1,203 @@
+# Small countries (2000 start; the Vatican in both). Millennium Dawn gives 60 small AI countries a flat 0.35 billion a week (MICROSTATE_fix), that is
+# 18 billion a year: 70 times the real GDP of Palau. It covered budgets that are also far above their GDP, because taxes and spending do not follow
+# the real GDP that mdr_real_economy.txt sets. Here the three parts go together:
+#   1. taxes and spending are multiplied by one factor (mdr_2020_scale, read by mdr_money_scale_read) so spending is about 43% of GDP;
+#   2. fixed incomes are capped as a share of GDP;
+#   3. the aid only covers the hole of the budget, up to 34% of GDP a year, and fades out with savings between 11% and 31% of GDP.
+# With no GDP (an occupied Hong Kong keeps 0.1) every share is a share of nothing: no division by GDP anywhere.
+
+# Any country scope, before the GDP calibration of the 2000 start.
+mdr_small_economies_mark = {
+	every_country = {
+		limit = {
+			OR = {
+				gifted_income_list = yes
+				original_tag = HLS
+				original_tag = SMA
+				original_tag = FAO
+				original_tag = GRN
+			}
+			NOT = { original_tag = HEZ } # lives on Iranian money: not the budget of a state
+			has_variable = mdr_gdp_target
+			check_variable = { mdr_gdp_target < 13.7 }
+		}
+		set_country_flag = mdr_small_economy
+		mdr_small_portfolio = yes
+	}
+}
+
+# Country scope. The Holy See starts with 8 billion invested; the real portfolio of its government pays a few million a year on this scale.
+mdr_small_portfolio = {
+	if = { limit = { original_tag = HLS check_variable = { int_investments > 0.11 } } set_variable = { int_investments = 0.11 } }
+}
+
+# Any country scope, once, after the calibration.
+mdr_small_economies_start = {
+	every_country = {
+		limit = { has_country_flag = mdr_small_economy }
+		# Millennium Dawn only gives it to the AI; now that it just closes the budget, a player of Palau gets it too.
+		if = { limit = { gifted_income_list = yes NOT = { has_idea = MICROSTATE_fix } } add_ideas = MICROSTATE_fix }
+		# Income per head goes straight to the real one, so workers per factory do not drift for months (as in mdr_2020_eco_recalculate).
+		set_variable = { gdp_per_capita = { value = mdr_gdp_target divide = { value = population_total_m clamp = { min = 0.0005 max = 100000 } } } }
+		set_variable = { gdpc_converging_var = gdp_per_capita }
+		ingame_update_setup = yes
+		mdr_small_scale = yes
+		ingame_update_setup = yes
+	}
+	# Rebels with no economy at all (the Maoists of Nepal: an army of 120 billion a year on a GDP of 0.1).
+	every_country = {
+		limit = { NOT = { has_variable = mdr_gdp_target } check_variable = { gdp_total < 0.2 } check_variable = { gdp_total > 0.01 } }
+		mdr_rebel_budget = yes
+	}
+	# Opening treasuries: many small and new countries begin with a flat 3 or 10 billion. Botswana and Macao really had those reserves.
+	every_country = {
+		limit = {
+			check_variable = { gdp_total < 27 }
+			check_variable = { gdp_total > 0.01 }
+			NOT = { original_tag = BOT }
+			NOT = { original_tag = MAC }
+		}
+		set_temp_variable = { mdr_sm_max = { value = gdp_total multiply = 0.31 } }
+		if = { limit = { check_variable = { treasury > mdr_sm_max } } set_variable = { treasury = mdr_sm_max } }
+	}
+}
+
+# Country scope: one factor for taxes and spending. Not where exports already pay for the State (Equatorial Guinea): it would only grow the surplus.
+mdr_small_scale = {
+	set_variable = { mdr_2020_scale = 1 }
+	set_temp_variable = { mdr_sm_oil = { value = display_expense multiply = 0.61 } }
+	if = { limit = { check_variable = { resource_sale_rate < mdr_sm_oil } }
+		set_temp_variable = { mdr_sm_flow = { value = display_expense subtract = debt_rate } }
+		if = { limit = { check_variable = { tax_gain > mdr_sm_flow } } set_temp_variable = { mdr_sm_flow = tax_gain } }
+		if = { limit = { check_variable = { mdr_sm_flow > 0.0001 } }
+			set_temp_variable = { mdr_sm_min = 0.011 }
+			if = { limit = { has_country_flag = mdr_rebel_budget } set_temp_variable = { mdr_sm_min = 0.0003 } }
+			set_variable = { mdr_2020_scale = { value = gdp_total multiply = 0.0083 divide = mdr_sm_flow clamp = { min = mdr_sm_min max = 1 } } }
+		}
+	}
+}
+
+# Country scope, both starts: at the start, once a month and when a country is born. Countries without a real GDP of their own (rebels, a new State) pay
+# the army Millennium Dawn gives them with nothing: Darfur and the Maoists lost 15 to 40 times their GDP a year. Those that lose more than 1% of GDP a
+# week, interest apart, get the factor of the small countries, measured again every month because a new State grows.
+mdr_rebel_budget = {
+	if = { limit = { NOT = { has_variable = mdr_gdp_target } check_variable = { gdp_total > 0.01 } }
+		if = { limit = { has_country_flag = mdr_rebel_budget }
+			clr_country_flag = mdr_rebel_budget
+			clear_variable = mdr_2020_scale
+			ingame_update_setup = yes
+		}
+		set_temp_variable = { mdr_rb_loss = { value = treasury_rate add = debt_rate } }
+		set_temp_variable = { mdr_rb_max = { value = gdp_total multiply = -0.01 } }
+		# A factor of 1 is no factor: the budget of 2000 leaves it in countries it looked at and did not need to change (the Maoists of Nepal).
+		if = {
+			limit = {
+				OR = { NOT = { check_variable = { mdr_2020_scale > 0 } } check_variable = { mdr_2020_scale > 0.999 } }
+				check_variable = { mdr_rb_loss < mdr_rb_max }
+			}
+			set_country_flag = mdr_rebel_budget
+			mdr_small_scale = yes
+			ingame_update_setup = yes
+		}
+	}
+}
+
+# Country scope, both starts, weekly for the AI, just before Millennium Dawn's automatic loan (MD_on_actions.txt). Its fixed prices (3.5 billion for a road,
+# 7.5 for a district) are 100 times the GDP of Tuvalu: the loan borrowed 125% of the hole, the country then defaulted on 75% of the debt and kept the
+# extra 25%, a treasury 23 times its GDP. A purchase costs a small country 7.3% of GDP at most; donors pay the rest. Up to a GDP of 61, where the usual
+# price stops being out of reach: Kyrgyzstan (34) took 16% of GDP in new debt every month.
+mdr_small_price_cap = {
+	if = { limit = { is_ai = yes check_variable = { treasury < 0 } check_variable = { gdp_total < 61 } check_variable = { gdp_total > 0.01 } }
+		set_temp_variable = { mdr_pc_floor = { value = gdp_total multiply = -0.073 } }
+		if = { limit = { check_variable = { treasury < mdr_pc_floor } } set_variable = { treasury = mdr_pc_floor } }
+	}
+	# The same the other way, 2020 start: one payment of a focus or an event (5 billion for a French base in the Comoros, 2.5 from Iran every month) is
+	# twice the GDP. Savings stop at 61% of GDP, except where they were already large in 2020 (Timor, the Seychelles).
+	if = {
+		limit = {
+			is_ai = yes
+			has_variable = mdr_2020_inc0
+			NOT = { has_country_flag = mdr_2020_saver }
+			check_variable = { gdp_total < 27 }
+			check_variable = { gdp_total > 0.01 }
+		}
+		set_temp_variable = { mdr_pc_top = { value = gdp_total multiply = 0.61 } }
+		if = { limit = { check_variable = { treasury > mdr_pc_top } } set_variable = { treasury = mdr_pc_top } }
+	}
+}
+
+# Country scope, last step of calculate_additional_income_rate (00_money_system.txt).
+mdr_small_income = {
+	# 2020 start: what a focus of Millennium Dawn adds later has a fixed price too (the yachts of Montenegro, 84% of its GDP a year; the tourism of San
+	# Marino, four times). It can add up to 11% of GDP a year to what the country had in August 2020.
+	if = { limit = { has_variable = mdr_2020_inc0 check_variable = { gdp_total < 27 } check_variable = { gdp_total > 0.01 } }
+		set_temp_variable = { mdr_sm_cap = { value = gdp_total multiply = 0.0021 add = mdr_2020_inc0 } }
+		clamp_variable = { var = additional_income_rate max = mdr_sm_cap }
+	}
+	if = { limit = { OR = { has_country_flag = mdr_small_economy has_idea = MICROSTATE_fix } }
+		# 1 up to 11% of GDP in the treasury, 0 from 31% on.
+		set_temp_variable = { mdr_sm_fade = 1 }
+		set_temp_variable = { mdr_sm_low = { value = gdp_total multiply = 0.11 } }
+		set_temp_variable = { mdr_sm_span = { value = gdp_total multiply = 0.2 clamp = { min = 0.001 max = 100000 } } }
+		if = { limit = { check_variable = { treasury > mdr_sm_low } }
+			set_temp_variable = { mdr_sm_fade = { value = mdr_sm_low subtract = treasury divide = mdr_sm_span add = 1 clamp = { min = 0 max = 1 } } }
+		}
+		# Grants, tithes, electricity sold and the like: up to 23% of GDP a year.
+		if = { limit = { has_country_flag = mdr_small_economy }
+			set_temp_variable = { mdr_sm_cap = { value = gdp_total multiply = 0.0045 } }
+			if = { limit = { is_ai = yes } multiply_temp_variable = { mdr_sm_cap = mdr_sm_fade } }
+			clamp_variable = { var = additional_income_rate max = mdr_sm_cap }
+		}
+		if = { limit = { has_idea = MICROSTATE_fix }
+			set_variable = {
+				additional_income_microstate_fix_var = {
+					value = gdp_total
+					multiply = 0.0005
+					add = display_expense
+					subtract = tax_gain
+					subtract = resource_sale_rate
+					subtract = int_investments_collected_rate
+					subtract = additional_income_rate
+				}
+			}
+			# What Artsakh passes on to Armenia (0.35 a week in the 2000 start) comes in whole, whatever its savings: when it faded with them, one investment
+			# left a hole of 90% of GDP a week, the automatic loan left savings again, and the debt went from 145% to 500% of GDP.
+			set_temp_variable = { mdr_sm_pass = 0 }
+			if = { limit = { has_idea = NKR_marz_arm } set_temp_variable = { mdr_sm_pass = additional_expenses_rate } }
+			subtract_from_variable = { additional_income_microstate_fix_var = mdr_sm_pass }
+			set_temp_variable = { mdr_sm_cap = { value = gdp_total multiply = 0.0066 } }
+			clamp_variable = { var = additional_income_microstate_fix_var min = 0 max = mdr_sm_cap }
+			multiply_variable = { additional_income_microstate_fix_var = mdr_sm_fade }
+			add_to_variable = { additional_income_microstate_fix_var = mdr_sm_pass }
+			add_to_variable = { additional_income_rate = additional_income_microstate_fix_var }
+		}
+	}
+}
+
+# Any country scope, once, after the calibration of the 2000 start. The countries that are not small have the same problem the 2020 start had: Millennium
+# Dawn taxes and spends per head and the GDP is the real one, so 95 of them began losing 7% to 150% of GDP a year (India 47%, Laos 156%, Serbia 99%) and
+# the public debt took 58 to a crisis in ten months (game of 24 December 2026). Same remedy and same effects as mdr_2020_economy.txt: one factor for
+# taxes and spending where taxes pass 53% of GDP, then the levers, down to a deficit of 2.7%. Oil states and balanced budgets are not touched.
+mdr_2000_budget = {
+	every_country = {
+		limit = {
+			NOT = { has_country_flag = mdr_small_economy }
+			check_variable = { gdp_total > 0.2 }
+			check_variable = { tax_gain > 0 }
+		}
+		# A purchase of the week is not a way of living: extraordinary expenses stay out of the account.
+		set_temp_variable = { mdr_bg_year = { value = treasury_rate add = additional_expenses_rate multiply = 5200 } }
+		set_temp_variable = { mdr_bg_limit = { value = gdp_total multiply = -7 } }
+		if = { limit = { check_variable = { mdr_bg_year < mdr_bg_limit } }
+			set_variable = { mdr_2020_adj_exp = 0 }
+			set_variable = { mdr_2020_adj_civ = 0 }
+			set_variable = { mdr_2020_adj_def = 0 }
+			set_variable = { mdr_2020_adj_tax = 0 }
+			if = { limit = { NOT = { has_dynamic_modifier = { modifier = mdr_2020_budget } } } add_dynamic_modifier = { modifier = mdr_2020_budget } }
+			mdr_2020_eco_scale = yes
+			set_variable = { mdr_2020_balance = { value = additional_expenses_rate multiply = -5200 divide = gdp_total subtract = 2.7 } }
+			mdr_2020_eco_balance = yes
+			mdr_2020_eco_balance = yes
+		}
+	}
+}

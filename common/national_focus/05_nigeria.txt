@@ -1957,6 +1957,8 @@ focus_tree = {
 
 	focus = {
 		id = NIG_constiution_reforms
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Election
 
 		x = -2
@@ -1980,6 +1982,8 @@ focus_tree = {
 
 	focus = {
 		id = NIG_the_nigerian_model
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = self_management
 
 		x = 2
@@ -2003,6 +2007,9 @@ focus_tree = {
 
 	focus = {
 		id = NIG_the_pdp
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NIG_pdp
 
 		x = -4
@@ -2053,7 +2060,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			NOT = { has_government = fascism }
 			NOT = { has_completed_focus = NIG_rise_of_boko_haram }
 		}
@@ -2109,6 +2116,9 @@ focus_tree = {
 
 	focus = {
 		id = NIG_national_health_care_service
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = union_negotiations
 
 		x = -4
@@ -2341,6 +2351,8 @@ focus_tree = {
 	##Admin Reforms
 	focus = {
 		id = NIG_adminstrative_reforms
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = african_investment
 
 		x = 0
@@ -2390,6 +2402,7 @@ focus_tree = {
 
 	focus = {
 		id = NIG_found_the_icpc
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = NIG_found_the_icpc
 
 		x = 0
@@ -2418,12 +2431,27 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_idea = corruption_level_01
 				has_idea = corruption_level_02
 			}
-		}
+				# available of its own
+				custom_trigger_tooltip = {
+				OR = {
+					has_idea = corruption_level_10
+					has_idea = corruption_level_09
+					has_idea = corruption_level_08
+					has_idea = corruption_level_07
+					has_idea = corruption_level_06
+					has_idea = corruption_level_05
+					has_idea = corruption_level_04
+					has_idea = corruption_level_03
+				}
+				tooltip = NIG_found_the_icpc_trigger_TT
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: Focus NIG_found_the_icpc"
@@ -2684,7 +2712,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			OR = {
 				has_idea = NIG_joint_task_force_idea
 				has_country_flag = NIG_niger_delta_resolved
@@ -2720,6 +2748,7 @@ focus_tree = {
 
 	focus = {
 		id = NIG_address_niger_delta
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = Focus_African_Liberation
 
 		x = 7
@@ -2740,7 +2769,15 @@ focus_tree = {
 			}
 		}
 
-		bypass = { has_country_flag = NIG_niger_delta_resolved }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { has_country_flag = NIG_niger_delta_resolved
+				# available of its own
+				OR = {
+				has_idea = NIG_niger_delta_crisis_1
+				has_idea = NIG_niger_delta_crisis_2
+				has_idea = NIG_niger_delta_crisis_3
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: Focus NIG_address_niger_delta"
@@ -2771,6 +2808,7 @@ focus_tree = {
 
 	focus = {
 		id = NIG_negotiate_peace
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = peace
 
 		x = 8
@@ -2791,12 +2829,18 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_country_flag = NIG_negotiating_with_militants
 				has_country_flag = NIG_amnesty_succeeded
 			}
-		}
+				# available of its own
+				OR = {
+				has_country_flag = NIG_negotiating_with_militants
+				has_country_flag = NIG_amnesty_succeeded
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: Focus NIG_negotiate_peace"
@@ -2866,6 +2910,7 @@ focus_tree = {
 
 	focus = {
 		id = NIG_amnesty_program
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = liberal_conservatism
 
 		x = 8
@@ -2884,12 +2929,17 @@ focus_tree = {
 			NOT = { has_country_flag = NIG_amnesty_succeeded }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_country_flag = NIG_amnesty_succeeded
 				has_country_flag = NIG_niger_delta_resolved
 			}
-		}
+				# available of its own
+				date > 2008.1.1
+			NOT = { has_idea = NIG_niger_delta_crisis_3 }
+			NOT = { has_country_flag = NIG_amnesty_succeeded }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: Focus NIG_amnesty_program"
@@ -3517,6 +3567,8 @@ focus_tree = {
 	##Industrial Government focuses
 	focus = {
 		id = NIG_efficent_government_spending
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = gold_standard
 
 		x = 6
@@ -4857,6 +4909,8 @@ focus_tree = {
 
 	focus = {
 		id = NIG_found_the_ndcc
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = oil_production
 
 		x = 6

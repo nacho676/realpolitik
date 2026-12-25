@@ -150,7 +150,7 @@ def gen_tree(icons):
             out.append("\t\tai_will_do = {")
             out.append(f"\t\t\tbase = {base}")
             for fac, trig in mods:
-                out.append(f"\t\t\tmodifier = {{ factor = {fac} {trig} }}")
+                out.append(f"\t\t\tmodifier = {{ {fac if isinstance(fac, str) else f'factor = {fac}'} {trig} }}")
             out.append("\t\t}")
         else:
             out.append(f"\t\tai_will_do = {{ base = {x['ai']} }}")
@@ -264,6 +264,7 @@ def main():
     import sudafrica_eventos
     sudafrica_eventos.write()
     __import__("focus_layout")._set_offset("mdr_sudafrica_focus", int(max_x) + 4)
+    __import__("caminos_ia").events()
 
 
 if __name__ == "__main__":

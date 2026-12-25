@@ -7630,6 +7630,8 @@ focus_tree = {
 
 	focus = {
 		id = POL_road_construction_policy
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		search_filters = { FOCUS_FILTER_INFRASTRUCTURE }
 		icon = Payment_on_roads
 
@@ -7657,6 +7659,8 @@ focus_tree = {
 
 	focus = {
 		id = POL_establish_gddkia
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		search_filters = { FOCUS_FILTER_INFRASTRUCTURE FOCUS_FILTER_INDUSTRY }
 		icon = gddkia_goal
 
@@ -7673,10 +7677,11 @@ focus_tree = {
 			focus = POL_road_construction_policy
 		}
 
-		completion_reward = {
+		completion_reward = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: done in history in 2020 (make_scenario_2020.py)
 			set_temp_variable = { treasury_change = -5 }
 			modify_treasury_effect = yes
 			add_ideas = POL_gddkia
+} # end 2020 reward
 		}
 		ai_will_do = {
 			base = 25
@@ -7689,6 +7694,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_public_private_partnership
+		available = { mdr_2020_open_road = yes }
 		search_filters = { FOCUS_FILTER_FOREIGN_INVESTMENTS FOCUS_FILTER_ECONOMY }
 		icon = infrastructure_investments
 
@@ -9869,6 +9875,8 @@ focus_tree = {
 
 	focus = {
 		id = POL_ppk_spike
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Focus_Rifle_Production
 
 		x = 0
@@ -9987,6 +9995,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_javelin
+		available = { mdr_2020_open_road = yes }
 		icon = tanks2
 
 		x = 0
@@ -10069,6 +10078,8 @@ focus_tree = {
 
 	focus = {
 		id = POL_mechanized_army
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Mechanized_Army
 
 		x = -8
@@ -10105,6 +10116,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_bwp_borsuk
+		available = { mdr_2020_open_road = yes }
 		icon = POL_borsuk
 
 		x = -1
@@ -10237,6 +10249,8 @@ focus_tree = {
 
 	focus = {
 		id = POL_kto_rosomak
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = apc_sheep
 
 		x = 1
@@ -10342,6 +10356,8 @@ focus_tree = {
 
 	focus = {
 		id = POL_creation_of_the_territorial_defense_forces
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = creation_of_the_territorial_defense_forces
 
 		x = -5
@@ -11619,6 +11635,8 @@ focus_tree = {
 
 	focus = {
 		id = POL_ahs_krab
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = POL_krab
 
 		x = 0
@@ -11661,6 +11679,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_purchase_himars
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = artillery2
 
 		x = -1
@@ -11719,7 +11740,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EQUIPMENT FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			KOR = {
 				exists = yes
 				NOT = {
@@ -11967,6 +11988,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_following_the_nato_doctrine
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = western_doctrine
 
 		x = -1
@@ -12000,6 +12024,8 @@ focus_tree = {
 
 	focus = {
 		id = POL_anaconda_16
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = POL_anaconda_16
 
 		x = 0
@@ -12035,7 +12061,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			SOV = {
 				has_opinion = {
 					target = POL
@@ -12140,6 +12166,8 @@ focus_tree = {
 
 	focus = {
 		id = POL_narew
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Artillery_Barrel
 
 		x = 0
@@ -12167,6 +12195,8 @@ focus_tree = {
 
 	focus = {
 		id = POL_wisla
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_entrenchment
 
 		x = 0
@@ -12352,7 +12382,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_AIRCRAFT FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_RESEARCH FOCUS_FILTER_INFLUENCE FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			SWE = {
 				exists = yes
 				NOT = {
@@ -12420,6 +12450,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_f16_c_d
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = fighter_plane
 
 		x = 0
@@ -12520,7 +12553,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_AIRCRAFT FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_INFLUENCE FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			FRA = {
 				exists = yes
 				NOT = {
@@ -13073,6 +13106,8 @@ focus_tree = {
 
 	focus = {
 		id = POL_f_35_lightning_ii
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = f35
 
 		x = -1
@@ -13136,6 +13171,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_kf_21_boramae
+		available = { mdr_2020_open_road = yes }
 		icon = fighters
 
 		x = 1
@@ -14501,6 +14537,8 @@ focus_tree = {
 	###### Poland can into space!!! ~By XCezor ######
 	focus = {
 		id = POL_begin_contruction_of_space_company
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = POL_polsa_building
 
 		x = 66
@@ -14551,6 +14589,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_polsa_grand_opening
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = POL_polsa_logo
 
 		x = 0
@@ -16758,6 +16799,8 @@ focus_tree = {
 
 	focus = {
 		id = POL_finish_social_program
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = concessions
 
 		x = -1
@@ -16791,6 +16834,9 @@ focus_tree = {
 	### Socialists subtree
 	focus = {
 		id = POL_socialists_win
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = social_democracy
 
 		x = -6
@@ -16832,6 +16878,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_united_we_stand
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = national_unity
 
 		x = 0
@@ -16866,6 +16915,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_security_summit
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = home_defense
 
 		x = 0
@@ -17014,6 +17066,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_support_traditional_industry
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = coal_mining
 
 		x = 0
@@ -17087,7 +17142,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNAL_FACTION }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			date < 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
@@ -17135,6 +17190,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_secure_unions_support
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = labor_unions
 
 		x = 1
@@ -17176,6 +17234,9 @@ focus_tree = {
 	## 911 branch
 	focus = {
 		id = POL_support_war_on_terror
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = terrorism
 
 		x = -3
@@ -17220,6 +17281,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_polish_volunteer_corps
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = volunteers
 
 		x = 0
@@ -17257,6 +17321,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_study_allied_reports
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = small_arms3
 
 		x = 0
@@ -17305,6 +17372,9 @@ focus_tree = {
 	### EU subtree
 	focus = {
 		id = POL_continue_eu_intergration
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_europe
 
 		x = -2
@@ -17344,6 +17414,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_eu_funding
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_prosperity
 
 		x = 0
@@ -17379,6 +17452,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_connections_to_eu_members
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = EDA_icon
 
 		x = 0
@@ -17433,7 +17509,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INFLUENCE FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			date < 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
@@ -17467,6 +17543,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_focus_on_economic_deals
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = meeting
 
 		x = 1
@@ -17516,6 +17595,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_new_ideals
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = new_ideals
 
 		x = -1
@@ -18443,6 +18525,9 @@ focus_tree = {
 	### PO and PiS (original by Crocomoth, expanded by XCezor)
 	focus = {
 		id = POL_platforma_obivatelska
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pol_po
 
 		x = -16
@@ -18490,6 +18575,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_improve_civil_administration
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pol_gov_str
 
 		x = 1
@@ -20619,6 +20707,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_promote_industrial_quality
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = industry4
 
 		x = -2
@@ -20661,6 +20752,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_fight_regional_inequality
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = coins
 
 		x = 0
@@ -20715,6 +20809,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_eastern_infrastructure
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = gddkia_goal
 
 		x = 0
@@ -20740,7 +20835,20 @@ focus_tree = {
 			}
 		}
 
-		bypass = { all_controlled_state = { free_building_slots = { building = infrastructure size < 2 } } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { all_controlled_state = { free_building_slots = { building = infrastructure size < 2 } }
+				# available of its own
+				OR = {
+				western_conservatism_are_in_power = yes
+				western_autocrats_are_in_power = yes
+				emerging_reactionaries_are_in_power = yes
+				AND = {
+					western_conservatism_are_in_coalition = yes
+					has_completed_focus = POL_multiparty_state
+					emerging_anarchist_communism_are_in_power = yes
+				}
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus POL_eastern_infrastructure"
@@ -20765,6 +20873,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_eurozone_opposition
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = MEX_Repeal_the_1977_reform
 
 		x = -2
@@ -20825,6 +20936,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_strengthen_east_border
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = static_defense
 
 		x = -2
@@ -20900,6 +21014,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_disapproval_of_accepting_illegal_immigrants
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = GEO_We_Kneel_To_No_Other_Nation
 
 		x = 0
@@ -21001,6 +21118,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_development_of_the_capitals_office_sector
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = industrialization
 
 		x = 0
@@ -21026,7 +21144,8 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			all_controlled_state = {
 				free_building_slots = {
 					building = offices
@@ -21038,7 +21157,18 @@ focus_tree = {
 					size < 1
 				}
 			}
-		}
+				# available of its own
+				OR = {
+				western_conservatism_are_in_power = yes
+				western_autocrats_are_in_power = yes
+				emerging_reactionaries_are_in_power = yes
+				AND = {
+					western_conservatism_are_in_coalition = yes
+					has_completed_focus = POL_multiparty_state
+					emerging_anarchist_communism_are_in_power = yes
+				}
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus POL_development_of_the_capitals_office_sector"
@@ -21079,6 +21209,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_maintenance_of_silesian_mines
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Underground_Factories
 
 		x = 0
@@ -21189,6 +21322,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_judicial_reform
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = overrule
 
 		x = 1
@@ -21365,6 +21501,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_continue_anti_corrpution
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = complete_april_constitution
 
 		x = 0
@@ -21400,12 +21537,34 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_idea = corruption_level_02
 				has_idea = corruption_level_01
 			}
-		}
+				# available of its own
+				OR = {
+				western_conservatism_are_in_power = yes
+				western_autocrats_are_in_power = yes
+				emerging_reactionaries_are_in_power = yes
+				AND = {
+					western_conservatism_are_in_coalition = yes
+					has_completed_focus = POL_multiparty_state
+					emerging_anarchist_communism_are_in_power = yes
+				}
+			}
+			OR = {
+				has_idea = corruption_level_10
+				has_idea = corruption_level_09
+				has_idea = corruption_level_08
+				has_idea = corruption_level_07
+				has_idea = corruption_level_06
+				has_idea = corruption_level_05
+				has_idea = corruption_level_04
+				has_idea = corruption_level_03
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus POL_continue_anti_corrpution"
@@ -21423,6 +21582,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_empower_the_law
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = dangerous_laws
 
 		x = 0
@@ -21448,7 +21608,20 @@ focus_tree = {
 			}
 		}
 
-		bypass = { has_idea = police_05 }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { has_idea = police_05
+				# available of its own
+				OR = {
+				western_conservatism_are_in_power = yes
+				western_autocrats_are_in_power = yes
+				emerging_reactionaries_are_in_power = yes
+				AND = {
+					western_conservatism_are_in_coalition = yes
+					has_completed_focus = POL_multiparty_state
+					emerging_anarchist_communism_are_in_power = yes
+				}
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus POL_empower_the_law"
@@ -21465,6 +21638,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_guarantee_family_support
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = family
 
 		x = 0
@@ -21507,6 +21683,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_criticize_lgbt
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_lgbt
 
 		x = 0
@@ -21609,6 +21788,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_honor_lost_army
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = honor_lost_army
 
 		x = 2
@@ -21648,6 +21830,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_perpetuating_democratic_values
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = democracy3
 
 		x = 0
@@ -21694,6 +21879,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_ban_communist_symbols
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_communism2
 
 		x = 0
@@ -21747,6 +21935,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_removal_of_communist_monuments
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = crush_the_revolution
 
 		x = 0
@@ -21828,6 +22019,9 @@ focus_tree = {
 
 	focus = {
 		id = POL_revisit_education_programs
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = literacy_rate_improvment2
 
 		x = 2

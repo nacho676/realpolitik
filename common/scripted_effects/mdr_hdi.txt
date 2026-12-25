@@ -1,12 +1,14 @@
-# Human Development Index (0 to 1), informational only. Country scope, once per month from on_monthly (and once at start).
+# Human Development Index (0 to 1) and its effects (mdr_hdi_effects, common/dynamic_modifiers/mdr_hdi_modifiers.txt). Country scope, once per month from on_monthly (and once at start).
 # Reuses Millennium Dawn's own data: health_law (1-6), education_law (1-5), literacy_rate and gdp_per_capita (thousands of dollars).
 # No state loops. HDI = cube root of (health x education x income); the three indices are scaled by one factor (mdr_hdi_calib)
 # so the 2000 value equals the real one (mdr_hdi_target, herramientas/make_hdi.py). The factor is measured at start and at the first
 # monthly pass (mdr_hdi_cal_n counts them, GDP has settled by then), then frozen, so later changes come only from laws, literacy and GDP per capita.
+# Both the factor and the starting value (mdr_hdi_base) use the laws of the first pass, so a reform in the first weeks already counts.
 
 # Global scope, once at start (needs a country scope to call: random_country).
 mdr_hdi_start = {
-	mdr_hdi_targets = yes
+	if = { limit = { mdr_start_2020 = yes } mdr_hdi_targets_2020 = yes } # HDI of 2019
+	else = { mdr_hdi_targets = yes }
 	# First value on day one (once, ~40 variable operations per country), so the window is not empty before the first weekly pass.
 	every_country = {
 		limit = { exists = yes }
@@ -16,13 +18,22 @@ mdr_hdi_start = {
 
 mdr_hdi_monthly = {
 	# Health: life expectancy 43 (law 1) to 83 (law 6) years, on a 20 to 85 scale. Pandemic burden is not included.
-	set_temp_variable = { hd_hl = 3 }
+	set_temp_variable = { hd_hl = 2 } # Millennium Dawn's default level, for a newborn country without the variable
 	if = { limit = { has_variable = health_law } set_temp_variable = { hd_hl = health_law } }
+	else_if = { limit = { has_idea = health_01 } set_temp_variable = { hd_hl = 1 } }
+	else_if = { limit = { has_idea = health_03 } set_temp_variable = { hd_hl = 3 } }
+	else_if = { limit = { has_idea = health_04 } set_temp_variable = { hd_hl = 4 } }
+	else_if = { limit = { has_idea = health_05 } set_temp_variable = { hd_hl = 5 } }
+	else_if = { limit = { has_idea = health_06 } set_temp_variable = { hd_hl = 6 } }
 	clamp_temp_variable = { var = hd_hl min = 1 max = 6 }
 	set_temp_variable = { hd_h = { value = hd_hl multiply = 8 add = 15 divide = 65 } } # (43 + 8 (l-1) - 20) / 65
 	# Education: literacy (or an estimate from the law) and the law level itself.
-	set_temp_variable = { hd_el = 3 }
+	set_temp_variable = { hd_el = 2 }
 	if = { limit = { has_variable = education_law } set_temp_variable = { hd_el = education_law } }
+	else_if = { limit = { has_idea = edu_01 } set_temp_variable = { hd_el = 1 } }
+	else_if = { limit = { has_idea = edu_03 } set_temp_variable = { hd_el = 3 } }
+	else_if = { limit = { has_idea = edu_04 } set_temp_variable = { hd_el = 4 } }
+	else_if = { limit = { has_idea = edu_05 } set_temp_variable = { hd_el = 5 } }
 	clamp_temp_variable = { var = hd_el min = 1 max = 5 }
 	set_temp_variable = { hd_lit = { value = hd_el subtract = 1 multiply = 80 divide = 1000 add = 0.6 } }
 	if = { limit = { has_variable = literacy_rate } set_temp_variable = { hd_lit = literacy_rate } }
@@ -59,31 +70,100 @@ mdr_hdi_monthly = {
 	else = {
 		set_temp_variable = { hd_i = { value = hd_x subtract = 32 multiply = 30 divide = 10000 add = 0.871 } }
 	}
-	# Calibration: scale the three indices so their geometric mean hits the real 2000 value.
-	if = {
-		limit = {
-			has_variable = mdr_hdi_target
-			NOT = { check_variable = { mdr_hdi_cal_n > 1 } }
+	# First three passes: calibration and starting value, with the laws and literacy of the first one and the GDP of today.
+	if = { limit = { NOT = { check_variable = { mdr_hdi_base_n > 2 } } }
+		add_to_variable = { mdr_hdi_base_n = 1 }
+		if = { limit = { NOT = { has_variable = mdr_hdi_h0 } }
+			set_variable = { mdr_hdi_h0 = hd_h }
+			set_variable = { mdr_hdi_e0 = hd_e }
 		}
-		add_to_variable = { mdr_hdi_cal_n = 1 }
-		mdr_hdi_cuberoot = yes # reads hd_h hd_e hd_i, writes hd_g
-		if = { limit = { check_variable = { hd_g > 0.05 } }
-			set_variable = { mdr_hdi_calib = { value = mdr_hdi_target divide = hd_g clamp = { min = 0.4 max = 2.5 } } }
+		set_temp_variable = { hd_hk = hd_h } # today's raw indices, put back below
+		set_temp_variable = { hd_ek = hd_e }
+		set_temp_variable = { hd_ik = hd_i }
+		set_temp_variable = { hd_h = mdr_hdi_h0 }
+		set_temp_variable = { hd_e = mdr_hdi_e0 }
+		# Scale the three indices so their geometric mean hits the real value.
+		if = {
+			limit = {
+				has_variable = mdr_hdi_target
+				NOT = { check_variable = { mdr_hdi_cal_n > 1 } }
+			}
+			add_to_variable = { mdr_hdi_cal_n = 1 }
+			mdr_hdi_cuberoot = yes # reads hd_h hd_e hd_i, writes hd_g
+			if = { limit = { check_variable = { hd_g > 0.05 } }
+				set_variable = { mdr_hdi_calib = { value = mdr_hdi_target divide = hd_g clamp = { min = 0.4 max = 2.5 } } }
+			}
 		}
+		# Without a real figure (rebels, countries born later): the median factor of the 190 countries that have one.
+		if = { limit = { NOT = { has_variable = mdr_hdi_calib } } set_variable = { mdr_hdi_calib = 1.17 } }
+		mdr_hdi_scale = yes
+		mdr_hdi_cuberoot = yes
+		set_variable = { mdr_hdi_base = hd_g }
+		set_temp_variable = { hd_h = hd_hk }
+		set_temp_variable = { hd_e = hd_ek }
+		set_temp_variable = { hd_i = hd_ik }
 	}
-	if = { limit = { NOT = { has_variable = mdr_hdi_calib } } set_variable = { mdr_hdi_calib = 1 } }
-	multiply_temp_variable = { hd_h = mdr_hdi_calib }
-	multiply_temp_variable = { hd_e = mdr_hdi_calib }
-	multiply_temp_variable = { hd_i = mdr_hdi_calib }
-	clamp_temp_variable = { var = hd_h min = 0.01 max = 1 }
-	clamp_temp_variable = { var = hd_e min = 0.01 max = 1 }
-	clamp_temp_variable = { var = hd_i min = 0.01 max = 1 }
+	mdr_hdi_scale = yes
 	set_variable = { mdr_hdi_h = hd_h }
 	set_variable = { mdr_hdi_e = hd_e }
 	set_variable = { mdr_hdi_i = hd_i }
 	mdr_hdi_cuberoot = yes
 	set_variable = { mdr_hdi = hd_g }
 	clamp_variable = { var = mdr_hdi min = 0 max = 1 }
+	mdr_hdi_effects_update = yes
+}
+
+# The effects. Nothing here touches GDP, taxes, spending, interest, stability or research: Millennium Dawn's health and education
+# laws already give the last two (and literacy gives research again), so adding them would count the same reform twice.
+# Checked without the game by herramientas/simular_idh.py: keep both in step.
+mdr_hdi_effects_update = {
+	set_variable = { mdr_hdi_diff = mdr_hdi }
+	subtract_from_variable = { mdr_hdi_diff = mdr_hdi_base }
+	# Institutions follow the index slowly: each month 8.7% of the distance (two thirds in a year), so a brief switch barely counts.
+	set_temp_variable = { hd_d = mdr_hdi_diff }
+	clamp_temp_variable = { var = hd_d min = -0.093 max = 0.093 }
+	subtract_from_temp_variable = { hd_d = mdr_hdi_lag }
+	multiply_temp_variable = { hd_d = 0.087 }
+	add_to_variable = { mdr_hdi_lag = hd_d }
+	# Level: the birth rate falls with development, and stronger institutions make corruption cheaper to fight.
+	if = { limit = { check_variable = { mdr_hdi < 0.55 } }
+		set_variable = { mdr_hdi_fx_pop = 0.031 }
+		set_variable = { mdr_hdi_fx_corr = 0.023 }
+	}
+	else_if = { limit = { check_variable = { mdr_hdi < 0.7 } }
+		set_variable = { mdr_hdi_fx_pop = 0.013 }
+		set_variable = { mdr_hdi_fx_corr = 0.011 }
+	}
+	else_if = { limit = { check_variable = { mdr_hdi < 0.8 } }
+		set_variable = { mdr_hdi_fx_pop = -0.007 }
+		set_variable = { mdr_hdi_fx_corr = 0 }
+	}
+	else = {
+		set_variable = { mdr_hdi_fx_pop = -0.023 }
+		set_variable = { mdr_hdi_fx_corr = -0.017 }
+	}
+	# Change since the start: +0.01 of index = corruption 0.83% cheaper, 0.71% more ideology drift defence, troops trained 0.47% faster.
+	set_temp_variable = { hd_d = mdr_hdi_lag }
+	multiply_temp_variable = { hd_d = 0.83 }
+	subtract_from_variable = { mdr_hdi_fx_corr = hd_d }
+	set_variable = { mdr_hdi_fx_drift = mdr_hdi_lag }
+	multiply_variable = { mdr_hdi_fx_drift = 0.71 }
+	set_variable = { mdr_hdi_fx_train = mdr_hdi_lag }
+	multiply_variable = { mdr_hdi_fx_train = -0.47 }
+	# The game rereads the variables of a dynamic modifier every day, no forced refresh needed.
+	if = { limit = { NOT = { has_dynamic_modifier = { modifier = mdr_hdi_effects } } }
+		add_dynamic_modifier = { modifier = mdr_hdi_effects }
+	}
+}
+
+# Applies the calibration factor to hd_h, hd_e and hd_i.
+mdr_hdi_scale = {
+	multiply_temp_variable = { hd_h = mdr_hdi_calib }
+	multiply_temp_variable = { hd_e = mdr_hdi_calib }
+	multiply_temp_variable = { hd_i = mdr_hdi_calib }
+	clamp_temp_variable = { var = hd_h min = 0.01 max = 1 }
+	clamp_temp_variable = { var = hd_e min = 0.01 max = 1 }
+	clamp_temp_variable = { var = hd_i min = 0.01 max = 1 }
 }
 
 # Cube root of hd_h * hd_e * hd_i into hd_g: three Newton steps from the arithmetic mean (the values are all in 0.01 to 1).

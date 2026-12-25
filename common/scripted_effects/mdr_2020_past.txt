@@ -1,0 +1,224 @@
+# 17 August 2020 start: what our own systems had already lived through, and COVID-19 under way. Tables in mdr_2020_past_gen.txt
+# (herramientas/make_2020_past.py). Called once from on_startup (mdr_on_actions.txt), after every country and the economy are set up.
+# Nothing here opens a window. Treaties and war exhaustion hang from each country's own start-up (mdr_treaties_start and
+# mdr_war_exhaustion_start), so a tag created later gets them too. Never runs in the 2000 start.
+
+mdr_2020_past = {
+	if = { limit = { mdr_start_2020 = yes NOT = { has_global_flag = mdr_2020_past_done } }
+		set_global_flag = mdr_2020_past_done
+		mdr_2020_past_flags = yes
+		mdr_2020_past_climate = yes
+		mdr_2020_past_mercosur = yes
+		mdr_orgs_2020 = yes
+		mdr_2020_past_kremlin = yes
+		mdr_2020_past_refugees = yes
+		mdr_2020_past_balkans = yes
+		mdr_2020_past_gas = yes
+		mdr_2020_past_aging = yes
+		mdr_2020_past_sanctions = yes
+		mdr_2020_past_trees = yes
+		mdr_sports_mark_2020 = yes
+		mdr_2020_covid = yes
+		log = "[GetDateText]: MDR 2020 PAS: past events marked, pandemic set up"
+		USA = {
+			country_event = { id = mdr_2020_pas.1 days = 1 }
+			country_event = { id = mdr_2020_pas.1 days = 30 }
+			country_event = { id = mdr_2020_pas.1 days = 140 }
+		}
+	}
+}
+
+# 1.13 degrees in 2020 (IPCC, average of 2011-2020 and its trend). The pollution of day one was counted before the factories of 2020 existed.
+mdr_2020_past_climate = {
+	if = { limit = { mdr_climate_on = yes }
+		mdr_climate_init = yes
+		set_variable = { global.mdr_warming = 1.13 }
+		set_variable = { global.mdr_climate_factor = 1.204 }
+		set_variable = { global.mdr_clean_tech = 0.887 }
+		every_state = { clear_variable = mdr_pollution mdr_pollution_emissions = yes }
+		every_state = { mdr_pollution_state = yes }
+	}
+}
+
+# Uruguay presides from July to December 2020 (a term is six monthly passes; the next one starts in January).
+mdr_2020_past_mercosur = {
+	mdr_mer_start = yes
+	mdr_2020_past_mer_laws = yes
+	set_global_flag = MER_mercosur_requests_enabled
+	set_global_flag = MER_mercosur_full_membership_enabled
+	# Venezuela came in by the window in 2012 and has been out since 2016-2017. Millennium Dawn never counted it as a member.
+	if = { limit = { country_exists = VEN }
+		VEN = {
+			set_country_flag = mdr_mer_by_window
+			set_country_flag = mdr_mer_suspended
+			add_ideas = mdr_mer_suspended_idea
+			set_variable = { mdr_mer_breach = 7 }
+			if = { limit = { NOT = { is_in_array = { array = global.mdr_mer_suspended value = THIS } } } add_to_array = { global.mdr_mer_suspended = THIS } }
+			set_variable = { global.mdr_mer_last_target = THIS.id }
+		}
+	}
+	# The Bank of the South was signed and never funded.
+	set_variable = { global.mdr_mer_bank = 0 }
+	clr_global_flag = mdr_mer_first_term
+	set_variable = { global.mdr_mer_rot = 12 }
+	mdr_mer_rotate = yes
+	set_variable = { global.mdr_mer_term = 1 }
+	mdr_mer_recalc = yes
+	mdr_mer_sync = yes
+	mdr_mer_touch = yes
+}
+
+# Twenty years of Putin: the services rule, the oligarchs obey, the Army came back with Crimea and Syria. Wagner exists.
+mdr_2020_past_kremlin = {
+	if = { limit = { country_exists = SOV }
+		SOV = {
+			mdr_kr_start = yes
+			set_variable = { mdr_kr_l_sil = 71 }
+			set_variable = { mdr_kr_w_sil = 44 }
+			set_variable = { mdr_kr_l_arm = 63 }
+			set_variable = { mdr_kr_w_arm = 31 }
+			set_variable = { mdr_kr_l_oli = 49 }
+			set_variable = { mdr_kr_w_oli = 25 }
+			set_country_flag = mdr_kr_pmc
+			set_variable = { mdr_kr_pmc_n = 0 }
+			set_country_flag = { flag = mdr_kr_trouble_cd days = 240 value = 1 }
+			mdr_kr_refresh = yes
+		}
+	}
+}
+
+# Host scope, like mdr_ref_seed but with the policy taken: mdr_ref_p is 1 (settled) or 2 (camps). The population already counts them.
+mdr_2020_ref_seed = {
+	set_variable = { mdr_ref_src = event_target:mdr_ref_src }
+	set_variable = { mdr_ref_pol@var:mdr_ref_src = mdr_ref_p }
+	if = { limit = { check_variable = { mdr_ref_p = 1 } } add_to_variable = { mdr_ref_k = mdr_ref_off } }
+	else = { add_to_variable = { mdr_ref_camp_k = mdr_ref_off } }
+	add_to_variable = { mdr_ref_from@var:mdr_ref_src = mdr_ref_off }
+	if = { limit = { NOT = { is_in_array = { global.mdr_ref_hosts = THIS } } } add_to_array = { global.mdr_ref_hosts = THIS } }
+	var:mdr_ref_src = {
+		add_to_variable = { mdr_ref_out_k = mdr_ref_off }
+		if = { limit = { NOT = { is_in_array = { global.mdr_ref_sources = THIS } } } add_to_array = { global.mdr_ref_sources = THIS } }
+	}
+	mdr_ref_refresh = yes
+}
+
+# Kosovo declared independence in 2008: the friends and enemies it made, and KFOR, which is still there.
+mdr_2020_past_balkans = {
+	if = { limit = { country_exists = KOS }
+		KOS = { if = { limit = { has_idea = non_state_actor } remove_ideas = non_state_actor } }
+		every_country = {
+			limit = { mdr_bal_recognizes_kosovo = yes }
+			add_opinion_modifier = { target = KOS modifier = mdr_kos_recognition }
+			reverse_add_opinion_modifier = { target = KOS modifier = mdr_kos_recognition }
+			if = { limit = { country_exists = SER } SER = { add_opinion_modifier = { target = PREV modifier = mdr_kos_recognized_them } } }
+		}
+		every_country = {
+			limit = { mdr_bal_refuses_kosovo = yes }
+			add_opinion_modifier = { target = KOS modifier = mdr_kos_opposed }
+		}
+		if = { limit = { NOT = { has_global_flag = mdr_kfor_set } }
+			set_global_flag = mdr_kfor_set
+			mdr_bal_kfor_on = yes
+		}
+	}
+}
+
+# American secondary sanctions already in force (Iran 2012 and 2018, North Korea 2017, Venezuela 2019): every partner answered years ago.
+# The lost trade itself is in mdr_2020_eco_sanctions, so no partner is counted as lost here.
+mdr_2020_past_sanctions = {
+	if = { limit = { country_exists = USA }
+		every_country = {
+			limit = { OR = { original_tag = PER original_tag = NKO original_tag = VEN } NOT = { has_country_flag = mdr_sec_active } }
+			set_country_flag = { flag = mdr_sec_active days = 1825 value = 1 }
+			set_variable = { mdr_sec_imposer = USA.id }
+			set_variable = { mdr_sec_cuts = 0 }
+			every_other_country = {
+				limit = { mdr_sec_is_partner = yes }
+				set_country_flag = { flag = mdr_sec_warned@PREV days = 730 value = 1 }
+			}
+		}
+		# High technology has been closed to both for decades, and both learned to do without.
+		every_country = {
+			limit = { OR = { original_tag = PER original_tag = NKO } NOT = { has_country_flag = mdr_te_active } }
+			set_country_flag = mdr_te_active
+			set_country_flag = mdr_te_substituted
+			set_variable = { mdr_te_imposer = USA.id }
+			mdr_te_refresh = yes
+		}
+	}
+	# Reserves of the countries under sanctions were frozen long ago.
+	every_country = {
+		limit = { mdr_is_under_western_sanctions = yes }
+		set_country_flag = { flag = mdr_reserves_frozen_recently days = 1825 value = 1 }
+	}
+}
+
+# Own steps of the focus trees with their own calendar.
+mdr_2020_past_trees = {
+	if = { limit = { country_exists = MON }
+		MON = { set_country_flag = mdr_mon_started set_country_flag = mdr_mon_dzud_2010_done }
+	}
+	# Pakistan: no general in both offices and no sanctions of 1998; the bomb, the militants, the Taliban and the camps are still there.
+	if = { limit = { country_exists = PAK }
+		PAK = {
+			set_country_flag = mdr_pak_started
+			set_country_flag = mdr_pak_h_bhutto
+			if = { limit = { NOT = { has_idea = mdr_pak_deterrent } NOT = { has_completed_focus = mdr_pak_N1 } } add_ideas = mdr_pak_deterrent }
+			if = { limit = { NOT = { has_idea = mdr_pak_taliban_ties } } add_ideas = mdr_pak_taliban_ties }
+			if = { limit = { NOT = { has_idea = mdr_pak_jihadi_legacy } } add_ideas = mdr_pak_jihadi_legacy }
+			if = { limit = { NOT = { has_idea = mdr_pak_refugee_burden } } add_ideas = mdr_pak_refugee_burden }
+		}
+	}
+	# South Africa: Eskom keeps cutting the power. Its lockdown is the quarantine of mdr_2020_covid_quarantine.
+	if = { limit = { country_exists = SAF }
+		SAF = {
+			set_country_flag = mdr_saf_started
+			set_country_flag = mdr_saf_covid_done
+			mdr_saf_load_shedding_start = yes
+		}
+	}
+}
+
+# COVID-19 in its fifth month. Same picture in every mode but "disabled"; the rule decides what comes next: historical (vaccines on
+# 14 December 2020, Delta, Omicron, end in mid 2022), dynamic (vaccines on a random date, another severity), original (no vaccines).
+# The economic blow is mdr_2020_covid_1 and _2 (mdr_2020_economy*): mdr_covid_wave carries none, and the flag mdr_2020_covid_over keeps
+# that system from taking its spirits away because the pandemic is running.
+mdr_2020_covid = {
+	set_global_flag = mdr_2020_covid_over
+	if = { limit = { has_game_rule = { rule = mdr_rule_covid option = disabled } }
+		every_country = {
+			if = { limit = { has_idea = mdr_2020_covid_1 } remove_ideas = mdr_2020_covid_1 }
+			if = { limit = { has_idea = mdr_2020_covid_2 } remove_ideas = mdr_2020_covid_2 }
+		}
+	}
+	else = {
+		set_global_flag = COVID_start_of_pandemic
+		if = { limit = { country_exists = CHI }
+			set_variable = { global.COVID_start_nation = CHI.id }
+			CHI = { set_country_flag = CHI_hide_the_virus }
+		}
+		if = { limit = { NOT = { has_game_rule = { rule = mdr_rule_covid option = original } } }
+			set_global_flag = mdr_covid_launched
+		}
+		if = { limit = { has_game_rule = { rule = mdr_rule_covid option = dynamic } }
+			random_list = {
+				20 = { set_global_flag = { flag = mdr_covid_vaccine_timer days = 97 value = 1 } }
+				30 = { set_global_flag = { flag = mdr_covid_vaccine_timer days = 170 value = 1 } }
+				30 = { set_global_flag = { flag = mdr_covid_vaccine_timer days = 290 value = 1 } }
+				20 = { set_global_flag = { flag = mdr_covid_vaccine_timer days = 430 value = 1 } }
+			}
+		}
+		set_global_flag = mdr_out_covid
+		mdr_pan_covid_began = yes
+		mdr_2020_covid_spread = yes
+		mdr_2020_covid_deaths = yes
+		mdr_2020_covid_quarantine = yes
+		mdr_2020_covid_borders = yes
+		# The poor countries that need doses, as the monthly pass does.
+		clear_array = global.mdr_pan_needy
+		every_country = {
+			limit = { mdr_pan_is_sick = yes check_variable = { gdp_per_capita < 8 } }
+			add_to_array = { global.mdr_pan_needy = THIS }
+		}
+	}
+}

@@ -47,6 +47,8 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_rahmons_rotting_fruit
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = TAJ_rahmons_fruits
 
 		x = 50
@@ -5768,6 +5770,9 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_his_excellency
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = peoples_democratic_party_tajikistan
 
 		x = 6
@@ -5856,6 +5861,8 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_leader_of_nation
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = leader_of_nation
 
 		x = 1
@@ -5878,6 +5885,9 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_founder_of_peace
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = white_peace
 
 		x = 1
@@ -6952,6 +6962,9 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_electoral_reform
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = elections_banned
 
 		x = 0
@@ -7034,6 +7047,9 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_the_media_law # The Media 'Law'
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_controlled_press
 
 		x = -2
@@ -7092,6 +7108,9 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_a_republic_ish
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_democracy2
 
 		x = -1
@@ -9226,6 +9245,8 @@ focus_tree = {
 	# Economy Tree
 	focus = {
 		id = TAJ_central_asias_poorest
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = tjkmoney
 
 		x = 50
@@ -9245,6 +9266,8 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_water_melon_economy
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = TAI_fruits
 
 		x = -1
@@ -9279,6 +9302,7 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_bode_to_industry
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = industry_civilian
 
 		x = 1
@@ -9293,7 +9317,11 @@ focus_tree = {
 
 		available = { 724 = { is_owned_and_controlled_by = TAJ } }
 
-		bypass = { NOT = { 724 = { is_owned_and_controlled_by = TAJ } } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { 724 = { is_owned_and_controlled_by = TAJ } }
+				# available of its own
+				724 = { is_owned_and_controlled_by = TAJ }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus TAJ_bode_to_industry"
@@ -9475,6 +9503,8 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_jewels_of_tajikistan
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = luxury_goods
 
 		x = 0
@@ -9498,6 +9528,9 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_uranium_mining
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = uranium_production
 
 		x = -1
@@ -9543,6 +9576,7 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_gold_and_silver_sughd
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = generic_bank
 
 		x = 1
@@ -9557,7 +9591,11 @@ focus_tree = {
 
 		available = { 723 = { is_owned_and_controlled_by = TAJ } }
 
-		bypass = { NOT = { 723 = { is_owned_and_controlled_by = TAJ } } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { 723 = { is_owned_and_controlled_by = TAJ } }
+				# available of its own
+				723 = { is_owned_and_controlled_by = TAJ }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus TAJ_gold_and_silver_sughd"
@@ -9587,6 +9625,7 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_mining_tech_upgrades
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = mining
 
 		x = 0
@@ -9602,7 +9641,11 @@ focus_tree = {
 
 		available = { 723 = { is_owned_and_controlled_by = TAJ } }
 
-		bypass = { NOT = { 723 = { is_owned_and_controlled_by = TAJ } } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { 723 = { is_owned_and_controlled_by = TAJ } }
+				# available of its own
+				723 = { is_owned_and_controlled_by = TAJ }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus TAJ_mining_tech_upgrades"
@@ -9638,7 +9681,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_INDUSTRY }
 
-		available = { NOT = { is_subject_of = CHI } }
+		available = { mdr_2020_open_road = yes NOT = { is_subject_of = CHI } }
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus TAJ_take_back_control"
@@ -9732,6 +9775,7 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_reinforce_chinese_corporations
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_china
 
 		x = 1
@@ -9753,14 +9797,21 @@ focus_tree = {
 			has_completed_focus = TAJ_revise_transit_tarifs
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_war_with = CHI
 				NOT = {
 					country_exists = CHI
 				}
 			}
-		}
+				# available of its own
+				country_exists = CHI
+			NOT = {
+				has_war_with = CHI
+			}
+			has_completed_focus = TAJ_revise_transit_tarifs
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus TAJ_reinforce_chinese_corporations"
@@ -9801,6 +9852,7 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_sino_tajik_mining_company
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = coal_mining
 
 		x = 1
@@ -9820,14 +9872,20 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_war_with = CHI
 				NOT = {
 					country_exists = CHI
 				}
 			}
-		}
+				# available of its own
+				country_exists = CHI
+			NOT = {
+				has_war_with = CHI
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus TAJ_sino_tajik_mining_company"
@@ -10011,6 +10069,8 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_rural_hunger
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = mechanized_agriculture
 
 		x = -5
@@ -10036,6 +10096,8 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_wto_benefits
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = wto
 
 		x = -1
@@ -10064,6 +10126,7 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_domestic_innovation
+		available = { mdr_2020_open_road = yes }
 		icon = corn
 
 		x = 1
@@ -10280,6 +10343,7 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_develop_dushanbe
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = dushanbe
 
 		x = 0
@@ -10294,7 +10358,8 @@ focus_tree = {
 
 		available = { 724 = { is_owned_and_controlled_by = TAJ } }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			NOT = {
 				724 = {
 					is_owned_and_controlled_by = TAJ
@@ -10303,7 +10368,9 @@ focus_tree = {
 			724 = {
 				infrastructure > 4
 			}
-		}
+				# available of its own
+				724 = { is_owned_and_controlled_by = TAJ }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus TAJ_develop_dushanbe"
@@ -10462,6 +10529,7 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_sughd_plan
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = sughd
 
 		x = 1
@@ -10476,7 +10544,8 @@ focus_tree = {
 
 		available = { 723 = { is_owned_and_controlled_by = TAJ } }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			NOT = {
 				723 = {
 					is_owned_and_controlled_by = TAJ
@@ -10485,7 +10554,9 @@ focus_tree = {
 			723 = {
 				infrastructure > 4
 			}
-		}
+				# available of its own
+				723 = { is_owned_and_controlled_by = TAJ }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus TAJ_sughd_plan"
@@ -10511,6 +10582,9 @@ focus_tree = {
 
 	focus = {
 		id = TAJ_anzob_tunnel
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_State_Socialism
 
 		x = 2

@@ -1,0 +1,330 @@
+
+capital = 269
+2000.1.1 = {
+	set_variable = { currency_strength = 0.45 }
+	oob = "COM_2000"
+	set_cosmetic_tag = COM
+	set_country_flag = dynamic_flag
+	set_country_flag = is_getting_cdf_subsidies
+	add_to_array = { global.uncdf_recipients = THIS }
+	add_dynamic_modifier = { modifier = un_aid_subsidies_modifier }
+	set_variable = { gdp_per_capita = 2.863 }
+
+	set_technology = {
+		railway_system_01 = 1
+		legacy_doctrines = 1
+		infantry_mass_assault = 1
+
+		infantry_weapons_1 = 1
+		cnc_equipment_1 = 1
+		Anti_tank_1 = 1
+		util_vehicle_1 = 1
+
+		basic_computing = 1
+		integrated_circuit = 1
+		computing_1 = 1
+		radar = 1
+		fuel_silos = 1
+	}
+
+	if = {
+		limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_1 = 1
+			encryption_1 = 1
+		}
+	}
+
+	if = { limit = { has_dlc = "No Step Back" }
+
+		set_technology = {
+			nsb_Anti_Air_0 = 1
+		}
+		else = {
+			set_technology = {
+				Anti_Air_0 = 1
+			}
+		}
+	}
+
+	add_ideas = {
+		partially_privatized_healthcare
+		economic_motivated_mining
+		standard_maintenance
+		us_dollar
+		light_regulations
+
+		consumption_economy
+		corruption_level_07
+
+		sunni
+		stagnation
+		defence_04
+		edu_03
+		health_01
+		social_01
+		bureau_03
+		OAU_member
+		LoAS_member
+		police_02
+		volunteer_army
+		volunteer_women
+		international_bankers
+		farmers
+		maritime_industry
+		political_power_bonus
+		officer_basic_training
+
+		COM_anjouan_idea
+		COM_poor_military_idea
+		COM_dictators_idea
+		COM_big_problems_idea
+		COM_naval_treaty_with_france_idea
+		no_currency_backing
+	}
+
+	# Country Specific
+	set_variable = { COM.mayotte_referendum_france = 75 }
+	set_variable = { COM.mayotte_referendum_comoros = 10 }
+	set_variable = { COM.mayotte_referendum_independence = 15 }
+
+	# Opinion Modifiers
+	add_opinion_modifier = { target = SEY modifier = french_speaking }
+	reverse_add_opinion_modifier = { target = SEY modifier = french_speaking }
+	add_opinion_modifier = { target = BAL modifier = french_speaking }
+	reverse_add_opinion_modifier = { target = BAL modifier = french_speaking }
+	add_opinion_modifier = { target = LGN modifier = french_speaking }
+	reverse_add_opinion_modifier = { target = LGN modifier = french_speaking }
+	add_opinion_modifier = { target = SEL modifier = french_speaking }
+	reverse_add_opinion_modifier = { target = SEL modifier = french_speaking }
+	add_opinion_modifier = { target = BEL modifier = french_speaking }
+	reverse_add_opinion_modifier = { target = BEL modifier = french_speaking }
+
+	#Influence system
+	init_influence = yes
+	set_variable = { domestic_influence_amount = 30 }
+	add_to_array = { influence_array = FRA.id }
+	add_to_array = { influence_array_val = 55 }
+	add_to_array = { influence_array = CHI.id }
+	add_to_array = { influence_array_val = 10 }
+	add_to_array = { influence_array = RAJ.id }
+	add_to_array = { influence_array_val = 7 }
+	add_to_array = { influence_array = TNZ.id }
+	add_to_array = { influence_array_val = 3 }
+	add_to_array = { influence_array = USA.id }
+	add_to_array = { influence_array_val = 4 }
+	sort_influence = yes
+
+	# Internal Factions
+	set_variable = { farmers_opinion = 60 }
+	set_variable = { international_bankers_opinion = 60 }
+	set_variable = { maritime_industry_opinion = 45 }
+
+	# Economic Section
+	set_variable = { var = debt value = 1 }
+	set_variable = { var = treasury value = 0.8 }
+	set_variable = { var = corporate_tax_rate value = 12 }
+	set_variable = { var = population_tax_rate value = 12 }
+	set_variable = { var = int_investments value = 0 }
+	set_variable = { gdp_per_capita = 2.863 }
+	set_variable = { overall_productivity = 429 }
+
+	# Agricultural System
+	add_to_array = { agri_crop_allocation = 0.259 } # Basic = 0
+	add_to_array = { agri_crop_allocation = 0.741 } # Cash = 1
+	add_to_array = { agri_crop_price = 15 } # Basic = 0
+	add_to_array = { agri_crop_price = 25 } # Cash = 1
+	set_variable = { literacy_rate = 0.685 }
+
+	set_popularities = {
+		democratic = 75
+		fascism = 0
+		communism = 0
+		neutrality = 25
+		nationalist = 0
+	}
+	set_politics = {
+		ruling_party = democratic
+		last_election = "1998.2.21"
+		election_frequency = 60
+		elections_allowed = yes
+	}
+
+	start_politics_input = yes
+
+	set_variable = { party_pop_array^1 = 0.2 } #conservatism
+	set_variable = { party_pop_array^2 = 0.1 } #liberalism
+	set_variable = { party_pop_array^3 = 0.45 } #socialism
+	set_variable = { party_pop_array^18 = 0.25 } #neutral_Social
+	set_variable = { ruling_party = 3 }
+	startup_politics = yes
+
+	create_country_leader = {
+		name = "Azali Assoumani"
+		picture = "Azali_Assoumani.dds"
+		ideology = socialism
+		traits = {
+			western_socialism
+			military_career
+		}
+	}
+
+	recruit_character = COM_youssouf_idjihadi
+	recruit_character = COM_salimou_mohamed_amiri
+	recruit_character = COM_gamil_abdallah
+	recruit_character = COM_solihi_abdallah_rafick
+	recruit_character = COM_yasser_said_mchangama
+
+	# Relation Starting Configuration (moved from on_startup)
+	add_opinion_modifier = { target = CUB modifier = sanctions }
+	add_relation_modifier = { target = USA modifier = USA_World_Economical_Relations }
+	add_relation_modifier = { target = SOV modifier = SOV_World_Economical_Relations }
+	add_relation_modifier = { target = CHI modifier = CHI_World_Economical_Relations }
+	add_relation_modifier = { target = FRA modifier = FRA_World_Economical_Relations }
+	add_relation_modifier = { target = GER modifier = GER_World_Economical_Relations }
+	add_relation_modifier = { target = ENG modifier = ENG_World_Economical_Relations }
+	add_relation_modifier = { target = SPR modifier = SPR_World_Economical_Relations }
+	add_relation_modifier = { target = ITA modifier = ITA_World_Economical_Relations }
+	add_relation_modifier = { target = UKR modifier = UKR_world_economical_relations }
+	add_relation_modifier = { target = ISR modifier = ISR_World_Economical_Relations }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists_Trade }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists_Trade }
+	add_opinion_modifier = { target = GAH modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SIE modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MOR modifier = African_Union_Relations }
+	add_opinion_modifier = { target = ALG modifier = African_Union_Relations }
+	add_opinion_modifier = { target = TUN modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MAU modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MAL modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SEN modifier = African_Union_Relations }
+	add_opinion_modifier = { target = GAM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = GUB modifier = African_Union_Relations }
+	add_opinion_modifier = { target = GUI modifier = African_Union_Relations }
+	add_opinion_modifier = { target = CDI modifier = African_Union_Relations }
+	add_opinion_modifier = { target = BFA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = BEN modifier = African_Union_Relations }
+	add_opinion_modifier = { target = TOG modifier = African_Union_Relations }
+	add_opinion_modifier = { target = NIG modifier = African_Union_Relations }
+	add_opinion_modifier = { target = NGR modifier = African_Union_Relations }
+	add_opinion_modifier = { target = CAM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = CAR modifier = African_Union_Relations }
+	add_opinion_modifier = { target = CHA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SUD modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SSU modifier = African_Union_Relations }
+	add_opinion_modifier = { target = ERI modifier = African_Union_Relations }
+	add_opinion_modifier = { target = DJI modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SOM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = EGU modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SAO modifier = African_Union_Relations }
+	add_opinion_modifier = { target = KEN modifier = African_Union_Relations }
+	add_opinion_modifier = { target = UGA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = TNZ modifier = African_Union_Relations }
+	add_opinion_modifier = { target = GAB modifier = African_Union_Relations }
+	add_opinion_modifier = { target = CNG modifier = African_Union_Relations }
+	add_opinion_modifier = { target = RWA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = BUR modifier = African_Union_Relations }
+	add_opinion_modifier = { target = DRC modifier = African_Union_Relations }
+	add_opinion_modifier = { target = AGL modifier = African_Union_Relations }
+	add_opinion_modifier = { target = ZAM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MLW modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MOZ modifier = African_Union_Relations }
+	add_opinion_modifier = { target = ZIM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = BOT modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SWA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = LES modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SML modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MAD modifier = African_Union_Relations }
+	add_opinion_modifier = { target = COM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MRT modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SEY modifier = African_Union_Relations }
+	add_opinion_modifier = { target = STH modifier = African_Union_Relations }
+	add_opinion_modifier = { target = VER modifier = African_Union_Relations }
+	add_opinion_modifier = { target = CNR modifier = African_Union_Relations }
+	add_opinion_modifier = { target = NAM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SHA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = ETH modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SAF modifier = African_Union_Relations }
+	add_opinion_modifier = { target = LBA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = EGY modifier = African_Union_Relations }
+	set_variable = { cb_policy_rate = 3 }
+}
+
+# Realpolitik 2020 start (herramientas/make_scenario_2020.py)
+2020.8.17 = {
+	# BEGIN make_2020_tech.py (do not edit by hand)
+	set_technology = {
+		AT_upgrade_1 = 1 Anti_tank_2 = 1 Heavy_Anti_tank_1 = 1 Heavy_Anti_tank_2 = 1 IMV_3 = 1 agriculture_1 = 1 agriculture_2 = 1 body_armor_1 = 1 camouflage_1 = 1
+		camouflage_2 = 1 cnc_equipment_2 = 1 combat_eng_equipment = 1 computing_2 = 1 computing_3 = 1 construction1 = 1 construction2 = 1 early_renewables = 1 edge = 1
+		electrification_1 = 1 energy_efficiency = 1 energy_efficiency2 = 1 excavation1 = 1 excavation2 = 1 fuel_efficiency = 1 fuel_refining = 1 fuel_refining2 = 1 genetics_1 = 1
+		genetics_2 = 1 gprs = 1 infantry_weapons_2 = 1 infantry_weapons_3 = 1 internet_1 = 1 internet_2 = 1 internet_3 = 1 internet_access_1 = 1 land_fort_building_1 = 1
+		mdr_adapt_tech_1 = 1 mdr_ammo_tech_1 = 1 mdr_ammo_tech_2 = 1 mdr_ammo_tech_3 = 1 mdr_clean_tech_1 = 1 microprocessors = 1 night_vision_1 = 1 night_vision_2 = 1 night_vision_3 = 1
+		railway_system_02 = 1 railway_system_03 = 1 renewables = 1 special_forces_tech_1 = 1 special_forces_tech_2 = 1 special_forces_tech_3 = 1 squad_automatic_weapon = 1 stronghold_building_1 = 1 support_weapons = 1
+		support_weapons2 = 1 tandem_charge_warheads = 1 umts = 1 util_vehicle_2 = 1 util_vehicle_3 = 1
+		popup = no
+	}
+	if = { limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			nsb_AA_autocannon_1 = 1 nsb_AA_upgrade_1 = 1 nsb_SHORAD_missile_1 = 1 nsb_artillery_1 = 1 nsb_artillery_ammo_1 = 1 nsb_arty_upgrade_1 = 1 nsb_barrel_conversions = 1 nsb_dual_role_missile_1 = 1 nsb_gun_technology_1 = 1
+			nsb_special_ammo_1 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "No Step Back" } }
+		set_technology = {
+			SP_Anti_Air_0 = 1 SP_R_arty_0 = 1 SP_arty_0 = 1 tech_arty_0 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_2 = 1 decryption_3 = 1 encryption_2 = 1 encryption_3 = 1
+			popup = no
+		}
+	}
+	set_grand_doctrine = defence_in_depth
+	set_sub_doctrine = centralized_command
+	set_sub_doctrine = counter_insurgency_ops
+	set_sub_doctrine = reduced_leadership_standards
+	set_sub_doctrine = low_technology_army
+	# END make_2020_tech.py
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		set_oob = "MDR20A_COM_nsb"
+		else = { set_oob = "MDR20A_COM_nonnsb" }
+	}
+	set_variable = { mdr_2020_treasury = treasury }
+	complete_national_focus = COM_kickstart_economy
+	complete_national_focus = COM_army
+	complete_national_focus = COM_the_tourism_industry
+	complete_national_focus = COM_agricultural_developments
+	set_variable = { treasury = mdr_2020_treasury }
+	clear_variable = mdr_2020_treasury
+	if = { limit = { has_idea = COM_anjouan_idea } remove_ideas = COM_anjouan_idea }
+	if = { limit = { has_idea = political_power_bonus } remove_ideas = political_power_bonus }
+	kill_country_leader = yes
+	set_popularities = { democratic = 81 communism = 0 fascism = 0 neutrality = 19 nationalist = 0 }
+	set_politics = { ruling_party = democratic last_election = "2019.3.14" election_frequency = 58 elections_allowed = yes }
+	start_politics_input = yes
+	set_variable = { party_pop_array^1 = 0.14 }
+	set_variable = { party_pop_array^2 = 0.09 }
+	set_variable = { party_pop_array^3 = 0.58 }
+	set_variable = { party_pop_array^18 = 0.17 }
+	set_variable = { party_pop_array^19 = 0.02 }
+	set_variable = { ruling_party = 3 }
+	startup_politics = yes
+	set_variable = { term_limit = 2 }
+	set_variable = { current_term = 1 }
+	kill_country_leader = yes
+	create_country_leader = {
+		name = "Azali Assoumani"
+		picture = "Azali_Assoumani.dds"
+		ideology = socialism
+		traits = { western_socialism military_career }
+	}
+	if = { limit = { has_idea = OAU_member } remove_ideas = OAU_member }
+	if = { limit = { NOT = { has_idea = AU_member } } add_ideas = AU_member }
+	complete_national_focus = AFRICAN_UNION_shared_focus
+	complete_national_focus = COM_a_federal_union
+}

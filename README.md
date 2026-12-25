@@ -1,8 +1,21 @@
 # Millennium Dawn: Realpolitik
 
-A realism submod for **Millennium Dawn (Developer Version)** for Hearts of Iron IV. Tested against **Millennium Dawn 2.0.3** (Developer Version). Other versions may need the replaced files to be updated (see COMPATIBILIDAD.md).
+A realism submod for **Millennium Dawn (Developer Version)** for Hearts of Iron IV. Made for **Millennium Dawn 2.0.3** and Hearts of Iron IV **1.19**. Other versions may break it until the replaced files are updated.
 
-It adds real-world 2000 economics, ammunition, food, uranium, rare earths, climate, disasters, multinational companies, straits, a space program, ship sales, captured generals, a Mongolia focus tree, and much more. Everything is designed to work alongside Millennium Dawn without breaking its systems.
+It adds real-world economics, ammunition, food, uranium, rare earths, climate, disasters, sanctions, refugees, multinational companies, a space program and eight large focus trees. You can start in **2000** or in **2020**. All text is in English and Spanish.
+
+## Contents
+
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Start dates](#start-dates)
+- [Focus trees](#focus-trees)
+- [Game rules](#game-rules)
+- [Settings](#settings)
+- [Systems](#systems)
+- [Buildings](#buildings)
+- [Testing and bug reports](#testing-and-bug-reports)
+- [Development](#development)
 
 ## Requirements
 
@@ -24,20 +37,71 @@ You need one of these mods installed and enabled:
 
 If the mod does not appear in the launcher, check that the `Millennium Dawn Realpolitik.mod` file is directly inside `mod\` (not inside the folder) and that its `path=` line points to the `Millennium Dawn Realpolitik` folder.
 
+## Start dates
+
+| Start | What you get |
+|---|---|
+| **January 1, 2000** | Millennium Dawn's own start, with real GDP and debt for 2000 |
+| **August 17, 2020** (beta) | A second start with the world of that day |
+
+The 2020 start changes the whole world, not only the map:
+
+- **Politics:** leaders, parties, elections, national spirits and laws of 225 countries.
+- **Territory:** borders, breakaway regions, factions and the wars being fought that day.
+- **Economy:** 2019 GDP, debt, population, buildings and interest rates, plus the COVID recession.
+- **Military:** armies, more than 2,000 named ships, about 25,000 aircraft, technology and intelligence agencies.
+- **Pandemic:** COVID is already under way, with vaccines and later variants on their real dates.
+
+With historical events on, the AI follows real events from August 2020 to 2026: Nagorno-Karabakh, Kabul, Ukraine, Gaza, Syria and others. One date is invented: Ukraine's ceasefire is set for January 2027, because the war was still going on when this was written. Players are free to change history.
+
+## Focus trees
+
+Eight countries have their own tree, with historical paths, alternative ones and events that come back years later. The AI follows history.
+
+| Country | Focuses |
+|---|---|
+| Mexico | 522 |
+| Pakistan | 507 |
+| Argentina | 499 |
+| Mongolia | 487 |
+| Taiwan | 435 |
+| South Africa | 422 |
+| Vietnam | 411 |
+| Philippines | 377 |
+
+All other trees get a small demographic reform branch.
+
 ## Game rules
 
 Under the **Realpolitik** rule group you can choose:
 
 | Rule | Options |
 |---|---|
-| COVID | Historical (default), dynamic, original MD, or disabled |
-| Disasters | Historical, dynamic, or disabled |
-| International events | Historical (treaties and strait crises on their real dates) or dynamic (only from decisions and chance) |
+| Artificial intelligence | Normal, Improved (default) or Expert. None of them cheats |
+| COVID | Historical (default), dynamic, original Millennium Dawn, or disabled |
+| Natural disasters | Historical, dynamic, or disabled |
+| International events | Historical (real dates) or dynamic (decisions and chance) |
 | Market shocks | Historical or dynamic |
-| Ammunition, food, climate, straits, protests | Enabled (default) or disabled |
-| Diagnostic mode | The game tests itself and writes to `game.log` |
+| Ammunition, food, climate, straits, protests, ship sales | Enabled (default) or disabled |
+| AI paths (one rule for each of the eight countries with their own tree) | Historical (default), alternative paths or random. Only affects the AI |
+| World news | On (default) or off |
+| Diagnostic mode | Off (default) or on. The game tests itself, with nothing to press, and writes to `game.log` |
+
+## Settings
+
+Some options cannot be game rules because the game loads them only once. They are in `SETTINGS.txt`:
+
+- `performance`: less 3D detail when zoomed out, for more FPS. Off by default.
+- `globe`: the map curves into a sphere when you zoom far out. On by default.
+- `map`: the map with the Arctic and Antarctica, or Millennium Dawn's own. The globe needs it on.
+- `country_colors`, `borders`, `rivers`, `lakes`, `atmosphere`: map style.
+- How often some checks run: `daily`, `weekly` or `monthly`.
+
+To change one, close the game, edit and save `SETTINGS.txt`, double-click `SETTINGS_APPLY.bat` and wait for "Applied". **If the game runs slowly**, try `performance=on`, `globe=off` and `lakes=off`.
 
 ## Systems
+
+### Economy and resources
 
 | System | What it does |
 |---|---|
@@ -46,33 +110,87 @@ Under the **Realpolitik** rule group you can choose:
 | **Cropland** | A building that gives 10 grain per level. Output depends on infrastructure, soil, and climate. Fertilizers add to it. Starting levels follow FAO data from 2000 |
 | **Uranium** | A ninth resource. Nuclear enrichment plants and nuclear ICBM and IRBM lines consume it. Mines in any state, with rising costs per level. Its own market and price |
 | **Rare earths** | An eleventh resource. Microchip plants, and weapons and electronics in the military factories, consume it. Complexes in any state, up to 20 levels. Historical context: China's 2010 export quotas, Mountain Pass, Mount Weld. China starts with about 58% of production |
-| **New buildings** | See the building table below |
 | **Economy** | Situation in 2000, a stabilization fund, fuel subsidies, capital controls, price freezes, industrial subsidies, and oil booms and crises (Dutch disease). GDP and debt are calibrated to real 2000 data for about 180 countries |
 | **Multinationals** | 61 real companies (28 from 2000, such as ExxonMobil, Shell, BP, Rio Tinto, Nestlé, Toyota, Intel and Foxconn, plus 33 that appear later or from other regions) with headquarters and presence levels in other countries. Host countries get royalties and taxes. A dedicated tab in International systems lets you nationalize or invite companies. The AI nationalizes extractive firms under communist or nationalist governments |
 | **Market shocks** | Oil, grain, uranium, and rare earths with price multipliers that rise and fall. Historical (2007, 2008, 2010…) or dynamic |
-| **Trade laws** | Isolated Economy. Protectionism (renamed from MD's "Closed Economy") |
-| **Straits** | Bab el-Mandeb, Suez, Bosphorus, Malacca, Panama, Gibraltar, and Hormuz. Whoever controls their states can close them during war (up to 120 days). Closures reroute trade and raise oil prices |
+| **Public debt** | A spirit with four levels (healthy, heavy, risky, crisis) that compares the weight of the debt with the confidence in the country. Austerity, IMF, debt swap or default, with dated crises such as Argentina 2001 and Greece 2009 |
+| **Trade laws** | Isolated Economy (nothing is exported) and Protectionism (MD's "Closed Economy", renamed) |
+| **Integrating states** | A button in the state view turns an owned state into a core for political power, with 80% compliance and at peace |
+| **Building slots** | Each state gets half its base slots once (×1.5), and the cap rises from 80 to 104 |
+| **Wells and mines** | Oil wells and iron, aluminum and tungsten mines in states that already have the resource |
+| **Human Development Index** | An index from 0 to 1 for each country, with its own map mode. Raising or cutting health, education and income changes corruption costs, resistance to ideology drift and training time; the level affects population growth |
+
+### Politics and society
+
+| System | What it does |
+|---|---|
 | **Media law** | Five levels, from free press to total control. Starting level per country |
 | **Civil laws** | Assembly, civil society, unions, and surveillance. They move protests and can trigger hidden discontent |
 | **Retirement age** | 60, 62, 65, 67, or 70. Higher ages mean more workforce and cheaper pensions, but protests |
 | **Demography** | Aging from 2000 onward. A hidden reform branch is added to all focus trees |
+| **Economy and Security laws** | Six new law groups: war economy, strategic resources, foreign investment, farm policy, climate policy and arms exports |
+| **Border law and refugees** | People flee civil wars, occupation and hunger. Neighbors decide how many to let in, build camps or refuse |
+| **Corruption and leaks** | Scandals to investigate, cover up or blame on a minister, including the Panama Papers |
+| **Kremlin power struggle** | Russia only: the security services, the army and the oligarchs, with purges and coup attempts |
+| **World Cups and Olympics** | 26 host selections from 2002 to 2034, with bids, building works and costs |
+
+### Diplomacy and crises
+
+| System | What it does |
+|---|---|
+| **Straits** | Bab el-Mandeb, Suez, Bosphorus, Malacca, Panama, Gibraltar, and Hormuz. Whoever controls their states can close them during war (up to 120 days). Closures reroute trade and raise oil prices |
+| **Treaties** | NPT, CTBT, START, INF, ABM, CFE, Open Skies, Ottawa, cluster munitions, JCPOA, Kyoto, and Paris. Its own tab in "International systems" |
+| **Sanctions** | SWIFT expulsion, frozen reserves, secondary sanctions and technology embargoes |
+| **Gas cut-offs** | 32 supplier and buyer pairs. Buyers can pay, give in, hold out or invest in another source |
+| **Ultimatums** | When a country attacks another or starts a nuclear program, the five powers can answer with an ultimatum, the Security Council, a condemnation or nothing. Any country can also send one from the right-click menu: end a war, hand over a claimed state, give up a nuclear program, lift an embargo, reopen a strait, change the government or cut the army, with the chance of acceptance shown first |
+| **United Nations** | Crises such as Kosovo, Crimea, Ukraine, Gaza, Iran and North Korea are voted in Millennium Dawn's United Nations, and so is any invasion. You choose your vote; permanent members can veto. Sanctions reach multinationals, reserves, SWIFT and exports |
+| **World news** | Debt crises, defaults, nationalizations and lifted sanctions in the countries that matter to you, at most one every 23 days. A game rule turns them off |
+| **UN votes** | Crises such as Crimea, Ukraine, Syria, Gaza, Iran or North Korea, and any other invasion that lasts, are voted on in the General Assembly or the Security Council. You vote, permanent members can veto, and with historical events on the AI votes as each country really did |
+| **Expropriation reprisals** | Nationalizing a company can bring protests, tariffs or frozen funds. Compensation is possible |
+| **NATO Article 5** | Members are only called when the attack touches Europe or North America, and each one decides how to help |
+| **Historical ultimatums** | Ten real ones on their date, from the Taliban in 2001 to Ukraine, Venezuela and Cuba. Both sides choose, and giving in can stop a war. The AI follows history. Not yet tested in game |
+| **Regional organizations** | One button (Shift + I) opens your own organization, and arrows lead to the others: the EU, MERCOSUR, BRICS, the African Union, the Gulf Cooperation Council, the Shanghai Cooperation Organization, ASEAN and the Arab League. Each has offices, a rotating chair, joint actions, a fund and its own voting rule. Non-members can look but not vote. Not yet tested in game |
+| **MERCOSUR** | Offices, parliament, council, bank and 41 laws to vote on |
+| **Realistic factions** | The AI joins NATO, the EU, the euro and the CSTO as in reality. Players have no such limits |
+| **Postwar** | Rebuild a defeated country, occupy it cheaply or leave |
+| **Regional crises** | Balkans, Kaliningrad, the 2005 FTAA summit and a chance to stop 9/11 |
+| **Surplus arms** | Sell old equipment to militias and sanctioned countries, at the risk of a scandal |
+
+### War and military
+
+| System | What it does |
+|---|---|
+| **Military** | Reserves frozen by sanctions, recruitment crises, reservist mobilization, recruitment campaigns, desertion and military courts. Wounded return based on MD's health law |
+| **War exhaustion** | From 0 to 30%, always visible in the top bar. It rises with casualties, occupied territory, shortages, and war duration. It drops slowly in peace. Above 15% it adds hidden discontent |
+| **Nuclear** | World reactions, embargoes, and radiation. Each bomb kills part of the target state's population and adds long-term radiation that damages resources and construction. The Politics window shows how many nuclear missiles you have, and real nuclear powers start with approximate real arsenals. |
+| **Ship sales** | A window to sell or give ships, trade them in bulk, refit them with export designs, build new ones, buy from another fleet, and manage contracts. The AI sells to friends and offers to buy |
+| **Captured generals** | Real generals from other countries can be captured when capitals or large states fall, or when their armies are destroyed. They can be used, put on public trial, executed, or exiled |
+
+### Climate, disasters and health
+
+| System | What it does |
+|---|---|
 | **Climate and pollution** | Pollution per state (spreading to neighbors), three levels with penalties, global warming that worsens disasters, Kyoto and Paris, and a map mode |
 | **Disasters** | Earthquakes, tsunamis, storms, floods, wildfires, heat waves, industrial, nuclear and tornado accidents, with regional and seasonal risk. Early warning centers and dikes reduce damage |
 | **COVID** | Outbreak in Hubei in December 2019, with a start date for each country. Vaccines from December 2020 |
-| **Treaties** | NPT, CTBT, START, INF, ABM, CFE, Open Skies, Ottawa, cluster munitions, JCPOA, Kyoto, and Paris. Its own tab in "International systems" |
-| **Military** | Reserves frozen by sanctions, recruitment crises, reservist mobilization, recruitment campaigns, desertion and military courts. Wounded return based on MD's health law |
+| **Epidemics** | SARS, swine flu, Ebola and COVID variants, with quarantines, border closures and vaccine diplomacy |
+
+### Science and space
+
+| System | What it does |
+|---|---|
 | **Research** | Own technology lines for ammunition, clean technology, and climate adaptation, plus fertilizers and late genetics that offset pandemics |
-| **War exhaustion** | From 0 to 30%, always visible in the top bar. It rises with casualties, occupied territory, shortages, and war duration. It drops slowly in peace. Above 15% it adds hidden discontent |
-| **Nuclear** | World reactions, embargoes, and radiation. Each bomb kills part of the target state's population and adds long-term radiation that damages resources and construction |
 | **Space program** | Stages 1 to 3, projects, missions that can fail, private companies, orbital debris, a solar system map, and colonies (Moon, Mars, Venus, Mercury, asteroids, Callisto, Titan). Spaceports use real 2000 sites where available. Budget from 0 to 5% of GDP |
-| **Ship sales** | A window to sell ships, trade them in bulk, refit them with export designs, build ships, and manage contracts. The AI sells to friends and offers to buy |
-| **Captured generals** | Real generals from other countries can be captured when capitals or large states fall, or when their armies are destroyed. They can be used, put on public trial, executed, or exiled |
-| **Alerts** | Six alerts in MD's system: ammunition, food, discontent, straits, uranium, and rare earths |
-| **Building slots** | Each state gets half its base slots once (×1.5), and the cap rises from 80 to 104 |
+
+### Map, AI and automation
+
+| System | What it does |
+|---|---|
 | **Arctic map** | Map expanded to 85° N and to Antarctica, with 30 new polar states and Arctic terrain |
-| **Globe (in development)** | Zooming far out curves the map into a sphere. Turn it off with `globe=off` in `SETTINGS.txt`, then run `SETTINGS_APPLY.bat` with the game closed |
-| **Mongolia** | Its own focus tree with 463 focuses in 9 branches: politics, mining economy, steppe and dzud, the third neighbor, armed forces, national identity, the Mongol world, infrastructure and cities, and culture, faith and sport |
+| **Globe (in development)** | Zooming far out curves the map into a sphere. It can be turned off in `SETTINGS.txt` |
+| **Alerts** | Six alerts in MD's system: ammunition, food, discontent, straits, uranium, and rare earths |
 | **AI** | Normal, Improved (default), and Expert difficulty, with no cheats. Improved AI adapts its stance to enemy strength, avoids attacking without ammunition, and asks for peace when losing |
+| **Automation** | Automatic counter-terrorism, and an automatic plan that launches every type of satellite |
 
 ## Buildings
 
@@ -84,6 +202,10 @@ Under the **Realpolitik** rule group you can choose:
 | Cropland soil | Hidden marker | 1 | Allows cropland |
 | Cropland | State | 10 | +10 grain per level |
 | Rare earth complex | State | 20 | +6 rare earths per level |
+| Oil well | State | 5 | +4 oil per level, only where there is oil |
+| Iron mine | State | 5 | +5 steel per level, only where there is iron |
+| Aluminum mine | State | 5 | +4 light metals per level, only where the resource exists |
+| Tungsten mine | State | 5 | +3 technology metals per level, only where the resource exists |
 | Desalination plant | State, coastal | 1 | Improves dry state soil |
 | Recycling plant | State | 3 | +1 steel and +1 aluminum, less pollution |
 | Regional university | State | 2 | +0.4% research each and state growth |
@@ -97,27 +219,41 @@ Under the **Realpolitik** rule group you can choose:
 ## Interface changes
 
 - **Construction:** five columns, with our buildings' speed percentages.
-- **State view:** wider, with more building and slot space.
+- **State view:** wider, with more building and slot space, and the area in km².
 - **Trade and economy:** new resources, a resource price row, and an automatic import panel.
 - **Top bar:** ammunition, food, and war exhaustion boxes.
-- **Politics:** a "Society and Information" category with its own icon.
-- **International systems:** treaty tab.
-- **Main menu:** REALPOLITIK logo and version notice.
-- **Map:** country colors, lakes, and softer borders.
+- **Politics:** "Society and Information" and "Economy and Security" law categories.
+- **Welcome window:** on the first day, with where everything is.
+- **International systems:** tabs for treaties and multinational companies.
+- **Map:** country colors, lakes, softer borders, and map modes for pollution, climate, soils and human development.
 
-## Testing
+## Testing and bug reports
 
-The mod includes a **diagnostic mode** (Realpolitik rules). When it is on, the game tests the mod on its own and writes results to `game.log`. Lines marked `MDR DIAG OK`, `FALLA`, `AVISO`, and `PRUEBA` show what passed, what failed, and what was tested. After 160 game days it opens a summary window.
+**Current state:** this is a development version. The 2020 start has been played up to February 2022, and the later wars, the NATO rules and several of the newest systems still need testing in the game. Saved games may not work after an update.
 
-To check for errors without opening the game, run `perl herramientas/revisar_mod.pl`.
+To report a problem, open an issue in this repository. Say which start and country you played, and attach `error.log` and `game.log` from `Documents\Paradox Interactive\Hearts of Iron IV\logs\`. Copy them **before** opening the game again, because the game deletes them when it starts.
+
+**Diagnostic mode** (a Realpolitik game rule) makes the mod test itself while the game runs. It forces events and wars, so do not use it in a normal game. Lines in `game.log` marked `MDR DIAG OK`, `FALLA` (failed), `AVISO` (warning) and `PRUEBA` (test) show the results.
 
 ## Development
 
-- Technical guide (in Spanish): [CLAUDE.md](CLAUDE.md)
-- Compatibility with Millennium Dawn, including the files we replace and their MD5 hashes: [COMPATIBILIDAD.md](COMPATIBILIDAD.md) (Spanish)
+- Technical guide (Spanish): [CLAUDE.md](CLAUDE.md)
+- Files we replace, their MD5 hashes and what to do when Millennium Dawn updates (Spanish): [COMPATIBILIDAD.md](COMPATIBILIDAD.md)
 
-After every Millennium Dawn update, run `herramientas/actualizar_arboles.ps1` and `python herramientas/construir_mapa.py instalar`, then follow the steps in COMPATIBILIDAD.md.
+Many files are generated by the scripts in `herramientas/`, so edit the script and not its output. Useful checks:
+
+```
+perl herramientas/revisar_mod.pl
+python herramientas/validar_con_md.py
+```
+
+The first one looks for errors without opening the game. The second one runs Millennium Dawn's own validators on this mod.
 
 ## Credits
 
-Based on the work of the Millennium Dawn team. Millennium Dawn is open source. This submod is not an official Paradox Interactive product.
+- **Millennium Dawn team:** this submod is based on their work and uses their art.
+- **2020 portraits:** photos from Wikimedia Commons, credited in [MDR_CREDITOS_2020.txt](gfx/leaders/MDR_CREDITOS_2020.txt).
+- **World Cup and Olympics photos:** credited in [CREDITOS.txt](gfx/event_pictures/mdr_sport/CREDITOS.txt).
+- **Ideas and settings** from other mods: Core With Compliance (cores), Better Zoom Performance and MD Optimization (performance).
+
+This submod is not an official product of Paradox Interactive or of the Millennium Dawn team.

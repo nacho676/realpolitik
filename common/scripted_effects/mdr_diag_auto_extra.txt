@@ -317,6 +317,30 @@ mdr_diag_auto_extra = {
 		if = { limit = { country_exists = SER } SER = { country_event = { id = mdr_dauto.79 } } }
 		else = { log = "MDR DIAG INFO Prueba salteada (no existe SER): ult_two" }
 	}
+	if = { limit = { check_variable = { global.mdr_diag_days = 147 } }
+		if = { limit = { country_exists = PAR } PAR = { country_event = { id = mdr_dauto.80 } } }
+		else = { log = "MDR DIAG INFO Prueba salteada (no existe PAR): uld_yes" }
+	}
+	if = { limit = { check_variable = { global.mdr_diag_days = 147 } }
+		if = { limit = { country_exists = ECU } ECU = { country_event = { id = mdr_dauto.81 } } }
+		else = { log = "MDR DIAG INFO Prueba salteada (no existe ECU): uld_no" }
+	}
+	if = { limit = { check_variable = { global.mdr_diag_days = 147 } }
+		if = { limit = { country_exists = CHL } CHL = { country_event = { id = mdr_dauto.82 } } }
+		else = { log = "MDR DIAG INFO Prueba salteada (no existe CHL): uld_no_2" }
+	}
+	if = { limit = { check_variable = { global.mdr_diag_days = 158 } }
+		if = { limit = { country_exists = PAR } PAR = { country_event = { id = mdr_dauto.83 } } }
+		else = { log = "MDR DIAG INFO Prueba salteada (no existe PAR): uld_yes_undo" }
+	}
+	if = { limit = { check_variable = { global.mdr_diag_days = 158 } }
+		if = { limit = { country_exists = ECU } ECU = { country_event = { id = mdr_dauto.84 } } }
+		else = { log = "MDR DIAG INFO Prueba salteada (no existe ECU): uld_no_undo" }
+	}
+	if = { limit = { check_variable = { global.mdr_diag_days = 158 } }
+		if = { limit = { country_exists = CHL } CHL = { country_event = { id = mdr_dauto.85 } } }
+		else = { log = "MDR DIAG INFO Prueba salteada (no existe CHL): uld_no_2_undo" }
+	}
 	if = { limit = { check_variable = { global.mdr_diag_days = 5 } }
 		if = { limit = { SOV = { has_dynamic_modifier = { modifier = mdr_veteran_pensions } } } log = "MDR DIAG OK Prueba: las pensiones suben el gasto" }
 		else = { log = "MDR DIAG FALLA Prueba: las pensiones suben el gasto [GetDateText]" }
@@ -340,5 +364,25 @@ mdr_diag_auto_extra = {
 	if = { limit = { check_variable = { global.mdr_diag_days = 116 } }
 		if = { limit = { EGY = { check_variable = { global.mdr_strait_2_closer = THIS.id } } } log = "MDR DIAG OK Prueba: Egipto figura como quien cerro Suez" }
 		else = { log = "MDR DIAG FALLA Prueba: Egipto figura como quien cerro Suez [GetDateText]" }
+	}
+	if = { limit = { check_variable = { global.mdr_diag_days = 157 } }
+		if = { limit = { PAR = { has_truce_with = BOL NOT = { has_country_flag = mdr_uld_pending } var:mdr_uld_test_s = { is_owned_by = PREV } } } log = "MDR DIAG OK Prueba: el ultimatum aceptado entrega el territorio y deja tregua" }
+		else = { log = "MDR DIAG FALLA Prueba: el ultimatum aceptado entrega el territorio y deja tregua [GetDateText]" }
+	}
+	if = { limit = { check_variable = { global.mdr_diag_days = 157 } }
+		if = { limit = { ECU = { has_wargoal_against = { target = PRU type = take_state_focus } has_country_flag = mdr_uld_wg } } log = "MDR DIAG OK Prueba: el ultimatum rechazado da un objetivo de guerra sobre el territorio" }
+		else = { log = "MDR DIAG FALLA Prueba: el ultimatum rechazado da un objetivo de guerra sobre el territorio [GetDateText]" }
+	}
+	if = { limit = { check_variable = { global.mdr_diag_days = 157 } }
+		if = { limit = { CHL = { has_wargoal_against = { target = PRU type = take_state_focus } has_country_flag = mdr_uld_wg } } log = "MDR DIAG OK Prueba: el segundo ultimatum al mismo pais no se mezcla" }
+		else = { log = "MDR DIAG FALLA Prueba: el segundo ultimatum al mismo pais no se mezcla [GetDateText]" }
+	}
+	if = { limit = { check_variable = { global.mdr_diag_days = 157 } }
+		if = { limit = { PRU = { NOT = { has_war_with = ECU } NOT = { has_war_with = CHL } NOT = { has_country_flag = mdr_ult_busy } } } log = "MDR DIAG OK Prueba: ninguna guerra por los ultimatums de prueba" }
+		else = { log = "MDR DIAG FALLA Prueba: ninguna guerra por los ultimatums de prueba [GetDateText]" }
+	}
+	if = { limit = { check_variable = { global.mdr_diag_days = 159 } }
+		if = { limit = { NOT = { PAR = { has_country_flag = mdr_uld_test } } NOT = { ECU = { has_wargoal_against = PRU } } NOT = { CHL = { has_wargoal_against = PRU } } PAR = { var:mdr_uld_test_s = { is_owned_by = BOL NOT = { is_claimed_by = PAR } } } } log = "MDR DIAG OK Prueba: la prueba de ultimatums queda limpia" }
+		else = { log = "MDR DIAG FALLA Prueba: la prueba de ultimatums queda limpia [GetDateText]" }
 	}
 }

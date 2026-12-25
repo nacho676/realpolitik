@@ -202,7 +202,7 @@ for my $f (grep { m{common/scripted_guis/mdr_} } @txt) { my $t = $body{$f};
 }
 my $sg = join("\n", map { $body{$_} } grep { m{common/scripted_guis/} } @txt);
 for my $f (grep { m{/mdr_} } @gui) { my $t = $body{$f};
-	while ($t =~ /buttonType\s*=\s*\{/g) { my $i = pos($t); my $s = $i; my $d = 1; while ($d && $i < length $t) { my $c = substr($t,$i++,1); $d++ if $c eq '{'; $d-- if $c eq '}'; } my $b = substr($t,$s,$i-$s); my ($n) = $b =~ /name\s*=\s*"([\w\-]+)"/ or next; next if $b =~ /alwaystransparent\s*=\s*yes/;
+	while ($t =~ /buttonType\s*=\s*\{/g) { my $i = pos($t); my $s = $i; my $d = 1; while ($d && $i < length $t) { my $c = substr($t,$i++,1); $d++ if $c eq '{'; $d-- if $c eq '}'; } my $b = substr($t,$s,$i-$s); my ($n) = $b =~ /name\s*=\s*"([\w\-]+)"/ or next; next if $b =~ /alwaystransparent\s*=\s*yes/; next if $b =~ /\bweb_link\s*=/ || $sg =~ /\b${n}\s*=\s*\{[^{}]*\bimage\b/;
 		add('AVISO','Botones sin accion',"$n en ".short($f)) unless $sg =~ /\b${n}_click\b/; }
 }
 

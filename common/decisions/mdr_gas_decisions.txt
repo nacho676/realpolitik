@@ -6,8 +6,8 @@ mdr_gas_category = {
 		fire_only_once = no
 		days_re_enable = 180
 		allowed = { original_tag = SOV }
-		target_trigger = { FROM = { has_variable = mdr_gas_dep_sov } }
-		visible = { FROM = { exists = yes has_variable = mdr_gas_dep_sov NOT = { has_country_flag = mdr_gas_cut_sov } } }
+		targets = { UKR BLR EST LAT LIT FIN POL SLO CZE HUN AUS GER ITA FRA TUR GRE BUL ROM SER BOS CRO SLV FYR MLV GEO ARM HOL DEN }
+		target_trigger = { FROM = { exists = yes has_variable = mdr_gas_dep_sov NOT = { has_country_flag = mdr_gas_cut_sov } } }
 		available = { NOT = { has_war_with = FROM } FROM = { NOT = { is_subject_of = ROOT } } }
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_gas_cut_sov on [From.GetName]"
@@ -29,8 +29,8 @@ mdr_gas_category = {
 		cost = 10
 		fire_only_once = no
 		allowed = { original_tag = SOV }
+		targets = { UKR BLR EST LAT LIT FIN POL SLO CZE HUN AUS GER ITA FRA TUR GRE BUL ROM SER BOS CRO SLV FYR MLV GEO ARM HOL DEN }
 		target_trigger = { FROM = { has_country_flag = mdr_gas_cut_sov } }
-		visible = { FROM = { has_country_flag = mdr_gas_cut_sov } }
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_gas_reopen_sov to [From.GetName]"
 			FROM = { mdr_gas_restore_sov = yes }
@@ -49,8 +49,8 @@ mdr_gas_category = {
 		fire_only_once = no
 		days_re_enable = 180
 		allowed = { original_tag = ALG }
-		target_trigger = { FROM = { has_variable = mdr_gas_dep_alg } }
-		visible = { FROM = { exists = yes has_variable = mdr_gas_dep_alg NOT = { has_country_flag = mdr_gas_cut_alg } } }
+		targets = { SPR ITA }
+		target_trigger = { FROM = { exists = yes has_variable = mdr_gas_dep_alg NOT = { has_country_flag = mdr_gas_cut_alg } } }
 		available = { NOT = { has_war_with = FROM } FROM = { NOT = { is_subject_of = ROOT } } }
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_gas_cut_alg on [From.GetName]"
@@ -72,8 +72,8 @@ mdr_gas_category = {
 		cost = 10
 		fire_only_once = no
 		allowed = { original_tag = ALG }
+		targets = { SPR ITA }
 		target_trigger = { FROM = { has_country_flag = mdr_gas_cut_alg } }
-		visible = { FROM = { has_country_flag = mdr_gas_cut_alg } }
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_gas_reopen_alg to [From.GetName]"
 			FROM = { mdr_gas_restore_alg = yes }
@@ -92,8 +92,8 @@ mdr_gas_category = {
 		fire_only_once = no
 		days_re_enable = 180
 		allowed = { original_tag = BOL }
-		target_trigger = { FROM = { has_variable = mdr_gas_dep_bol } }
-		visible = { FROM = { exists = yes has_variable = mdr_gas_dep_bol NOT = { has_country_flag = mdr_gas_cut_bol } } }
+		targets = { BRA ARG }
+		target_trigger = { FROM = { exists = yes has_variable = mdr_gas_dep_bol NOT = { has_country_flag = mdr_gas_cut_bol } } }
 		available = { NOT = { has_war_with = FROM } FROM = { NOT = { is_subject_of = ROOT } } }
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_gas_cut_bol on [From.GetName]"
@@ -115,8 +115,8 @@ mdr_gas_category = {
 		cost = 10
 		fire_only_once = no
 		allowed = { original_tag = BOL }
+		targets = { BRA ARG }
 		target_trigger = { FROM = { has_country_flag = mdr_gas_cut_bol } }
-		visible = { FROM = { has_country_flag = mdr_gas_cut_bol } }
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_gas_reopen_bol to [From.GetName]"
 			FROM = { mdr_gas_restore_bol = yes }

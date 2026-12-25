@@ -1,0 +1,314 @@
+capital = 596
+2000.1.1 = {
+	set_variable = { currency_strength = 0.55 }
+	set_country_flag = dynamic_flag
+	set_country_flag = dynamic_rebel_flag
+	set_country_flag = is_getting_cdf_subsidies
+	add_to_array = { global.uncdf_recipients = THIS }
+	add_dynamic_modifier = { modifier = un_aid_subsidies_modifier }
+	set_variable = { gdp_per_capita = 4.425 }
+
+	add_ideas = {
+		wto_member
+		partially_privatized_healthcare
+		economic_motivated_mining
+		standard_maintenance
+		chinese_yuan
+		standard_regulations
+
+		buddism
+		MON_khan_heir
+		corruption_level_07
+		stable_growth
+		defence_01
+		edu_03
+		health_02
+		social_04
+		bureau_02
+		police_02
+		draft_army
+		volunteer_women
+		industrial_conglomerates
+		farmers
+		international_bankers
+		semi_consumption_economy
+		officer_advanced_training
+		no_currency_backing
+	}
+
+	complete_special_project = sp:sp_armoured_vehicle_project
+	if = {
+		limit = { has_dlc = "No Step Back" }
+
+		set_oob = "MON_2000_nsb"
+		set_technology = {
+			nsb_artillery_1 = 1
+			nsb_Anti_Air_0 = 1
+			mbt_tech_ops = 1
+			mbt_tech = 1
+		}
+
+		else = {
+			set_oob = "MON_2000_nonnsb"
+			set_technology = {
+				MBT_1 = 1
+				Early_APC = 1
+				APC_1 = 1
+				IFV_1 = 1
+				tech_arty_0 = 1
+				SP_arty_0 = 1
+				Anti_Air_0 = 1
+				Rec_tank_0 = 1
+			}
+		}
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "MON_2000_bba"
+		else = {
+			set_air_oob = "MON_2000_nonbba"
+		}
+	}
+
+	set_cosmetic_tag = MON
+
+	#Influence system
+	init_influence = yes
+	set_variable = { domestic_influence_amount = 80 }
+	add_to_array = { influence_array = SOV.id }
+	add_to_array = { influence_array_val = 30 }
+	add_to_array = { influence_array = CHI.id }
+	add_to_array = { influence_array_val = 60 }
+	add_to_array = { influence_array = USA.id }
+	add_to_array = { influence_array_val = 30 }
+	add_to_array = { influence_array = JAP.id }
+	add_to_array = { influence_array_val = 40 }
+	sort_influence = yes
+
+	set_technology = {
+		railway_system_01 = 1
+		railway_system_02 = 1
+		railway_system_03 = 1
+
+		infantry_mass_assault = 1
+
+		night_vision_1 = 1
+
+		#For templates
+		infantry_weapons_1 = 1
+		cnc_equipment_1 = 1
+		Anti_tank_1 = 1
+		Heavy_Anti_tank_1 = 1
+		util_vehicle_1 = 1
+
+		basic_computing = 1
+		integrated_circuit = 1
+		computing_1 = 1
+		radar = 1
+		fuel_silos = 1
+		internet_1 = 1
+
+		nanofibers_1 = 1
+		nanofibers_2 = 1
+		printing_1 = 1
+		printing_2 = 1
+		genetics_1 = 1
+		fuel_refining = 1
+		early_renewables = 1
+		renewables = 1
+		electrification_1 = 1
+		construction1 = 1
+	}
+
+	if = {
+		limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_1 = 1
+			encryption_1 = 1
+		}
+	}
+
+	add_opinion_modifier = { target = CHI modifier = former_suzerain }
+
+	set_popularities = {
+		democratic = 14
+		communism = 42
+		fascism = 0
+		neutrality = 40
+		nationalist = 4
+	}
+	set_politics = {
+		ruling_party = communism
+		last_election = "1997.5.18"
+		election_frequency = 48
+		elections_allowed = yes
+	}
+
+	start_politics_input = yes
+
+	set_variable = { party_pop_array^1 = 0.04 } #conservatism
+	set_variable = { party_pop_array^2 = 0.05 } #liberalism
+	set_variable = { party_pop_array^3 = 0.05 } #socialism
+	set_variable = { party_pop_array^4 = 0.42 } #communist_state
+	set_variable = { party_pop_array^18 = 0.4 } #neutral_Social
+	set_variable = { party_pop_array^20 = 0.04 } #Nat_Populism
+	set_variable = { ruling_party = 4 }
+	startup_politics = yes
+
+	set_variable = { var = debt value = 8.606 }
+	set_variable = { var = treasury value = 1 }
+	set_variable = { var = int_investments value = 0 }
+	set_variable = { inflation_rate_var = 0.07565 }
+	set_variable = { cb_policy_rate = 3 }
+	set_variable = { var = corporate_tax_rate value = 24 }
+	set_variable = { var = population_tax_rate value = 12 }
+
+	create_country_leader = {
+		name = "Natsagiin Bagabandi"
+		picture = "Natsagiin_Bagabandi.dds"
+		ideology = communist_state
+		traits = {
+			emerging_communist_state
+		}
+	}
+	set_variable = { term_limit = 2 }
+	set_variable = { current_term = 1 }
+
+	recruit_character = MON_tserendejidiin_byambajav
+	recruit_character = MON_radnaabazaryn_sukhbat
+	recruit_character = MON_b_amgalanbaatar
+
+	set_variable = { overall_productivity = 482 }
+
+
+	# Relation Starting Configuration (moved from on_startup)
+	add_opinion_modifier = { target = CUB modifier = sanctions }
+	add_relation_modifier = { target = USA modifier = USA_World_Economical_Relations }
+	add_relation_modifier = { target = SOV modifier = SOV_World_Economical_Relations }
+	add_relation_modifier = { target = CHI modifier = CHI_World_Economical_Relations }
+	add_relation_modifier = { target = FRA modifier = FRA_World_Economical_Relations }
+	add_relation_modifier = { target = GER modifier = GER_World_Economical_Relations }
+	add_relation_modifier = { target = ENG modifier = ENG_World_Economical_Relations }
+	add_relation_modifier = { target = SPR modifier = SPR_World_Economical_Relations }
+	add_relation_modifier = { target = ITA modifier = ITA_World_Economical_Relations }
+	add_relation_modifier = { target = UKR modifier = UKR_world_economical_relations }
+	add_relation_modifier = { target = ISR modifier = ISR_World_Economical_Relations }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists_Trade }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists_Trade }
+}
+
+# Realpolitik 2020 start (herramientas/make_scenario_2020.py)
+2020.8.17 = {
+	# BEGIN make_2020_tech.py (do not edit by hand)
+	set_technology = {
+		AT_upgrade_1 = 1 Anti_tank_2 = 1 Heavy_Anti_tank_2 = 1 IMV_3 = 1 IMV_4 = 1 advanced_renewables = 1 agriculture_1 = 1 agriculture_2 = 1 agriculture_3 = 1
+		agriculture_4 = 1 artificial_intelligence_1 = 1 artificial_intelligence_2 = 1 artificial_intelligence_3 = 1 body_armor_1 = 1 body_armor_2 = 1 camouflage_1 = 1 camouflage_2 = 1 camouflage_3 = 1
+		cnc_equipment_2 = 1 cnc_equipment_3 = 1 combat_eng_equipment = 1 computing_2 = 1 computing_3 = 1 computing_4 = 1 construction2 = 1 construction3 = 1 construction4 = 1
+		crispr_1 = 1 edge = 1 electrification_2 = 1 electrification_3 = 1 energy_efficiency = 1 energy_efficiency2 = 1 energy_efficiency3 = 1 energy_efficiency4 = 1 excavation1 = 1
+		excavation2 = 1 excavation3 = 1 excavation4 = 1 fuel_efficiency = 1 fuel_refining2 = 1 fuel_refining3 = 1 genetics_2 = 1 genetics_3 = 1 genetics_4 = 1
+		gprs = 1 hsupa = 1 improved_renewables = 1 infantry_weapons_2 = 1 infantry_weapons_3 = 1 infantry_weapons_4 = 1 internet_2 = 1 internet_3 = 1 internet_4 = 1
+		internet_access_1 = 1 land_fort_building_1 = 1 land_fort_building_2 = 1 mdr_adapt_tech_1 = 1 mdr_adapt_tech_2 = 1 mdr_ammo_tech_1 = 1 mdr_ammo_tech_2 = 1 mdr_ammo_tech_3 = 1 mdr_ammo_tech_4 = 1
+		mdr_clean_tech_1 = 1 mdr_clean_tech_2 = 1 microprocessors = 1 night_vision_2 = 1 night_vision_3 = 1 railway_system_04 = 1 railway_system_05 = 1 special_forces_tech_1 = 1 special_forces_tech_2 = 1
+		special_forces_tech_3 = 1 special_forces_tech_4 = 1 squad_automatic_weapon = 1 stronghold_building_1 = 1 support_weapons = 1 support_weapons2 = 1 support_weapons3 = 1 tandem_charge_warheads = 1 umts = 1
+		util_vehicle_2 = 1 util_vehicle_3 = 1 util_vehicle_4 = 1
+		popup = no
+	}
+	if = { limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			armor_tech = 1 armor_tech_2 = 1 assault_gun_tech = 1 assault_gun_tech_2 = 1 big_autocannon_tech = 1 big_autocannon_tech_2 = 1 defensive_systems = 1 defensive_systems_2 = 1 defensive_systems_3 = 1
+			diesel_engine_tech = 1 diesel_engine_tech_2 = 1 diesel_engine_tech_3 = 1 diesel_engine_tech_4 = 1 era_tech = 1 era_tech_2 = 1 large_gun_tech = 1 mbt_tech_1 = 1 mbt_tech_2 = 1
+			medium_gun_tech = 1 medium_gun_tech_2 = 1 nsb_AA_autocannon_1 = 1 nsb_AA_autocannon_2 = 1 nsb_AA_upgrade_1 = 1 nsb_Anti_Air_1 = 1 nsb_SHORAD_missile_1 = 1 nsb_SHORAD_missile_2 = 1 nsb_artillery_2 = 1
+			nsb_artillery_ammo_1 = 1 nsb_artillery_ammo_2 = 1 nsb_arty_upgrade_1 = 1 nsb_barrel_conversions = 1 nsb_dual_role_missile_1 = 1 nsb_dual_role_missile_2 = 1 nsb_fire_modes_1 = 1 nsb_gun_technology_1 = 1 nsb_gun_technology_2 = 1
+			nsb_special_ammo_1 = 1 nsb_special_ammo_2 = 1 small_autocannon_tech = 1 small_autocannon_tech_2 = 1 small_medium_gun_tech = 1 small_medium_gun_tech_2 = 1 tank_ammo_1 = 1 tank_ammo_2 = 1 tank_components_tech = 1
+			tank_components_tech_2 = 1 tank_components_tech_3 = 1 turbine_engine_tech = 1 turbine_engine_tech_2 = 1 turbine_engine_tech_3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "No Step Back" } }
+		set_technology = {
+			AA_upgrade_1 = 1 APC_2 = 1 APC_3 = 1 APC_4 = 1 Anti_Air_1 = 1 IFV_2 = 1 IFV_3 = 1 IFV_4 = 1 MBT_2 = 1
+			MBT_3 = 1 MBT_4 = 1 Rec_tank_1 = 1 SP_Anti_Air_0 = 1 SP_Anti_Air_1 = 1 SP_R_arty_0 = 1 SP_R_arty_1 = 1 SP_arty_1 = 1 arty_upgrade_1 = 1
+			tech_arty_1 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_2 = 1 decryption_3 = 1 decryption_4 = 1 encryption_2 = 1 encryption_3 = 1 encryption_4 = 1
+			popup = no
+		}
+	}
+	set_grand_doctrine = defence_in_depth
+	set_sub_doctrine = centralized_command
+	set_sub_doctrine = counter_insurgency_ops
+	set_sub_doctrine = reduced_leadership_standards
+	set_sub_doctrine = low_technology_army
+	if = { limit = { has_dlc = "La Resistance" }
+		create_intelligence_agency = { name = "General Intelligence Agency of Mongolia (GIA)" icon = GFX_intelligence_agency_logo_generic_7 }
+		# Upgrades of the last twenty years were paid long ago: no charge and no change of opinion.
+		set_country_flag = MD_skip_treasury_cost
+		if = { limit = { has_idea = intelligence_community } set_variable = { mdr_2020_ic = intelligence_community_opinion } }
+		upgrade_intelligence_agency = upgrade_passive_defense
+		upgrade_intelligence_agency = upgrade_form_department
+		if = { limit = { has_idea = intelligence_community } set_variable = { intelligence_community_opinion = mdr_2020_ic } clear_variable = mdr_2020_ic }
+		clr_country_flag = MD_skip_treasury_cost
+	}
+	# END make_2020_tech.py
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		set_oob = "MDR20A_MON_nsb"
+		else = { set_oob = "MDR20A_MON_nonnsb" }
+	}
+	add_manpower = 6564
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "MDR20V_MON_bba"
+		else = { set_air_oob = "MDR20V_MON_nonbba" }
+	}
+	set_variable = { mdr_2020_treasury = treasury }
+	complete_national_focus = mdr_mon_E1
+	complete_national_focus = mdr_mon_I1
+	complete_national_focus = mdr_mon_K1
+	complete_national_focus = mdr_mon_N1
+	complete_national_focus = mdr_mon_X1
+	complete_national_focus = mdr_mon_M1
+	complete_national_focus = mdr_mon_E3
+	complete_national_focus = mdr_mon_E4
+	complete_national_focus = mdr_mon_I3
+	complete_national_focus = mdr_mon_K3
+	complete_national_focus = mdr_mon_N2
+	complete_national_focus = mdr_mon_X4
+	complete_national_focus = mdr_mon_X33
+	complete_national_focus = mdr_mon_M2
+	complete_national_focus = mdr_mon_M4
+	set_variable = { treasury = mdr_2020_treasury }
+	clear_variable = mdr_2020_treasury
+	if = { limit = { has_idea = mdr_mon_800_years } remove_ideas = mdr_mon_800_years }
+	if = { limit = { has_idea = mdr_mon_army_reform } remove_ideas = mdr_mon_army_reform }
+	if = { limit = { has_idea = mdr_mon_khaan_quest } remove_ideas = mdr_mon_khaan_quest }
+	kill_country_leader = yes
+	set_popularities = { democratic = 38 communism = 53 fascism = 0 neutrality = 7 nationalist = 2 }
+	set_politics = { ruling_party = communism last_election = "2015.6.9" election_frequency = 72 elections_allowed = yes }
+	start_politics_input = yes
+	set_variable = { party_pop_array^1 = 0.03 }
+	set_variable = { party_pop_array^2 = 0.31 }
+	set_variable = { party_pop_array^3 = 0.04 }
+	set_variable = { party_pop_array^4 = 0.45 }
+	set_variable = { party_pop_array^5 = 0.08 }
+	set_variable = { party_pop_array^17 = 0.03 }
+	set_variable = { party_pop_array^18 = 0.04 }
+	set_variable = { party_pop_array^20 = 0.02 }
+	set_variable = { ruling_party = 4 }
+	startup_politics = yes
+	set_variable = { term_limit = 1 }
+	set_variable = { current_term = 1 }
+	kill_country_leader = yes
+	create_country_leader = {
+		name = "Ukhnaagiin Khurelsukh"
+		picture = "ukhnaagiin_khurelsukh.dds"
+		ideology = communist_state
+		traits = { emerging_communist_state }
+	}
+}

@@ -30,6 +30,12 @@ def patch(t):
     # 3. After a flight, the next family is up.
     t, n = re.subn(r"^(\s*)(set_country_flag = \{ flag = space_auto_launched_today value = 1 days = 1 \})\n", r"\1\2\n\1mdr_space_auto_all_advance = yes\n", t, flags=re.M)
     assert n == 1, n
+    # 3b. 2020 start: satellites have a fixed price (1.5 billion ordered by North Korea, whose GDP is 42), so an AI only commits a share of its GDP.
+    t = sub(t, "\tset_variable = { var_space_auto_est_cost = 0 }\n\tset_temp_variable = { temp_e = 0 }\n",
+            "\tif = {\n\t\tlimit = { is_ai = yes mdr_start_2020 = yes }\n"
+            "\t\tset_temp_variable = { mdr_sat_roof = { value = gdp_total multiply = 0.013 subtract = temp_committed clamp = { min = 0 max = @space_math_max } } }\n"
+            "\t\tif = {\n\t\t\tlimit = { check_variable = { var_space_auto_budget > mdr_sat_roof } }\n\t\t\tset_variable = { var_space_auto_budget = mdr_sat_roof }\n\t\t}\n\t}\n\n"
+            "\tset_variable = { var_space_auto_est_cost = 0 }\n\tset_temp_variable = { temp_e = 0 }\n")
     # 4. The plan goes between Balanced and Custom in the cycle.
     start = t.index("space_auto_cycle_preset = {")
     cycle = '''space_auto_cycle_preset = {

@@ -39,7 +39,7 @@ mdr_mnc_apply_country = {
 
 # One company in one host country (host scope). The generated loop fills the temp inputs:
 #   mdr_mnc_lv, mdr_mnc_frz, mdr_mnc_nat, mdr_mnc_pw (profit per level), mdr_mnc_take (host share),
-#   mdr_mnc_west (1 = Western headquarters), mdr_mnc_hol (1 = tax holiday), mdr_mnc_hq_ok (headquarters exists),
+#   mdr_mnc_ext (1 = extractive company), mdr_mnc_west (1 = Western headquarters), mdr_mnc_hol (1 = tax holiday), mdr_mnc_hq_ok (headquarters exists),
 #   event_target:mdr_mnc_hq. Outputs: mdr_mnc_lv, mdr_mnc_frz, mdr_mnc_left, and mdr_mnc_hq_sum grows.
 mdr_mnc_host_step = {
 	set_temp_variable = { mdr_mnc_left = 0 }
@@ -96,6 +96,11 @@ mdr_mnc_host_step = {
 			set_temp_variable = { mdr_mnc_add = mdr_mnc_lv }
 			multiply_temp_variable = { mdr_mnc_add = mdr_mnc_pw }
 			multiply_temp_variable = { mdr_mnc_add = mdr_mnc_take }
+			# Strategic resources law (mdr_strategic_laws.txt): the state takes more from extractive companies (37% becomes 47% or 52%).
+			if = { limit = { check_variable = { mdr_mnc_ext = 1 } }
+				if = { limit = { has_idea = mdr_res_royalties } multiply_temp_variable = { mdr_mnc_add = 1.27 } }
+				else_if = { limit = { OR = { has_idea = mdr_res_mixed has_idea = mdr_res_state } } multiply_temp_variable = { mdr_mnc_add = 1.41 } }
+			}
 			if = { limit = { check_variable = { mdr_mnc_hol = 1 } }
 				multiply_temp_variable = { mdr_mnc_add = 0.37 }
 			}
@@ -140,4 +145,18 @@ mdr_mnc_influence_step = {
 		set_temp_variable = { influence_target = THIS.id }
 		change_influence_percentage = yes
 	}
+}
+
+# Political power of an invitation: 25, or 33 with investment approval and 41 with a required local partner.
+mdr_mnc_pay_invite = {
+	add_political_power = -25
+	if = { limit = { has_idea = mdr_inv_approval } add_political_power = -8 }
+	else_if = { limit = { has_idea = mdr_inv_partner } add_political_power = -16 }
+}
+
+# Political power to nationalize an extractive company: 50, or 39 with high royalties and 33 with a mixed company or state monopoly.
+mdr_mnc_pay_nat_ext = {
+	if = { limit = { has_idea = mdr_res_royalties } add_political_power = -39 }
+	else_if = { limit = { OR = { has_idea = mdr_res_mixed has_idea = mdr_res_state } } add_political_power = -33 }
+	else = { add_political_power = -50 }
 }

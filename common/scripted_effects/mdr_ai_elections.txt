@@ -655,4 +655,113 @@ mdr_ai_election_target = {
 		if = { limit = { date > 2016.3.30 } set_temp_variable = { mdr_target_party = 16 } }
 		if = { limit = { date > 2021.2.1 } set_temp_variable = { mdr_target_party = 22 } }
 	}
+	# The 2020 start follows its own table, by the date of each vote (herramientas/politica_2020.py).
+	if = { limit = { mdr_start_2020 = yes } mdr_2020_election_target = yes }
+	# Paths of the AI chosen with a game rule (herramientas/caminos_ia_tabla.py).
+	if = {
+		limit = { original_tag = ARG has_global_flag = mdr_path_arg_alianza }
+		if = { limit = { date > 2003.4.1 } set_temp_variable = { mdr_target_party = 3 } }
+		if = { limit = { date > 2015.12.1 } set_temp_variable = { mdr_target_party = 1 } }
+		if = { limit = { date > 2023.12.1 } set_temp_variable = { mdr_target_party = 1 } }
+	}
+	if = {
+		limit = { original_tag = ARG has_global_flag = mdr_path_arg_menem }
+		if = { limit = { date > 2003.4.1 } set_temp_variable = { mdr_target_party = 13 } }
+		if = { limit = { date > 2015.12.1 } set_temp_variable = { mdr_target_party = 1 } }
+		if = { limit = { date > 2023.12.1 } set_temp_variable = { mdr_target_party = 16 } }
+	}
+	if = {
+		limit = { original_tag = ARG has_global_flag = mdr_path_arg_junta }
+		if = { limit = { date > 2001.12.1 } set_temp_variable = { mdr_target_party = ruling_party } }
+	}
+	if = {
+		limit = { original_tag = ARG has_global_flag = mdr_path_arg_modelo }
+		if = { limit = { date > 2003.4.1 } set_temp_variable = { mdr_target_party = 6 } }
+	}
+	if = {
+		limit = { original_tag = MEX has_global_flag = mdr_path_mex_pri }
+		if = { limit = { date > 2000.6.1 } set_temp_variable = { mdr_target_party = 2 } }
+	}
+	if = {
+		limit = { original_tag = MEX has_global_flag = mdr_path_mex_izquierda }
+		if = { limit = { date > 2000.6.1 } set_temp_variable = { mdr_target_party = 3 } }
+		if = { limit = { date > 2012.6.1 } set_temp_variable = { mdr_target_party = 2 } }
+		if = { limit = { date > 2018.6.1 } set_temp_variable = { mdr_target_party = 5 } }
+	}
+	if = {
+		limit = { original_tag = MON has_global_flag = mdr_path_mon_democratas }
+		if = { limit = { date > 2001.1.1 } set_temp_variable = { mdr_target_party = 18 } }
+		if = { limit = { date > 2012.6.1 } set_temp_variable = { mdr_target_party = 2 } }
+	}
+	if = {
+		limit = { original_tag = MON has_global_flag = mdr_path_mon_partido }
+		if = { limit = { date > 2001.1.1 } set_temp_variable = { mdr_target_party = 4 } }
+	}
+	if = {
+		limit = { original_tag = MON has_global_flag = mdr_path_mon_fuerte }
+		if = { limit = { date > 2008.6.1 } set_temp_variable = { mdr_target_party = ruling_party } }
+	}
+	if = {
+		limit = { original_tag = PAK has_global_flag = mdr_path_pak_paz }
+		if = { limit = { date > 2002.10.1 } set_temp_variable = { mdr_target_party = ruling_party } }
+		if = { limit = { date > 2008.2.1 } set_temp_variable = { mdr_target_party = 3 } }
+		if = { limit = { date > 2023.12.1 } set_temp_variable = { mdr_target_party = 6 } }
+	}
+	if = {
+		limit = { original_tag = PAK has_global_flag = mdr_path_pak_generales }
+		if = { limit = { date > 2002.10.1 } set_temp_variable = { mdr_target_party = ruling_party } }
+	}
+	if = {
+		limit = { original_tag = PAK has_global_flag = mdr_path_pak_emirato }
+		if = { limit = { date > 2002.10.1 } set_temp_variable = { mdr_target_party = ruling_party } }
+		if = { limit = { date > 2008.2.1 } set_temp_variable = { mdr_target_party = 12 } }
+	}
+	if = {
+		limit = { original_tag = TAI has_global_flag = mdr_path_twn_independencia }
+		if = { limit = { date > 2000.1.1 } set_temp_variable = { mdr_target_party = 2 } }
+	}
+	if = {
+		limit = { original_tag = TAI has_global_flag = mdr_path_twn_convergencia }
+		if = { limit = { date > 2000.1.1 } set_temp_variable = { mdr_target_party = 1 } }
+	}
+	if = {
+		limit = { original_tag = SAF has_global_flag = mdr_path_saf_mbeki }
+		if = { limit = { date > 2004.1.1 } set_temp_variable = { mdr_target_party = 5 } }
+	}
+	if = {
+		limit = { original_tag = SAF has_global_flag = mdr_path_saf_radical }
+		if = { limit = { date > 2004.1.1 } set_temp_variable = { mdr_target_party = 5 } }
+	}
+	if = {
+		limit = { original_tag = SAF has_global_flag = mdr_path_saf_oposicion }
+		if = { limit = { date > 2004.1.1 } set_temp_variable = { mdr_target_party = 5 } }
+		if = { limit = { date > 2024.4.1 } set_temp_variable = { mdr_target_party = 2 } }
+	}
+	if = {
+		limit = { original_tag = SAF has_global_flag = mdr_path_saf_gendarme }
+		if = { limit = { date > 2004.1.1 } set_temp_variable = { mdr_target_party = 5 } }
+	}
+	if = {
+		limit = { original_tag = VIE has_global_flag = mdr_path_vnm_republica }
+		if = { limit = { date > 2007.6.1 } set_temp_variable = { mdr_target_party = 2 } }
+	}
+	if = {
+		limit = { original_tag = PHI has_global_flag = mdr_path_phi_poe }
+		if = { limit = { date > 2004.4.1 } set_temp_variable = { mdr_target_party = 13 } }
+		if = { limit = { date > 2010.4.1 } set_temp_variable = { mdr_target_party = 2 } }
+		if = { limit = { date > 2016.4.1 } set_temp_variable = { mdr_target_party = 1 } }
+		if = { limit = { date > 2022.4.1 } set_temp_variable = { mdr_target_party = 2 } }
+	}
+	if = {
+		limit = { original_tag = PHI has_global_flag = mdr_path_phi_rosa }
+		if = { limit = { date > 2010.4.1 } set_temp_variable = { mdr_target_party = 2 } }
+	}
+	if = {
+		limit = { original_tag = PHI has_global_flag = mdr_path_phi_puno }
+		if = { limit = { date > 2016.4.1 } set_temp_variable = { mdr_target_party = 5 } }
+	}
+	if = {
+		limit = { original_tag = PHI has_global_flag = mdr_path_phi_pekin }
+		if = { limit = { date > 2016.4.1 } set_temp_variable = { mdr_target_party = 5 } }
+	}
 }

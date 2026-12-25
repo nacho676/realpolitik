@@ -14,6 +14,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_smirnov_era
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Smirnov_Era
 
 		x = 8
@@ -299,6 +302,8 @@ focus_tree = {
 
 	focus = {
 		id = PMR_new_legistation
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pmr_invest
 
 		x = 3
@@ -770,6 +775,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_father_of_the_nation
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = smirnov_elected
 
 		x = 0
@@ -830,6 +838,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_privatization
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_privatisation
 
 		x = -1
@@ -869,6 +880,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_internet
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economoic_internet_ban
 
 		x = 1
@@ -903,6 +917,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_railway
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_roads_new
 
 		x = -1
@@ -942,6 +959,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_anti_opposition
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dominant_party
 
 		x = 1
@@ -980,6 +1000,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_media
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pmr_smirnov_televizor
 
 		x = 1
@@ -1018,6 +1041,7 @@ focus_tree = {
 
 	focus = {
 		id = PMR_anti_moldav_rhetoric
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = mol_and_tra_divide
 
 		x = -1
@@ -1039,7 +1063,15 @@ focus_tree = {
 			country_exists = MLV
 		}
 
-		bypass = { NOT = { country_exists = MLV } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { country_exists = MLV }
+				# available of its own
+				OR = {
+				emerging_autocracy_are_in_power = yes
+				emerging_reactionaries_are_in_power = yes
+			}
+			country_exists = MLV
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus PMR_anti_moldav_rhetoric"
@@ -1059,6 +1091,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_imprison
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = politic_propaganda_close
 
 		x = 2
@@ -1102,6 +1137,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_referendums
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pmr_story
 
 		x = 0
@@ -1137,6 +1175,7 @@ focus_tree = {
 
 	focus = {
 		id = PMR_sheriff_based
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = pmr_sheriff_free
 
 		x = -2
@@ -1157,7 +1196,14 @@ focus_tree = {
 			}
 		}
 
-		bypass = { has_country_flag = PMR_sheriff_finish }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { has_country_flag = PMR_sheriff_finish
+				# available of its own
+				OR = {
+				emerging_autocracy_are_in_power = yes
+				emerging_reactionaries_are_in_power = yes
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus PMR_sheriff_based"
@@ -1176,6 +1222,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_dictatorship
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pmr_smirnov_dick
 
 		x = 0
@@ -1229,6 +1278,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_shevchuk
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pmr_shevchuk
 
 		x = 0
@@ -1284,7 +1336,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_TRANSNISTRIA_UKRAINE }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			date > 2005.1.1
 			is_subject = no
 			OR = {
@@ -1634,6 +1686,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_anti_smirnov
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pmr_smirnov_dead_dick
 
 		x = 0
@@ -1670,6 +1725,7 @@ focus_tree = {
 
 	focus = {
 		id = PMR_prepare_for_russia
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = Russian_Emergency_Powers
 
 		x = 1
@@ -1692,13 +1748,22 @@ focus_tree = {
 			NOT = { has_war_with = SOV }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_war_with = SOV
 				NOT = { country_exists = SOV }
 				is_subject = yes
 			}
-		}
+				# available of its own
+				OR = {
+				emerging_autocracy_are_in_power = yes
+				emerging_reactionaries_are_in_power = yes
+			}
+			country_exists = SOV
+			is_subject = no
+			NOT = { has_war_with = SOV }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus PMR_prepare_for_russia"
@@ -1714,6 +1779,7 @@ focus_tree = {
 
 	focus = {
 		id = PMR_economist_from_russia
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = pmr_russian_bank_help
 
 		x = 1
@@ -1740,7 +1806,8 @@ focus_tree = {
 			NOT = { has_war_with = SOV }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_war_with = SOV
 				NOT = { country_exists = SOV }
@@ -1749,7 +1816,18 @@ focus_tree = {
 					is_subject = yes
 				}
 			}
-		}
+				# available of its own
+				OR = {
+				emerging_autocracy_are_in_power = yes
+				emerging_reactionaries_are_in_power = yes
+			}
+			country_exists = SOV
+			OR = {
+				is_subject_of = SOV
+				is_subject = no
+			}
+			NOT = { has_war_with = SOV }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus PMR_economist_from_russia"
@@ -1773,6 +1851,7 @@ focus_tree = {
 
 	focus = {
 		id = PMR_agriculture_from_russia
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = focus_dobriy_kola
 
 		x = -1
@@ -1801,7 +1880,8 @@ focus_tree = {
 			NOT = { has_war_with = SOV }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_war_with = SOV
 				NOT = { country_exists = SOV }
@@ -1810,7 +1890,20 @@ focus_tree = {
 					is_subject = yes
 				}
 			}
-		}
+				# available of its own
+				has_completed_focus = PMR_agro
+			has_completed_focus = PMR_sheriff_agro
+			OR = {
+				emerging_autocracy_are_in_power = yes
+				emerging_reactionaries_are_in_power = yes
+			}
+			country_exists = SOV
+			OR = {
+				is_subject_of = SOV
+				is_subject = no
+			}
+			NOT = { has_war_with = SOV }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus PMR_agriculture_from_russia"
@@ -1838,6 +1931,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_against_sheriff
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pmr_sheriff
 
 		x = -1
@@ -1875,6 +1971,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_krasno
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pmr_krasnoselksiy
 
 		x = 0
@@ -1982,6 +2081,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_russian_flag
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pmr_second_flag
 
 		x = 2
@@ -5197,6 +5299,8 @@ focus_tree = {
 
 	focus = {
 		id = PMR_mgb
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pmr_mgb
 
 		x = 2
@@ -5458,6 +5562,9 @@ focus_tree = {
 
 	focus = {
 		id = PMR_exer
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = sov_mechanize
 
 		x = 3

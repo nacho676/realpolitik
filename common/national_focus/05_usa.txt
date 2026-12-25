@@ -48,6 +48,8 @@ focus_tree = {
 	# Economy tree
 	focus = {
 		id = USA_focus_ending_clintonomics
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = USA_clintonomics
 
 		x = -13
@@ -88,6 +90,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_enjoy_surplus
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = gold_standard
 
 		x = -2
@@ -129,6 +133,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_rise_internet
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_internet
 
 		x = 1
@@ -190,6 +196,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_limited_indust_expansion
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = factory_planning
 
 		x = 2
@@ -267,6 +275,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_late_renew_investments
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_renewable_energy_funds
 
 		x = -1
@@ -326,6 +336,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_43rd_administration
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = USA_leave_admin
 
 		x = 1
@@ -926,6 +938,7 @@ focus_tree = {
 	### Republican victory
 	focus = {
 		id = USA_focus_2000_republicans
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = USA_republican_party
 
 		x = 5
@@ -944,11 +957,16 @@ focus_tree = {
 			western_conservatism_are_in_power = yes
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			date > 2001.1.20
 			NOT = { has_completed_focus = USA_focus_2000_democrats }
 			western_conservatism_are_in_power = yes
-		}
+				# available of its own
+				date > 2001.1.20
+			NOT = { has_completed_focus = USA_focus_2000_democrats }
+			western_conservatism_are_in_power = yes
+		} } } # end 2020
 
 		ai_will_do = {
 			base = 20
@@ -959,6 +977,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_early_admin_dereg
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_deregulation_new
 
 		x = -2
@@ -1027,6 +1047,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2000_increase_military
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = USA_glorify_the_military
 
 		x = 0
@@ -1089,6 +1111,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2001_tax_cuts
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = radical_tax_reform
 
 		x = 0
@@ -1140,6 +1164,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2000_education_reforms
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = free_higher_education
 
 		x = 0
@@ -1199,6 +1225,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2000_limited_deregulation
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = market_economy
 
 		x = 2
@@ -1248,6 +1276,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2000_reform_financial
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = USA_authoritarian_financial_control
 
 		x = 0
@@ -1317,6 +1347,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2000_central_free_trade
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = befriend_central_america
 
 		x = 0
@@ -1809,6 +1841,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2004_military_contracts
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = military_deal
 
 		x = -1
@@ -1907,6 +1941,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2004_economic_deregulation
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = business_man
 
 		x = 1
@@ -1965,6 +2001,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2004_investments
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = concessions
 
 		x = 1
@@ -2017,6 +2055,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2004_healthcare
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_healthcare
 
 		x = -2
@@ -2071,6 +2111,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2004_less_red_Tape
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_cutting_the_red_tape
 
 		x = 0
@@ -2129,6 +2171,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2004_budget_balancing
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = neutrality
 
 		x = 2
@@ -2188,6 +2232,9 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2007_tax_cuts
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = USA_republican_ideas
 
 		x = 0
@@ -2239,6 +2286,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2004_urbanization
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = electricity
 
 		x = 3
@@ -2338,6 +2387,9 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2009_tax_reforms
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = consumer_goods
 
 		x = -2
@@ -2396,6 +2448,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2008_environmental_safeguards
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = land_reform
 
 		x = 0
@@ -2437,6 +2491,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2008_inter_economic_deals
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = trade_with_china
 
 		x = 2
@@ -2513,6 +2569,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2008_social_security
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = welfare
 
 		x = 1
@@ -2563,6 +2621,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2008_healthcare
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_healthcare
 
 		x = 1
@@ -2613,6 +2673,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2008_police
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Policeman
 
 		x = 1
@@ -2662,6 +2724,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2008_urbanization
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = city_bus
 
 		x = 0
@@ -3197,6 +3261,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_ending_2011_fiscal_year
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = government_beu
 
 		x = 2
@@ -3261,6 +3327,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_riding_green_wave
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = powerplant
 
 		x = 0
@@ -3326,6 +3394,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2012_renewable_invest
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_renewable_energy_funds
 
 		x = -2
@@ -3391,6 +3461,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2012_renewable_refitting
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = industry_democratic
 
 		x = 0
@@ -3442,6 +3514,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2012_renewable_research
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = research
 
 		x = 2
@@ -3504,6 +3578,9 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2014_infrastructure
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = irish_roads
 
 		x = 1
@@ -3590,6 +3667,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2012_blue_chip
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = USA_pro_democratic_gerrymandering
 
 		x = 1
@@ -3660,6 +3739,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2012_digital_classroom
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = superconductors
 
 		x = 1
@@ -8799,6 +8880,7 @@ focus_tree = {
 	##Left Path
 	focus = {
 		id = USA_focus_the_salesman_approach
+		available = { mdr_2020_open_road = yes }
 		icon = examine_foreign_small_arms
 
 		x = -4
@@ -8953,6 +9035,8 @@ focus_tree = {
 	##Middle Path
 	focus = {
 		id = USA_focus_the_humanitarian_approach
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = volunteers
 
 		x = 0
@@ -8986,6 +9070,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_advising_sierra_leone
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = brothers_in_arms
 
 		x = 0
@@ -9021,6 +9107,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_meeting_eu_leadership
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_europe
 
 		x = -1
@@ -9061,6 +9149,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_coordinated_help
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = soldiers2
 
 		x = 1
@@ -9085,6 +9175,7 @@ focus_tree = {
 	##Right Path
 	focus = {
 		id = USA_focus_the_interventionist_will
+		available = { mdr_2020_open_road = yes }
 		icon = military_mission2
 
 		x = 4
@@ -9153,6 +9244,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_state_visit_to_the_united_kingdom
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_britain2
 
 		x = -1
@@ -9513,6 +9606,9 @@ focus_tree = {
 	###Afghanistan Civil War Middle Path
 	focus = {
 		id = USA_focus_indirect_support_of_freedom
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = continuous_boost_freedom
 
 		x = 0
@@ -9651,6 +9747,9 @@ focus_tree = {
 	###Afghanistan Civil War Right Path
 	focus = {
 		id = USA_focus_starting_the_war_on_terror
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = draw_up_war_plans
 
 		x = 3
@@ -9697,6 +9796,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_establishing_a_force
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = military_bases
 
 		x = 0
@@ -9722,6 +9823,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_changing_the_rules
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = military_academy
 
 		x = -1
@@ -9747,6 +9850,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_adaptive_tactics
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = old_new_doctrine
 
 		x = 1
@@ -10333,6 +10438,9 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_war_on_terror_phase_two
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = desert_warfare
 
 		x = 3
@@ -10364,6 +10472,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_protecting_our_assets
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_entrenchment
 
 		x = -1
@@ -10421,6 +10531,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_increased_deployment
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = conscription
 
 		x = 1
@@ -10457,6 +10569,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_the_wmd_cause
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = chemical_warfare
 
 		x = 1
@@ -10987,6 +11101,9 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_war_on_terror_policy
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = attack_syria
 
 		x = 3
@@ -11022,6 +11139,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_sending_volunteer_forces
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = volunteers
 
 		x = -1
@@ -11047,6 +11166,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_keeping_supplies_steady
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = army_logistics
 
 		x = 1
@@ -11078,6 +11199,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_indiscriminate_bombings
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bombs2
 
 		x = 1
@@ -15229,6 +15352,7 @@ focus_tree = {
 
 	focus = {
 		id = USA_finance_nasa
+		available = { mdr_2020_open_road = yes }
 		icon = invest_nasa
 
 		x = -1
@@ -15267,6 +15391,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_finance_private_space_ventures
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = invest_spacex
 
 		x = 1
@@ -15429,6 +15555,8 @@ focus_tree = {
 
 	focus = {
 		id = USA_establishment_of_the_space_force
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = space_force
 
 		x = -1

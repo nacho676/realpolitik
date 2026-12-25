@@ -10,8 +10,8 @@ scripted_gui = {
 		visible = {
 			NOT = { has_global_flag = GAME_RULE_eu_disabled }
 			is_ai = no
-			# Realpolitik: Latin American countries get the MERCOSUR button in this place (mdr_mercosur_gui.txt)
-			NOT = { mdr_mer_latam = yes }
+			# Realpolitik: the button of every organisation takes this place (mdr_orgs_gui.txt) and opens this window as this one did
+			always = no
 		}
 
 		triggers = { open_the_eu_gui_click_enabled = { is_ai = no } }
@@ -41,6 +41,7 @@ scripted_gui = {
 	european_union_gui = {
 		context_type = player_context
 		window_name = "EU_main_background_window"
+		parent_scripted_gui = mdr_org_gui # Realpolitik
 		dirty = global.EU_dirty_update_var
 
 		visible = {

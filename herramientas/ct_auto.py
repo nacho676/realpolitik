@@ -82,7 +82,7 @@ def need(cost, ind):
     return f"{ind}set_temp_variable = {{ mdr_ct_need = {P}_reserve }}\n{ind}add_to_temp_variable = {{ mdr_ct_need = {cost} }}\n"
 
 
-PP_OK = "NOT = { check_variable = { political_power_var < mdr_ct_need } }"
+PP_OK = "NOT = { check_variable = { political_power < mdr_ct_need } }"
 LEFT = "check_variable = { mdr_ct_acts < mdr_ct_auto_acts }"
 
 
@@ -268,7 +268,7 @@ def loc():
         d += f"\ttext = {{\n\t\ttrigger = {{ check_variable = {{ {P}_last = {i} }} }}\n\t\tlocalization_key = MDR_CT_AUTO_LAST_{i}\n\t}}\n"
     d += "}\n\ndefined_text = {\n\tname = mdr_ct_auto_state\n"
     d += f"\ttext = {{\n\t\ttrigger = {{ NOT = {{ has_country_flag = {P} }} }}\n\t\tlocalization_key = MDR_CT_AUTO_STATE_OFF\n\t}}\n"
-    d += f"\ttext = {{\n\t\ttrigger = {{ NOT = {{ check_variable = {{ var = political_power_var compare = greater_than value = {P}_reserve }} }} }}\n\t\tlocalization_key = MDR_CT_AUTO_STATE_SHORT\n\t}}\n"
+    d += f"\ttext = {{\n\t\ttrigger = {{ NOT = {{ check_variable = {{ var = political_power compare = greater_than value = {P}_reserve }} }} }}\n\t\tlocalization_key = MDR_CT_AUTO_STATE_SHORT\n\t}}\n"
     d += "\ttext = {\n\t\tlocalization_key = MDR_CT_AUTO_STATE_ON\n\t}\n}\n"
     with open("common/scripted_localisation/mdr_ct_auto_loc.txt", "wb") as f:
         f.write(d.encode("utf-8"))

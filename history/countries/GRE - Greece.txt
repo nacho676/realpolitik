@@ -1,0 +1,622 @@
+
+capital = 141
+2000.1.1 = {
+	set_cosmetic_tag = GRE
+	set_country_flag = antarctica_ccamlr_member
+	set_country_flag = dynamic_flag
+	set_country_flag = dynamic_rebel_flag
+
+	complete_special_project = sp:sp_composite_production
+	complete_special_project = sp:sp_space_program
+	complete_special_project = sp:sp_helicopter_project
+	complete_special_project = sp:sp_naval_vessel_project
+
+	set_technology = {
+		railway_system_01 = 1
+		railway_system_02 = 1
+		railway_system_03 = 1
+		combined_arms = 1
+		infantry_weapons_1 = 1
+		infantry_weapons_2 = 1
+		support_weapons = 1
+		special_forces_tech_1 = 1
+		night_vision_1 = 1
+		night_vision_2 = 1
+		night_vision_3 = 1
+		land_drone_equipment_type = 1
+		combat_eng_equipment = 1
+		cnc_equipment_1 = 1
+		Anti_tank_1 = 1
+		Heavy_Anti_tank_1 = 1
+		util_vehicle_1 = 1
+		body_armor_1 = 1
+		camouflage_1 = 1
+		camouflage_2 = 1
+		basic_computing = 1
+		integrated_circuit = 1
+		computing_1 = 1
+		radar = 1
+		internet_1 = 1
+		internet_2 = 1
+		gprs = 1
+		fuel_silos = 1
+		nanofibers_1 = 1
+		nanofibers_2 = 1
+		nanofibers_3 = 1
+		printing_1 = 1
+		printing_2 = 1
+		printing_3 = 1
+		genetics_1 = 1
+		genetics_2 = 1
+		fuel_refining = 1
+		fuel_refining2 = 1
+		energy_efficiency = 1
+		energy_efficiency2 = 1
+		fuel_efficiency = 1
+		early_renewables = 1
+		renewables = 1
+		electrification_1 = 1
+		construction1 = 1
+		stronghold_building_1 = 1
+		land_fort_building_1 = 1
+		construction2 = 1
+		corvette_hull_1 = 1
+		corvette_hull_2 = 1
+		frigate_hull_1 = 1
+		frigate_hull_2 = 1
+		destroyer_hull_1 = 1
+		destroyer_hull_2 = 1
+		attack_submarine_hull_1 = 1
+		attack_submarine_hull_2 = 1
+		tech_naval_systems_engineering = 1
+		tech_power_systems_1 = 1
+		tech_power_systems_2 = 1
+		tech_combat_support_systems = 1
+		tech_fire_control_1 = 1
+		tech_fire_control_2 = 1
+		tech_combat_radar_1 = 1
+		tech_combat_sonar_1 = 1
+		tech_early_naval_weapon_systems = 1
+		tech_naval_weapon_systems = 1
+		tech_light_guns_1 = 1
+		tech_light_guns_2 = 1
+		tech_point_defense_chain_gun = 1
+		tech_point_defense_system_1 = 1
+		tech_point_defense_system_2 = 1
+		tech_point_defense_system_3 = 1
+		tech_turret_missiles_surface_1 = 1
+		tech_turret_missiles_surface_2 = 1
+		tech_turret_missiles_aa_1 = 1
+		tech_turret_missiles_aa_2 = 1
+		tech_torpedoes_1 = 1
+		tech_torpedoes_2 = 1
+		tech_landing_craft_1 = 1
+		tech_submarine_engineering_1 = 1
+	}
+	if = { # Realpolitik: not in the 2020 start
+		limit = { NOT = { has_start_date > 2020.1.1 } }
+		set_technology = { missile_submarine_hull_1 = 1 }
+	}
+
+	if = {
+		limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_1 = 1
+			encryption_1 = 1
+		}
+	}
+	complete_special_project = sp:sp_armoured_vehicle_project
+	if = { limit = { has_dlc = "No Step Back" }
+
+		set_oob = "GRE_2000_nsb"
+
+		set_technology = {
+			mbt_tech_ops = 1
+			mbt_tech = 1
+			mbt_tech_1 = 1
+			mbt_tech_2 = 1
+			tank_ammo_1 = 1
+			defensive_systems = 1
+			nsb_gun_technology_1 = 1
+			nsb_artillery_ammo_1 = 1
+			nsb_special_ammo_1 = 1
+			nsb_AA_autocannon_1 = 1
+			nsb_SHORAD_missile_1 = 1
+			small_autocannon_tech = 1
+			diesel_engine_tech = 1
+			diesel_engine_tech_2 = 1
+			tank_components_tech = 1
+			tank_components_tech_2 = 1
+			nsb_artillery_1 = 1
+			nsb_Anti_Air_0 = 1
+			helo_ops_tech = 1
+			nsb_transport_helicopter_2 = 1
+			nsb_transport_helicopter_1 = 1
+			armor_tech = 1
+		}
+
+		create_equipment_variant = {
+			name = "Leonidas 2"
+			type = medium_tank_amphibious_chassis_1
+			parent_version = 0
+			modules = {
+				main_armament_slot = afv_machine_gun_2
+				reload_type_slot = automatic_loading
+				ammunition_load_slot = machine_gun_ammo_1
+				turret_type_slot = tank_base_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension_light
+				armor_type_slot = tank_steel_armor_gen2
+				engine_type_slot = tank_diesel_engine_gen2
+				special_type_slot_3 = afv_troop_capacity
+				special_type_slot_4 = tank_battlestation_2
+			}
+			upgrades = {
+				tank_nsb_armor_upgrade = 6
+			}
+		}
+
+		else = {
+			set_oob = "GRE_2000_nonnsb"
+			set_technology = {
+				MBT_1 = 1
+				Early_APC = 1
+				APC_1 = 1
+				APC_2 = 1
+				APC_3 = 1
+				IFV_1 = 1
+				IFV_2 = 1
+				IFV_3 = 1
+				IFV_4 = 1
+				tech_arty_0 = 1
+				SP_arty_0 = 1
+				SP_R_arty_0 = 1
+				transport_helicopter_1 = 1
+				Anti_Air_0 = 1
+				SP_Anti_Air_0 = 1
+			}
+		}
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "GRE_2000_bba"
+
+		set_technology = {
+			early_airframe_designs = 1
+		}
+
+		else = {
+			set_air_oob = "GRE_2000_nonbba"
+		}
+	}
+	complete_special_project = sp:sp_missile_project
+	if = { limit = { has_dlc = "Gotterdammerung" }
+		set_technology = {
+			air_defense = 1
+			SAM = 1
+			SAM0 = 1
+		}
+	}
+	set_naval_oob = "GRE_2000_naval_mtg"
+
+	add_ideas = {
+		wto_member
+		partially_nationalized_healthcare
+		partial_environmental_protections
+		extensive_maintenance
+		us_dollar
+		strong_regulations
+		stagnation
+		corruption_level_07
+		international_bankers
+		labour_unions
+		the_military
+		bureau_03
+		defence_04
+		police_04
+		edu_04
+		health_04
+		social_05
+		consumption_economy
+		draft_army
+		volunteer_women
+		intervention_limited_interventionism
+		officer_international_education
+		orthodox_christian
+		EU_member
+		slightly_regulated_immigration
+		NATO_member
+		western_country
+		large_far_right_movement
+		at_member
+		un_aid_esco_member
+		un_aid_ido_member
+		un_aid_cdf_member
+		antarctica_small_treaty_admin_cost_1
+
+		# Starting Ideas
+		GRE_tax_evasion_idea
+		GRE_the_drachma_idea
+		GRE_cold_war_giant_1
+		GRE_aircraft_bad_1
+		GRE_navy_bad_1
+		no_currency_backing
+	}
+
+	add_timed_idea = { idea = GRE_homelessness_crisis_idea days = 365 }
+
+	add_to_array = { global.un_aid_esco_contributor = THIS }
+	add_to_array = { global.un_aid_ido_contributor = THIS }
+	add_to_array = { global.un_aid_cdf_contributor = THIS }
+
+	# Dynamic Modifier
+	set_variable = { var = GRE_debt_variable value = 0.1 }
+	set_variable = { var = GRE_debt_crisis_consumer value = 0.01 }
+	set_variable = { var = GRE_debt_crisis_stability value = -0.025 }
+	set_variable = { var = GRE_debt_crisis_construction value = -0.05 }
+	set_variable = { var = GRE_debt_crisis_drift value = -0.08 }
+	add_dynamic_modifier = { modifier = GRE_debt_modifier }
+	add_dynamic_modifier = { modifier = GRE_economy_modifier }
+	add_dynamic_modifier = { modifier = GRE_landforces_modifier }
+	add_dynamic_modifier = { modifier = GRE_airforce_modifier }
+	add_dynamic_modifier = { modifier = GRE_navy_modifier }
+	set_variable = { GRE_air_mission_efficiency_airforce = 0.125 }
+	set_variable = { GRE_air_mission_xp_gain_factor_airforce = 0.15 }
+	set_variable = { GRE_equipment_conversion_speed_airforce = 0.10 }
+	set_variable = { GRE_airforce_personnel_cost_multiplier_modifier_airforce = 0.10 }
+	set_variable = { GRE_scientist_breakthrough_bonus_factor_di = 0.075 }
+	set_variable = { GRE_scientist_research_bonus_factor_di = 0.05 }
+
+	GRE_startup_creditor_system = yes
+
+	#Influence system
+	add_to_array = { GRE.influence_targets = ALB }
+	add_to_array = { GRE.influence_targets = FYR }
+	add_to_array = { GRE.influence_targets = BUL }
+	add_to_array = { GRE.influence_targets = TUR }
+	add_to_array = { GRE.influence_targets = CYP }
+
+	init_influence = yes
+	set_variable = { domestic_influence_amount = 100 }
+	add_to_array = { influence_array = FRA.id }
+	add_to_array = { influence_array_val = 15 }
+	add_to_array = { influence_array = GER.id }
+	add_to_array = { influence_array_val = 75 }
+	add_to_array = { influence_array = TUR.id }
+	add_to_array = { influence_array_val = 1 }
+	add_to_array = { influence_array = USA.id }
+	add_to_array = { influence_array_val = 7 }
+	add_to_array = { influence_array = CHI.id }
+	add_to_array = { influence_array_val = 50 }
+	add_to_array = { influence_array = SOV.id }
+	add_to_array = { influence_array_val = 25 }
+	add_to_array = { influence_array = ITA.id }
+	add_to_array = { influence_array_val = 22 }
+	sort_influence = yes
+
+	set_variable = { international_bankers_opinion = 45 }
+	set_variable = { labour_unions_opinion = 45 }
+
+	set_variable = { var = debt value = 318 }
+	set_variable = { var = treasury value = 21 }
+	set_variable = { var = corporate_tax_rate value = 22 }
+	set_variable = { var = population_tax_rate value = 30 }
+	set_variable = { var = int_investments value = 1 }
+	set_variable = { inflation_rate_var = 0.02637 }
+	set_variable = { cb_policy_rate = 11 }
+	set_variable = { var = gdp_per_capita value = 29.134 }
+	set_variable = { mio_catalog_tokens = 2 }
+	set_variable = { var = currency_strength value = 1.2 }
+	set_variable = { GRE_aegean_tension = 45 }
+
+	add_opinion_modifier = { target = BEL modifier = EU_member_opinion }
+	reverse_add_opinion_modifier = { target = BEL modifier = EU_member_opinion }
+	add_opinion_modifier = { target = FRA modifier = EU_member_opinion }
+	reverse_add_opinion_modifier = { target = FRA modifier = EU_member_opinion }
+	add_opinion_modifier = { target = GER modifier = EU_member_opinion }
+	reverse_add_opinion_modifier = { target = GER modifier = EU_member_opinion }
+	add_opinion_modifier = { target = DEN modifier = EU_member_opinion }
+	reverse_add_opinion_modifier = { target = DEN modifier = EU_member_opinion }
+	add_opinion_modifier = { target = AUS modifier = EU_member_opinion }
+	reverse_add_opinion_modifier = { target = AUS modifier = EU_member_opinion }
+	add_opinion_modifier = { target = FIN modifier = EU_member_opinion }
+	reverse_add_opinion_modifier = { target = FIN modifier = EU_member_opinion }
+
+	#2000 turkish relations
+	add_opinion_modifier = { target = TUR modifier = historic_enemies }
+	reverse_add_opinion_modifier = { target = TUR modifier = historic_enemies }
+	add_opinion_modifier = { target = TUR modifier = maritime_border_dispute }
+	reverse_add_opinion_modifier = { target = TUR modifier = maritime_border_dispute }
+	add_opinion_modifier = { target = TUR modifier = airspace_violations }
+	add_opinion_modifier = { target = TUR modifier = earthquake_diplomacy }
+	reverse_add_opinion_modifier = { target = TUR modifier = earthquake_diplomacy }
+
+	#2000 NATO Relations
+	add_opinion_modifier = { target = BEL modifier = NATO_member_modifier }
+	reverse_add_opinion_modifier = { target = BEL modifier = NATO_member_modifier }
+	add_opinion_modifier = { target = ITA modifier = NATO_member_modifier }
+	reverse_add_opinion_modifier = { target = ITA modifier = NATO_member_modifier }
+	add_opinion_modifier = { target = POR modifier = NATO_member_modifier }
+	reverse_add_opinion_modifier = { target = POR modifier = NATO_member_modifier }
+	add_opinion_modifier = { target = SPR modifier = NATO_member_modifier }
+	reverse_add_opinion_modifier = { target = SPR modifier = NATO_member_modifier }
+	add_opinion_modifier = { target = NRY modifier = NATO_member_modifier }
+	reverse_add_opinion_modifier = { target = NRY modifier = NATO_member_modifier }
+
+	add_opinion_modifier = { target = EGY modifier = military_cooperation }
+	reverse_add_opinion_modifier = { target = EGY modifier = military_cooperation }
+	add_opinion_modifier = { target = EGY modifier = trade_mission }
+	reverse_add_opinion_modifier = { target = EGY modifier = trade_mission }
+	add_opinion_modifier = { target = ARM modifier = military_cooperation }
+	reverse_add_opinion_modifier = { target = ARM modifier = military_cooperation }
+	add_opinion_modifier = { target = ALB modifier = large_commercial_relations }
+	reverse_add_opinion_modifier = { target = ALB modifier = large_commercial_relations }
+	add_opinion_modifier = { target = CYP modifier = diplomatic_support }
+	reverse_add_opinion_modifier = { target = CYP modifier = diplomatic_support }
+
+	set_popularities = {
+		democratic = 87.2
+		communism = 8.9
+		fascism = 0.0
+		neutrality = 3.7
+		nationalist = 0.2
+	}
+	set_politics = {
+		ruling_party = democratic
+		last_election = "1996.4.9"
+		election_frequency = 48
+		elections_allowed = yes
+	}
+
+	start_politics_input = yes
+
+	### Party Popularities
+	set_variable = { party_pop_array^1 = 0.427 } #conservatism
+	set_variable = { party_pop_array^2 = 0.007 } #liberalism
+	set_variable = { party_pop_array^3 = 0.438 } #socialism
+	set_variable = { party_pop_array^4 = 0.055 } #communist_state
+	set_variable = { party_pop_array^5 = 0.034 } #anarchist_communism
+	set_variable = { party_pop_array^14 = 0.037 } #Neutral_conservatism
+	set_variable = { party_pop_array^21 = 0.002 } #Nat_Fascism
+
+	### Ruling Party
+	set_variable = { ruling_party = 3 }
+
+	startup_politics = yes
+
+	create_country_leader = {
+		name = "Costas Simitis"
+		desc = "costas_simitis_desc"
+		picture = "kostas_simitis.dds"
+		ideology = socialism
+		traits = {
+			western_socialism
+			lawyer
+		}
+	}
+	set_variable = { overall_productivity = 785 }
+
+	recruit_character = GRE_manousos_paragioudakis
+	recruit_character = GRE_georgios_antonakopoulos
+	recruit_character = GRE_dimitrios_grapsas
+	recruit_character = GRE_themistoklis_bourolias
+	recruit_character = GRE_ioannis_giangos
+	recruit_character = GRE_georgios_theodoroulakis
+	recruit_character = GRE_antonis_antoniadis
+	recruit_character = GRE_dimitrios_gousis
+	recruit_character = GRE_frangoulis_frangos
+	recruit_character = GRE_christos_manolas
+	recruit_character = GRE_nikos_toskas
+	recruit_character = GRE_athanasios_tselios
+
+
+	# Relation Starting Configuration (moved from on_startup)
+	add_opinion_modifier = { target = CUB modifier = sanctions }
+	add_relation_modifier = { target = USA modifier = USA_World_Economical_Relations }
+	add_relation_modifier = { target = SOV modifier = SOV_World_Economical_Relations }
+	add_relation_modifier = { target = CHI modifier = CHI_World_Economical_Relations }
+	add_relation_modifier = { target = FRA modifier = FRA_World_Economical_Relations }
+	add_relation_modifier = { target = GER modifier = GER_World_Economical_Relations }
+	add_relation_modifier = { target = ENG modifier = ENG_World_Economical_Relations }
+	add_relation_modifier = { target = SPR modifier = SPR_World_Economical_Relations }
+	add_relation_modifier = { target = ITA modifier = ITA_World_Economical_Relations }
+	add_relation_modifier = { target = UKR modifier = UKR_world_economical_relations }
+	add_relation_modifier = { target = ISR modifier = ISR_World_Economical_Relations }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists_Trade }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists_Trade }
+	reverse_add_opinion_modifier = { target = SOV modifier = RUS_OIL }
+}
+
+# Realpolitik 2020 start (herramientas/make_scenario_2020.py)
+2020.8.17 = {
+	# BEGIN make_2020_tech.py (do not edit by hand)
+	set_technology = {
+		AT_upgrade_1 = 1 Anti_tank_2 = 1 Heavy_Anti_tank_2 = 1 IMV_3 = 1 IMV_4 = 1 IMV_5 = 1 advanced_renewables = 1 agriculture_1 = 1 agriculture_2 = 1
+		agriculture_3 = 1 agriculture_4 = 1 agriculture_5 = 1 artificial_intelligence_1 = 1 artificial_intelligence_2 = 1 artificial_intelligence_3 = 1 artificial_intelligence_4 = 1 attack_submarine_hull_3 = 1 attack_submarine_hull_4 = 1
+		body_armor_2 = 1 camouflage_3 = 1 cnc_equipment_2 = 1 cnc_equipment_3 = 1 cnc_equipment_4 = 1 composite_production_1 = 1 computing_2 = 1 computing_3 = 1 computing_4 = 1
+		construction3 = 1 construction4 = 1 construction5 = 1 corvette_hull_3 = 1 crispr_1 = 1 crispr_2 = 1 edge = 1 electrification_2 = 1 electrification_3 = 1
+		electrification_4 = 1 energy_efficiency3 = 1 energy_efficiency4 = 1 energy_efficiency5 = 1 excavation1 = 1 excavation2 = 1 excavation3 = 1 excavation4 = 1 excavation5 = 1
+		frigate_hull_3 = 1 fuel_refining3 = 1 fuel_refining4 = 1 genetics_3 = 1 genetics_4 = 1 genetics_5 = 1 hsupa = 1 improved_renewables = 1 infantry_weapons_3 = 1
+		infantry_weapons_4 = 1 infantry_weapons_5 = 1 internet_3 = 1 internet_4 = 1 internet_access_1 = 1 land_drone_equipment_1 = 1 land_fort_building_2 = 1 land_fort_building_3 = 1 lte = 1
+		mdr_adapt_tech_1 = 1 mdr_adapt_tech_2 = 1 mdr_ammo_tech_1 = 1 mdr_ammo_tech_2 = 1 mdr_ammo_tech_3 = 1 mdr_ammo_tech_4 = 1 mdr_ammo_tech_5 = 1 mdr_clean_tech_1 = 1 mdr_clean_tech_2 = 1
+		mdr_clean_tech_3 = 1 microprocessors = 1 modern_renewables = 1 nanofibers_4 = 1 nanofibers_5 = 1 printing_4 = 1 printing_5 = 1 railway_system_04 = 1 railway_system_05 = 1
+		railway_system_06 = 1 special_forces_tech_2 = 1 special_forces_tech_3 = 1 special_forces_tech_4 = 1 special_forces_tech_5 = 1 squad_automatic_weapon = 1 support_weapons2 = 1 support_weapons3 = 1 support_weapons4 = 1
+		tandem_charge_warheads = 1 tech_combat_radar_2 = 1 tech_combat_radar_3 = 1 tech_combat_sonar_2 = 1 tech_combat_sonar_3 = 1 tech_diesel_power_systems_1 = 1 tech_diesel_power_systems_2 = 1 tech_landing_craft_2 = 1 tech_landing_craft_3 = 1
+		tech_landing_craft_4 = 1 tech_submarine_engineering_2 = 1 tech_submarine_engineering_3 = 1 tech_turret_missiles_aa_3 = 1 tech_turret_missiles_surface_3 = 1 tech_vls_aa_1 = 1 tech_vls_aa_2 = 1 tech_vls_aa_3 = 1 tech_vls_surface_1 = 1
+		tech_vls_surface_2 = 1 tech_vls_surface_3 = 1 umts = 1 util_vehicle_2 = 1 util_vehicle_3 = 1 util_vehicle_4 = 1 util_vehicle_5 = 1 utility_scale_battery_storage = 1 utility_scale_battery_storage2 = 1
+		popup = no
+	}
+	if = { limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			armor_tech_2 = 1 armor_tech_3 = 1 assault_gun_tech = 1 assault_gun_tech_2 = 1 big_autocannon_tech = 1 big_autocannon_tech_2 = 1 defensive_systems_2 = 1 defensive_systems_3 = 1 diesel_engine_tech_3 = 1
+			diesel_engine_tech_4 = 1 diesel_engine_tech_5 = 1 era_tech = 1 era_tech_2 = 1 era_tech_3 = 1 large_gun_tech = 1 medium_gun_tech = 1 medium_gun_tech_2 = 1 nsb_AA_autocannon_2 = 1
+			nsb_AA_autocannon_3 = 1 nsb_AA_upgrade_1 = 1 nsb_AA_upgrade_2 = 1 nsb_Anti_Air_1 = 1 nsb_Anti_Air_2 = 1 nsb_SHORAD_missile_2 = 1 nsb_SHORAD_missile_3 = 1 nsb_artillery_2 = 1 nsb_artillery_3 = 1
+			nsb_artillery_ammo_2 = 1 nsb_artillery_ammo_3 = 1 nsb_arty_upgrade_1 = 1 nsb_arty_upgrade_2 = 1 nsb_atgm_tech_1 = 1 nsb_atgm_tech_2 = 1 nsb_attack_helicopter_tech_1 = 1 nsb_attack_helicopter_tech_2 = 1 nsb_attack_helicopter_tech_3 = 1
+			nsb_barrel_conversions = 1 nsb_defense_tech_1 = 1 nsb_defense_tech_2 = 1 nsb_dual_role_missile_1 = 1 nsb_dual_role_missile_2 = 1 nsb_dual_role_missile_3 = 1 nsb_engine_tech_1 = 1 nsb_engine_tech_2 = 1 nsb_engine_tech_3 = 1
+			nsb_fire_modes_1 = 1 nsb_fire_modes_2 = 1 nsb_gun_pods_tech_1 = 1 nsb_gun_pods_tech_2 = 1 nsb_gun_pods_tech_3 = 1 nsb_gun_technology_2 = 1 nsb_gun_technology_3 = 1 nsb_heavy_atgm_tech_1 = 1 nsb_heavy_atgm_tech_2 = 1
+			nsb_light_nose_gun_tech_1 = 1 nsb_light_nose_gun_tech_2 = 1 nsb_light_nose_gun_tech_3 = 1 nsb_multiple_atgm_tech_1 = 1 nsb_multiple_atgm_tech_2 = 1 nsb_rocket_pods_tech_1 = 1 nsb_rocket_pods_tech_2 = 1 nsb_rocket_pods_tech_3 = 1 nsb_special_ammo_2 = 1
+			nsb_special_ammo_3 = 1 nsb_transport_helicopter_3 = 1 small_autocannon_tech_2 = 1 small_medium_gun_tech = 1 small_medium_gun_tech_2 = 1 small_medium_gun_tech_3 = 1 tank_ammo_2 = 1 tank_ammo_3 = 1 tank_components_tech_3 = 1
+			turbine_engine_tech = 1 turbine_engine_tech_2 = 1 turbine_engine_tech_3 = 1 turbine_engine_tech_4 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "No Step Back" } }
+		set_technology = {
+			AA_upgrade_1 = 1 AA_upgrade_2 = 1 AA_upgrade_3 = 1 APC_4 = 1 APC_5 = 1 Anti_Air_1 = 1 Anti_Air_2 = 1 IFV_5 = 1 MBT_2 = 1
+			MBT_3 = 1 MBT_4 = 1 Rec_tank_0 = 1 Rec_tank_1 = 1 Rec_tank_2 = 1 SP_Anti_Air_1 = 1 SP_Anti_Air_2 = 1 SP_R_arty_1 = 1 SP_R_arty_2 = 1
+			SP_arty_1 = 1 SP_arty_2 = 1 arty_upgrade_1 = 1 arty_upgrade_2 = 1 arty_upgrade_3 = 1 attack_helicopter_1 = 1 attack_helicopter_2 = 1 attack_helicopter_3 = 1 tech_arty_1 = 1
+			tech_arty_2 = 1 transport_helicopter_2 = 1 transport_helicopter_3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { has_dlc = "By Blood Alone" }
+		set_technology = {
+			avionics_1 = 1 drone_1 = 1 suicide_drone_1 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "By Blood Alone" } }
+		set_technology = {
+			Air_Kamikaze1 = 1 Air_UAV1 = 1
+			popup = no
+		}
+	}
+	if = { limit = { has_dlc = "Gotterdammerung" }
+		set_technology = {
+			SAM1 = 1 SAM2 = 1 SAM3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "Gotterdammerung" } }
+		set_technology = {
+			SAM0_non_got = 1 SAM1_non_got = 1 SAM2_non_got = 1 air_defense_non_got = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_2 = 1 decryption_3 = 1 decryption_4 = 1 encryption_2 = 1 encryption_3 = 1 encryption_4 = 1
+			popup = no
+		}
+	}
+	set_grand_doctrine = defence_in_depth
+	set_sub_doctrine = centralized_command
+	add_mastery = { amount = 130 sub_doctrine = centralized_command }
+	set_sub_doctrine = static_defense
+	add_mastery = { amount = 130 sub_doctrine = static_defense }
+	set_sub_doctrine = dedicated_elastic_defense
+	add_mastery = { amount = 130 sub_doctrine = dedicated_elastic_defense }
+	set_sub_doctrine = survival_school_focus
+	add_mastery = { amount = 130 sub_doctrine = survival_school_focus }
+	set_sub_doctrine = officer_training_focus
+	add_mastery = { amount = 130 sub_doctrine = officer_training_focus }
+	set_sub_doctrine = common_technology_army
+	add_mastery = { amount = 130 sub_doctrine = common_technology_army }
+	set_grand_doctrine = green_water
+	set_sub_doctrine = frigate_capitals
+	add_mastery = { amount = 120 sub_doctrine = frigate_capitals }
+	set_sub_doctrine = helicopter_landing_ships
+	add_mastery = { amount = 120 sub_doctrine = helicopter_landing_ships }
+	set_sub_doctrine = multirole_frigates
+	add_mastery = { amount = 120 sub_doctrine = multirole_frigates }
+	set_sub_doctrine = anti_sub_corvette
+	add_mastery = { amount = 120 sub_doctrine = anti_sub_corvette }
+	set_sub_doctrine = escort_attack_subs
+	add_mastery = { amount = 120 sub_doctrine = escort_attack_subs }
+	set_sub_doctrine = coastal_defense
+	add_mastery = { amount = 120 sub_doctrine = coastal_defense }
+	if = { limit = { has_dlc = "La Resistance" }
+		create_intelligence_agency = { name = "National Intelligence Service (EYP)" icon = GFX_intelligence_agency_logo_gre }
+		# Upgrades of the last twenty years were paid long ago: no charge and no change of opinion.
+		set_country_flag = MD_skip_treasury_cost
+		if = { limit = { has_idea = intelligence_community } set_variable = { mdr_2020_ic = intelligence_community_opinion } }
+		upgrade_intelligence_agency = upgrade_passive_defense
+		upgrade_intelligence_agency = upgrade_counter_terror_operations
+		upgrade_intelligence_agency = upgrade_training_centers
+		upgrade_intelligence_agency = upgrade_form_department
+		upgrade_intelligence_agency = upgrade_establish_cyber_operations_division
+		if = { limit = { has_idea = intelligence_community } set_variable = { intelligence_community_opinion = mdr_2020_ic } clear_variable = mdr_2020_ic }
+		clr_country_flag = MD_skip_treasury_cost
+	}
+	# END make_2020_tech.py
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		set_oob = "MDR20A_GRE_nsb"
+		else = { set_oob = "MDR20A_GRE_nonnsb" }
+	}
+	retire_character = GRE_georgios_antonakopoulos
+	recruit_character = GRE_charalampos_lalousis
+	create_field_marshal = { name = "Konstantinos Floros" portrait_path = "gfx/leaders/generic_generals/europe/europe_general_8.dds" traits = { career_officer } skill = 4 attack_skill = 4 defense_skill = 4 planning_skill = 3 logistics_skill = 3 }
+	if = { limit = { has_dlc = "Man the Guns" }
+		create_equipment_variant = {
+			name = "Roussen Class"
+			type = corvette_hull_2
+			parent_version = 0
+			modules = {
+				fixed_ship_engine_slot = module_light_surface_diesel_power_1
+				fixed_ship_fire_control_system_slot = module_digital_integrated_fire_control
+				fixed_ship_radar_slot = module_radar_2
+				fixed_ship_auxillary_slot = module_naval_missile_mount_quad
+				fixed_ship_battery_slot = module_chain_gun
+				front_1_custom_slot = module_naval_missile_mount_quad
+				rear_1_custom_slot = module_naval_missile_mount_quad
+				fixed_ship_missile_ammo_slot = module_naval_ammo_balanced_2
+			}
+		}
+	}
+	set_naval_oob = "MDR20N_GRE"
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "MDR20V_GRE_bba"
+		else = { set_air_oob = "MDR20V_GRE_nonbba" }
+	}
+	retire_character = GRE_dimitrios_gousis
+	recruit_character = GRE_stylianos_petrakis
+	set_variable = { mdr_2020_treasury = treasury }
+	complete_national_focus = GRE_turn_century
+	complete_national_focus = GRE_foreign_relations
+	complete_national_focus = GRE_unemployed
+	complete_national_focus = GRE_targeted_pension_reforms
+	complete_national_focus = GRE_regional_diplomacy
+	set_variable = { treasury = mdr_2020_treasury }
+	clear_variable = mdr_2020_treasury
+	if = { limit = { has_idea = idea_focus_unemployment_program } remove_ideas = idea_focus_unemployment_program }
+	if = { limit = { has_idea = GRE_the_drachma_idea } remove_ideas = GRE_the_drachma_idea }
+	if = { limit = { has_idea = GRE_homelessness_crisis_idea } remove_ideas = GRE_homelessness_crisis_idea }
+	if = { limit = { has_idea = GRE_cold_war_giant_1 } remove_ideas = GRE_cold_war_giant_1 }
+	if = { limit = { NOT = { has_idea = GRE_cold_war_giant_2 } } add_ideas = GRE_cold_war_giant_2 }
+	if = { limit = { has_idea = GRE_aircraft_bad_1 } remove_ideas = GRE_aircraft_bad_1 }
+	if = { limit = { NOT = { has_idea = GRE_aircraft_bad_2 } } add_ideas = GRE_aircraft_bad_2 }
+	if = { limit = { has_idea = GRE_navy_bad_1 } remove_ideas = GRE_navy_bad_1 }
+	if = { limit = { NOT = { has_idea = GRE_navy_bad_2 } } add_ideas = GRE_navy_bad_2 }
+	if = { limit = { NOT = { has_idea = GRE_austerity_2 } } add_ideas = GRE_austerity_2 }
+	if = { limit = { NOT = { has_idea = GRE_migration_cooperation_idea } } add_ideas = GRE_migration_cooperation_idea }
+	if = { limit = { NOT = { has_idea = GRE_chinese_investment } } add_ideas = GRE_chinese_investment }
+	kill_country_leader = yes
+	set_popularities = { democratic = 51 communism = 35 fascism = 0 neutrality = 7 nationalist = 7 }
+	set_politics = { ruling_party = democratic last_election = "2019.5.21" election_frequency = 48 elections_allowed = yes }
+	start_politics_input = yes
+	set_variable = { party_pop_array^1 = 0.42 }
+	set_variable = { party_pop_array^2 = 0.01 }
+	set_variable = { party_pop_array^3 = 0.08 }
+	set_variable = { party_pop_array^4 = 0.06 }
+	set_variable = { party_pop_array^5 = 0.29 }
+	set_variable = { party_pop_array^14 = 0.02 }
+	set_variable = { party_pop_array^17 = 0.01 }
+	set_variable = { party_pop_array^18 = 0.04 }
+	set_variable = { party_pop_array^20 = 0.04 }
+	set_variable = { party_pop_array^21 = 0.03 }
+	set_variable = { ruling_party = 1 }
+	startup_politics = yes
+	set_variable = { term_limit = 0 }
+	set_variable = { current_term = 1 }
+	set_variable = { conservatism_leader = 3 }
+	kill_country_leader = yes
+	create_country_leader = {
+		name = "Kyriakos Mitsotakis"
+		picture = "kyriakos_mitsotakis.dds"
+		ideology = conservatism
+		traits = { western_conservatism }
+	}
+}

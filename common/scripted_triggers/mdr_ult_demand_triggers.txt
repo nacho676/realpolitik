@@ -1,0 +1,186 @@
+# Ultimatums sent by any country from the right-click menu (mdr_ult_demand.txt).
+
+mdr_uld_nuclear = {
+	OR = {
+		mdr_ult_is_power = yes
+		is_special_project_completed = sp:sp_nuclear_bomb
+	}
+}
+
+# Scope: the target. ROOT: the sender. Who can receive one at all.
+mdr_uld_target_ok = {
+	exists = yes
+	NOT = { tag = ROOT }
+	NOT = { original_tag = ROOT }
+	NOT = { has_war_with = ROOT }
+	NOT = { is_in_faction_with = ROOT }
+	NOT = { is_subject_of = ROOT }
+	NOT = { ROOT = { is_subject_of = PREV } }
+	NOT = { has_truce_with = ROOT }
+	NOT = { ROOT = { has_guaranteed = PREV } }
+}
+
+# Scope: the sender. One threat at a time: none waiting for an answer, no menu open, no unused war goal.
+mdr_uld_sender_free = {
+	NOT = { has_country_flag = mdr_uld_pending }
+	NOT = { has_country_flag = mdr_uld_menu }
+	NOT = { has_country_flag = mdr_uld_wg }
+}
+
+# What can be demanded. Scope: the target. ROOT: the sender.
+# 1. An offensive war against another state. Two countries fighting a war of the calendar are left alone: it would start again.
+mdr_uld_has_war = {
+	has_offensive_war = yes
+	any_enemy_country = { mdr_uld_victim_ok = yes }
+}
+# Scope: the country attacked. PREV: the target. ROOT: the sender.
+mdr_uld_victim_ok = {
+	has_defensive_war_with = PREV
+	NOT = { original_tag = PREV }
+	NOT = { has_war_with = ROOT }
+	NOT = { AND = { has_country_flag = mdr_aft_scripted PREV = { has_country_flag = mdr_aft_scripted } } }
+}
+# 2. A state the sender claims or has as a core.
+mdr_uld_has_land = { any_owned_state = { mdr_uld_land_ok = yes } }
+# Scope: a state. PREV: its owner.
+mdr_uld_land_ok = {
+	OR = { is_core_of = ROOT is_claimed_by = ROOT }
+	is_controlled_by = PREV
+	is_capital = no
+}
+# 3. A military nuclear program outside the five permanent powers.
+mdr_uld_has_nuke = {
+	is_special_project_completed = sp:sp_nuclear_bomb
+	NOT = { mdr_ult_is_power = yes }
+	NOT = { has_idea = mdr_ult_inspections }
+}
+# 4. An embargo against the sender.
+mdr_uld_has_embargo = {
+	has_dlc = "By Blood Alone"
+	is_embargoing = ROOT
+}
+# 5. A strait closed by decree (not by an accident or an attack).
+mdr_uld_has_strait = {
+	OR = {
+		AND = { has_global_flag = mdr_strait_1_closed NOT = { has_global_flag = mdr_strait_1_natural } check_variable = { global.mdr_strait_1_closer = THIS.id } }
+		AND = { has_global_flag = mdr_strait_2_closed NOT = { has_global_flag = mdr_strait_2_natural } check_variable = { global.mdr_strait_2_closer = THIS.id } }
+		AND = { has_global_flag = mdr_strait_3_closed check_variable = { global.mdr_strait_3_closer = THIS.id } }
+		AND = { has_global_flag = mdr_strait_4_closed check_variable = { global.mdr_strait_4_closer = THIS.id } }
+		AND = { has_global_flag = mdr_strait_5_closed check_variable = { global.mdr_strait_5_closer = THIS.id } }
+		AND = { has_global_flag = mdr_strait_6_closed check_variable = { global.mdr_strait_6_closer = THIS.id } }
+		AND = { has_global_flag = mdr_strait_7_closed check_variable = { global.mdr_strait_7_closer = THIS.id } }
+	}
+}
+# 6. Another government. Not in one of the five powers, a subject, a country at war with itself or one that has just had this done.
+mdr_uld_has_gov = {
+	NOT = { mdr_ult_is_power = yes }
+	is_subject = no
+	has_civil_war = no
+	NOT = { has_idea = mdr_uld_imposed }
+	NOT = { has_idea = non_state_actor }
+}
+# 7. A smaller army. Nobody disarms while it is being invaded.
+mdr_uld_has_army = {
+	NOT = { mdr_ult_is_power = yes }
+	is_subject = no
+	has_defensive_war = no
+	check_variable = { num_divisions > 4 }
+	NOT = { has_idea = mdr_uld_disarmed }
+}
+mdr_uld_has_any = {
+	OR = {
+		mdr_uld_has_gov = yes
+		mdr_uld_has_army = yes
+		mdr_uld_has_embargo = yes
+		mdr_uld_has_strait = yes
+		mdr_uld_has_nuke = yes
+		mdr_uld_has_land = yes
+		mdr_uld_has_war = yes
+	}
+}
+
+# Scope: the target. A nuclear power that is its ally or guarantees it. ROOT: the sender.
+mdr_uld_shielded = {
+	any_other_country = {
+		OR = { is_in_faction_with = PREV has_guaranteed = PREV }
+		NOT = { tag = ROOT }
+		mdr_uld_nuclear = yes
+	}
+}
+
+# AI sender (ROOT = THIS). Peace, money, power to spare and no war of the calendar.
+mdr_uld_ai_ready = {
+	is_ai = yes
+	has_war = no
+	is_subject = no
+	has_political_power > 153
+	has_stability > 0.37
+	mdr_uld_sender_free = yes
+	NOT = { has_country_flag = mdr_uld_cd }
+	NOT = { has_country_flag = mdr_aft_scripted }
+	NOT = { mdr_split_locked = yes }
+	NOT = { ai_has_major_economic_problems = yes }
+}
+
+# Scope: the target. ROOT: the AI sender. Input: temp variable mdr_uld_r (0 to 1), rolled once.
+# Between two AIs no border moves before 2030, and with the historical rule only an embargo or a closed strait counts, and rarely.
+mdr_uld_ai_target = {
+	ROOT = { has_opinion = { target = PREV value < -23 } }
+	mdr_uld_target_ok = yes
+	strength_ratio = { tag = ROOT ratio < 0.37 }
+	NOT = { ROOT = { has_country_flag = mdr_uld_cd@PREV } }
+	NOT = { has_country_flag = mdr_aft_scripted }
+	NOT = { mdr_split_locked = yes }
+	OR = {
+		is_ai = no
+		NOT = { has_game_rule = { rule = mdr_rule_world_events option = historical } }
+		check_variable = { mdr_uld_r < 0.06 }
+	}
+	OR = {
+		mdr_uld_has_embargo = yes
+		mdr_uld_has_strait = yes
+		AND = {
+			mdr_uld_has_land = yes
+			OR = { is_ai = no NOT = { ROOT = { mdr_ai_hist_war_blocked = yes } } }
+		}
+		AND = {
+			OR = { is_ai = no NOT = { has_game_rule = { rule = mdr_rule_world_events option = historical } } }
+			ROOT = { mdr_ult_is_power = yes }
+			OR = {
+				mdr_uld_has_war = yes
+				mdr_uld_has_nuke = yes
+				AND = {
+					has_opinion = { target = ROOT value < -50 }
+					OR = { mdr_uld_has_gov = yes mdr_uld_has_army = yes }
+				}
+			}
+		}
+	}
+	mdr_uld_shielded = no
+}
+
+# Scope: the target when the ultimatum opens. The demand still makes sense (copied variables mdr_uldr_*).
+mdr_uld_still = {
+	NOT = { has_war_with = var:mdr_ult_sender }
+	NOT = { is_in_faction_with = var:mdr_ult_sender }
+	OR = {
+		AND = { check_variable = { mdr_uldr_type = 1 } has_war_with = var:mdr_uldr_vic }
+		AND = { check_variable = { mdr_uldr_type = 2 } var:mdr_uldr_state = { is_owned_by = PREV } }
+		AND = { check_variable = { mdr_uldr_type = 3 } NOT = { has_idea = mdr_ult_inspections } }
+		AND = { check_variable = { mdr_uldr_type = 4 } is_embargoing = var:mdr_ult_sender }
+		AND = { check_variable = { mdr_uldr_type = 5 } mdr_uld_has_strait = yes }
+		AND = { check_variable = { mdr_uldr_type = 6 } mdr_uld_has_gov = yes }
+		AND = { check_variable = { mdr_uldr_type = 7 } mdr_uld_has_army = yes }
+	}
+}
+
+# Scope: the target. A country that could protect it. PREV: the target.
+mdr_uld_helper_ok = {
+	OR = { mdr_ult_is_power = yes has_guaranteed = PREV is_faction_leader = yes }
+	NOT = { has_country_flag = mdr_uld_asking }
+	NOT = { is_in_faction_with = PREV }
+	NOT = { has_war_with = PREV }
+	is_subject = no
+	has_opinion = { target = PREV value > 13 }
+	NOT = { any_allied_country = { has_country_flag = mdr_uld_asking } }
+}

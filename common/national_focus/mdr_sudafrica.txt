@@ -9,7 +9,7 @@ focus_tree = {
 	default = no
 	reset_on_civilwar = no
 	initial_show_position = { focus = mdr_saf_P1 }
-	continuous_focus_position = { x = 50 y = 1700 }
+	continuous_focus_position = { x = 3328 y = 0 }
 
 	shortcut = {
 		name = mdr_saf_sc_P
@@ -100,7 +100,12 @@ focus_tree = {
 			add_ideas = mdr_saf_rainbow_constitution
 			add_political_power = 43
 		}
-		ai_will_do = { base = 45 }
+		ai_will_do = {
+			base = 45
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -119,11 +124,18 @@ focus_tree = {
 			change_relative_party_popularity = yes
 			add_political_power = 31
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P3
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Workers_Democracy
 		x = 32
 		y = 3
@@ -138,11 +150,18 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.03 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P4
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_electoral_reforms
 		x = 22
 		y = 2
@@ -154,11 +173,19 @@ focus_tree = {
 			add_ideas = mdr_saf_batho_pele
 			decrease_corruption = yes
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P5
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = SAF_DA_focus
 		x = 26
 		y = 2
@@ -174,11 +201,19 @@ focus_tree = {
 			change_relative_party_popularity = yes
 			add_stability = 0.02
 		}
-		ai_will_do = { base = 25 }
+		ai_will_do = {
+			base = 25
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P6
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Policeman
 		x = 23
 		y = 3
@@ -191,11 +226,19 @@ focus_tree = {
 			add_ideas = mdr_saf_scorpions
 			decrease_corruption = yes
 		}
-		ai_will_do = { base = 25 }
+		ai_will_do = {
+			base = 25
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P7
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = elections_rigged
 		x = 30
 		y = 3
@@ -216,11 +259,19 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = -0.03 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 20 }
+		ai_will_do = {
+			base = 20
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P8
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = elections_01
 		x = 28
 		y = 4
@@ -238,11 +289,19 @@ focus_tree = {
 			add_stability = 0.05
 			add_political_power = 41
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P9
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Ripping_Papers
 		x = 23
 		y = 4
@@ -256,11 +315,19 @@ focus_tree = {
 			add_political_power = -17
 			increase_corruption = yes
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P10
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Decentralization
 		x = 17
 		y = 3
@@ -278,6 +345,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_P11
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Election
 		x = 23
 		y = 5
@@ -295,11 +365,18 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.03 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P12A
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = SAF_ANC_focus
 		x = 18
 		y = 6
@@ -319,11 +396,19 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.05 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P13A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Redraw_Borders
 		x = 9
 		y = 7
@@ -335,11 +420,18 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_P13A"
 			mdr_saf_cope_split = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P14A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Spy_Sabotage
 		x = 12
 		y = 8
@@ -358,6 +450,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_P15A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = SAF_ANC_focus
 		x = 6
 		y = 9
@@ -374,7 +469,11 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.05 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -397,6 +496,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_P17A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = African_union_focus
 		x = 5
 		y = 10
@@ -411,11 +513,19 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.37 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P18A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = money
 		x = 10
 		y = 12
@@ -427,11 +537,17 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_P18A"
 			country_event = { id = mdr_saf.2 }
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P19A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = judiciary
 		x = 8
 		y = 13
@@ -472,11 +588,16 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.03 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 25 }
+		ai_will_do = {
+			base = 25
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P12B
+		available = { mdr_2020_open_road = yes }
 		icon = SAF_SANAC
 		x = 23
 		y = 6
@@ -492,6 +613,9 @@ focus_tree = {
 		ai_will_do = {
 			base = 3
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical NOT = { mdr_start_2020 = yes } }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion NOT = { mdr_start_2020 = yes } }
 		}
 	}
 
@@ -511,6 +635,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 3
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
 		}
 	}
 
@@ -531,6 +656,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 3
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_mbeki }
 		}
 	}
 
@@ -558,6 +684,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_P21
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Election_graphics
 		x = 16
 		y = 14
@@ -570,11 +699,18 @@ focus_tree = {
 			country_event = { id = mdr_saf.12 }
 			add_political_power = 37
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P22R
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = election3
 		x = 26
 		y = 15
@@ -593,11 +729,17 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.03 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical NOT = { mdr_start_2020 = yes } }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P23R
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = judiciary_reform
 		x = 26
 		y = 16
@@ -609,7 +751,10 @@ focus_tree = {
 			add_ideas = mdr_saf_zondo
 			decrease_corruption = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -627,7 +772,11 @@ focus_tree = {
 			add_ideas = mdr_saf_batohi_npa
 			decrease_corruption = yes
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -667,11 +816,16 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.03 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_P22Z
+		available = { mdr_2020_open_road = yes }
 		icon = elections_bos
 		x = 31
 		y = 15
@@ -688,6 +842,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 3
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion NOT = { mdr_start_2020 = yes } }
 		}
 	}
 
@@ -714,6 +870,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 3
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
 		}
 	}
 
@@ -734,6 +891,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 2
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -750,7 +909,11 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_P30"
 			country_event = { id = mdr_saf.5 }
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -775,7 +938,11 @@ focus_tree = {
 			change_relative_party_popularity = yes
 			add_stability = 0.05
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -792,7 +959,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = 0.37 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -811,7 +981,10 @@ focus_tree = {
 			change_relative_party_popularity = yes
 			add_stability = 0.03
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -831,6 +1004,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 2
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion }
 		}
 	}
 
@@ -859,11 +1034,16 @@ focus_tree = {
 		ai_will_do = {
 			base = 2
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion }
 		}
 	}
 
 	focus = {
 		id = mdr_saf_P40
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = decentralized_economy
 		x = 21
 		y = 3
@@ -884,6 +1064,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_P41
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Factionalism
 		x = 20
 		y = 4
@@ -904,6 +1087,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_P42
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = SAF_EFF_focus
 		x = 3
 		y = 11
@@ -965,6 +1151,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_P45A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = elections_banned
 		x = 30
 		y = 5
@@ -983,6 +1172,7 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_P45B
+		available = { mdr_2020_open_road = yes }
 		icon = Generic_Liberalism
 		x = 25
 		y = 5
@@ -1016,6 +1206,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_P47
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Zulu_Res
 		x = 14
 		y = 4
@@ -1084,7 +1277,10 @@ focus_tree = {
 			add_stability = 0.05
 			add_political_power = 31
 		}
-		ai_will_do = { base = 20 }
+		ai_will_do = {
+			base = 20
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -1099,11 +1295,18 @@ focus_tree = {
 			add_ideas = mdr_saf_gear
 			add_political_power = 31
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_E2
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = federal_reserve
 		x = 19
 		y = 27
@@ -1117,7 +1320,10 @@ focus_tree = {
 			add_ideas = mdr_saf_inflation_targeting
 			add_stability = 0.03
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -1136,11 +1342,17 @@ focus_tree = {
 			add_political_power = 23
 			add_stability = 0.03
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical NOT = { mdr_start_2020 = yes } }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_E4
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = mining
 		x = 33
 		y = 28
@@ -1159,6 +1371,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E5
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_industrialists
 		x = 23
 		y = 28
@@ -1171,11 +1386,16 @@ focus_tree = {
 			add_ideas = mdr_saf_asgisa
 			increase_economic_growth = yes
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_E6A
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_communist_industry
 		x = 28
 		y = 29
@@ -1191,11 +1411,13 @@ focus_tree = {
 		ai_will_do = {
 			base = 25
 			modifier = { factor = 0.4 date < 2008.1.1 }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion NOT = { mdr_start_2020 = yes } }
 		}
 	}
 
 	focus = {
 		id = mdr_saf_E6B
+		available = { mdr_2020_open_road = yes }
 		icon = economic_banks
 		x = 23
 		y = 29
@@ -1211,11 +1433,15 @@ focus_tree = {
 		ai_will_do = {
 			base = 20
 			modifier = { factor = 0.5 date > 2009.4.1 }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
 		}
 	}
 
 	focus = {
 		id = mdr_saf_E7A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = construct_factory
 		x = 23
 		y = 30
@@ -1233,6 +1459,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E8A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Public_Works
 		x = 23
 		y = 31
@@ -1250,6 +1479,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E9A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_modernize_agriculture_2
 		x = 22
 		y = 32
@@ -1280,7 +1512,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = 0.57 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 25 }
+		ai_will_do = {
+			base = 25
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -1296,7 +1531,10 @@ focus_tree = {
 			increase_economic_growth = yes
 			add_stability = -0.04
 		}
-		ai_will_do = { base = 15 }
+		ai_will_do = {
+			base = 15
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -1313,11 +1551,16 @@ focus_tree = {
 			set_temp_variable = { treasury_change = 0.43 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 15 }
+		ai_will_do = {
+			base = 15
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_E11
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = geo_goldmine
 		x = 42
 		y = 29
@@ -1335,6 +1578,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E12
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = PB_Generic_Mining_Industry
 		x = 35
 		y = 29
@@ -1351,6 +1596,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E13
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Farmers_strike
 		x = 32
 		y = 30
@@ -1400,6 +1648,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E16
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = coal_mining
 		x = 44
 		y = 29
@@ -1451,6 +1701,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E19
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Open_Cast_Mining
 		x = 30
 		y = 31
@@ -1502,6 +1755,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E22
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bmw_car
 		x = 25
 		y = 30
@@ -1536,6 +1792,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E26
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Railroads
 		x = 20
 		y = 29
@@ -1547,11 +1805,17 @@ focus_tree = {
 			279 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
 			279 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_E27
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Great_northern_railway
 		x = 19
 		y = 30
@@ -1588,6 +1852,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E28
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = EU_Banking
 		x = 19
 		y = 28
@@ -1621,6 +1887,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E30
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = IMFC
 		x = 14
 		y = 29
@@ -1635,11 +1904,17 @@ focus_tree = {
 			modify_treasury_effect = yes
 			add_political_power = 23
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_E31
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = SER_nodebts
 		x = 5
 		y = 30
@@ -1654,7 +1929,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.43 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -1676,6 +1954,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E34
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = enviroment_tax
 		x = 53
 		y = 30
@@ -1694,6 +1975,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E46
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = money
 		x = 21
 		y = 28
@@ -1707,7 +1991,10 @@ focus_tree = {
 			modify_treasury_effect = yes
 			add_timed_idea = { idea = mdr_saf_rand_crash days = 365 }
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -1745,6 +2032,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E37
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Tourism_is_our_oil
 		x = 33
 		y = 27
@@ -1762,6 +2051,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E38
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = stop_illegal_fishing
 		x = 35
 		y = 28
@@ -1779,6 +2071,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E41
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = SAF_saa
 		x = 36
 		y = 30
@@ -1795,6 +2089,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E42
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = crm_airport
 		x = 39
 		y = 31
@@ -1810,7 +2107,10 @@ focus_tree = {
 			modify_treasury_effect = yes
 			275 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -1868,6 +2168,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_N1
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = SAF_eskom
 		x = 7
 		y = 36
@@ -1878,11 +2180,18 @@ focus_tree = {
 			add_ideas = mdr_saf_eskom_surplus
 			274 = { add_building_construction = { type = fossil_powerplant level = 1 instant_build = yes } }
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 3700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_N2
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Public_Works
 		x = 12
 		y = 37
@@ -1896,11 +2205,18 @@ focus_tree = {
 			add_ideas = mdr_saf_electricity_reform
 			add_political_power = 17
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_N3
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Coal_Power_Plant
 		x = 11
 		y = 38
@@ -1912,11 +2228,17 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_N3"
 			mdr_saf_load_shedding_start = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_N4
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Coal_Power_Plant
 		x = 7
 		y = 39
@@ -1932,11 +2254,18 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.43 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_N5
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = oil_green
 		x = 9
 		y = 39
@@ -1955,6 +2284,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_N6
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_banks
 		x = 14
 		y = 39
@@ -1972,6 +2303,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_N7
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Efficient_Oil_Production_Focus_Icon_V2
 		x = 10
 		y = 40
@@ -2199,6 +2533,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 8
 			modifier = { factor = 0.5 date > 2021.11.1 }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -2239,6 +2574,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_N20
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Efficient_Oil_Production_Focus_Icon_V2
 		x = 3
 		y = 37
@@ -2255,6 +2592,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_N21
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_gas
 		x = 6
 		y = 38
@@ -2289,6 +2629,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_N23
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = oil_trade
 		x = 13
 		y = 38
@@ -2323,6 +2666,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_N26
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = uranium_processing
 		x = 19
 		y = 41
@@ -2371,11 +2717,17 @@ focus_tree = {
 			add_ideas = mdr_saf_aids_epidemic
 			add_political_power = 19
 		}
-		ai_will_do = { base = 45 }
+		ai_will_do = {
+			base = 45
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_S2A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Spy_Communist
 		x = 16
 		y = 47
@@ -2399,6 +2751,7 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S2B
+		available = { mdr_2020_open_road = yes }
 		icon = ARM_free_healthcare
 		x = 21
 		y = 47
@@ -2416,11 +2769,15 @@ focus_tree = {
 		ai_will_do = {
 			base = 2
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
 	focus = {
 		id = mdr_saf_S3
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Ripping_Papers
 		x = 16
 		y = 48
@@ -2438,6 +2795,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S4
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_healthcare
 		x = 15
 		y = 49
@@ -2452,11 +2812,17 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.43 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_S5
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = american_healthcare
 		x = 13
 		y = 50
@@ -2474,6 +2840,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S6
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_healthcare
 		x = 13
 		y = 51
@@ -2491,6 +2860,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S10
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ARM_free_healthcare
 		x = 12
 		y = 47
@@ -2507,6 +2878,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S11
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = London_Health_Academy
 		x = 6
 		y = 48
@@ -2536,11 +2909,17 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.29 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_S13
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Woman2
 		x = 5
 		y = 49
@@ -2572,7 +2951,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.37 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -2594,6 +2976,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S20
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Communist_Education
 		x = 26
 		y = 47
@@ -2610,6 +2994,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S21
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BLR_High_quality_education
 		x = 29
 		y = 48
@@ -2627,6 +3014,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S22
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = CHI_school
 		x = 23
 		y = 49
@@ -2643,6 +3032,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S23A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Farmers_strike
 		x = 23
 		y = 50
@@ -2661,6 +3053,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S23B
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BLR_High_quality_education
 		x = 20
 		y = 51
@@ -2676,11 +3071,16 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.57 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_S24
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = mining_research
 		x = 27
 		y = 49
@@ -2697,6 +3097,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S30
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Policeman
 		x = 24
 		y = 47
@@ -2713,6 +3115,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S31
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ISR_police_stuff
 		x = 31
 		y = 48
@@ -2729,6 +3133,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S32
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Dutch_Military_Police
 		x = 35
 		y = 49
@@ -2746,6 +3153,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S33
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Working_Women
 		x = 29
 		y = 49
@@ -2778,6 +3188,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S35
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = cyber_police
 		x = 33
 		y = 49
@@ -2839,7 +3252,10 @@ focus_tree = {
 			add_ideas = mdr_saf_land_reform
 			add_political_power = 17
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+		}
 	}
 
 	focus = {
@@ -2869,6 +3285,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 14
 			modifier = { factor = 2 date > 2024.10.1 }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical NOT = { mdr_start_2020 = yes } }
 		}
 	}
 
@@ -2891,11 +3308,15 @@ focus_tree = {
 		ai_will_do = {
 			base = 16
 			modifier = { factor = 0.5 date > 2024.10.1 }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical NOT = { mdr_start_2020 = yes } }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
 	focus = {
 		id = mdr_saf_S42
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Working_Class_Family
 		x = 37
 		y = 47
@@ -2908,7 +3329,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.43 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -2929,6 +3353,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S44
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ENG_labour
 		x = 36
 		y = 48
@@ -2946,6 +3373,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S45
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Working_Class_Family
 		x = 38
 		y = 48
@@ -2963,6 +3393,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S46
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Loadsamoney
 		x = 37
 		y = 49
@@ -2977,11 +3410,17 @@ focus_tree = {
 			modify_treasury_effect = yes
 			add_stability = 0.04
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_S50
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ITA_Focus_Passport
 		x = 20
 		y = 48
@@ -3000,6 +3439,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S51
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = CHI_passport
 		x = 17
 		y = 49
@@ -3127,11 +3569,18 @@ focus_tree = {
 			if = { limit = { country_exists = NAM } NAM = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_15 } } }
 			if = { limit = { country_exists = MOZ } MOZ = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_15 } } }
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_R2
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = customs_union
 		x = 12
 		y = 56
@@ -3146,7 +3595,11 @@ focus_tree = {
 			if = { limit = { country_exists = LES } LES = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_15 } } }
 			if = { limit = { country_exists = SWA } SWA = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_15 } } }
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
+		}
 	}
 
 	focus = {
@@ -3168,6 +3621,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R4
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = AFR_unite_africa
 		x = 21
 		y = 57
@@ -3218,6 +3674,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R10
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = AFR_speak_swahili
 		x = 20
 		y = 56
@@ -3230,11 +3689,17 @@ focus_tree = {
 			add_ideas = mdr_saf_zim_refugees
 			add_political_power = -11
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_R11A
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Intelligence_Gathering
 		x = 13
 		y = 57
@@ -3250,11 +3715,14 @@ focus_tree = {
 		ai_will_do = {
 			base = 30
 			modifier = { factor = 0.3 date > 2013.1.1 }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
 		}
 	}
 
 	focus = {
 		id = mdr_saf_R11B
+		available = { mdr_2020_open_road = yes }
 		icon = Generic_Spy_Sabotage
 		x = 16
 		y = 57
@@ -3271,11 +3739,16 @@ focus_tree = {
 		ai_will_do = {
 			base = 2
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_gendarme NOT = { mdr_start_2020 = yes } }
 		}
 	}
 
 	focus = {
 		id = mdr_saf_R12
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Intelligence_Gathering
 		x = 11
 		y = 58
@@ -3288,11 +3761,18 @@ focus_tree = {
 			add_political_power = 23
 			if = { limit = { country_exists = ZIM } ZIM = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_15 } } }
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_R13
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = KHM_democratic_coalition
 		x = 11
 		y = 60
@@ -3310,6 +3790,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R14
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Redraw_Borders
 		x = 11
 		y = 61
@@ -3344,6 +3827,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R20
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Transport_Helicopter
 		x = 27
 		y = 56
@@ -3395,6 +3881,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R25
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = angolan_oil
 		x = 16
 		y = 56
@@ -3413,6 +3902,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R30
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_African_Soldier
 		x = 31
 		y = 57
@@ -3430,6 +3922,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R31
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Focus_African_Liberation
 		x = 26
 		y = 58
@@ -3447,6 +3942,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R32
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = african_conflict
 		x = 25
 		y = 59
@@ -3483,6 +3981,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R35
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_African_Soldier
 		x = 28
 		y = 58
@@ -3501,6 +4002,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R40
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Influence_North_Africa
 		x = 24
 		y = 58
@@ -3519,6 +4023,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R41
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_korea_peace
 		x = 13
 		y = 58
@@ -3553,6 +4060,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R50
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = african_investment
 		x = 11
 		y = 57
@@ -3565,11 +4074,18 @@ focus_tree = {
 			set_temp_variable = { treasury_change = 0.37 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_R51
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = export_economy
 		x = 4
 		y = 58
@@ -3634,7 +4150,11 @@ focus_tree = {
 			add_political_power = 31
 			add_stability = 0.02
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_gendarme NOT = { mdr_start_2020 = yes } }
+		}
 	}
 
 	focus = {
@@ -3652,7 +4172,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = 0.21 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+		}
 	}
 
 	focus = {
@@ -3673,6 +4196,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 2
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
 		}
 	}
 
@@ -3692,6 +4217,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 2
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
 		}
 	}
 
@@ -3707,7 +4233,10 @@ focus_tree = {
 			add_ideas = mdr_saf_sandf_integration
 			army_experience = 10
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
+		}
 	}
 
 	focus = {
@@ -3723,7 +4252,10 @@ focus_tree = {
 			add_ideas = mdr_saf_defence_review
 			add_political_power = 23
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
+		}
 	}
 
 	focus = {
@@ -3742,11 +4274,17 @@ focus_tree = {
 			modify_treasury_effect = yes
 			increase_corruption = yes
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_M4
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Portuguese_Air_Force
 		x = 4
 		y = 68
@@ -3764,6 +4302,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_M5
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Maritime
 		x = 6
 		y = 68
@@ -3797,6 +4338,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_M10
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = construct_factory
 		x = 17
 		y = 68
@@ -3813,6 +4356,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_M11
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Transport_Aircraft
 		x = 20
 		y = 69
@@ -3827,11 +4373,17 @@ focus_tree = {
 			modify_treasury_effect = yes
 			add_ideas = mdr_saf_equipment_decline
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_M12
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Armored_Troops
 		x = 17
 		y = 70
@@ -3864,7 +4416,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.29 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -3918,6 +4473,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_M20
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ARM_ssr_border_troops
 		x = 22
 		y = 67
@@ -3935,6 +4493,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_M21
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Support_Equipment
 		x = 2
 		y = 69
@@ -3952,6 +4513,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_M22
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = cyber_police
 		x = 13
 		y = 67
@@ -4070,6 +4634,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_M40
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = LIB_prohibit_nuclear
 		x = 24
 		y = 67
@@ -4082,7 +4648,10 @@ focus_tree = {
 			add_political_power = 31
 			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_15 } } }
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
+		}
 	}
 
 	focus = {
@@ -4099,7 +4668,10 @@ focus_tree = {
 			add_political_power = 23
 			if = { limit = { country_exists = BRA } BRA = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_15 } } }
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
+		}
 	}
 
 	focus = {
@@ -4116,7 +4688,10 @@ focus_tree = {
 			add_political_power = 17
 			country_event = { id = mdr_safx.40 days = 300 }
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
+		}
 	}
 
 	focus = {
@@ -4136,6 +4711,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 2
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
 		}
 	}
 
@@ -4156,6 +4732,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 2
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
 		}
 	}
 
@@ -4177,6 +4754,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
 		}
 	}
 
@@ -4213,6 +4791,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_I3
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Religious_Unity
 		x = 48
 		y = 66
@@ -4246,6 +4826,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_I5
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Major_City
 		x = 41
 		y = 66
@@ -4298,6 +4881,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_I8
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Religious_Unity
 		x = 40
 		y = 68
@@ -4314,6 +4899,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_I9
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = film_industry
 		x = 45
 		y = 67
@@ -4350,6 +4937,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_I12
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Religious_Unity
 		x = 38
 		y = 69
@@ -4367,6 +4957,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_I13
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_DEN_national_unity
 		x = 42
 		y = 68
@@ -4417,6 +5010,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_I20
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = housing_secured
 		x = 40
 		y = 69
@@ -4434,6 +5030,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_I21
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_rio_statue
 		x = 39
 		y = 70
@@ -4608,11 +5207,17 @@ focus_tree = {
 			add_ideas = mdr_saf_renaissance
 			add_political_power = 37
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_X2
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ExpandTrade
 		x = 16
 		y = 78
@@ -4626,11 +5231,18 @@ focus_tree = {
 			if = { limit = { country_exists = FRA } FRA = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_15 } } }
 			if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_15 } } }
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_X3
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = SAF_commonwealth_ties
 		x = 13
 		y = 78
@@ -4645,7 +5257,11 @@ focus_tree = {
 			set_temp_variable = { treasury_change = 0.21 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -4661,11 +5277,18 @@ focus_tree = {
 			add_ideas = mdr_saf_nam_chair
 			add_political_power = 31
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_X5
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_asean
 		x = 7
 		y = 79
@@ -4684,6 +5307,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_X6
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ARM_peace_policy
 		x = 9
 		y = 79
@@ -4702,6 +5328,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_X7
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_arab_league
 		x = 15
 		y = 79
@@ -4715,7 +5344,11 @@ focus_tree = {
 			add_ideas = mdr_saf_unsc_seat
 			add_political_power = 37
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -4732,11 +5365,18 @@ focus_tree = {
 			if = { limit = { country_exists = RAJ } RAJ = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_25 } } }
 			if = { limit = { country_exists = BRA } BRA = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_25 } } }
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_X9
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = FRA_coalition_of_european_kings
 		x = 12
 		y = 80
@@ -4750,11 +5390,18 @@ focus_tree = {
 			if = { limit = { country_exists = RAJ } RAJ = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_25 } } }
 			if = { limit = { country_exists = BRA } BRA = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_25 } } }
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_X10
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ExpandTrade
 		x = 15
 		y = 81
@@ -4771,11 +5418,18 @@ focus_tree = {
 			if = { limit = { country_exists = BRA } BRA = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_15 } } }
 			if = { limit = { country_exists = RAJ } RAJ = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_15 } } }
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_X11
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = IMFC
 		x = 8
 		y = 82
@@ -4789,7 +5443,11 @@ focus_tree = {
 			set_temp_variable = { treasury_change = 0.37 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -4812,6 +5470,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_X13
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = CHI_russia_china_equal_partners
 		x = 15
 		y = 82
@@ -4859,7 +5520,11 @@ focus_tree = {
 			add_ideas = mdr_saf_active_neutral
 			add_political_power = 37
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -4900,6 +5565,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 2
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
 		}
 	}
 
@@ -4924,6 +5591,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 2
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion }
 		}
 	}
 
@@ -4979,7 +5648,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.43 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -5034,6 +5706,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_T1
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = uranium_processing
 		x = 43
 		y = 77
@@ -5044,11 +5718,16 @@ focus_tree = {
 			add_ideas = mdr_saf_necsa
 			add_political_power = 17
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_T2
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Eu_nuclear_power
 		x = 34
 		y = 78
@@ -5061,11 +5740,18 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.29 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_T3
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = science
 		x = 26
 		y = 79
@@ -5081,7 +5767,10 @@ focus_tree = {
 			modify_treasury_effect = yes
 			add_political_power = 11
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_mbeki }
+		}
 	}
 
 	focus = {
@@ -5102,6 +5791,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_T5
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = science2
 		x = 50
 		y = 78
@@ -5119,6 +5811,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_T6
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = rocketry
 		x = 55
 		y = 79
@@ -5136,6 +5831,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_T10
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Cult_of_Reason
 		x = 42
 		y = 78
@@ -5153,6 +5851,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_T11
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = software_tech_park
 		x = 33
 		y = 79
@@ -5222,6 +5923,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_T20
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = mining_research
 		x = 45
 		y = 78
@@ -5238,6 +5941,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_T21
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = hydroelectric
 		x = 40
 		y = 79
@@ -5321,11 +6027,16 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.13 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 25 }
+		ai_will_do = {
+			base = 25
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_saf_T30
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = research4
 		x = 48
 		y = 78
@@ -5342,6 +6053,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_T31
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BLR_High_quality_education
 		x = 53
 		y = 79
@@ -5392,6 +6106,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_P51
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_civil_industry
 		x = 32
 		y = 5
@@ -5408,6 +6124,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_P52
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Ripping_Papers
 		x = 27
 		y = 17
@@ -5564,6 +6283,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_N28
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = oil_companies
 		x = 19
 		y = 40
@@ -5615,6 +6337,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_S54
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Communist_Education
 		x = 26
 		y = 50
@@ -5649,6 +6374,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R56
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = SAF_sadc
 		x = 7
 		y = 57
@@ -5685,6 +6413,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_R58
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_korea_peace
 		x = 16
 		y = 59
@@ -5751,6 +6482,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_M29
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_reserve
 		x = 19
 		y = 68
@@ -5786,6 +6520,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_I18
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = arm_sport
 		x = 51
 		y = 67
@@ -5825,7 +6562,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_P5 }
 		mutually_exclusive = { focus = mdr_saf_P7 }
-		available = { date > 2002.6.1 }
+		available = { mdr_2020_open_road = yes date > 2002.6.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_P7B"
@@ -5839,11 +6576,17 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical NOT = { mdr_start_2020 = yes } }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion NOT = { mdr_start_2020 = yes } }
 		}
 	}
 
 	focus = {
 		id = mdr_saf_P57
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_conspiracy
 		x = 5
 		y = 8
@@ -5862,7 +6605,11 @@ focus_tree = {
 			add_stability = -0.02
 			country_event = { id = mdr_safx.1 days = 2560 }
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -5873,7 +6620,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = mdr_saf_P13A }
 		mutually_exclusive = { focus = mdr_saf_P57 }
-		available = { date > 2009.3.1 }
+		available = { mdr_2020_open_road = yes date > 2009.3.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_P58"
@@ -5892,6 +6639,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical NOT = { mdr_start_2020 = yes } }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion NOT = { mdr_start_2020 = yes } }
 		}
 	}
 
@@ -5953,7 +6702,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_P13A }
 		mutually_exclusive = { focus = mdr_saf_P14A }
-		available = { date > 2008.10.1 }
+		available = { mdr_2020_open_road = yes date > 2008.10.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_P14C"
@@ -5996,6 +6745,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
 		}
 	}
 
@@ -6021,11 +6771,15 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
 		}
 	}
 
 	focus = {
 		id = mdr_saf_P60
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Enough
 		x = 6
 		y = 11
@@ -6041,7 +6795,11 @@ focus_tree = {
 			add_stability = 0.02
 			country_event = { id = mdr_safx.4 days = 150 }
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical NOT = { mdr_start_2020 = yes } }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -6052,7 +6810,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_P17A }
 		mutually_exclusive = { focus = mdr_saf_P60 }
-		available = { date > 2015.10.1 }
+		available = { mdr_2020_open_road = yes date > 2015.10.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_P61"
@@ -6067,6 +6825,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion NOT = { mdr_start_2020 = yes } }
 		}
 	}
 
@@ -6091,7 +6851,11 @@ focus_tree = {
 			add_political_power = -13
 			country_event = { id = mdr_safx.6 days = 66 }
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -6121,6 +6885,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical mdr_start_2020 = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion }
 		}
 	}
 
@@ -6174,7 +6940,11 @@ focus_tree = {
 			decrease_corruption = yes
 			country_event = { id = mdr_safx.7 days = 400 }
 		}
-		ai_will_do = { base = 20 }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -6229,7 +6999,10 @@ focus_tree = {
 			change_relative_party_popularity = yes
 			add_political_power = 11
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -6255,6 +7028,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -6283,6 +7058,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
 		}
 	}
 
@@ -6309,6 +7085,7 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E60
+		available = { mdr_2020_open_road = yes }
 		icon = general_strike
 		x = 24
 		y = 27
@@ -6332,6 +7109,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion NOT = { mdr_start_2020 = yes } }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -6358,6 +7137,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
 		}
 	}
 
@@ -6383,6 +7163,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_E65
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_healthcare
 		x = 51
 		y = 30
@@ -6400,7 +7183,10 @@ focus_tree = {
 			if = { limit = { country_exists = MOZ } MOZ = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_15 } } }
 			decrease_corruption = yes
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -6411,7 +7197,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_E11 }
 		mutually_exclusive = { focus = mdr_saf_E65 }
-		available = { date > 2018.5.1 }
+		available = { mdr_2020_open_road = yes date > 2018.5.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_E66"
@@ -6435,7 +7221,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_E12 }
 		mutually_exclusive = { focus = mdr_saf_E13 }
-		available = { date > 2012.8.9 }
+		available = { mdr_2020_open_road = yes date > 2012.8.9 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_E67"
@@ -6455,6 +7241,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -6477,7 +7264,11 @@ focus_tree = {
 			if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_15 } } }
 			country_event = { id = mdr_safx.14 days = 1400 }
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion NOT = { mdr_start_2020 = yes } }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -6501,6 +7292,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -6512,7 +7305,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_E26 }
 		mutually_exclusive = { focus = mdr_saf_E27 }
-		available = { date > 2006.1.1 }
+		available = { mdr_2020_open_road = yes date > 2006.1.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_E72"
@@ -6528,6 +7321,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -6548,7 +7342,10 @@ focus_tree = {
 			add_stability = -0.02
 			country_event = { id = mdr_safx.15 days = 3 }
 		}
-		ai_will_do = { base = 14 }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -6559,7 +7356,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_E30 }
 		mutually_exclusive = { focus = mdr_saf_E31 }
-		available = { date > 2016.1.1 custom_trigger_tooltip = { tooltip = mdr_saf_tt_calm NOT = { has_idea = recession } NOT = { has_idea = depression } check_variable = { treasury > 0 } } NOT = { has_idea = mdr_saf_captured_treasury } }
+		available = { mdr_2020_open_road = yes date > 2016.1.1 custom_trigger_tooltip = { tooltip = mdr_saf_tt_calm NOT = { has_idea = recession } NOT = { has_idea = depression } check_variable = { treasury > 0 } } NOT = { has_idea = mdr_saf_captured_treasury } }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_E74"
@@ -6589,7 +7386,10 @@ focus_tree = {
 			modify_treasury_effect = yes
 			country_event = { id = mdr_safx.16 days = 5 }
 		}
-		ai_will_do = { base = 20 }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -6600,7 +7400,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_E41 }
 		mutually_exclusive = { focus = mdr_saf_E42 }
-		available = { date > 2019.12.5 }
+		available = { mdr_2020_open_road = yes date > 2019.12.5 }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_E76"
@@ -6628,7 +7428,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_N1 }
 		mutually_exclusive = { focus = mdr_saf_N2 }
-		available = { date < 2005.1.1 }
+		available = { mdr_2020_open_road = yes date < 2005.1.1 }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_N31"
@@ -6640,6 +7440,9 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 3700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion NOT = { mdr_start_2020 = yes } }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -6666,6 +7469,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
 		}
 	}
 
@@ -6689,7 +7493,10 @@ focus_tree = {
 			change_relative_party_popularity = yes
 			country_event = { id = mdr_safx.17 days = 1500 }
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion NOT = { mdr_start_2020 = yes } }
+		}
 	}
 
 	focus = {
@@ -6716,6 +7523,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -6760,6 +7569,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -6794,7 +7604,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_N20 }
 		mutually_exclusive = { focus = mdr_saf_N21 }
-		available = { date < 2016.6.1 date > 2007.1.1 }
+		available = { mdr_2020_open_road = yes date < 2016.6.1 date > 2007.1.1 }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_N38"
@@ -6810,6 +7620,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -6835,6 +7646,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -6898,6 +7710,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -6909,7 +7722,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_S11 }
 		mutually_exclusive = { focus = mdr_saf_S13 }
-		available = { date > 2020.3.5 }
+		available = { mdr_2020_open_road = yes date > 2020.3.5 }
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_S16"
@@ -6925,6 +7738,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -6952,7 +7766,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_S23A }
 		mutually_exclusive = { focus = mdr_saf_S23B }
-		available = { date > 2017.12.1 }
+		available = { mdr_2020_open_road = yes date > 2017.12.1 }
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_S26"
@@ -6966,11 +7780,15 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
 	focus = {
 		id = mdr_saf_S27
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = CHI_school
 		x = 25
 		y = 49
@@ -7074,6 +7892,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -7104,6 +7923,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
 		}
 	}
 
@@ -7129,6 +7949,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
 		}
 	}
 
@@ -7149,7 +7970,11 @@ focus_tree = {
 			add_stability = 0.02
 			add_political_power = 11
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical mdr_start_2020 = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -7250,6 +8075,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -7261,7 +8087,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_R10 }
 		mutually_exclusive = { focus = mdr_saf_R11A focus = mdr_saf_R11B }
-		available = { date > 2002.3.13 }
+		available = { mdr_2020_open_road = yes date > 2002.3.13 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_R11C"
@@ -7276,11 +8102,17 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_gendarme NOT = { mdr_start_2020 = yes } }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
 	focus = {
 		id = mdr_saf_R16
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Maritime
 		x = 14
 		y = 59
@@ -7311,7 +8143,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_R12 }
 		mutually_exclusive = { focus = mdr_saf_R16 }
-		available = { date > 2008.4.10 }
+		available = { mdr_2020_open_road = yes date > 2008.4.10 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_R17"
@@ -7376,7 +8208,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_R30 }
 		mutually_exclusive = { focus = mdr_saf_R35 }
-		available = { date > 2013.1.1 }
+		available = { mdr_2020_open_road = yes date > 2013.1.1 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_R37"
@@ -7399,7 +8231,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_R4 }
 		mutually_exclusive = { focus = mdr_saf_R40 }
-		available = { date > 2011.3.10 date < 2011.12.31 }
+		available = { mdr_2020_open_road = yes date > 2011.3.10 date < 2011.12.31 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_R43"
@@ -7595,7 +8427,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_M10 }
 		mutually_exclusive = { focus = mdr_saf_M11 }
-		available = { date > 2009.11.5 }
+		available = { mdr_2020_open_road = yes date > 2009.11.5 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_M18"
@@ -7609,6 +8441,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -7660,7 +8493,10 @@ focus_tree = {
 			add_stability = 0.02
 			add_political_power = 11
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -7696,7 +8532,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_M20 }
 		mutually_exclusive = { focus = mdr_saf_M29 }
-		available = { date > 2014.3.1 }
+		available = { mdr_2020_open_road = yes date > 2014.3.1 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_EXPENDITURE }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_M36"
@@ -7711,6 +8547,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -7731,7 +8568,10 @@ focus_tree = {
 			set_country_flag = mdr_saf_heu_kept
 			add_war_support = 0.02
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
+		}
 	}
 
 	focus = {
@@ -7756,6 +8596,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_gendarme }
 		}
 	}
 
@@ -7783,6 +8624,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_gendarme }
 		}
 	}
 
@@ -7794,7 +8636,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_I2 }
 		mutually_exclusive = { focus = mdr_saf_I24 }
-		available = { date > 2003.4.15 }
+		available = { mdr_2020_open_road = yes date > 2003.4.15 }
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_I23"
@@ -7819,6 +8661,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_I24
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = windmills
 		x = 43
 		y = 67
@@ -7844,7 +8689,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_I1 }
 		mutually_exclusive = { focus = mdr_saf_I5 }
-		available = { date > 2005.5.1 }
+		available = { mdr_2020_open_road = yes date > 2005.5.1 }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_I28"
@@ -7880,6 +8725,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_I34
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Focus_Dice_Roll
 		x = 50
 		y = 68
@@ -7896,6 +8744,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_I35
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Focus_Generic_Molotov
 		x = 54
 		y = 66
@@ -7913,6 +8764,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_saf_X16
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Qing
 		x = 16
 		y = 80
@@ -7929,7 +8783,11 @@ focus_tree = {
 			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_saf_rel_neg_15 } } }
 			add_stability = -0.02
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_oposicion }
+		}
 	}
 
 	focus = {
@@ -7940,7 +8798,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = mdr_saf_X7 }
 		mutually_exclusive = { focus = mdr_saf_X16 }
-		available = { date > 2007.1.10 }
+		available = { mdr_2020_open_road = yes date > 2007.1.10 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_X17"
@@ -7954,6 +8812,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical NOT = { mdr_start_2020 = yes } }
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_oposicion NOT = { mdr_start_2020 = yes } }
 		}
 	}
 
@@ -8040,7 +8900,10 @@ focus_tree = {
 			add_political_power = 23
 			add_stability = 0.01
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 0 has_global_flag = mdr_path_saf_radical }
+		}
 	}
 
 	focus = {
@@ -8066,6 +8929,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_radical }
 		}
 	}
 
@@ -8119,6 +8983,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -8167,18 +9032,20 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_T2 }
 		mutually_exclusive = { focus = mdr_saf_T3 }
-		available = { date > 2010.2.1 }
+		available = { mdr_2020_open_road = yes date > 2010.2.1 }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_T7"
 			set_temp_variable = { treasury_change = -0.59 }
 			modify_treasury_effect = yes
-			add_tech_bonus = { name = mdr_saf_pbmr_done bonus = 0.31 uses = 2 category = CAT_nuclear_reactors }
+			add_tech_bonus = { name = mdr_saf_T7 bonus = 0.31 uses = 2 category = CAT_nuclear_reactors }
 			add_political_power = -17
 		}
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -8203,6 +9070,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_saf_mbeki }
 		}
 	}
 
@@ -8214,7 +9082,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_saf_T10 }
 		mutually_exclusive = { focus = mdr_saf_T11 }
-		available = { date > 2012.5.25 }
+		available = { mdr_2020_open_road = yes date > 2012.5.25 }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_saf_T16"
@@ -8228,6 +9096,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 

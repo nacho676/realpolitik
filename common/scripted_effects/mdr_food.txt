@@ -125,9 +125,16 @@ mdr_food_weekly = {
 			multiply_variable = { mdr_food_import_request = -1 }
 			set_variable = { mdr_food_import = mdr_food_import_request }
 			multiply_variable = { mdr_food_import = global.mdr_food_import_ratio }
-			# A country that cannot pay cannot import.
-			if = { limit = { check_variable = { treasury < 0 } }
-				set_variable = { mdr_food_import = 0 }
+			# 2020 start: blockade, looted convoys and closed crossings (mdr_2020_stores): part of the grain never reaches the people.
+			if = { limit = { check_variable = { mdr_food_access > 0 } }
+				if = { limit = { has_war = no date > 2023.6.1 } clear_variable = mdr_food_access }
+				else = { multiply_variable = { mdr_food_import = mdr_food_access } }
+			}
+			# A country without money buys less and lives on food aid. A treasury a few millions below zero is not that: a week of grain costs
+			# next to nothing, and stopping every purchase left 14 small countries hungry in the 2020 game of 24 December 2026.
+			set_temp_variable = { mdr_food_broke = { value = gdp_total multiply = -0.031 } }
+			if = { limit = { check_variable = { treasury < mdr_food_broke } }
+				multiply_variable = { mdr_food_import = 0.63 }
 			}
 			set_variable = { mdr_food_cost = mdr_food_import }
 			divide_variable = { mdr_food_cost = 1000 }
@@ -138,6 +145,27 @@ mdr_food_weekly = {
 			set_variable = { mdr_food_unmet = mdr_food_import_request }
 			subtract_from_variable = { mdr_food_unmet = mdr_food_import }
 			set_variable = { mdr_food_stock = 0 }
+		}
+		# A country that grows more than it eats also sells part of its surplus once its stores are half full, as much as the world
+		# asked for last week (global.mdr_food_sell_ratio): it does not wait until they are full while others go hungry.
+		set_variable = { mdr_food_offer = 0 }
+		set_temp_variable = { mdr_food_floor = mdr_food_capacity }
+		multiply_temp_variable = { mdr_food_floor = 0.47 }
+		if = { limit = { check_variable = { mdr_food_stock > mdr_food_floor } check_variable = { mdr_food_export = 0 } check_variable = { mdr_food_week > 0 } }
+			set_variable = { mdr_food_offer = mdr_food_stock }
+			multiply_variable = { mdr_food_offer = 0.03 }
+			add_to_variable = { mdr_food_offer = mdr_food_week }
+			set_temp_variable = { mdr_food_room = mdr_food_stock }
+			subtract_from_temp_variable = { mdr_food_room = mdr_food_floor }
+			clamp_variable = { var = mdr_food_offer max = mdr_food_room }
+			set_variable = { mdr_food_export = mdr_food_offer }
+			multiply_variable = { mdr_food_export = global.mdr_food_sell_ratio }
+			subtract_from_variable = { mdr_food_stock = mdr_food_export }
+			set_variable = { mdr_food_income = mdr_food_export }
+			divide_variable = { mdr_food_income = 1000 }
+			multiply_variable = { mdr_food_income = global.mdr_food_price }
+			set_temp_variable = { treasury_change = mdr_food_income }
+			modify_treasury_effect = yes
 		}
 		mdr_food_hunger = yes
 		mdr_food_update_display = yes
@@ -291,9 +319,24 @@ mdr_food_world_market = {
 
 	set_temp_variable = { mdr_food_supply = 0 }
 	set_temp_variable = { mdr_food_demand = 0 }
+	set_temp_variable = { mdr_food_soon = 0 }
+	set_temp_variable = { mdr_food_offers = 0 }
+	set_temp_variable = { mdr_food_offers_sold = 0 }
 	every_country = {
 		add_to_temp_variable = { mdr_food_supply = mdr_food_export }
+		add_to_temp_variable = { mdr_food_offers = mdr_food_offer }
+		if = { limit = { check_variable = { mdr_food_offer > 0 } } add_to_temp_variable = { mdr_food_offers_sold = mdr_food_export } }
 		add_to_temp_variable = { mdr_food_demand = mdr_food_import_request }
+		# 2020 start: what a country will have to buy next week. Small importers run out in the same weeks, and last week's requests did not
+		# see it coming: a third of them went hungry for a month with grain to spare in the world.
+		if = { limit = { mdr_start_2020 = yes check_variable = { mdr_food_need > mdr_food_production } }
+			set_temp_variable = { mdr_food_gap = mdr_food_need }
+			subtract_from_temp_variable = { mdr_food_gap = mdr_food_production }
+			divide_temp_variable = { mdr_food_gap = 52 }
+			set_temp_variable = { mdr_food_low = mdr_food_gap }
+			multiply_temp_variable = { mdr_food_low = 2.3 }
+			if = { limit = { check_variable = { mdr_food_stock < mdr_food_low } } add_to_temp_variable = { mdr_food_soon = mdr_food_gap } }
+		}
 	}
 	set_variable = { global.mdr_food_supply = mdr_food_supply }
 	set_variable = { global.mdr_food_demand = mdr_food_demand }
@@ -302,6 +345,22 @@ mdr_food_world_market = {
 		set_variable = { global.mdr_food_import_ratio = mdr_food_supply }
 		divide_variable = { global.mdr_food_import_ratio = mdr_food_demand }
 		clamp_variable = { var = global.mdr_food_import_ratio min = 0 max = 1 }
+	}
+
+	# Share of the offered surplus that finds a buyer this week: what was asked for and overflowing stores did not cover.
+	set_variable = { global.mdr_food_sell_ratio = 0 }
+	if = { limit = { check_variable = { mdr_food_offers > 0 } }
+		# A third more than last week's requests: stores of many countries run out in the same weeks, and the figure is a week old.
+		set_variable = { global.mdr_food_sell_ratio = mdr_food_demand }
+		multiply_variable = { global.mdr_food_sell_ratio = 1.33 }
+		if = { limit = { mdr_start_2020 = yes }
+			multiply_temp_variable = { mdr_food_soon = 1.13 }
+			if = { limit = { check_variable = { global.mdr_food_sell_ratio < mdr_food_soon } } set_variable = { global.mdr_food_sell_ratio = mdr_food_soon } }
+		}
+		subtract_from_variable = { global.mdr_food_sell_ratio = mdr_food_supply }
+		add_to_variable = { global.mdr_food_sell_ratio = mdr_food_offers_sold }
+		divide_variable = { global.mdr_food_sell_ratio = mdr_food_offers }
+		clamp_variable = { var = global.mdr_food_sell_ratio min = 0 max = 1 }
 	}
 
 	# 0.077 per unit (100,000 tonnes) is about 120 dollars a tonne, the 2000 grain price, through Millennium Dawn's export

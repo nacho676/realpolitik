@@ -1201,6 +1201,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_red_star_os
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_red_star_os
 
 		x = -1
@@ -1230,6 +1232,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_the_kwangmyong
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_internet
 
 		x = 0
@@ -2320,6 +2324,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_50k_housing_project
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_buildings
 
 		x = -1
@@ -2461,6 +2467,7 @@ focus_tree = {
 
 	focus = {
 		id = NKO_rason_ftz
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = trade_with_north_korea
 
 		x = 0
@@ -2476,7 +2483,11 @@ focus_tree = {
 
 		available = { owns_state = 601 }
 
-		bypass = { NOT = { owns_state = 601 } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { owns_state = 601 }
+				# available of its own
+				owns_state = 601
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus NKO_rason_ftz executed"
@@ -2532,6 +2543,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_koryolink_network
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_internet
 
 		x = 0
@@ -2580,6 +2593,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_pyongyang_prestige_streets
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = crane_and_tower
 
 		x = -1
@@ -2607,6 +2622,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_ryugyong_hotel
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = shenzhen_night
 
 		x = 1
@@ -4951,6 +4968,9 @@ focus_tree = {
 
 	focus = {
 		id = NKO_orthodox_successor
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_kim_boom
 
 		x = 11
@@ -5008,6 +5028,9 @@ focus_tree = {
 
 	focus = {
 		id = NKO_promote_self_reliance
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_self_power
 
 		x = -1
@@ -5045,6 +5068,9 @@ focus_tree = {
 
 	focus = {
 		id = NKO_ostracize_kim_jong_nam
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_against_nam
 
 		x = 1
@@ -5094,6 +5120,9 @@ focus_tree = {
 
 	focus = {
 		id = NKO_bribe_kpa_seniors
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_bribe_officers
 
 		x = -2
@@ -5205,6 +5234,9 @@ focus_tree = {
 
 	focus = {
 		id = NKO_discredit_jang_seong_taek
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_against_jang
 
 		x = 2
@@ -5276,7 +5308,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			has_government = communism
 			has_country_leader = { name = "Kim Jong-il" ruling_only = yes }
 		}
@@ -5709,6 +5741,7 @@ focus_tree = {
 
 	focus = {
 		id = NKO_junta
+		available = { mdr_2020_open_road = yes }
 		icon = nko_junta
 
 		x = 0
@@ -6686,6 +6719,9 @@ focus_tree = {
 
 	focus = {
 		id = NKO_kim_jong_un
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Kim_Jong_un2
 
 		x = 7
@@ -6760,6 +6796,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_consolidate_power
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = autonomy
 
 		x = 0
@@ -6787,6 +6825,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_light_industry_develop
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = industry_civilian
 
 		x = -1
@@ -6834,6 +6874,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_criticize_ineptitude
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_establishment
 
 		x = -1
@@ -6863,6 +6905,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_improvement_of_people_live
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = agriculture
 
 		x = 1
@@ -6913,6 +6957,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_people_support
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = family
 
 		x = 1
@@ -6949,6 +6995,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_centralize_power
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = stability
 
 		x = 0
@@ -6979,6 +7027,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_root_out_corruption
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = concessions2
 
 		x = 0
@@ -7005,6 +7055,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_formalize_power_structures
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = judiciary
 
 		x = -2
@@ -7035,6 +7087,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_assassinate_kim_jong_nam
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_against_nam
 
 		x = 2
@@ -7065,6 +7119,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_appoint_loyalists
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = aristocratic_funding
 
 		x = 1
@@ -7408,7 +7464,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			has_country_flag = NKO_kim_jong_nam_successor
 			NOT = { has_completed_focus = NKO_kim_yo_jongs }
 		}
@@ -8237,6 +8293,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_byungjin
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = national_unity_red
 
 		x = -8
@@ -8288,6 +8346,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_scale_back_spending
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_establishment
 
 		x = -1
@@ -8317,6 +8377,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_encourage_consumption
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_prosperity2
 
 		x = -1
@@ -8372,6 +8434,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_state_owned_enterprises_competition
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = industry_democratic3
 
 		x = 1
@@ -8420,6 +8484,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_resorts_and_tourism
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = play_our_hand
 
 		x = 1
@@ -8468,6 +8534,8 @@ focus_tree = {
 
 	focus = {
 		id = NKO_samjiyon
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = kim_il_sung
 
 		x = 1
@@ -8846,6 +8914,9 @@ focus_tree = {
 
 	focus = {
 		id = NKO_the_road_to_war
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_road_war
 
 		x = 2
@@ -8884,6 +8955,9 @@ focus_tree = {
 
 	focus = {
 		id = NKO_begin_uranium_enrichment
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_nuclear
 
 		x = -2
@@ -8934,6 +9008,9 @@ focus_tree = {
 
 	focus = {
 		id = NKO_remove_monitoring_devices
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = politic_ban_slejka
 
 		x = -1
@@ -8998,6 +9075,9 @@ focus_tree = {
 
 	focus = {
 		id = NKO_expel_inspectors
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = PER_IAEA
 
 		x = 1
@@ -9054,6 +9134,9 @@ focus_tree = {
 
 	focus = {
 		id = NKO_withdraw_from_npt
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = PER_JCPOA
 
 		x = -0
@@ -9128,6 +9211,9 @@ focus_tree = {
 
 	focus = {
 		id = NKO_missile_tests
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NKO_rocket_test
 
 		x = 1
@@ -9194,6 +9280,9 @@ focus_tree = {
 
 	focus = {
 		id = NKO_nuclear_tests
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = army_nuclear_boom
 
 		x = -1

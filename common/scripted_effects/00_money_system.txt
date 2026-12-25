@@ -291,6 +291,7 @@ update_money_dirty_variable = {
 # Purpose: Computes the common spending modifier combining inflation and GDP-per-capita scaling
 expense_modifier_calculations = {
 	set_temp_variable = { inflation_multiplier = { value = 1 add = modifier@inflation_cost_multiplier_modifier } }
+	mdr_money_scale_read = yes # Realpolitik: factor of poor and small countries (mdr_2020_economy.txt, mdr_small_economies.txt)
 
 	set_temp_variable = { gdp_scaling_modifier = { value = gdp_per_capita multiply = @spending_laws_gdp_scaling add = 1 } }
 
@@ -302,6 +303,7 @@ expense_modifier_calculations = {
 				multiply = @spending_laws_gdp_scaling
 				add = 1
 			}
+			multiply = mdr_ms
 		}
 	}
 }
@@ -383,6 +385,7 @@ calculate_tax_rate = {
 calculate_tax_gain = {
 	# Update starting tax rate
 	calculate_tax_rate = yes
+	mdr_money_scale_read = yes # Realpolitik: factor of poor and small countries (mdr_2020_economy.txt, mdr_small_economies.txt)
 
 	# Subsistence Agriculture Tax Gain Income
 	# Build unified agriculture multiplier: 0.019 * corporate_tax_rate * 0.01 * (agricolture_productivity_modifier * agriculture_tax_modifier + 1)
@@ -395,6 +398,7 @@ calculate_tax_gain = {
 				add = 1
 				multiply = corporate_tax_rate
 				multiply = 0.00019
+				multiply = mdr_ms
 			}
 			clamp = { min = 0.001 max = 100000000 }
 		}
@@ -404,6 +408,7 @@ calculate_tax_gain = {
 		unified_building_multiplier = {
 			value = @money_control_factor_scaling
 			multiply = corporate_tax_rate
+			multiply = mdr_ms
 			# Tax Gain Multiplier
 			multiply = {
 				value = 1
@@ -740,6 +745,7 @@ calculate_tax_gain = {
 					add = modifier@tax_gain_multiplier_modifier
 				}
 				multiply = 0.007
+				multiply = mdr_ms
 				multiply = {
 					value = 1
 					add = modifier@corporate_tax_income_multiplier_modifier
@@ -795,6 +801,7 @@ calculate_tax_gain = {
 					add = modifier@population_tax_income_multiplier_modifier
 				}
 				multiply = 0.007
+				multiply = mdr_ms
 			}
 			clamp = { min = 0 max = 100000000 }
 		}
@@ -832,6 +839,8 @@ calculate_additional_income_rate = {
 		if = {
 			limit = { has_idea = GRN_idea_colonial_subsidy }
 			set_temp_variable = { GRN_colonial_subsidy = 0.300 }
+			# Realpolitik: several times its real GDP of 2020
+			if = { limit = { mdr_start_2020 = yes } set_temp_variable = { GRN_colonial_subsidy = 0.012 } }
 			add_to_variable = { additional_income_rate = GRN_colonial_subsidy }
 		}
 	}
@@ -980,8 +989,7 @@ calculate_additional_income_rate = {
 		add_to_variable = { additional_income_rate = gateway_to_asia_income }
 	}
 	if = { limit = { has_idea = MICROSTATE_fix }
-		set_variable = { additional_income_microstate_fix_var = 0.35 }
-		add_to_variable = { additional_income_rate = additional_income_microstate_fix_var }
+		set_variable = { additional_income_microstate_fix_var = 0 } # Realpolitik: 0.35 a week for everyone (28 times the GDP of Palau) is now mdr_small_aid, at the end of this effect
 	}
 	if = { limit = { has_idea = saudi_aid }
 		set_variable = { additional_income_saudi_aid = { value = population_total multiply = 0.00002 } }	#Millions of people
@@ -1155,6 +1163,7 @@ calculate_additional_income_rate = {
 		if = {
 			limit = {
 				has_idea = ARM_has_artsakh_idea
+				NOT = { mdr_start_2020 = yes } # Realpolitik: 18 billion a year out of Artsakh, fifteen times its GDP of 2020
 			}
 			set_variable = { additional_income_ARM_marz_arm = 0.350 }
 			add_to_variable = { additional_income_rate = additional_income_ARM_marz_arm }
@@ -1494,7 +1503,8 @@ calculate_additional_income_rate = {
 						named_collection = christian_countries_of_the_world_collection
 						add = gdp_total
 					}
-					multiply = 0.00002
+					multiply = 0.0001 # Realpolitik: was 0.00002, 36 billion a year for 759 people; in two steps, a smaller number rounds to zero
+					multiply = 0.0001
 				}
 			}
 			add_to_variable = { additional_income_rate = HLS_holy_see_tithe_income }
@@ -2481,6 +2491,7 @@ calculate_additional_income_rate = {
 		add_to_variable = { additional_income_rate = additional_income_mdr_mnc }
 	}
 	else = { set_variable = { additional_income_mdr_mnc = 0 } }
+	mdr_small_income = yes # Realpolitik: fixed incomes and the aid of small countries, in proportion to their GDP (mdr_small_economies.txt)
 }
 
 # Effect: update_tension_premium
@@ -3290,6 +3301,8 @@ update_military_rate = {
 
 	# Realpolitik: war economy law scales the whole defence budget (mdr_defence_spending_factor), breakdown included so the tooltip still adds up
 	set_temp_variable = { mdr_def_factor = { value = 1 add = modifier@mdr_defence_spending_factor clamp = { min = 0.1 max = @math_expressions_max } } }
+	mdr_money_scale_read = yes # Realpolitik: factor of poor and small countries (mdr_2020_economy.txt, mdr_small_economies.txt)
+	multiply_temp_variable = { mdr_def_factor = mdr_ms }
 	multiply_variable = { defence_gain = mdr_def_factor }
 	multiply_variable = { defence_breakdown_industry = mdr_def_factor }
 	multiply_variable = { defence_breakdown_land = mdr_def_factor }
@@ -3431,10 +3444,15 @@ update_education_rate = {
 		add_to_temp_variable = { facilities_cost = 0.1 }
 	}
 	else_if = {
-		limit = { naval_facility > 0 }
+		limit = {
+			naval_facility > 0
+			NOT = { AND = { original_tag = MNT mdr_start_2020 = yes } } # Realpolitik: Tivat is a marina since 2009, it cost 39% of GDP
+		}
 		add_to_temp_variable = { facilities_cost = 0.05 }
 	}
 
+	mdr_money_scale_read = yes # Realpolitik: factor of poor and small countries (mdr_2020_economy.txt, mdr_small_economies.txt)
+	multiply_temp_variable = { facilities_cost = mdr_ms }
 	set_variable = { THIS.total_facilities_spending_display_var = facilities_cost }
 
 	#Calculate the base cost of each education level (pop * cost multiplier + facilities), scaled by the per-level multiplier ladder
@@ -3775,6 +3793,8 @@ calculate_additional_expense_rate = {
 		add_to_variable = { additional_expenses_rate = overlord_subsidies_total_cost }
 	}
 	if = { limit = { check_variable = { market_purchase_factories > 0 } }
+		# Realpolitik: Millennium Dawn never resets this total, so it doubled each time the account ran inside one effect (several laws changed on the 1st)
+		set_temp_variable = { market_purchase_factories_cost = 0 }
 		#start the math
 		add_to_temp_variable = {
 			var = market_purchase_factories_cost
@@ -4057,7 +4077,7 @@ calculate_additional_expense_rate = {
 	if = {
 		limit = { original_tag = NKR }
 		if = {
-			limit = { has_idea = NKR_marz_arm }
+			limit = { has_idea = NKR_marz_arm NOT = { mdr_start_2020 = yes } } # Realpolitik: see Armenia in calculate_additional_income_rate
 			set_variable = { additional_expense_NKR_marz_arm = 0.350 }
 			add_to_variable = { additional_expenses_rate = additional_expense_NKR_marz_arm }
 		}
@@ -5943,11 +5963,13 @@ calculate_gdp = {
 		subtract_from_temp_variable = { workforce_total = workers_in_bureaucracy }
 
 		# Salary cost — civil servant wages add to total bureaucracy expenditure
+		mdr_money_scale_read = yes # Realpolitik: factor of poor and small countries (mdr_2020_economy.txt, mdr_small_economies.txt)
 		add_to_variable = {
 			var = bureaucracy_gain
 			value = {
 				value = workers_in_bureaucracy
 				multiply = @bureau_salary_per_worker
+				multiply = mdr_ms
 			}
 		}
 	}

@@ -1,0 +1,64 @@
+# Nuclear warheads on missiles, read and added up only while the text is on screen: nothing runs in the background. The sum goes in one expression and
+# the text in the language file, as Millennium Dawn does in its protest panel (set_temp_variable plus add_to_temp_variable came out blank).
+defined_text = {
+	name = mdr_nuke_number
+	text = {
+		trigger = {
+			has_equipment = { nuclear_missile_equipment > 0 }
+			has_equipment = { nuclear_ballistic_missile_equipment > 0 }
+			set_temp_variable = { mdr_nuke_sum = { value = num_equipment@nuclear_missile_equipment add = num_equipment@nuclear_ballistic_missile_equipment } }
+			check_variable = { mdr_nuke_sum > 0 }
+		}
+		localization_key = MDR_NUKES_N_TOTAL
+	}
+	# Spare: both missiles are of the equipment type nuclear_missile.
+	text = {
+		trigger = {
+			has_equipment = { nuclear_missile_equipment > 0 }
+			has_equipment = { nuclear_ballistic_missile_equipment > 0 }
+			check_variable = { num_equipment@nuclear_missile > 0 }
+		}
+		localization_key = MDR_NUKES_N_TYPE
+	}
+	text = {
+		trigger = {
+			NOT = { has_equipment = { nuclear_missile_equipment > 0 } }
+			has_equipment = { nuclear_ballistic_missile_equipment > 0 }
+		}
+		localization_key = MDR_NUKES_N_IRBM
+	}
+	text = {
+		trigger = { NOT = { has_equipment = { nuclear_ballistic_missile_equipment > 0 } } }
+		localization_key = MDR_NUKES_N_ICBM
+	}
+}
+
+# Last line of the nuclear tooltip: what stops the country, if anything.
+defined_text = {
+	name = mdr_nuke_status
+	text = {
+		trigger = { has_country_flag = GER_no_nuclear }
+		localization_key = MDR_NUKES_ST_GER
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_country_flag = PER_no_nuclear
+				has_country_flag = PER_its_joever_nukes
+			}
+		}
+		localization_key = MDR_NUKES_ST_PER
+	}
+	text = {
+		trigger = { NOT = { is_special_project_completed = sp:sp_nuclear_warhead_program } }
+		localization_key = MDR_NUKES_ST_PROGRAM
+	}
+	text = {
+		trigger = {
+			NOT = { has_equipment = { nuclear_missile_equipment > 0 } }
+			NOT = { has_equipment = { nuclear_ballistic_missile_equipment > 0 } }
+		}
+		localization_key = MDR_NUKES_ST_BUILD
+	}
+	text = { localization_key = MDR_NUKES_ST_READY }
+}

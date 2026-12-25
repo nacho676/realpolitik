@@ -1,0 +1,54 @@
+scripted_diplomatic_actions = {
+	# Opens the list of demands (event mdr_uld.1). ROOT is the player, THIS the target. The AI sends its own from mdr_uld_monthly.
+	mdr_ultimatum_action = {
+		allowed = { always = yes }
+
+		visible = {
+			NOT = { tag = ROOT }
+			ROOT = {
+				is_ai = no
+				NOT = { has_country_flag = mdr_uld_cd@PREV }
+			}
+		}
+
+		selectable = {
+			custom_trigger_tooltip = {
+				tooltip = mdr_uld_target_tt
+				mdr_uld_target_ok = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = mdr_uld_any_tt
+				mdr_uld_has_any = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = mdr_uld_free_tt
+				ROOT = { mdr_uld_sender_free = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = mdr_uld_cd_tt
+				ROOT = { NOT = { has_country_flag = mdr_uld_cd } }
+			}
+			custom_trigger_tooltip = {
+				tooltip = mdr_uld_pp_tt
+				ROOT = { has_political_power > 66 }
+			}
+		}
+
+		requires_acceptance = no
+		show_acceptance_on_action_button = no
+		cost = 0
+		icon = 22
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: diplomatic action complete_effect mdr_ultimatum_action"
+			mdr_uld_open_for = yes
+		}
+
+		send_description = MDR_ULTIMATUM_ACTION_DESC
+		receive_description = MDR_ULTIMATUM_ACTION_DESC
+
+		ai_desire = {
+			base = -1
+		}
+	}
+}

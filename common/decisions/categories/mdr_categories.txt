@@ -74,7 +74,9 @@ mdr_ammo_category = {
 	visible = { mdr_ammo_on = yes }
 }
 
+# Hidden since 25 December 2026: every test runs by itself. The decisions stay because make_diag_auto.py reads them.
 mdr_diagnostics_category = {
+	visible = { always = no }
 	allowed = {
 		is_ai = no
 		has_game_rule = {
@@ -182,4 +184,12 @@ mdr_kremlin_category = {
 mdr_traffic_category = {
 	icon = GFX_decision_category_generic_arms_trade
 	priority = 137
+}
+
+# Weight of the public debt against the confidence in the country (mdr_debt.txt).
+mdr_debt_category = {
+	icon = GFX_decisions_category_dept
+	priority = 143
+
+	visible = { check_variable = { mdr_debt_level > 0 } }
 }

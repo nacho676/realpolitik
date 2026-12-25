@@ -1,0 +1,17 @@
+add_namespace = mdr_welcome
+
+# Welcome window: once per game, one per human player (common/on_actions/mdr_welcome_on_actions.txt).
+country_event = {
+	id = mdr_welcome.1
+	title = mdr_welcome.1.t
+	desc = mdr_welcome.1.d
+	picture = GFX_politics_negotiations
+	is_triggered_only = yes
+
+	immediate = { hidden_effect = { set_country_flag = mdr_welcome_seen } } # read by the diagnostics
+
+	option = {
+		name = mdr_welcome.1.a
+		log = "[GetDateText]: [This.GetName]: mdr_welcome.1.a executed"
+	}
+}

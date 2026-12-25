@@ -6,7 +6,7 @@ country_event = {
 	id = mdr_tr.1
 	is_triggered_only = yes
 	hidden = yes
-	immediate = { mdr_tr_watch = yes }
+	immediate = { log = "[GetDateText]: [This.GetName]: mdr_tr.1 executed" mdr_tr_watch = yes }
 }
 
 country_event = {
@@ -15,8 +15,9 @@ country_event = {
 	title = mdr_tr.2.t
 	desc = mdr_tr.2.d
 	picture = GFX_report_event_Gun_Smuggling_2
-	option = { name = mdr_tr.2.a add_war_support = 0.013 ai_chance = { base = 70 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_tr.2.a executed" name = mdr_tr.2.a add_war_support = 0.013 ai_chance = { base = 70 } }
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.2.b executed"
 		name = mdr_tr.2.b
 		set_temp_variable = { treasury_change = 0.17 }
 		modify_treasury_effect = yes
@@ -33,6 +34,7 @@ country_event = {
 	desc = { text = mdr_tr.3.d1 trigger = { NOT = { has_country_flag = mdr_tr_broker } } }
 	picture = GFX_report_event_Gun_1
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.3.a executed"
 		name = mdr_tr.3.a
 		add_political_power = -47
 		add_stability = -0.017
@@ -44,6 +46,7 @@ country_event = {
 		ai_chance = { base = 25 modifier = { factor = 2 has_government = democratic } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.3.b executed"
 		name = mdr_tr.3.b
 		custom_effect_tooltip = mdr_tr_3_b_tt
 		add_political_power = -17
@@ -51,6 +54,7 @@ country_event = {
 		ai_chance = { base = 45 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.3.c executed"
 		name = mdr_tr.3.c
 		custom_effect_tooltip = mdr_tr_3_c_tt
 		set_temp_variable = { treasury_change = -0.31 }
@@ -70,6 +74,7 @@ country_event = {
 	desc = mdr_tr.4.d
 	picture = GFX_report_event_Justice_Collaborator
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.4.a executed"
 		name = mdr_tr.4.a
 		add_political_power = -39
 		add_stability = -0.013
@@ -77,6 +82,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.4.b executed"
 		name = mdr_tr.4.b
 		add_political_power = -11
 		add_stability = -0.023
@@ -93,12 +99,14 @@ country_event = {
 	desc = mdr_tr.5.d
 	picture = GFX_sinking_ship
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.5.a executed"
 		name = mdr_tr.5.a
 		add_political_power = -29
 		hidden_effect = { mdr_tr_exposed = yes }
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.5.b executed"
 		name = mdr_tr.5.b
 		add_political_power = -13
 		add_stability = -0.013
@@ -106,6 +114,7 @@ country_event = {
 		ai_chance = { base = 30 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.5.c executed"
 		name = mdr_tr.5.c
 		set_temp_variable = { treasury_change = -1.1 }
 		modify_treasury_effect = yes
@@ -122,6 +131,7 @@ country_event = {
 	desc = mdr_tr.6.d
 	picture = GFX_sinking_ship
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.6.a executed"
 		name = mdr_tr.6.a
 		set_temp_variable = { treasury_change = -0.53 }
 		modify_treasury_effect = yes
@@ -129,6 +139,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.6.b executed"
 		name = mdr_tr.6.b
 		custom_effect_tooltip = mdr_tr_6_b_tt
 		add_political_power = -17
@@ -139,6 +150,7 @@ country_event = {
 		ai_chance = { base = 30 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.6.c executed"
 		name = mdr_tr.6.c
 		add_political_power = -31
 		if = { limit = { country_exists = SOM } SOM = { add_stability = -0.03 } }
@@ -164,6 +176,7 @@ country_event = {
 	desc = mdr_tr.10.d
 	picture = GFX_report_event_Tavolo_Trattative_1
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.10.a executed"
 		name = mdr_tr.10.a
 		set_temp_variable = { treasury_change = -0.83 }
 		modify_treasury_effect = yes
@@ -171,6 +184,7 @@ country_event = {
 		ai_chance = { base = 45 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.10.b executed"
 		name = mdr_tr.10.b
 		custom_effect_tooltip = mdr_tr_10_b_tt
 		add_political_power = 13
@@ -182,6 +196,7 @@ country_event = {
 		ai_chance = { base = 30 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.10.c executed"
 		name = mdr_tr.10.c
 		custom_effect_tooltip = mdr_tr_10_c_tt
 		add_political_power = -23
@@ -203,6 +218,7 @@ country_event = {
 	desc = mdr_tr.11.d
 	picture = GFX_report_event_Justice_Collaborator
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.11.a executed"
 		name = mdr_tr.11.a
 		set_temp_variable = { treasury_change = -0.47 }
 		modify_treasury_effect = yes
@@ -211,6 +227,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.11.b executed"
 		name = mdr_tr.11.b
 		add_political_power = -57
 		add_stability = 0.013
@@ -225,7 +242,7 @@ country_event = {
 	title = mdr_tr.12.t
 	desc = mdr_tr.12.d
 	picture = GFX_report_event_Gun_Smuggling_2
-	option = { name = mdr_tr.12.a ai_chance = { base = 100 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_tr.12.a executed" name = mdr_tr.12.a ai_chance = { base = 100 } }
 }
 
 # Three to five years after the third sale.
@@ -236,6 +253,7 @@ country_event = {
 	desc = mdr_tr.20.d
 	picture = GFX_report_event_Gun_1
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.20.a executed"
 		name = mdr_tr.20.a
 		add_stability = -0.031
 		add_political_power = -29
@@ -247,6 +265,7 @@ country_event = {
 		ai_chance = { base = 35 modifier = { factor = 2 has_government = democratic } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.20.b executed"
 		name = mdr_tr.20.b
 		add_war_support = 0.013
 		add_political_power = 7
@@ -254,6 +273,7 @@ country_event = {
 		ai_chance = { base = 45 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_tr.20.c executed"
 		name = mdr_tr.20.c
 		set_temp_variable = { treasury_change = -0.71 }
 		modify_treasury_effect = yes

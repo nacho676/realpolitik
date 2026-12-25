@@ -1,0 +1,78 @@
+# Spirits of the 2020 start (common/scripted_effects/mdr_2020_economy.txt).
+ideas = {
+	country = {
+		# The slump of 2020, by the real fall of GDP that year. GDP itself is the one of 2019: this is the temporary part.
+		mdr_2020_covid_1 = {
+			picture = mdr_sys_devaluation_shock
+			allowed_civil_war = { always = yes }
+			modifier = {
+				productivity_growth_modifier = -0.37
+				consumer_goods_factor = 0.013
+				tax_gain_multiplier_modifier = -0.017
+			}
+		}
+		mdr_2020_covid_2 = {
+			picture = mdr_sys_devaluation_shock
+			allowed_civil_war = { always = yes }
+			modifier = {
+				productivity_growth_modifier = -1.23
+				production_speed_buildings_factor = -0.07
+				consumer_goods_factor = 0.031
+				tax_gain_multiplier_modifier = -0.043
+				stability_factor = -0.019
+			}
+		}
+		# Russia since Crimea (2014): sector sanctions, without leaving the markets.
+		mdr_2020_sanctions_sectoral = {
+			picture = mdr_sys_reserves_frozen
+			allowed_civil_war = { always = yes }
+			modifier = {
+				resource_export_multiplier_modifier = -0.07
+				receiving_investment_cost_modifier = 0.13
+				research_speed_factor = -0.017
+				trade_opinion_factor = -0.09
+			}
+		}
+		# North Korea: 135 divisions and the oil of one pipeline. Drills on foot and trucks that burn wood; without this the tank was dry in 75 days.
+		mdr_2020_fuel_ration = {
+			picture = mdr_sys_devaluation_shock
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_fuel_consumption_factor = -0.61
+				navy_fuel_consumption_factor = -0.47
+				air_fuel_consumption_factor = -0.47
+				experience_gain_army_unit_factor = -0.07
+			}
+		}
+		# Venezuela since 2019: the United States stopped buying its oil.
+		mdr_2020_sanctions_oil = {
+			picture = mdr_sys_reserves_frozen
+			allowed_civil_war = { always = yes }
+			modifier = {
+				resource_export_multiplier_modifier = -0.29
+				receiving_investment_cost_modifier = 0.31
+				trade_opinion_factor = -0.27
+				political_power_factor = -0.06
+			}
+		}
+		mdr_2020_default = {
+			picture = mdr_sys_capital_controls_3
+			allowed_civil_war = { always = yes }
+			modifier = {
+				return_on_investment_modifier = -0.03
+				receiving_investment_cost_modifier = 0.27
+				consumer_goods_factor = 0.029
+				stability_factor = -0.047
+			}
+		}
+		mdr_2020_restructuring = {
+			picture = mdr_sys_capital_controls_1
+			allowed_civil_war = { always = yes }
+			modifier = {
+				return_on_investment_modifier = -0.013
+				receiving_investment_cost_modifier = 0.17
+				political_power_factor = -0.04
+			}
+		}
+	}
+}

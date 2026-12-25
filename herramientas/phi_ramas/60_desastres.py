@@ -1,7 +1,7 @@
 # Disasters and climate branch: typhoons, earthquakes, volcanoes, floods and the climate agenda. Ties into the disasters system
 # (mdr_disasters.txt: buildings mdr_early_warning_center and mdr_coastal_dikes, modifier mdr_disaster_resilience) and the climate system
 # (mdr_climate.txt: mdr_pollution_factor, recycling plants). The Philippines gets about 20 typhoons a year and sits on the Ring of Fire.
-idea_def("ndrrmc", "COM_typhoon_idea", {"mdr_disaster_resilience": 0.07, "stability_factor": 0.02},
+idea_def("ndrrmc", "mdr_sys_fund_relief", {"mdr_disaster_resilience": 0.07, "stability_factor": 0.02},
          "Consejo nacional de riesgos (NDRRMC)", "National Disaster Council (NDRRMC)", "La ley de 2010 crea un sistema nacional con fondos para cada municipio.", "The 2010 law creates a national system with funds for every municipality.")
 idea_def("project_noah", "digitalize_idea", {"mdr_disaster_resilience": 0.05, "research_speed_factor": 0.02},
          "Proyecto NOAH", "Project NOAH", "Mapas de inundación y radares Doppler desde 2012.", "Flood maps and Doppler radars since 2012.")

@@ -230,5 +230,5 @@ mdr_bal_kosovo_autonomy = {
 
 mdr_bal_kfor_on = {
 	KOS = { add_ideas = mdr_kfor }
-	if = { limit = { country_exists = USA } USA = { give_guarantee = KOS } }
+	if = { limit = { country_exists = USA USA = { NOT = { has_guaranteed = KOS } } } USA = { give_guarantee = KOS } }
 }

@@ -3,6 +3,12 @@ on_actions = {
 	on_startup = {
 		effect = {
 			random_country = {
+				# Second start (17 August 2020): peace and map first, so everything below already sees them. Never true in 2000.
+				if = { limit = { mdr_start_2020 = yes NOT = { has_global_flag = mdr_2020_done } }
+					mdr_scenario_2020 = yes
+					# Millennium Dawn's month counter always starts in January: winter, disasters and quarters ran seven months late.
+					set_variable = { global.month = 8 }
+				}
 				# Guarded so the one-time slot bonus can never be added twice.
 				if = { limit = { NOT = { has_global_flag = mdr_core_init } }
 					mdr_init_constants = yes
@@ -21,6 +27,7 @@ on_actions = {
 				mdr_gas_start = yes
 				mdr_ult_nuke_mark_start = yes
 				mdr_mer_start = yes
+				if = { limit = { NOT = { mdr_start_2020 = yes } } mdr_orgs_start = yes }
 				if = { limit = { country_exists = SOV } SOV = { mdr_kr_start = yes } }
 				mdr_tr_monthly_world = yes
 				if = { limit = { mdr_climate_on = yes } mdr_climate_start = yes }
@@ -36,7 +43,7 @@ on_actions = {
 			}
 			# Real 2000 GDP and public debt (after the start-up buildings, which count in GDP).
 			random_country = { mdr_real_economy_start = yes }
-			# Human Development Index targets of 2000 (informational).
+			# Human Development Index targets of 2000.
 			random_country = { mdr_hdi_start = yes }
 			# Fill the world markets on day one, so food and uranium show real numbers from the start.
 			random_country = {
@@ -46,6 +53,17 @@ on_actions = {
 				mdr_refresh_md_guis = yes
 				mdr_gdp_graph_heal = yes
 				mdr_space_sites_refresh = yes
+			}
+			# Nuclear missiles of 2000, and NATO members that decide by themselves.
+			random_country = {
+				if = { limit = { NOT = { mdr_start_2020 = yes } } mdr_nukes_start_2000 = yes }
+				mdr_art5_sync = yes
+			}
+			# 17 August 2020 start only: everything our systems had already lived through, without windows (mdr_2020_past.txt). Last on purpose.
+			random_country = {
+				if = { limit = { mdr_start_2020 = yes NOT = { has_global_flag = mdr_2020_past_done } }
+					mdr_2020_past = yes
+				}
 			}
 		}
 	}
@@ -59,7 +77,18 @@ on_actions = {
 				add_to_variable = { global.mdr_diag_days = 1 }
 				# Starter designs of every tank role (production only lists the MBT hull); flags make it a no-op once done.
 				# mdr_tank_role_designs = yes  # off: role hulls are automatic now (MD_tank_chassis_roles.txt)
-				if = { limit = { has_game_rule = { rule = mdr_rule_diagnostics option = yes } } mdr_diag_auto_daily = yes mdr_diag_auto_extra = yes mdr_diag_countries_daily = yes }
+				# The forced tests only run in the 2000 start: in 2020 they would spoil what is being watched (mdr_2020_diag.txt). There, just the weekly self check.
+				if = { limit = { mdr_diag_on = yes NOT = { mdr_start_2020 = yes } } mdr_diag_auto_daily = yes mdr_diag_auto_extra = yes mdr_diag_countries_daily = yes }
+				# Wars of the calendar, Article 5, hunger, money and old focuses (herramientas/make_diag_guerras.py). Forced wars only in the 2000 start.
+				if = { limit = { mdr_diag_on = yes } mdr_diag_wars_daily = yes }
+				if = { limit = { mdr_diag_on = yes mdr_start_2020 = yes }
+					set_temp_variable = { mdr_diag_wk = global.mdr_diag_days }
+					modulo_temp_variable = { mdr_diag_wk = 7 }
+					if = { limit = { check_variable = { mdr_diag_wk = 1 } check_variable = { global.mdr_diag_days > 1 } }
+						set_temp_variable = { mdr_diag_quiet = 1 }
+						mdr_diag_run = yes
+					}
+				}
 				# GUI refreshes, alerts, checks: the ones SETTINGS.txt sets to daily (mdr_cadence.txt).
 				mdr_cad_daily = yes
 				# Captured generals: operations count days and resistance drifts per call, so this stays daily (not a SETTINGS.txt option).
@@ -120,7 +149,10 @@ on_actions = {
 	# AI only, until 2030: the party that really governs wins (mdr_ai_election_hold in mdr_ai.txt). MD counts the vote 14 days after the campaign starts.
 	on_new_term_election = {
 		effect = {
-			if = { limit = { is_ai = yes date < 2030.1.1 } country_event = { id = mdr_ai.3 days = 12 } }
+			# A government that an ultimatum brought in is no longer in the history books: there the votes are counted as they come.
+			if = { limit = { is_ai = yes date < 2030.1.1 NOT = { has_country_flag = mdr_hul_new_gov } NOT = { has_idea = mdr_uld_imposed } } country_event = { id = mdr_ai.3 days = 12 } }
+			# 2020 start only: once the vote is counted, the real winner if Millennium Dawn does not know that person.
+			if = { limit = { mdr_start_2020 = yes } country_event = { id = mdr_2020.3 days = 16 } country_event = { id = mdr_2020.3 days = 47 } }
 		}
 	}
 
@@ -134,7 +166,7 @@ on_actions = {
 	# ROOT is the new controller, FROM the old one, FROM.FROM the state.
 	on_state_control_changed = {
 		effect = {
-			mdr_area_state_changed = yes
+			if = { limit = { NOT = { has_global_flag = mdr_2020_building } } mdr_area_state_changed = yes }
 			# A capital or a big state falling can bring in one of the enemy's best generals.
 			if = {
 				limit = {
@@ -158,9 +190,12 @@ on_actions = {
 	# ROOT annexes FROM, which still has its generals when this fires.
 	on_annex = {
 		effect = {
-			FROM = { mdr_pow_take_annexation = yes }
-			mdr_area_recalc = yes
-			FROM = { mdr_area_recalc = yes }
+			# Not while the 2020 start is being set up (mdr_scenario_2020.txt): no captured generals, and the areas are not loaded yet.
+			if = { limit = { NOT = { has_global_flag = mdr_2020_building } }
+				FROM = { mdr_pow_take_annexation = yes }
+				mdr_area_recalc = yes
+				FROM = { mdr_area_recalc = yes }
+			}
 		}
 	}
 
@@ -198,6 +233,8 @@ on_actions = {
 			mdr_disasters_monthly = yes
 			mdr_treaties_monthly = yes
 			mdr_reserves_monthly = yes
+			mdr_rebel_budget = yes
+			mdr_debt_monthly = yes
 			mdr_oil_dependency_monthly = yes
 			mdr_wounded_monthly = yes
 			mdr_veterans_monthly = yes
@@ -228,6 +265,7 @@ on_actions = {
 				mdr_post_monthly_world = yes
 				mdr_bal_monthly_world = yes
 				mdr_mer_monthly_world = yes
+				mdr_orgs_monthly_world = yes
 				mdr_tr_monthly_world = yes
 				if = { limit = { mdr_climate_on = yes } mdr_climate_world_monthly = yes }
 				if = { limit = { mdr_ai_expert = yes } mdr_ai_world_monthly = yes }

@@ -242,7 +242,8 @@ mdr_ref_generic_wave = {
 
 # Source scope: once the war is over for three months, people head home.
 mdr_ref_check_peace = {
-	if = { limit = { has_country_flag = mdr_ref_war_cause exists = yes has_war = no has_civil_war = no has_capitulated = no check_variable = { mdr_ref_out_k > 30 } }
+	# Syria of the 2020 start: a truce in Idlib is not a peace people go home to; Assad has to fall first.
+	if = { limit = { NOT = { AND = { mdr_start_2020 = yes original_tag = SYR NOT = { has_global_flag = mdr_aft_ok_ass2 } } } has_country_flag = mdr_ref_war_cause exists = yes has_war = no has_civil_war = no has_capitulated = no check_variable = { mdr_ref_out_k > 30 } }
 		if = { limit = { NOT = { has_country_flag = mdr_ref_peace } }
 			set_country_flag = mdr_ref_peace
 		}

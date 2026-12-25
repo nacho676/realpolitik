@@ -69,23 +69,23 @@ law('war', 'mdr_war_economy_law', 'mdr_war_econ_level', 'war', 1, 'Economía', '
 res_mod = lambda f: [('local_resources_%s_factor' % r, f) for r in RES6]
 law('res', 'mdr_resources_law', 'mdr_res_level', 'res', 3, 'Recursos estratégicos', 'Strategic resources', [
 	idea('mdr_res_free', 'Concesión privada libre', 'Open private concessions',
-		'Las empresas privadas explotan las minas y los pozos con pocas trabas. La producción crece, pero el Estado se queda con una parte pequeña.',
-		'Private firms work the mines and wells with few restrictions. Output grows, but the state keeps a small share.',
+		'Las empresas privadas explotan las minas y los pozos con pocas trabas. La producción crece, pero el Estado se queda con una parte pequeña. Las multinacionales extractivas se tratan sin cambios.',
+		'Private firms work the mines and wells with few restrictions. Output grows, but the state keeps a small share. Extractive multinationals are treated as usual.',
 		res_mod(0.10) + [('resource_export_multiplier_modifier', 0.03)],
 		ai='''modifier = { has_government = democratic check_variable = { gdp_per_capita < 15 } add 4 }'''),
 	idea('mdr_res_royalties', 'Regalías altas', 'High royalties',
-		'El Estado deja la explotación a las empresas, pero se queda con una parte grande de lo que se extrae. Cobra bien; atrae menos inversión.',
-		'The state leaves extraction to firms but keeps a large share of what is produced. It collects well and attracts less investment.',
+		'El Estado deja la explotación a las empresas, pero se queda con una parte grande de lo que se extrae. Cobra bien; atrae menos inversión. Las multinacionales extractivas entregan el 47% de su ganancia en vez del 37%, y nacionalizarlas cuesta 39 de poder político en vez de 50.',
+		'The state leaves extraction to firms but keeps a large share of what is produced. It collects well and attracts less investment. Extractive multinationals hand over 47% of their profit instead of 37%, and nationalizing them costs 39 political power instead of 50.',
 		res_mod(0.05) + [('resource_export_multiplier_modifier', 0.12), ('receiving_investment_cost_modifier', 0.05)],
 		ai='''modifier = { has_government = neutrality add 2 }'''),
 	idea('mdr_res_mixed', 'Empresa mixta', 'Joint venture',
-		'El Estado y las empresas explotan juntos cada yacimiento. Hay menos riesgo de expropiación y ganancia para ambos, a cambio de mucha burocracia.',
-		'The state and firms work each deposit together. There is less risk of expropriation and a profit for both, at the price of heavy bureaucracy.',
+		'El Estado y las empresas explotan juntos cada yacimiento. Hay menos riesgo de expropiación y ganancia para ambos, a cambio de mucha burocracia. Las multinacionales extractivas entregan el 52% de su ganancia en vez del 37%, y nacionalizarlas cuesta 33 de poder político en vez de 50.',
+		'The state and firms work each deposit together. There is less risk of expropriation and a profit for both, at the price of heavy bureaucracy. Extractive multinationals hand over 52% of their profit instead of 37%, and nationalizing them costs 33 political power instead of 50.',
 		res_mod(0.07) + [('resource_export_multiplier_modifier', 0.08), ('resource_extraction_workforce_requirement_modifier', 0.05), ('bureaucracy_cost_multiplier_modifier', 0.10)],
 		ai='''modifier = { has_government = democratic check_variable = { gdp_per_capita > 15 } add 2 }'''),
 	idea('mdr_res_state', 'Monopolio estatal', 'State monopoly',
-		'Una empresa pública se queda con todo lo que sale de la tierra. El Estado fija precios y destinos, pero el capital privado y las multinacionales se van.',
-		'A public company takes everything that comes out of the ground. The state sets prices and destinations, but private capital and multinationals leave.',
+		'Una empresa pública se queda con todo lo que sale de la tierra. El Estado fija precios y destinos, pero el capital privado se retira. No se puede invitar ninguna multinacional extractiva; las que siguen entregan el 52% de su ganancia y nacionalizarlas cuesta 33 de poder político en vez de 50.',
+		'A public company takes everything that comes out of the ground. The state sets prices and destinations, but private capital withdraws. No extractive multinational can be invited; those still here hand over 52% of their profit, and nationalizing them costs 33 political power instead of 50.',
 		res_mod(-0.07) + [('resource_export_multiplier_modifier', 0.15), ('receiving_investment_cost_modifier', 0.15), ('bureaucracy_cost_multiplier_modifier', 0.20)],
 		ai='''modifier = { OR = { has_government = communism has_government = nationalist } add 5 }
 				modifier = { has_government = democratic NOT = { check_variable = { resource@oil < 25 } } check_variable = { gdp_per_capita < 10 } add 2 }'''),
@@ -100,18 +100,18 @@ law('inv', 'mdr_investment_law', 'mdr_inv_level', 'inv', 2, 'Inversión extranje
 		ai='''modifier = { has_government = democratic add 3 }
 				modifier = { has_government = democratic check_variable = { gdp_per_capita < 10 } add 2 }'''),
 	idea('mdr_inv_approval', 'Inversión con aprobación', 'Investment with approval',
-		'Una comisión del gobierno revisa cada compra y cada proyecto extranjero. Solo entran los que convienen, y a un ritmo más lento.',
-		'A government commission reviews every foreign purchase and project. Only those that suit the country get in, at a slower pace.',
+		'Una comisión del gobierno revisa cada compra y cada proyecto extranjero. Solo entran los que convienen, y a un ritmo más lento. Invitar una multinacional cuesta 33 de poder político en vez de 25.',
+		'A government commission reviews every foreign purchase and project. Only those that suit the country get in, at a slower pace. Inviting a multinational costs 33 political power instead of 25.',
 		[('productivity_growth_modifier', 0.03), ('receiving_investment_cost_modifier', -0.03), ('bureaucracy_cost_multiplier_modifier', 0.05)],
 		ai=''),
 	idea('mdr_inv_partner', 'Socio local obligatorio', 'Local partner required',
-		'Todo capital extranjero debe asociarse con una empresa local. Más ganancia queda en el país, pero casi nadie quiere invertir en esas condiciones.',
-		'All foreign capital must partner with a local firm. More of the profit stays in the country, but few want to invest on those terms.',
+		'Todo capital extranjero debe asociarse con una empresa local. Más ganancia queda en el país, pero casi nadie quiere invertir en esas condiciones. Invitar una multinacional cuesta 41 de poder político en vez de 25.',
+		'All foreign capital must partner with a local firm. More of the profit stays in the country, but few want to invest on those terms. Inviting a multinational costs 41 political power instead of 25.',
 		[('productivity_growth_modifier', 0.01), ('receiving_investment_cost_modifier', 0.05), ('bureaucracy_cost_multiplier_modifier', 0.10)],
 		ai='''modifier = { OR = { has_government = communism has_government = nationalist has_government = neutrality } add 3 }'''),
 	idea('mdr_inv_banned', 'Inversión extranjera prohibida', 'Foreign investment banned',
-		'Las empresas extranjeras no pueden operar. Las que están hoy se van en pocos meses. El país gana en autonomía y pierde en tecnología.',
-		'Foreign firms may not operate. Those already here leave within months. The country gains in autonomy and loses in technology.',
+		'Las empresas extranjeras no pueden operar. No se puede invitar ninguna, y las que están hoy se van a los seis meses. El país gana en autonomía y pierde en tecnología.',
+		'Foreign firms may not operate. None can be invited, and those already here leave after six months. The country gains in autonomy and loses in technology.',
 		[('productivity_growth_modifier', -0.02), ('receiving_investment_cost_modifier', 0.30), ('stability_factor', 0.03), ('bureaucracy_cost_multiplier_modifier', 0.15)],
 		ai='''modifier = { mdr_is_under_western_sanctions = yes add 4 }
 				modifier = { has_totalitarian_government = yes add 2 }'''),
@@ -252,6 +252,17 @@ START = {
 	],
 }
 
+# 17 August 2020 start: applied after the rows above, only with mdr_start_2020. Same dates as AI_EXTRA below.
+START_2020 = {
+	'war': [(1, T('ERI ETH AGL IRQ')), (2, 'has_war = yes'), (2, T('UKR ARM AZE NKR PER'))],
+	'res': [(3, T('SOV ARG MEX IRQ')), (4, T('BOL VEN'))],
+	'inv': [(2, T('CHI VIE SAU UAE QAT IRQ BRM')), (3, T('SOV ALG VEN'))],
+	'agr': [(2, T('LBA')), (3, T('SAU IRQ')), (4, T('SOV'))],
+	'cli': [(2, T('CHI RAJ BRA IND TUR AST KAZ')),
+		(3, T('GER FRA ENG ITA SPR POR BEL LUX AUS IRE HOL GRE POL CZE SLO HUN SLV EST LAT LIT ROM BUL CRO CYP MLT JAP CAN SWI NZL KOR ICE LIC CHL SAF COL ARG SIN MEX UKR'))],
+	'arm': [(2, T('JAP'))],
+}
+
 # Historical changes the AI follows (added to ai_will_do of the idea): real dates of laws and nationalizations.
 AI_EXTRA = {
 	# Japan lifted its arms export ban in April 2014 (allies and partners with strict conditions).
@@ -364,6 +375,12 @@ for L in LAWS:
 	rows = START.get(L['key'], [])
 	for n, (lv, cond) in enumerate(rows):
 		eff.append('\tif = { limit = { %s } set_temp_variable = { mdr_strat_target = %d } }' % (cond, lv))
+	if START_2020.get(L['key']):
+		eff.append('\tif = {')
+		eff.append('\t\tlimit = { mdr_start_2020 = yes }')
+		for lv, cond in START_2020[L['key']]:
+			eff.append('\t\tif = { limit = { %s } set_temp_variable = { mdr_strat_target = %d } }' % (cond, lv))
+		eff.append('\t}')
 	eff.append('\tmdr_%s_set = yes' % L['key'])
 eff.append('}')
 eff.append('')
@@ -394,7 +411,7 @@ es = [('mdr_security_economy', 'Economía y Seguridad'),
 	('mdr_war_econ_ideo5_tt', 'El gobierno no es de orientación occidental'),
 	('mdr_war_econ_ws5_tt', 'El apoyo a la guerra supera el 70%'),
 	('mdr_arms_export_tt', 'Nuestra ley de exportación de armas permite vender a este país'),
-	('mdr_inv_banned_tt', 'La ley de inversión extranjera no la prohíbe'),
+	('mdr_inv_banned_tt', 'La ley de inversión extranjera no es §YInversión extranjera prohibida§!'),
 	('mdr_food_production_factor', '£wheat_texticon Producción de granos'),
 	('mdr_food_production_factor_desc', 'Granos que cosecha el país cada año.')]
 en = [('mdr_security_economy', 'Economy and Security'),
@@ -404,7 +421,7 @@ en = [('mdr_security_economy', 'Economy and Security'),
 	('mdr_war_econ_ideo5_tt', 'The government is not Western-oriented'),
 	('mdr_war_econ_ws5_tt', 'War support is above 70%'),
 	('mdr_arms_export_tt', 'Our arms export law allows selling to this country'),
-	('mdr_inv_banned_tt', 'Foreign investment is not banned by law'),
+	('mdr_inv_banned_tt', 'The foreign investment law is not §YForeign investment banned§!'),
 	('mdr_food_production_factor', '£wheat_texticon Grain Production'),
 	('mdr_food_production_factor_desc', 'Grain the country harvests every year.')]
 for L in LAWS:

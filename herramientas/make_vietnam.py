@@ -96,7 +96,7 @@ def wargoal(state):
 
 def join_offer(state):
     # A small owner that is not Russia or China gets an offer to join instead of a war goal.
-    return (f"if = {{ limit = {{ {state} = {{ NOT = {{ is_owned_by = ROOT }} owner = {{ NOT = {{ original_tag = SOV original_tag = CHI }} }} }} }}\n"
+    return (f"if = {{ limit = {{ {state} = {{ NOT = {{ is_owned_by = ROOT }} owner = {{ NOT = {{ OR = {{ original_tag = SOV original_tag = CHI }} }} }} }} }}\n"
             f"\t\t\t\t{state} = {{ owner = {{ country_event = {{ id = mdr_mon.3 days = 3 }} }} }}\n"
             f"\t\t\t}}\n\t\t\telse = {{\n\t\t\t\t{wargoal(state)}\n\t\t\t}}")
 
@@ -180,7 +180,7 @@ def gen_tree(icons):
             out.append("\t\tai_will_do = {")
             out.append(f"\t\t\tbase = {base}")
             for fac, trig in mods:
-                out.append(f"\t\t\tmodifier = {{ factor = {fac} {trig} }}")
+                out.append(f"\t\t\tmodifier = {{ {fac if isinstance(fac, str) else f'factor = {fac}'} {trig} }}")
             out.append("\t\t}")
         else:
             out.append(f"\t\tai_will_do = {{ base = {x['ai']} }}")
@@ -293,6 +293,7 @@ def main():
     vietnam_eventos.write()
     __import__("focus_layout")._set_offset("mdr_vietnam_focus", int(max_x) + 4)
     print(f"{len(F)} focuses, tree width {max_x}, {len(IDEAS)} spirits, {len(SHORTCUTS)} guides")
+    __import__("caminos_ia").events()
 
 
 if __name__ == "__main__":

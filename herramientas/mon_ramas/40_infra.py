@@ -4,7 +4,7 @@ shortcut("NE", "N16", "Energía", "Energy")
 
 idea_def("mdr_mon_millennium_road", "PRC_urbanization_idea", {"productivity_growth_modifier": 0.003, "stability_factor": 0.02},
          "Camino del Milenio", "Millennium Road", "Una ruta asfaltada de este a oeste que une las provincias.", "A paved east-west road that ties the provinces together.")
-idea_def("mdr_mon_e_government", "CZE_reform_of_the_ministries_idea", {"political_power_factor": 0.05, "stability_factor": 0.02},
+idea_def("mdr_mon_e_government", "ministry_of_communication_and_it", {"political_power_factor": 0.05, "stability_factor": 0.02},
          "Gobierno electrónico", "E-Government", "Trámites, impuestos y registros por internet.", "Procedures, taxes and registries online.")
 idea_def("mdr_mon_green_grid", "economic_motivated_mining", {"productivity_growth_modifier": 0.004, "stability_factor": 0.02},
          "Red verde del Gobi", "Gobi Green Grid", "Viento y sol del desierto conectados a la red nacional.", "Desert wind and sun connected to the national grid.")

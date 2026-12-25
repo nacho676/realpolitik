@@ -1,0 +1,503 @@
+"""Enfoques sobre cosas que ya habian terminado (o ya se habian hecho) antes del 17 de agosto de 2020, por pais.
+
+La usa make_scenario_2020.py: en ese inicio cada uno cuenta como pasado (`bypass`), sin su recompensa, apenas se llega a el (CHAIN completa las cadenas). El inicio de 2000 no
+cambia. Que entra: lo que de verdad ocurrio y politica_2020.py no puede dar por hecho en la historia (lideres, guerras, sucesos, dinero, equipo).
+Que no entra: lo que nunca paso, el otro lado de una eleccion ni las medidas sin fecha, que en 2020 siguen teniendo sentido.
+Sin el prefijo del arbol. El generador se detiene si uno no existe, si dos se excluyen, si ya esta hecho o si un arbol queda sin nada para elegir.
+Los motivos y las dudas, pais por pais, en notas_2020_enfoques.md. Para AST el arbol es el del Gobierno de Turnbull (STATE de politica_2020.py)."""
+
+# Prefijo de los enfoques de cada arbol, cuando no es la etiqueta.
+PREFIX = {'FIJ': 'FIJ_focus_', 'ARG': 'mdr_arg_', 'MEX': 'mdr_mex_', 'MON': 'mdr_mon_', 'PAK': 'mdr_pak_', 'PHI': 'mdr_phi_', 'SAF': 'mdr_saf_', 'TAI': 'mdr_twn_', 'VIE': 'mdr_vnm_'}
+# Arboles que usan varios paises: ahi cada enfoque pasa solo para los paises que lo listan.
+SHARED = 'KAZ KYR UZB SYR'.split()
+
+PAST = {
+	'BLR': '''presidential_election_of_2001 Lykashenko concept_national_security_Belarus Economic_development_2001_2005 BRSM Kal Hi_Tech_Park reform_kolhoz
+		New_Land_code pinskdrev dai_denyag belavia russian_gazprom mts Changes_Customs_policy Anti_Corruption Punish_Shushkevich Promote_new_officers
+		State_Run_Capitalism Referendum_Belarus_2004 jeans_revolution promise_first_nuclear Zubr_Energy_LLC Energy_conflict Energy_conflict_over Milk_war Kal2
+		Eastern_Partnership Azarenok_case gasification_country stroiotryad fate_belarusian_church union_programm National_Library peleng launch_own_satellite
+		Potato_Empire whitelegion_case New_concept_security Decree_n3 100dney Investing_Agro_industry project_bombel Pension_reform azarenok_tv Zimbabwe
+		Another_year Wagner_arrest decree_227 Another_Elections rosatom CJSC_Turkcell sso Impact_kgb Brigade_Territorial_Defence crackdown_opp_rall
+		Internet_cencorship PolBel_Dplomatic_war Factory_Kommunarka Credit_tec2 Chinese_konfuci BPS_Sberbank Belgazprombank Increased_censorship
+		reform_officers trans_army end_reform Liquidation_pub_assoc''',
+	'BOS': 'combine_the_armies detain_ratko_mladic bosnian_elections post_war_effort post_war_clean_up reform_agenda_adoption',
+	'BUL': '''general_bank post_bank generic_political_effort nationalism_focus generic_simeon_prime_minister nato_joining align_to_nato2 us_military_in_bul
+		KFOR_base novo_selo align_to_usa military_objects tennesi''',
+	'CZE': '''skoda_x_volkswagen_cooperation coherent_political_goals ods_program leadership_of_mirek_topolanek vaclav_klaus_for_the_president
+		results_of_the_2004_european_parliamnt_elections results_of_the_2004_senate_and_regional_elections invite_strana_zelenych invite_kdu_csl
+		senate_elections leadership_of_petr_necas tomas_chalupa_new_minister_of_the_environment coalition_with_top_09_and_veci_verejne
+		petr_bendl_new_minister_of_the_agriculture leadership_of_petr_fiala cssd_program vladimir_spidl_leaves_party stanislav_gross_as_a_new_leader
+		leadership_of_jiri_paroubek european_parliament_elections grand_eu_integration increasing_czech_position_on_the_international_arena accept_the_fate
+		senate_elections_cssd leadership_of_bohuslav_sobotka cssd_2013_program ano_and_kducsl_coalition leadership_of_jan_hamacek kducsl_program
+		leadership_of_miroslav_kalousek jiri_cunek_will_lead_us cooperation_with_ods_and_strana_zelenych leadership_of_pavel_belobradek cssd_and_ano_coalition
+		succes_in_eu_elections new_ministers_of_culture_and_agriculture leadership_of_marek_vyborny_and_marian_jurecka usdeu_program
+		pavel_nemec_for_the_leader preparations_for_the_2006_elections jan_hadrav_leadership jan_cerny_leadership end_of_usdeu ano_program
+		we_are_not_politicians corruption_problem prepare_for_the_2013_elections cssd_and_kducsl_coalition join_the_ministry_of_finance
+		2014_european_parliamentary_elections makat_a_neblabolit the_lithium_case top_09_program seek_ods_coalition
+		karel_schwarzenberg_ministry_of_foreign_affairs miroslav_kalousek_for_the_leader leadership_of_jiri_pospisil leadership_of_marketa_pekarova_adamova
+		kscm_program leadership_of_vojtech_filip continuation_of_2002_elections_program path_towards_european_union prepare_for_the_new_law visit_to_brussels
+		start_the_reforms country_wide_referendum eu_candidate skoda_superb_i skoda_superb_ii_project skoda_superb_ii skoda_superb_iii kfor
+		eufor_althera_bosna operation_enduring_freedom operation_mountain_thrust provincial_reconstruction_team_logar task_force_hippo_afghanistan eutm_mali
+		baltic_air_policing air_policing_iceland mfo_sinaj remove_national_service UNOB_schooling form_activereserves temelin_power_plant
+		open_second_temelin_reactor finish_the_coupon_program finish_selling_state_companies a_soldier_and_a_politician international_career
+		join_ii_persian_gulf_war centcom_liaison_officer coordination_from_qatar continuation_of_afnorth_cooperation protect_nato_northern_flank
+		zastupce_velitele_divize special_forces_deputy_commander special_forces_commander brigadni_general generalmajor generalporucik armadni_general
+		shape_representative head_of_the_nato_military_committee finish_nato_career military_pension strengthening_position_in_czech_and_international_arena
+		start_the_new_era grand_tax_reform reform_of_healthcare increasing_value_of_the_party shifts_in_economy_development short_term_stagnation
+		back_into_parliament stabilize_the_situation reform_of_the_housing_sector increase_maternity_leave_time finish_repair_of_damage_after_communist_regime
+		further_upgrade_of_infrastructure_network take_more_advantage_of_renewable_energy aim_for_lower_taxes eticky_kodex home_career
+		deputy_director_of_the_czech_ministry_of_defence deputy_chief_of_the_general_staff chief_of_staff_of_the_czech_armed_forces eu_integration
+		extend_deterrence_policy support_for_czech_forces_in_afghanistan declare_russia_as_a_major_threat strengthen_eastern_flank''',
+	'DEN': '''status_of_the_colonies release_the_holdings greenlandic_referendum the_euro_question the_wedding_of_crone_prince_frederik NemID NemKonto Digital_post
+		Government_app copenhagen_opera_house Copenhagen_Metro Naviair Energinet_dk form_Postnord Finansiel_Stabilitet found_New_Aliance found_Alternatived
+		found_Nye_Borgerlige F35_Programme increase_royal_influence''',
+	'EST': 'estonias_future looking_to_the_west re center_party e_residency',
+	'FRA': '''free_market state_of_french_politics LR PS UDF_LREM oef_hoa operation_licorne the_second_ivory_coast_civil_war operation_artemis CAR_intervention
+		haitian_coup operation_serval sahel_region sahel_support_initiative looming_crisis greece_eurozone NOTRe_law ps_lgbt startup_nation abolish_ISF
+		question_ref tax_evasion eu_federalism handle share_eu Reconize_Mistakes demograph_arms Neither_right_nor_left Get_indecisives''',
+	'GER': '''shroders_legacy social_cuts health_cuts deregulations economic_growth hartz_reform hartz_ii hartz_iii psas tax_cuts condemn_american_aggro
+		friend_of_east partnership_with_companies chinese_visit bmvi digitalrat nuclear_confusion shutdown_plants Form_Daimler_Chrysler_AG Volkswagen_Crisis
+		UMTS_License_auction Schulen_ans_Netz Neuer_Markt Tech_DAX Startup_Investments Digitale_Agenda Deutsche_Post Deutsche_Post_AG DHL duetches_telekom
+		Deutsche_Bahn Deutsche_Bahn_AG nordstream_one propose_nordstream_two Establish_Streitkrafte_basis Einsatzfuhrungskommando
+		Cyber_and_Information_Doman_Service Found_InWent Found_the_GIZ federal_employment_agency''',
+	'GRE': '''convert_to_euro debt_mounts austerity_measures debt_refactoring debt_swaps the_hellenic_republic new_democracy the_greek_crisis
+		enact_austerity_measures reduce_education reduce_health reduce_welfare reduce_army recovery recapitalize_banks hercules_scheme greek_bonds
+		golden_visa_deals piraeus chi_investments_piraeus prespa_implementation eastmed_trilateral eastmed_gas_forum 3plus1_dialogue submarine_expansion
+		f16_modernisation pzh_2000 iniochos resolution_crisis hellenic_economy dominant_party''',
+	'HOL': '''paars un_mission_ehtiopia threats_against_politicians royal_wedding gay lpf balkenende balkenende_resigns vvd_leadership mark_rutte consensus_politics
+		teflon_mark pvv postbank_fusion join_jsf support_intervention_iraq bijzondere_gemeenten jistarc ruimte_voor_de_rivier floating_farm_project
+		joint_support_ship colt_upgrade buy_mq9_reaper randstad_rail d66 maatschappelijk_ondernemen remove_trade_tape diversify_housing
+		startup_innovation_policies vvd_debt_reduction nato_norm pragmatic_immigration modernize_dutch_infrastructure dutch_american_friendship''',
+	'ITA': '''post_cold_war_reforms centre_left giuliano_amato romano_prodi enrico_letta matteo_renzi liberals left_wing_populism luigi_di_maio giuseppe_conte
+		centre_right northern_league technocratic_governments alenia_aermacchi_merger finmeccanica_restructuring vega_rocket Quota_100
+		cash_bonus_to_18_year_olds school_mass_hiring professional_army''',
+	'KOS': 'patch_the_scars kpc police legacy_of_kla kfs repairing_damages struggle_for_recognition recruitment_campaign',
+	'LIC': 'preparing_prince_alois Prince_Alois',
+	'MNT': 'questio_of_direction european_intragrate nato_affairs nato_aspiration independent_politics dukanovic_rule',
+	'NRY': 'removal_of_inheritence_tax',
+	'POL': '''socialists_win united_we_stand security_summit continue_eu_intergration eu_funding support_war_on_terror polish_volunteer_corps study_allied_reports
+		secure_unions_support connections_to_eu_members new_ideals platforma_obivatelska improve_civil_administration establish_gddkia f16_c_d kto_rosomak
+		ppk_spike ahs_krab creation_of_the_territorial_defense_forces following_the_nato_doctrine anaconda_16 purchase_himars wisla
+		begin_contruction_of_space_company polsa_grand_opening f_35_lightning_ii judicial_reform disapproval_of_accepting_illegal_immigrants
+		revisit_education_programs guarantee_family_support criticize_lgbt removal_of_communist_monuments continue_anti_corrpution finish_social_program
+		focus_on_economic_deals support_traditional_industry road_construction_policy narew mechanized_army''',
+	'ROM': '''hand_against_corruption judicial_transparency investigate_public_contracts form_the_dna social_democratic_party pd condemn_ceausescu death_of_the_king
+		pnl_economic_reforms opening_the_romanian_market flat_tax_system''',
+	'SER': '''final_chapters_of_milosevic democratic_ascendant free_elections progressivna_stranka Join_the_united_nations punish_war_criminals end_isolationism
+		bluechip_corporations fiat_chrysier smederevo_steel_mill further_belt_and_road_cooperation new_constitution eu_integration revive_cefta loosened_union
+		kosovo_question brussels_agreement nova_democratica_stranka democratica_stranka stabilization_measures debt_reconstructuring crush_the_old_system''',
+	'SPR': '''end_mandatory_service eurocopter_tigre reafirm_the_ascod_project german_designs programa_coraza_2000 calm_before_the_typhoon
+		establish_seville_cordoba_line establish_high_speed_madrid_to_toledo establish_the_malaga_madrid_high_speed establish_the_madrid_to_valencia
+		the_french_pyrenees_line''',
+	'SWE': '''Digital_agenda infrastructure_projects bothnia_line sodra_lanken norra_lanken foi Pharma_industry_foundings Pharmacia_focus found_biovitrum_AB
+		fusion_swedish_orphan_biovitrum friendship_with_denmark form_Postnord friendship_with_finland found_nordbanken found_visit_sverige''',
+	'SWI': 'sustainability fiscal_equalization_fund',
+	'UKR': '''reform_national_guard reform_programm check_and_balances struggle_power deal_pro_socialist_media arrest_timoshenko radicalize_without_kuchma
+		ukraine_2000 gain_rada_support referendum_const push_for_reforms deal_yushenko appoint_yanukovich const_reform seek_help_eastern_oligarch
+		aid_from_minign_companies prepare_protest negotiation_left reform_berkut negotiate_orange_maidan lyvochkin welfare_reform yanuk_cabinet roshen
+		azovstal_private our_ukraine_start our_ukraine_timoha our_ukraine_nato_eu our_ukraine_wto our_ukraine_secretariat our_ukraine_secretariat_reduction
+		our_ukraine_fire_corrupt our_ukraine_form_new_government our_ukraine_diversification_of_gas_supply_sources our_ukraine_yanukovich_go_home
+		our_ukraine_help_western our_ukraine_increase_media_freedom our_ukraine_release_political_prisoners our_ukraine_beginning_decommunization_policy
+		our_ukraine_recognition_holodomor our_ukraine_ukrainian_institute party_regions_start party_regions_inauguration
+		party_regions_optimise_east_ukraine_gamble party_regions_optimise_prior_loyals party_regions_meet_akhmetov party_regions_titushki
+		party_regions_regional_council party_regions_european_chart russian_ukrainian_military_coop dual_language party_regions_informational_act
+		party_regions_optimise_ministries party_regions_berkut_reforms party_regions_reform_constituion party_regions_compulsory party_regions_pension_reform
+		party_regions_kozhara party_regions_decrease party_regions_anti_corrupt party_regions_committee_economic party_regions_unifed_window
+		party_regions_decrease_agro party_regions_taxx party_regions_autocracy party_regions_pressure_media party_regions_request_russian
+		party_regions_personal_gain party_regions_mezhyhirya party_regions_stability_restricting_freedom_speech party_regions_stability_purge_opposition
+		europe_negotiat poroshenko_start poroshenko_decentr poroshenko_deccomunism poroshenko_anti_corruption poroshenko_nabu poroshenko_no_russian_military
+		poroshenko_anti_rus_doctrine poroshenko_kefalia greece_letter purge_church_from_rus upc_create poroshenko_smi_free poroshenko_ukrainisation
+		poroshenko_nato poroshenko_army_reform ukroboronprom_revival pmc_instructors donbass_okopi poroshenko_upa language_policies poroshenko_es
+		saakashvili_odessa us_friendship poroshenko_canada separatist_menace support_minsk_agreements full_rus_embargo_por osce_watchers
+		war_on_donbass_experience reform_mvd national_guard found_the_national_police found_the_kord ukrainian_armed_forces_reform ter_oborona contract_army
+		create_sso dshv_create command_create cut_down_the_general_staff aidar azov donbass kolomoisky_help kolomoisky_finish uda
+		corruption_spec_public_prosecutor corruption_court invest_mining_companies our_ukraine_service_life our_ukraine_alternative_energy_sources
+		our_ukraine_fight_corruption our_ukraine_crush_oligarchs party_regions_stability_reform party_regions_appease_the_westermists
+		our_ukraine_aviation_reform party_regions_youth_region''',
+	'PMR': '''new_legistation privatization railway anti_opposition media anti_moldav_rhetoric imprison referendums sheriff_based dictatorship shevchuk anti_smirnov
+		against_sheriff prepare_for_russia economist_from_russia agriculture_from_russia krasno russian_flag exer mgb smirnov_era father_of_the_nation
+		internet''',
+	'DPR': '''start vstavai_dombass reform_army create_nov nov_army government bank donetsk_build propaganda pasports gaz_contracts_russia bivaluta internet
+		warehouse somali sparta oplot interbrigade territorial_defence dizel khan guard nationalise''',
+	'LPR': '''zarya august leshiy odessa start reform_army government defence bank warehouse propaganda 4thguard interbrigade create_nov nov_army
+		gaz_contracts_russia infra bivaluta mgb pasports internet nationalise''',
+	'SOV': '''reign_of_yeltsin delay_sibirneft_merger khodorkovsky_case khodorkovsky_trial seize_yukos_oil rosatom_fuel_division putin subjects the_grand_bargain
+		npp kasyanov_govern stabilisation_fund young_guard reform_sovfed putinism empower_siloviki revision_6 state_corporatism continue_etatist_rise
+		enforce_oligarchs_control referendum_in_chechnya the_putinka sign_bologna_accords 2011_healthcare_reforms rokirovka police_not_milice
+		eat_burgers_with_obama freedom_better_than_non_freedom crush_cult_of_stalin go_russia medvedev_modernization_program develop_it_industry
+		mitigate_financial_crisis extend_term_limits may_decrees gay_propaganda_laws loosen_government_censorship aggressive_foreign_policy counter_euromaidan
+		the_novorossiyan_uprising annexation_of_crimea supportlnrdnr_rus 2001_military_reforms csto_training_exercises kosmo_voiska form_the_uac
+		2008_military_reforms form_yunarmiya rosgvardia rosguard_start_org rosguard_occup slavic_corps co_op_wagner wagner_african russian_airspace_forces
+		rostech centr_t economic_reform_rosneft economic_use_yukos economic_buy_itera economic_buy_severnaya_neft economic_buy_thk_bp economic_gazprom_neft
+		economic_slavneft economic_rus_hydro economic_floating_nuclear economic_mmvb economic_mosbirja economic_sber_reorg economic_rostelekom
+		economic_gosuslugi economic_poebda economic_rjd_moscow_circle economic_invite_investors economic_cars_europe economic_cars_usa
+		economic_reno_nissan_autovaz economic_cars_west_market economic_aurus join_wto economic_gazprom_stream economic_gazprom_norstream
+		economic_gazprom_bluestream economic_gazprom_turkeystream economic_mir economic_destiny_vk economic_zapolyarnoe remove_guzinsky economic_trikolov_tv
+		economic_gazprom_media outer_space_vostochniy renewable_energy_investments economic_auto wagner_more_operations wagner_first_pmc wagner_cadres
+		gen_3_nuclear_plants''',
+	'GEO': '''shervad_victory help_chechens_pankis release_boeviks pankis_resolve polt_crisis_aknowl rustavitwo raskol_soyuz_gruz geo_elections2003 rose_revolution
+		vneochered_elections epoch_of_saakash political_reforms_saak constitutional_reforms anti_corruption_measures adjara_crisis clear_adjaria
+		deal_with_monadire close_monadire kviciani_myatezh send_troops_toiraq befriend_eu befriend_ukraine_geo babax_po_oppos prepare_for2008_war
+		tskinvali_attack us_help_in_war_geo stop_the_war_geo fail_war_geo2008 bezhenci_help_of_uf geo_elections2013 gergiandream2013 investigate_saakash
+		salome_zurab money_from_outside baku_supsa tbilisi_ceyhan baku_erzurum tax_reforms tax_amnisty_2004 prepare_for_crisis2008 kulev_terminal
+		iraq_stuff_prepare kick_russian_troops guam_meeting afghanistan_intervene another_victory_shervad kill_zhvania befriend_azeri_geo
+		ukrainian_volunteers_unso ensure_for_russians''',
+	'ARM': '''echoes_of_1999 triump_revolution_barhat mister_p economy_tobacco Kocharjan northern_avenue_project meet_putin manifestation_power
+		official_investigation pacify_yerkrapah property_for_debt suppress_opposition constitutional_changes caucasian_tiger Sargsyan appoint_tigran
+		footbal_diplo visit_to_russia approach_eu_serzh mandatory_pension_system crackdown_on_corruption investig_clique social_media_prop''',
+	'AZE': '''aze_the_state aze_the_man aze_pers_cult aze_oppos_broadcasts aze_absolute_loyalty aze_enemies_of_state aze_the_economy aze_rev_sov_oil_plants
+		aze_turgeo_agreem aze_the_sword aze_rightful_hand aze_suppress_protests aze_cult_of_father aze_arrest_leaders 2006_summit aze_more_media_control''',
+	'ABK': '''our_place tourism1 internet_akvafon sgb training_in_russia promotion_of_russia president_illness energy_help abkhazian_passports internet_a_mobail
+		jd_abk_russia_arms jd_abk_russia_help cus_create visa_free_russia new_era ros_neft rus_hydro rearms_russia_us modernize_army Russian_Way''',
+	'SOO': '''The_Regal_Relinquishment The_Ergneti_market Sponsor_the_Georgian_grey_market Promote_contraband Evaluate_the_existing_constitution
+		Allow_presidential_constitution_changes adopted_a_new_constitution Enduring_the_Sovereignty_Fight pro_russian Tskhinvali_gas_and_electricity_network
+		Dzuarikau_Tskhinvali_pipeline Roki_Tunnel_tollage South_Ossetian_State_University ossetia_at_war lessons_from_war abkahz_relations abkahz_def_pact
+		Develop_Tskhinvali prepare_for_war call_abkhazia''',
+	'KAZ': '''CES_our_state_kaz CES_raise_from_ash CES_common_soviet_legacy CES_cis_ties CES_entering_CSTO CES_full_eaeu_integr
+		CES_establishing_relations_with_world_bank CES_changing_city_names CES_economic_affairs''',
+	'KYR': '''CES_our_state_kaz CES_raise_from_ash CES_common_soviet_legacy CES_cis_ties CES_entering_CSTO CES_full_eaeu_integr
+		CES_establishing_relations_with_world_bank CES_economic_affairs''',
+	'TAJ': 'rahmons_rotting_fruit electoral_reform a_republic_ish the_media_law his_excellency leader_of_nation founder_of_peace anzob_tunnel wto_benefits',
+	'UZB': 'CES_our_state_kaz CES_raise_from_ash CES_common_soviet_legacy CES_cis_ties CES_economic_affairs',
+	'AFG': '''enlisting_personal enhanced_recruitment_efforts foreign_loyalist elite_help going_offensive the_end_of_war endorse_the_american_candidate
+		age_of_republican_leadership the_new_chairman saarc_membership rebuilding_the_state drafting_the_constitution sway_local_warlords aptta
+		national_solidarity_program symbolic_new_start ashraf_ghani ghanis_plan heirs_o_the_mujahideen anjuman_pass local_military_pressure
+		the_francesc_vendrell_talks mission_to_tehran massoud_s_mig_and_sukho imu_countermeasures shura_system russian_air_lift technical_specialists
+		mil_mi_24_gunships cia_predator_surveillance_drones appeal_to_washington_for_support return_of_dostum take_command_of_rabbanis_feyzabad_forces
+		assault_on_mazar_i_sharif the_lions_guard the_republic_survives_another_day un_troops_removal loyal_guards''',
+	'PER': '''the_third_development_plan natanz_nuclear_facility tehran_agreement jcpoa descend_on_iraq hashd_al_shaabi alawites_in_syria al_abbas_brigade
+		irgc_aerospace_force establish_cyber_police great_fire_wall increased_guidance_patrol trial_zanjani ahmadinejads_opportunity naft_ro_sofreh
+		price_control_on_essentials subsidies_for_food_and_fuel mahmoudenomics turmoil_in_the_ghanistan support_shah_massoud fighting_the_taliban
+		karrar_productions''',
+	'IRQ': '''debaathification_of_iraq saving_face order_one order_two order_four order_five order_one_hundred the_national_accord al_dawa
+		dealing_with_the_occupation the_fatwa_from_najaf form_the_pmf energy_bidding_rounds al_malikis_strings integration_into_the_armed_forces''',
+	'SYR': '''bashar_al_assad constitutional_amendment strengthen_ties_to_HEZ_and_PER purge_opposition friend_old_guard loyal_marriage affirm_presence_in_lebanon
+		withdraw_from_lebanon found_syriatel''',
+	'ISR': '''dawn_of_a_new_day withdraw_from_the_security_belt talk_to_sharon investigation_october_events intifada_darkest_hour passover_massacre
+		operation_defensive_shield operation_noahs_ark construct_the_wall_no_settlements disengagement_plan gaza_uprising blockade_gaza egypt_joint_blockade
+		shalit_agreement iron_dome winegrad_commission reconsider_lebanese_policy northern_shield operation_orchard operation_olympic_games
+		assassinate_scientists steal_the_nuclear_archive likud_path netanyahu_plan bachar_reform shrink_the_public_sector lower_income_tax pension_reform
+		olmert_focus livni nation_state social_protests taba_conference path_plus kachlon_program shtrum_committee tama_38 gas_deal dolphin_1 adir ilan_ramon
+		spaceil bereshit pass_the_gas_deal state_visit_to_india haifa_port_lease high_speed_tel_aviv_jerusalem jerusalem_light_rail
+		bahrain_economic_conference tal_law join_oecd gideon_plan deal_with_migrants middle_east_peace travel_to_europe befriend_trump befriend_russia
+		support_hungary befriend_brazil bibism yotzma herzog_declaration abandon_ansar_prison dont_show_weakness tolerate_hezbollah fortify_har_dov
+		rely_on_shabac jewish_first cut_child_benefits world_populists euroscepticism befriend_republicans privatize_bank_leumi road_6 raam sufa
+		thyssenkrupp_deal israel_china_innovation_conference aerospace_industries_focus cyber_defence_unit speak_to_malal usa_china_balance privatize_ports''',
+	'SAU': '''a_new_kingdom consolidating_the_crown scholarship_programs_abroad expand_the_national_guard joining_the_wto al_saud_national_dialogue
+		counter_terrorism_cooperation ground_broken_at_rabigh hold_municipal_elections intervention_in_bahrain women_in_the_shura_council
+		the_oil_defense_strategy the_riyadh_meeting_operation_decisive_storm vision_2030_announced aramco_ipo the_ritz_carlton_purge the_tenth_five_year_plan
+		establish_sagia the_supreme_economic_council foreign_investment_law_of_2000 the_labour_law_of_2005 royal_decree_m_30_capital_market_law
+		the_capital_market_authority the_2007_legal_reforms the_judicial_reform_of_2007 the_qualified_foreign_investor_program the_aramco_ipo
+		limited_liability_company_llc the_saudi_sukuk_programme nazaha_the_anti_corruption_authority king_abdullah_economic_city kaust
+		the_eighth_development_plan the_ninth_development_plan the_2000s_oil_boom stc_privatization the_ministry_of_investment_misa the_saudi_space_commission
+		sami_saudi_arabian_military_industries the_national_cybersecurity_authority sdaia_data_and_artificial_intelligence the_sakaka_solar_plant
+		the_nitaqat_decree the_arab_peace_initiative the_yemeni_civil_war direct_intervention_in_yemen the_levant_strategy the_iraq_war saddam_falls
+		fund_the_free_syrian_army the_king_abdullah_scholarship_program king_abdullah_university_of_science_and_technology petrorabigh_and_satorp
+		the_north_south_railway confront_the_literacy_crisis the_european_typhoon_al_salam_deal establish_the_peoples_council national_security_threats''',
+	'TUR': '''through_troubles economic_reforms large_imf_loans economic_crisis_over telecommunications_authority conservative_victory operation_sledgehammer
+		reorganize_army purge_army purge_judges party_of_development_and_justice zero_problems_policy neo_ottomanism legalize_kurdish_language back_fsa
+		migration_problems open_door_policy a_new_barrier gokturk_launch reduce_freedom_of_press abolition_of_death_penalty''',
+	'EGY': '''egyptian_politics Hosni_mubarak reform_legisl state_security_service peoples_assembly ban_musl_brotherhood domestic_econ_reform gamal_gamble
+		affirm_friend_us isr_peace_support morsi primacy_brother gain_internat_supp ties_with_qatar islam_dom_parl revok_mub_laws tantawi_hafez loyalist_dom
+		unrestricted_pres alsisi_proposal brotherhood_diplo cond_eth_bro support_fsa prop_new_const junta_coup susp_const promote_adly dissolv_shura
+		repress_brotherhood_sisi operation_sinai al_sisi_rise prowest_approach keep_secularization energy_subsidies new_suez national_roads egy_econ_forum
+		contract_with_siemens heliopolis_speech meet_christ condemn_turk_and_qatar african_union_aff egypt_greece_deal revolut_hero rosatom_deal joining_wto
+		natrega secur_the_throne sahwat_hegazi cont_us_egy_partn ally_mubarak''',
+	'RAJ': '''new_development_bank BRICS_tower_project BRICS_contig_reserv_arrang indias_politics atal_bihari_vajpayee recognition_tibet_as_china
+		national_highway_project prevention_of_terror_act settling_down_gujarat pradhan_mantri_gram_sadak_yojana operation_west_end joint_summit_with_pakistan
+		easing_military_standoff agra_summit lahore_summit_legacy article_three_seventy middle_school_modernization good_governance_day
+		nuclear_tests_rajasthan strategic_assistance_to_us dab_on_lashkare_taiba sarva_shisha_abhiyan foreign_education_partner_ship world_hindi_conference
+		further_privatization videsh_sanchar terror_and_disruptive_activities_act indias_elections indian_national_congress manmohan_singh
+		manmohan_technocracy keeping_reput ibsa_dialogue_forum delhi_beijing_speakers isr_ind_cong_meet russia_weapon_package
+		national_guarantee_employment_act cont_the_course golden_quadlit final_inf_prog unlaw_prev_act national_investigation_agency aadhar_project
+		rights_to_info rights_to_child_free_comp_act rights_to_land_acquiq value_added_tax national_rural_health_mis 27_perc_project_medic
+		crusing_indian_antires_protests rights_to_education_act bharatiya_janata_party MODI_rator_of_ind_pol strongarm_hindutva dab_on_ngos
+		abolish_planning_comission niti_aayog ujjwala_scheme full_india_programme free_liq_gas digital_media_camp digital_litaracy_programme
+		goods_and_services_tax demonatization_of_rupiah schwach_bharat global_mafucat_hub t90_rus SCO_join bimstek saarc asean_partner east_asia_summit
+		indian_space_endeavors insat_navic irs_series Chandrayaan astrosat finalize_kaiga tarapur4 BRICS_pro_tempore affairm_claims_on_aksai_chin su30
+		mirage2000 haljaguar rafale''',
+	'PAK': '''M30 P7 P8 P9 P11 P13 P14 P15A P17A P19A P20A P19B P20B P26 P28 P29 P31 P60 P61 P62 P63 N2 N6B N9 N10 N11 N15 N19 N21 N22 N23 N25 N30 N35 N36 N37 K1 K3
+		K4 K5 K6 K8 K11 K12 K13 K14 K23 K24 A2 A4A A8 A9 A10 A11 A12 A13 A15 A16 A17 A18 A19 A20 A21 A22 A24 A28 A30 A32 A41 C2 C4 C5 C6 C7 C9 C10 C11 C31 C32
+		C45 C46 B3 B4A B7 B11 B21 B22A B28 B33 B36 M3 M4 M5 M10A M11 M21 M22 M23 M24 M31 M32 M36 M38 I10B I11 I12 I13 I14 I15 I21 I26 I27 I29 I31 I41 I42 I45
+		I46 E3 E10 E11 E13 E21 E41 E36 D3 D5 D7 D14 D21 D22A D34 D36 P36 P3 P10 P12 P16A P18A P18B P27 P30 P37 N5 N8 N18 N20 N28 N34 K9 A1 A5 A14A A6 A40 C3
+		B2 B40 B20 B27 M2 M37 I1 I20 I51 I24 I28 I30 I40 I43 I34 E2 E20 E40 E30 D11 D20 P96 P16B N16 I25 D10B''',
+	'CHI': '''the_three_represents scientific_development_outlook_foreshadowed invigorate_country_through_STE provincial_youth_league_cohort
+		three_represents_codified yangtze_delta_integration the_610_office_mandate the_great_western_development wto_accession_drive jiang_doctrine_taiwan
+		the_shanghai_succession hu_jintao_reign scientific_outlook_on_development property_tax_pilot_program intra_party_democracy_experiments
+		inner_party_supervision_regulations national_overall_emergency_response_plan beijing_action_plan_green_olympics western_development_strategy
+		youth_league_pipeline cadre_evaluation_reform eleventh_five_year_plan banking_recapitalisation reconstruction_development sasac_founding
+		public_health_reconstruction wto_implementation high_speed_rail_one yuan_internationalisation western_pipeline_corridor
+		state_council_information_office the_chinese_dream document_nine tiger_and_flies leading_small_group_doctrine mass_line_education astana_speech
+		made_in_china_2025 two_centeraries xi_jinping_thought_enshrined abolish_term_limits eat_imperial_grain fifty_vanke_handover sasac
+		above_the_neck_reform below_the_neck_disband avic_reunification central_military_civil_fusion type_95_adoption qbz191_rifle
+		peoples_armed_police_integration ztz99_rollout ztz99a_apex kj2000_mainring_awacs y20_strategic_lift_program shenzhou_program commercial_launch_sector
+		the_varyag_refit 054a_production_line dragon_eye_over_lanzhou the_type_901 shandong_at_sanya The_Cabbage_Strategy The_Sansha_Administrative_Upgrade
+		The_Scarborough_Model The_Cabbage_Tightens Doklam_Road_Standoff Iron_Brothers Joint_Military_Projects The_China_Pakistan_Economic_Corridor
+		the_japan_question the_historical_reckoning the_diaoyu_sovereignty_declaration the_yasukuni_protest_doctrine anti_japanese_boycott_campaign
+		the_senkaku_crisis Belt_and_Road_Vision Belt_and_Road_Initiative AIIB_Founding Silk_Road_Fund Project_Coordination_Cell Central_Asia_Connectivity
+		Mekong_Riparian_Cooperation seventeen_plus_one_mechanism Forum_on_China_African_Cooperation China_Africa_Development_Fund BRI_Forum_Beijing
+		Forum_China_CELAC Arab_League_Cooperation_Forum Rome_Memorandum Piraeus_Model coastal_sez_2nd_generation joint_venture_framework
+		export_processing_zones qinghai_tibet_railway_planning agricultural_tax_abolition hybrid_rice_super_program sinograin_strategic_reserve
+		grain_for_green_program water_security_initiative three_gorges_completion beijing_tianjin_hsr four_trillion_stimulus western_industrial_drive
+		central_manufacturing_belt liangjiang_new_area shantytown_renovation baosteel_ipo iron_ore_pricing_war hebei_steel_group ditiao_gang_crackdown
+		baowu_merger 863_ic_preparatory_research weqi_pipeline_lines three_noc_overseas pipechina_gas_reform 863_nev_program private_oem_rise
+		geely_volvo_acquisition great_wall_suv_dominance big_fund_phase_1 smic_zhangjiang big_fund_phase2 miit_licensing_framework telecom_reorganization
+		huawei_zte_export bat_platform_rise wto_commercial_bank_reform big_four_ipo cic_forex_reserves HKG_individual_visit_scheme HKG_express_rail_link
+		HKG_shenzhen_hk_stock_connect HKG_zhuhai_macau_bridge HKG_financial_integration ETK_strike_hard_campaign ETK_education_centres TAI_tourism_freeze
+		Bide_Your_Time nco_corps_reform the_yuan_and_the_shang the_yuzhao_pathfinders long_march_modernisation''',
+	'HKG': '''sun_housing_policy merge_into_HKEX typhoon_shelter_from_financial_storm suspend_home_ownership_scheme end_tenants_purchase_scheme curtail_land_supply
+		relax_mortgage_rules revitalise_private_market my_home_purchase_scheme green_form_subsidised_home_ownership_scheme hong_kong_science_parks
+		hong_kong_cyberport T_PARK create_CTRU anti_terrorist_train anti_protest_train purchase_anti_riot_armour gong_zyu_ou_integration''',
+	'TAI': '''P2 S45 P3 P5 P6 P7 P9 P14 P15 P17 P23 P24 P26 P37 P51 P55 P40 X2 X3 X4 X5 X6 X7 X8 X9 X10 X11 X12 X13 X15 X16 X17 X18 X19 X20 X21 X29 X38 X44 X26 D2
+		D3 D4 D5 D6 D7 D8 D9 D10 D20 D23 D45 D28 M3 M6 M9 M11 M12 M16 M21 M25 M5 R6 R7 R8 R9 R11 R15 R17 R18 R24 R44 C3 C4 C5 C8 C9 C10 C13 C29 C33 E3 E4 E6
+		E7 E8 E10 E11 E12 E14 E17 E18 E19 E21 E38 S4 S5 S6 S8 S10 S11 S12A S14 S18 S24 S26 S31 S33 S35 I2 I3 I4 I5 I6 I7 I8 I9 I10 I12 I13 I14 I15 I18 I19 I26
+		I31 I35 P101A P102A P58 P104A P53 X28 M36 M10 R10 R16 C41 C6 C45 C11 E15 E5 S3 S7 S13 S21 S22 S25 I17 I11 P63 R5 S20 P62 R2 P103A''',
+	'MON': '''X51 S1 P1 P4 P5 P6 P10A E2 E6A E11 E15 E20 E23 E25 E54A E37 S3 S7 S11 S25 S28 S38 S65 X2 X5 X10 X25 X45 X52 X56 M3 M53 I2 I4 I6 I15 I11 I36 I32 P13
+		P17 P14A P35 P37 N32 K8 K23 K36 K38 P3 P2 P9A E5A E8 E14 E24 S2 S10A S4 S8 X9A X15 X8 X27 M14 I12 I19 P7A P13A P12 N31 K33 P8A E7A S9 X3 M12 I5 P12A
+		P11A N26 M11 M10A M5''',
+	'NKO': '''orthodox_successor promote_self_reliance ostracize_kim_jong_nam bribe_kpa_seniors discredit_jang_seong_taek kim_jong_un consolidate_power
+		criticize_ineptitude assassinate_kim_jong_nam appoint_loyalists byungjin samjiyon the_road_to_war remove_monitoring_devices expel_inspectors
+		withdraw_from_npt begin_uranium_enrichment missile_tests nuclear_tests koryolink_network ryugyong_hotel pyongyang_prestige_streets rason_ftz
+		red_star_os the_kwangmyong 50k_housing_project''',
+	'KOR': '''order_f35s jeju_complex kdx_program lpx_program ffx_program kss_program upgrade_f16s income_led_growth address_inequality tolerate_objectors
+		the_korean_right empower_the_nis manipulate_public_opinion blacklist_artists the_threat_from_the_north ban_pro_northern_groups arrest_sympathizers
+		cut_taxes_on_the_rich ticn_program p8_poseidon''',
+	'JAP': '''choice right allow_overseas_deployment international_missions revising_use_weapons collective_self_defense strengthening_cabinet
+		cabinet_personnel_bureau national_security_council regulatory_reform postal_privatization special_zones patriotic_education fundamentals_of_education
+		dotoku_education national_flag_and_anthem zombie_firms_investigation whistleblower_protection_act financial_revival_program special_investigation_unit
+		forced_mergers megabank_consolidation industrial_revitalization_corp strict_audits_banks injection_public_funds declaration_price_target
+		demographic_crisis womenomics eliminate_daycare_waitlists women_in_management normalize_parental_leave chiang_mai reconstruction_agency
+		fishery_revival tohoku_port power_supply kanto_infrastructure industrial_recovery funding_local_governments housing_reconstruction
+		central_readiness_force civil_protection_act karoshi corporate_laws overtime_cap mandatory_paid_leave equal_pay_for_equal_work karoshi_prevention_act
+		stress_check_programme premium_friday ikumen_project creative_industries_office washoku_to_the_world japan_house_network energy_resource_strategy
+		renewable_energy_expansion nuclear_restart nuclear_regulatory_compliance agricultural_revitalization corporate_farm_consolidation
+		sustainable_fisheries strengthen_military_power''',
+	'VIE': '''A56 A57 P1 P2 P4 P5 P6 P7 P9 P10 PB4 P18 P22 P29 E4 E7 E8 E14 E15 E16 E23 E24 E25 E28 E30 E39 E43 E47 E48 E52 E69 E79 E80 A4 A8 A17 A18 A36 A38 A40
+		A41 A42 A44 A45 A46 A47 A51 D7 D10 D15 D16 D18 D21 D22 D28 D39 D40 D41 D43 S2 S3 S4 S6 S9 S10 S12 S14 S15 S19 S36 S37 R1 R2 R3 R7 R21 M12 M14 M16 M27
+		M28 M29 I11 I15 I16 I18 I21 I23 I24 I26 I38 I40 I42 I43 I44 I46 I54 PB1 P24 P3 P8 P32 PB2 P34 P11 E13 E22 E29 E38 E58 A3 A6 A16 A37 A12 A61 A50 D6 D49
+		S1 S5 S40 S7 S11 S43 S18 S16 S23 R5 M11 M21 M5 I52 I29 I13 I31 I8 E5 A5 A15 A26 A48 D27 S8 S13 S17 M9 M10 M3 I25 I12 I9 D25 M8''',
+	'SIA': '''treaty_ally recover_from_97_crisis the_1997_constitution clean_the_banks tamc_workout repay_the_imf dual_track_recovery suvarnabhumi_airport
+		the_2001_election thai_rak_thai thaksinomics war_on_drugs 30_baht_healthcare village_fund otop dual_track_economy ceo_premier dominant_party_state
+		the_2005_landslide the_old_order privy_council royal_guidance three_pillars yellow_shirts the_2006_coup guardian_of_the_nation judicial_activism
+		red_shirts_mobilized rice_pledging_scheme the_2014_coup lese_majeste_enforcement isoc_state the_2017_constitution the_appointed_senate
+		royal_succession_managed prayuth_premiership senate_of_appointees kingmaker_coalition gripen_deal the_southern_question rebuild_the_andaman fta_decade
+		thailand_4_0 promptpay_rails vayupak_stabilization''',
+	'BRM': '''propose_the_2008_constitution release_opposition_figures relax_media_censorship allow_labour_strikes_and_unions cede_power_to_the_nld
+		promote_civilian_enterprises end_isolationism loan_refactoring support_buddhist_nationalists expel_the_rohingya
+		announce_the_china_myanmar_economic_corridor increase_trade_with_asean''',
+	'SIN': 'japanese_free_trade_agreement usa_singaporean_agreements',
+	'IND': '''indonesias_future asia_financial_crisis fix_rupiah kemendegari kpk maluku_just_fix_it maluku_call_army maluku_increase_policing
+		maluku_all_quiet_for_now bring_resistance_down_one bring_resistance_down_two bring_resistance_down_three bring_resistance_down_four democrat_party''',
+	'PHI': '''S30 P4 P5 P6 P7 P10 P11 P12 P14 P15 P24 P25A P28A P29A P30A P31A P40 P44 P52 P54 P60 P61 P75 P77 S2 S4 S5 S6 S7 S8 S9 S10 S11 S13A S20 S21 S22 S24 S25
+		S26 S31 S38 S46 C3 C4 C6 C7 C8 C9 C10 C11B C13B C30 C37 C40 X2 X4 X5 X6 X9 X11 X12 X13 X21B X22B X29 X33 X42 E7 E14 E15 E53 E69 E71 D8 D20 D22 D24 D30
+		D31 D33 D36 A12 A20 A21 A30 A50 I3A I21 I22 I31 I40 I41 I45 I47 I51 P3 P43 P9 P13 P17 P16 P27A S3 S12 S45 S47 S35 C12B C21 X20B X14 E50 D14 A11 A3 I2
+		I20 I53 I1 I44 I46 I12 P26A S33 C20 D12 A2 I30 I10''',
+	'AST': '''the_howard_government new_millennium_economics the_turnbull_government the_lucky_country acis_scheme fuel_the_mining_boom north_west_shelf_expansion
+		the_white_paper hardening_our_units a_networked_army our_beloved_bushmaster the_special_forces remembering_the_anzacs old_reliable lithgow_arms
+		lessons_from_the_middle_east_ast grow_our_command the_second_white_paper incorporate_the_peacekeeping_training_ast forgen expeditionary_ready
+		stop_panicking guarantee_the_banks grab_the_securities turn_things_around the_royal_australian_navy trade_support whetstone_training wide_scanning
+		the_raaf fourth_generation_striking the_roulettes globemasters shadow_in_the_sky project_wedgetail''',
+	'FIJ': '''increased_security isolated_terror_attacks military_disunity political_legitimacy political_stagnation political_challenge 2001_elections
+		drafting_the_reconciliation_bill the_2006_general_election military_radicals_force_a_junta''',
+	'USA': '''focus_2008_environmental_safeguards focus_ending_clintonomics focus_enjoy_surplus focus_rise_internet focus_limited_indust_expansion
+		focus_late_renew_investments focus_43rd_administration focus_2000_republicans focus_early_admin_dereg focus_2000_increase_military focus_2001_tax_cuts
+		focus_2000_education_reforms focus_2000_limited_deregulation focus_2000_reform_financial focus_2000_central_free_trade focus_2004_military_contracts
+		focus_2004_economic_deregulation focus_2004_investments focus_2004_healthcare focus_2004_less_red_Tape focus_2004_budget_balancing focus_2007_tax_cuts
+		focus_2004_urbanization focus_2009_tax_reforms focus_2008_inter_economic_deals focus_2008_social_security focus_2008_healthcare focus_2008_police
+		focus_2008_urbanization focus_ending_2011_fiscal_year focus_riding_green_wave focus_2012_renewable_invest focus_2012_renewable_refitting
+		focus_2012_renewable_research focus_2014_infrastructure focus_2012_blue_chip focus_2012_digital_classroom focus_the_humanitarian_approach
+		focus_advising_sierra_leone focus_meeting_eu_leadership focus_coordinated_help focus_state_visit_to_the_united_kingdom
+		focus_starting_the_war_on_terror focus_establishing_a_force focus_changing_the_rules focus_adaptive_tactics focus_indirect_support_of_freedom
+		focus_war_on_terror_phase_two focus_the_wmd_cause focus_protecting_our_assets focus_increased_deployment focus_war_on_terror_policy
+		focus_sending_volunteer_forces focus_keeping_supplies_steady focus_indiscriminate_bombings finance_private_space_ventures
+		establishment_of_the_space_force''',
+	'CAN': 'Canadian_Infrastructure Canada_Strategic_Infrastructure_Fund Federal_Gas_Tax_Fund Building_Canada_Fund co2_tax',
+	'MEX': '''U2 P2 P3 P4 P5 P6 P7 P8 P9 P11 P12 P13 P15 P18 P19 P21 P22 P23 P24 P25 P26 P32 P53 P56 E4 E5 E7 E8 E9 E10 E19 E21 E22 E23 E24 E29 E34 E60 E62 E65 E67
+		E69 O3 O5 O9 O10 O12 O13 O14 O19 O21 O42 O43 O53 N3 N6 N9 N10 N11 N12 N14 N15 N17 N20 N21 N32 N34 N38 N53 S2 S3 S4 S5 S8 S16 S20 S23 S30 S34 S36 S51
+		B3 B4 B5 B6 B7 B8 B9 B10 B11 B19 B30 B40 U4 U5 U8 U9 U10 U19 U21 U22 U24 U25 U29 U30 U31 U41 M6 M10 M14 M31 M35 M36 I3 I8 I13 I14 I15 I19 I20 I28 I29
+		I31 I34 I36 I38 I42 P55 P16 P20 E2 E20 E27 O51 O8 O11 O20 O17 O22 N5 N8 N7 N51 N16 N19 N30 N36 S15 S19 S22 S29 B1 B18 B28 U3 U7 U20 U18 M2 M3 M13 M30
+		M34 I2 I7 I11 I9 I10 I18 I27 I45 I17 I35 N4 S28 B17 U6 M12 M29 I1 M41 M11''',
+	'CUB': '''battle_ideas castro change Miguel_Mario_Diaz prisoners create_ZEDM privitazing_manufactures fin_sector_reforms PDCA end_common_position
+		operation_miracle energy_rev wto coop_china cooperation_with_rus friends_in_power put_natoinalist_in_jail politcal_purges ban_opposition
+		cuban_politics meet_with_obama meet_with_putin migrants_problem''',
+	'VEN': '''our_president plan_bolivar Vaccinate_The_Poor Food_For_All Education_For_The_Poor state_companies_economy promote_propaganda_press indoctrinated_army
+		rise_of_the_fifth_republic_movement increase_presidential_powers pdvsa bolivarianism friendly_cabinet deals_with_china deals_with_russia
+		alo_presidente construct_the_communes press_censorship telesur bolivarian_missions mission_mercal mission_habitat mission_robinson mission_ribas
+		mission_sucre mission_florentino mission_miranda mission_ciencia mission_corazon_adentro mission_guaicaipuro mission_zamora mission_vuelta_al_campo
+		mission_arbol mission_vuelvan_caras cuban_friendship orinoquia_bridge fundacion_villa_del_cine collective_industries land_development welfare_state
+		oil_industry_development_1 oil_industry_development_2 expand_diplomacy_in_the_americas''',
+	'BOL': '''evonomics voice_of_the_discriminated popular_social_initiatives enact_universal_healthcare greater_support_to_pensioners nationalize_resources
+		bring_the_ypfd_under_state_control national_referendum_on_gas water_wars_legacy coca_yes_cocaine_no open_doors_to_cuba_and_venezuela''',
+	'ARG': '''P4 E6 P5 P7 P8 P10 P11A P12 P15 P16 P17 P18 P19 P21 P22 P23 P24 P25A P28A P30A P31A P32A P43 P45 P47 P60 P61 P62 P63 P64 P65 E7A E9 E10 E11 E12 E14
+		E15 E16 E17 E18 E19 E20 E21 E22 E24A E25 E26 E28 E29 E30 E31 E47 A3 A4 A6 A7A A12 A13 A15 A16 A28 A29 N2 N3 N4 N7 N8 N9 N15 N19 N20 N21 N23 N26 N28
+		N32 N36 N37 N39 N40 M2 M3 M4 M5 M6 M9 M10 M15 M16 M17 M18 M23 M24A M26 M27 F5 F6 F7 F8 F9 F10 F15 F16 F21 F24 X1 X2 X3 X4 X5 X6 X7 X8 X10 X12 X15 X17
+		X20 X21 X25 X26 X27 X31 X32A X37 X38 X41 S4 S5 S6 S7 S9 S16 S17 S19 S24 S25 S26 S29 S30 S31 S34 S36 S39 T12 P6 P41 P10H P14 P13 P20 P26A P25H P27A P42
+		E8 E27 E40 A2 A1 A5 A11 A22 A23 N44 N6 N22 N31 N38 M1 M14 M13 F3 X9 X14 X40 S8 S14 S18 S23 S33 S38 T11 N5 T1''',
+	'BRA': '''cardosos_last_years march_of_the_excluded pay_back_the_imf fome_zero bolsa_familia the_workers_party_political_path align_centrao mensalao
+		align_to_venezuela align_to_bolivia chinese_alignment chinese_trade op_car_wash odebrecht_corruption petrobras_indictment searchandseizure
+		the_new_elections psl_growth rise_of_bolsonaro bolsonarismo call_paulo_guedes allow_access_to_guns socialsecurity_reform media_tatics populist_wave
+		christian_democracy anti_corruption_measures align_to_cuba''',
+	'ALG': '''at_a_crossroads restore_hope eliminate_GIA strengthen_DRS charter_for_peace reintegration_programs election_day FLN_path FLN_preserve_system
+		FLN_control_media black_spring negotiate_with_arrouch recognize_tamazight_2002 yennayer_national_holiday tamazight_official_2016
+		bouteflika_health_crisis 2014_elections 2014_oil_crash 2019_elections new_president arrest_the_gang national_reconciliation algerian_space_programme
+		alsat_initiative alsat2_series arpt_regulatory_framework nedjma_and_mobilis 4g_rollout east_west_highway renault_oran volkswagen_relizane
+		algiers_metro_expansion aadl_housing_projects purchase_russian_su30 finalize_recovery_phase order_restored_in_algeria moderate_islamist_talks
+		address_hogra amazigh_cultural_revival listen_to_hirak purchase_russian_aircraft''',
+	'LBA': '''crush_lifg compensation_to_lockerbie_victims negotiations_with_un disarmament_program remove_sanctions approach_western_leaders
+		compensation_from_italy approach_turkey acquire_turkish_drones limited_cooperation''',
+	'ETH': 'eritrea_start industrial_buildup_1 the_new_african_union_headquarters',
+	'NIG': 'found_the_icpc found_the_ndcc national_health_care_service negotiate_peace address_niger_delta amnesty_program',
+	'BOT': 'found_UBSOM three_digkosi_nko condemn_north_korea buy_pilatus_pc9 zimbabwe_border_fence',
+	'SAF': '''X2 P5 P6 P7 P8 P9 P10 P11 P13A P14A P15A P18A P19A P21 P22R P40 P41 P42 P45A P47 P51 P52 E2 E4 E5 E7A E8A E9A E13 E19 E22 E27 E30 E31 E34 E38 E42 E46
+		E65 N2 N3 N4 N5 N6 N7 N20 N21 N23 N26 N28 S3 S4 S5 S6 S13 S20 S21 S23A S23B S27 S32 S33 S35 S44 S45 S46 S50 S51 S54 R2 R4 R10 R12 R13 R14 R20 R25 R30
+		R31 R32 R35 R40 R41 R51 R56 R58 M4 M5 M11 M12 M20 M21 M22 M29 M40 I5 I9 I12 I13 I18 I20 I21 I34 I35 X3 X5 X6 X7 X9 X10 X11 X13 T2 T3 T5 T6 T10 T11 T21
+		T31 P4 P3 P12A P57 P60 P17A P23R E6A E12 E26 E28 E16 E37 E41 E11 N1 S2A S11 S22 S31 S42 S30 S24 R11A R16 R50 M10 I3 I8 I24 X16 T1 T20 T30 S10''',
+	'COM': '''the_constitutional_referendum comorian_politics introduce_democracy convention_renewal_party a_federal_union Loi_des_competences
+		operation_democracy_in_comoros''',
+}
+
+# Padres sin fecha de los de arriba. El juego solo saltea un enfoque si sus requisitos previos ya estan hechos o pasados (visto en los guardados del 24 de
+# diciembre de 2026: de 3174, 2352 pasaron y ninguno sin su padre), asi que sin estos la cadena quedaba cortada. Es el camino mas corto hasta cada uno.
+# Afuera a proposito, y lo que cuelga de ellos sigue pendiente: lo que no ocurrio o es posterior (Abrams en Polonia, Eurofighter en Dinamarca, pacto
+# franco-heleno, ANPP en Nigeria), los que acercan a Italia a la toma del poder, los que quitan un espiritu malo que sigue en 2020 (si no, nadie podria quitarlo) y la
+# recuperacion de Corea del Norte.
+CHAIN = {
+	'ABK': '''abkhazian_farmers abkhazian_resource against_corruption air artshakh_friend decrease_cencorship fleet increase_education increase_medicine
+		research_net russia_invest_industry soo_friend tourism2 transnistria_friend''',
+	'AFG': '''adjusting_our_economy army_budget basej_e_milli better_officers building_society economic_recovery fuel_for_economy getting_new_tech
+		improving_our_economy planes relief_effort specialize_equipment training_of_local_police_officers updating_equipment war_experience wounded_veterans''',
+	'ALG': '''algerie_telecom_expansion arresting_extremists attract_foreign_inv automobile_industry begin_full_recovery chinese_inv economic_recovery
+		economy_digital_initiative energy_reform export_controls fiber_optic_program financial_reform focus_on_oil grid_expansion national_space_program
+		our_economy peugeot_deal postwar_recovery_program rebuild_algeria rebuild_centre rebuild_north rebuild_south rebuild_west rebuilding_factories
+		recover_from_the_war regain_banks repairing_the_roads restocking_factories restoring_order restoring_the_broken_economy russian_inv
+		secure_weapons_shipments social_healing_programs state_and_imf_funding un_aid_mission urbanization_initiatives''',
+	'ARM': '''befriend_oligs clear_out_nats gather_loyalists navasard_legacy_sup new_gov_builds patriotic_educ person_business priorit_loy_gener silence_hun
+		spheres_of_influence_sep support_monopolies utilize_military_knowledge''',
+	'AZE': '''aze_increase_petroleum aze_review_ind_assets money_reform stabilize_infl''',
+	'BLR': '''558_zavod GrodnoAzot JSC_russian_railways MZKT peace_rota''',
+	'BOS': '''the_state''',
+	'BOT': '''assert_independence found_ilea support_deaftronics us_relations''',
+	'BRA': '''rise_electoral_media rw_populist''',
+	'BRM': '''the_new_economic_boom''',
+	'BUL': '''bosnian_cooperation collectivist_ethos foreign_expeditions generic_extra_tech_slot generic_extra_tech_slot_3 industrial_effort interventionism_focus
+		liberty_ethos steady volunteer_corps why_we_fight''',
+	'CAN': '''AECON_Industries Canadian_Economy Centralized_Industry Heavy_Industries_Focus Nuclear_Energy_Developments P3_Projects Petrochemical_Industrialization
+		Provincial_Funding_Of_Road_Infrastructure Provincial_Territorial_Base_Fund renewable_energy_projects''',
+	'CHI': '''45g_national_deployment Digital_Silk_Road_Initiative ETK_silk_road_commerce Expand_Foreign_Service Global_Ambitions HKG_media_freedom
+		HKG_palace_museum Health_Silk_Road Polar_Silk_Road Respect_Nepalese_Neutrality TAI_combat_the_traitors TAI_economic_leverage TAI_proxy_strategy
+		The_Indian_Subcontinent anshan_steel_modernization central_urbanization_drive establish_defence_conglomerates faw_changchun_automotive
+		flying_leopard_doctrine harbin_equipment_manufacturing henan_grain_modernization informatized_local_wars integrated_air_and_space j11b_sinification
+		jiangnan_changxing_move liu_huaqing_first_island_chain norinco_rationalism northeast_russia_corridor project_998 pudong_financial_hub
+		rare_earth_dominance saturn_engine_crisis sea_eagles_carrier_wing streamline_the_ranks the_great_wall the_komsomolsk_pipeline
+		the_maritime_militia_initiative the_nanjing_memorial_mandate the_rare_earth_lever the_sovremenny_bridge wuhan_automotive_hub xinjiang_industrial_zones
+		yuzhao_hull_coral_brigades ztz96_mainstreaming''',
+	'CUB': '''ask_russia blokade_economy cpc_new_people eastern_invest police_exp reforms_of_army ties_with_west''',
+	'CZE': '''2_0_tsi_engines continue_the_privatization decrease_fuel_usage expand_car_exports expand_nuclear_power_plants homeland_protectionism
+		implement_new_technologies improve_air_defence_program increased_leu_fuel_efficiency it_sector military_motorization modern_car_systems moravia
+		more_liberalization move_industry_to_plains navigation_systems new_r4_engine_version new_skoda_factory plug_in_new_computers
+		prepare_for_second_reactor_construction reform_army_schooling solve_mountains_problem widespread_mobile_internet_access''',
+	'DEN': '''BorDEN_dk Danske_Statsbaner Famliy_visa Industries Integrate_to_workforce Reform_Independent_public_Company Reform_equipment Update_F16
+		conventional_Industry digital_gouverment_act expand_the_workforce explore_digital_possibilitys form_Kommando_Luftwaffe future_of_welfare
+		hightech_from_DEN increase_taxes keep_welfare life_long_learning mobile_broadband no_industrial_nonsense reform_the_public_sector refugees_welcome
+		refurbish_air_force_officers_school stabilisation_of_Welfare the_politics_of_denmark the_queens_truth western_Democracy''',
+	'DPR': '''rebuild_ruins''',
+	'EGY': '''admin_capital ask_us_supp energetics industrial_section mobinil prepare_alaa suez_canal vodafone''',
+	'EST': '''what_if''',
+	'ETH': '''african_union_commitment establish_connections_with_tongji expand_the_diplomatic_corps fund_ethio_agri_ceft fund_ethiopian_airlines
+		fund_marathon_motors_engineering homegrown_companies request_chinese_investments request_international_loans''',
+	'FRA': '''Fight_Deficit Neo_gaulism Western_policy arms_deal befriend_china cut_with_unions eternal_challenge eu_mil finance_minister finance_student friend_eu
+		growing_tensions increase_pension_age independant_Euro known let_industry liberal_turn modern_interest not_done nuclear_eu patriotism
+		reduce_public_service reduce_tax reise_tertiary right_left_money strat_indus turn_ecology vigipirate''',
+	'GEO': '''Military aboba ask_west_for_help deal_with_turkey_adjara electro_problems epoch_of_peace foreign_planning georgian_oil give_to_our_guys
+		government_strenght lithuania_treaty m4 migrant_programs mrpi otkos_army polminmeet prowestern_shervad reorganization_army traind_and_equip
+		training_sustainability transit_tax unesco_bablo zestaponi''',
+	'GER': '''Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations Balance_act Combined_exersice Crisis_management_doctrine Delay_training
+		Infantry_Spezialisation NEW_depardments Ready_to_transform Regional_Innovation_Center Suitable_Agriculture_programs control_over_the_market
+		corporate_tax_cut expand_automobile expand_mainstream_industry expand_oil_gas foreign_investors gazprom_ops increase_government_jobs manage_workers
+		revive_the_german_workshop security_intervention the_balanced_Army''',
+	'GRE': '''anti_migration_policies counter_radicals decrease_taxes economic_liberalism glass_cannon_economics increase_corruption_measures
+		increase_industrial_privatization reinforce_justice strength support_eu western_alignment''',
+	'HKG': '''develop_solar_power gong_hei_fat_coi hong_kong_police_force land_reclamation new_development_idea public_housing_problem
+		regulate_sale_of_residential_buildings subsidised_sale_flats_project''',
+	'HOL': '''business_risk_law child_subsidies deltawerken_modernization den_helder_css digital_agriculture dutch_agriculture economic_paper
+		economic_stimulation_tax european_navy family_ministry financial_freedom_schools food_valley global_vision goalkeeper_modernization invest_childcare
+		invest_in_clean_energy kringlooplandbouw living_care marinestudie nederland_sportland plantlab practical_job_education regio smart_dairy_farming
+		solidarity_healthcare strong_netherlands_europe tulip_export_boost vvd zero_dairy_farming''',
+	'IND': '''bribe_media ethnic_tension fund_industries maluku_crush_gangs maluku_equip_police maluku_militarize_villages more_jobs rural_fortification
+		satisfied_nation save_corrupt_official transfer_to_army undertable_deals''',
+	'IRQ': '''ghost_soldiers status_quo_in_najaf the_partys_ambition the_partys_coffers''',
+	'ISR': '''arab_spring association_agreement_usa azam_azam balance_favor_china china_arm_shipments cyprus_marriage cyrus_promise deal_with_egypt
+		deal_with_neighbors deliver_computers haifa_model harish iran_command israel_green_deal jewish_home_path labour_path lighthouse likud_lgbt_acceptance
+		limit_fishing_rights miller_case plan_bet prioritize_ramat_david reject_the_equation ships_not_pass south_lebanon_fighters_act supertanker
+		supply_the_pjaks tel_aviv_priority utj_path watch_their_moves''',
+	'ITA': '''advanced_technology future_army generational_divide new_alfa_project pension_reform political_instability''',
+	'JAP': '''against_organized_crime air_self_defence_force amphibious_rapid_deployment content_export_offensive glorious_decade labour_inspection_offices
+		policy_evaluation_and_kpis power_grid_stabilization prioritizing_order reform_spousal_tax_deduction strengthen_public_security''',
+	'KAZ': '''CES_befr_oligrachs CES_econ_Partnership CES_empow_famil_mem CES_establ_absolu_loy CES_form_new_gov CES_national_consolidation CES_oligarchic_drift
+		CES_our_beloved_autocrat_kaz CES_our_stance CES_partner_cis_un CES_populistic_sentiment CES_russian_debt_negotiations''',
+	'KOR': '''blue_water_navy conscription_policy domestic_surveillance foreign_procurement women_in_the_special_forces''',
+	'KOS': '''Referendum american_advisors american_weapons break_away european_weapon_donations for_freedom new_research offer_support reform_kfor small_arms
+		ties_albania un_economists''',
+	'KYR': '''CES_econ_Partnership CES_oligarchic_drift CES_our_stance CES_partner_cis_un CES_populistic_sentiment CES_russian_debt_negotiations''',
+	'LBA': '''call_back_haftar legacy_of_the_free_officers libyan_national_army''',
+	'LPR': '''npz''',
+	'MNT': '''chinese_infra eu_model european_trade eyes_on_east german_inv seek_rus_trade''',
+	'NIG': '''adminstrative_reforms constiution_reforms efficent_government_spending the_nigerian_model the_pdp''',
+	'NKO': '''centralize_power encourage_consumption formalize_power_structures improvement_of_people_live light_industry_develop people_support resorts_and_tourism
+		root_out_corruption scale_back_spending state_owned_enterprises_competition''',
+	'NRY': '''party_of_progress shortened_wait_times''',
+	'PER': '''ballistic_shift bastion_of_islam between_capitalism_and_socialism corridor_to_hezbollah damascus_corridor grip_of_the_state iaea_autonomy iran_first
+		irost_budget_increase joint_scientific_collaboration naze_at_rockets_in_tabriz palestinian_frontism paralyzed_prosperity rearm_the_nation
+		repair_old_ch_c research_and_development revolutionary_blueprint self_sufficient_drive sins_of_charity the_grand_bargain the_road_to_jerusalem
+		warrants_on_problematic_people zulfiqar_tank_productions''',
+	'POL': '''ban_communist_symbols development_of_the_capitals_office_sector eastern_infrastructure empower_the_law eurozone_opposition fight_regional_inequality
+		honor_lost_army maintenance_of_silesian_mines perpetuating_democratic_values promote_industrial_quality strengthen_east_border''',
+	'RAJ': '''arjun armor_vehic_nigam bus_agreement_with_rus bus_agreement_with_us citizenship_india enlarge_inv_agency fighting_corruption
+		financing_of_private_space_companies full_econ_conv hindu_primacy_economy indian_car_industry indian_space_programme inviting_iaea manufact_schemes
+		milind_of_india new_standart_for_equip russia_cars_companies themodels_ofothers true_tiger_economy uranium_corp_of_india''',
+	'ROM': '''conservative_branding continue_privatization fight_bloated_bureaucracy hardline_against_immigration limit_social_spending
+		maintain_the_role_of_the_state oppose_socialist_dictatorship promote_romanian_traditionalism romanian_neoliberalism slash_corporate_taxation
+		speed_up_privatization''',
+	'SAU': '''a_saudi_bond_market complete_nationalization downstream_integration economic_diversification f_15c_d_eagle_squadrons fintech_saudi
+		gami_localise_the_arms_industry jeddah_islamic_port_expansion kacst_science_and_technology king_abdullah_financial_district king_fahd_medical_city
+		king_fahd_university_of_petroleum_and_minerals modon_industrial_cities non_oil_exports ras_tanura_and_abqaiq sabic_agri_nutrients
+		sabic_technology_and_innovation sabics_global_expansion saudi_satellites_and_arabsat strong_saudi_banks tatweer_education_reform
+		tayseer_regulatory_reform the_anglo_style_curriculum the_construction_boom the_council_of_economic_and_development_affairs
+		the_digital_government_authority the_e_commerce_boom the_general_staff the_health_sector_transformation the_human_capability_program
+		the_master_gas_system the_mining_sector the_national_data_centres the_national_housing_company the_national_technology_development_program
+		the_real_estate_development_fund the_return_of_national_capital the_royal_saudi_air_force the_sakani_housing_program the_saudi_armed_forces
+		the_saudi_export_program the_tourism_sector''',
+	'SER': '''Redevelop_Ties_with_Bosnia church_and_state coperate_kosovo_separatists jp_electric_power_industry_of_serbia national_assembly national_framework
+		novi_sad_railroad orthodox_values support_serbian_bosniaks''',
+	'SIA': '''amazing_thailand baht_and_bourse cavalry_of_the_sky consumer_credit_boom detroit_of_asia eastern_economic_corridor eec_take_off hard_disk_of_the_world
+		perpetual_guardianship phuket_andaman the_digital_consumer three_airport_rail tourism_masterplan''',
+	'SIN': '''asean_commentary global_free_trade influence_the_members madagascan_trade_routes south_asian_countries the_philippines trade_with_sri_lanka''',
+	'SOO': '''A_Shifting_market Defenders_of_the_Fatherland Downplay_opposition_forces Geared_for_hardship Ministry_of_internal_affairs Ossetian_Patriotism_Reforms
+		Raise_Import_Tariffs Reform_the_distribution_of_farmland Reinforce_Parliamentary_administration Resilient_Commerce Rural_Revitalization
+		The_Kremlin_state Tractor_Imports increase_tolls_on_Roki_Tunnel new_developments_in_Kvaisa private_sector reinforce_sng2 the_Russian_bankroll''',
+	'SOV': '''black_gussard economic_alpha economic_bilene economic_buy_sibur economic_inter_networks economic_it_sphere economic_kasperskyi economic_megaphon
+		economic_mts economic_nat_gas_sakhalin economic_rubber economic_tele2 economic_vtb kbp omon outer_space_initiative reorganize_airforce rosoboronprom
+		wagner_minoboroni''',
+	'SPR': '''fuerzas_aeromoviles_del_ejercito_de_tierra spanish_ifv_programme the_eastern_corridor''',
+	'SWE': '''Integrated_strike_tactics Western_focus enhance_pilot_training expand_stockholm_harbor friendship_with_norway next_generation_gripen
+		northern_friendship revitalize_the_nation s_Labor_oriented_migration s_independend_labor_policy s_international_recruitment_agreements
+		s_the_renewed_social_democrazy strike_focus swedisch_industry swedish_projects''',
+	'TAJ': '''bode_to_industry central_asias_poorest develop_dushanbe gold_and_silver_sughd jewels_of_tajikistan mining_tech_upgrades reinforce_chinese_corporations
+		rural_hunger sino_tajik_mining_company sughd_plan uranium_mining water_melon_economy''',
+	'TUR': '''cheaper_credit digitalization_of_turkey economic_cooperation_iran erdonomics increase_unemployment_insurance judges_become_criminals
+		loosen_industrial_regulations mediate_nagarno_karabakh promote_turkish_interests_syria reduce_foreign_investors sell_government_companies''',
+	'UKR': '''concessin_with_donbass corruption_justice corruption_reforms gas_azvostal modernization our_ukraine_decentralization
+		party_regions_agreement_opposition party_regions_lustration reform_vsu small_favor''',
+	'UZB': '''CES_oligarchic_drift CES_populistic_sentiment''',
+	'VEN': '''central_development connecting_carcas_and_riohacha development_in_the_north diversifying_the_economy eastern_development
+		regional_infrastructural_development southern_development''',
+}
+
+# (etiqueta, enfoque) -> paises para los que cuenta. `ids` son los nombres completos que existen en los arboles.
+def by_focus(ids):
+	res = {}
+	for t in PAST:
+		for x in (PAST[t] + ' ' + CHAIN.get(t, '')).split():
+			i = PREFIX.get(t, t + '_') + x
+			res.setdefault(i if i in ids else x, []).append(t)
+	return res

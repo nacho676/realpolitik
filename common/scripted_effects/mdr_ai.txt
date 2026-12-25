@@ -47,9 +47,14 @@ mdr_ai_peace_monthly = {
 	if = {
 		limit = {
 			has_war = yes
-			surrender_progress > 0.57
-			enemies_strength_ratio > 1.7
+			OR = {
+				AND = { surrender_progress > 0.57 enemies_strength_ratio > 1.7 }
+				# An invader condemned or sanctioned by the UN gives up its war sooner (mdr_un.txt).
+				AND = { mdr_un_pressed = yes surrender_progress > 0.19 enemies_strength_ratio > 1.1 }
+			}
 			NOT = { has_country_flag = mdr_ai_peace_cd }
+			# A war of the calendar (make_2020_after.py) ends on its own date.
+			NOT = { has_country_flag = mdr_aft_scripted }
 		}
 		set_country_flag = { flag = mdr_ai_peace_cd days = 180 value = 1 }
 		set_temp_variable = { mdr_ai_best = -1 }
@@ -71,6 +76,7 @@ mdr_ai_peace_monthly = {
 						OR = {
 							has_war_support < 0.4
 							surrender_progress > 0.17
+							event_target:mdr_ai_peace_asker = { mdr_un_pressed = yes }
 						}
 					}
 					random = { chance = 23

@@ -10,12 +10,14 @@ mdr_ammo_category = {
 
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_ammo_buy_1"
+			if = { limit = { mdr_is_under_un_sanctions = yes } custom_effect_tooltip = mdr_un_ammo_tt }
 			set_temp_variable = { treasury_change = -0.2 }
 			modify_treasury_effect = yes
 		}
 
 		remove_effect = {
 			set_temp_variable = { mdr_ammo_add_k = 1 }
+			mdr_un_ammo_cut = yes
 			mdr_ammo_add = yes
 		}
 
@@ -38,12 +40,14 @@ mdr_ammo_category = {
 
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_ammo_buy_5"
+			if = { limit = { mdr_is_under_un_sanctions = yes } custom_effect_tooltip = mdr_un_ammo_tt }
 			set_temp_variable = { treasury_change = -1 }
 			modify_treasury_effect = yes
 		}
 
 		remove_effect = {
 			set_temp_variable = { mdr_ammo_add_k = 5 }
+			mdr_un_ammo_cut = yes
 			mdr_ammo_add = yes
 		}
 
@@ -67,12 +71,14 @@ mdr_ammo_category = {
 
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_ammo_buy_10"
+			if = { limit = { mdr_is_under_un_sanctions = yes } custom_effect_tooltip = mdr_un_ammo_tt }
 			set_temp_variable = { treasury_change = -2 }
 			modify_treasury_effect = yes
 		}
 
 		remove_effect = {
 			set_temp_variable = { mdr_ammo_add_k = 10 }
+			mdr_un_ammo_cut = yes
 			mdr_ammo_add = yes
 		}
 
@@ -96,12 +102,14 @@ mdr_ammo_category = {
 
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_ammo_buy_25"
+			if = { limit = { mdr_is_under_un_sanctions = yes } custom_effect_tooltip = mdr_un_ammo_tt }
 			set_temp_variable = { treasury_change = -5 }
 			modify_treasury_effect = yes
 		}
 
 		remove_effect = {
 			set_temp_variable = { mdr_ammo_add_k = 25 }
+			mdr_un_ammo_cut = yes
 			mdr_ammo_add = yes
 		}
 
@@ -125,12 +133,14 @@ mdr_ammo_category = {
 
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_ammo_buy_50"
+			if = { limit = { mdr_is_under_un_sanctions = yes } custom_effect_tooltip = mdr_un_ammo_tt }
 			set_temp_variable = { treasury_change = -10 }
 			modify_treasury_effect = yes
 		}
 
 		remove_effect = {
 			set_temp_variable = { mdr_ammo_add_k = 50 }
+			mdr_un_ammo_cut = yes
 			mdr_ammo_add = yes
 		}
 

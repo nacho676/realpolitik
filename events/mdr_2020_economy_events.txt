@@ -1,0 +1,48 @@
+add_namespace = mdr_2020_eco
+
+# Hidden follow-ups of the 2020 economy (common/scripted_effects/mdr_2020_economy.txt), sent to the USA at start-up.
+
+# Next day: the game has counted the new population and buildings, so interest and budget are settled again on final figures. First check.
+country_event = {
+	id = mdr_2020_eco.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_2020_eco.1 executed"
+		every_country = {
+			limit = { has_variable = mdr_2020_gdpc }
+			mdr_2020_eco_recalculate = yes
+		}
+		mdr_real_economy_reset_graph = yes
+		mdr_2020_stability = yes
+		mdr_2020_eco_check = yes
+	}
+}
+
+# Day 35: the GDP factor is already fixed (mdr_real_economy_lock). Second check.
+country_event = {
+	id = mdr_2020_eco.2
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_2020_eco.2 executed"
+		mdr_2020_eco_check = yes
+	}
+}
+
+# Days 8 and 22: trade and the first laws of the AI have settled. Only the AI, and only the levers: a player's budget is his own after the first day.
+country_event = {
+	id = mdr_2020_eco.3
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_2020_eco.3 executed"
+		every_country = {
+			limit = { is_ai = yes has_variable = mdr_2020_balance }
+			mdr_2020_eco_balance = yes
+		}
+	}
+}

@@ -72,6 +72,8 @@ focus_tree = {
 	#EXPAND THE OIL & GAS SECTOR
 	focus = {
 		id = GER_expand_oil_gas
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_gas
 
 		x = -3
@@ -102,6 +104,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_domestic_oil
+		available = { mdr_2020_open_road = yes }
 		icon = oil_green
 
 		x = 4
@@ -510,13 +513,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			NOT = { has_idea = industrial_conglomerates }
 			NOT = { has_idea = defense_industry }
 			NOT = { has_idea = international_bankers }
 			NOT = { has_idea = maritime_industry }
 			NOT = { has_idea = farmers }
-		}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GER_expand_mainstream_industry"
@@ -696,6 +700,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_corporate_tax_cut
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = GENERIC_austerity_measures
 
 		x = 1
@@ -731,6 +737,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_revive_the_german_workshop
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = industry_civilian
 
 		x = 0
@@ -899,6 +907,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_foreign_investors
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = hans_eichel_euro
 
 		x = -4
@@ -936,7 +946,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			45 = {
 				is_owned_and_controlled_by = GER
 			}
@@ -997,6 +1007,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_gazprom_ops
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = RUS_gazprom
 
 		x = 0
@@ -1026,14 +1037,29 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			NOT = {
 				539 = {
 					is_owned_and_controlled_by = GER
 				}
 			}
 			has_civil_war = no
-		}
+				# available of its own
+				539 = {
+				is_owned_and_controlled_by = GER
+			}
+			country_exists = SOV
+			NOT = {
+				has_completed_focus = GER_cancel_russian_deals
+			}
+			SOV = {
+				has_opinion = {
+					target = GER
+					value > 59
+				}
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GER_gazprom_ops"
@@ -1094,7 +1120,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			38 = {
 				is_owned_and_controlled_by = GER
 			}
@@ -1290,6 +1316,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_nordstream_one
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = SOV_nordstream
 
 		x = 0
@@ -1314,7 +1341,8 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = {
 					539 = {
@@ -1323,7 +1351,17 @@ focus_tree = {
 				}
 				has_idea = SOV_nord_stream_idea
 			}
-		}
+				# available of its own
+				539 = {
+				is_owned_and_controlled_by = GER
+			}
+			NOT = {
+				has_completed_focus = GER_cancel_russian_deals
+			}
+			SOV = {
+				has_country_flag = SOV_gazprom_mechanic_nord_stream
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GER_nordstream_one"
@@ -1362,6 +1400,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_propose_nordstream_two
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = SOV_nordstreamtwo
 
 		x = 0
@@ -1386,7 +1425,8 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = {
 					539 = {
@@ -1395,7 +1435,17 @@ focus_tree = {
 				}
 				has_idea = SOV_nord_stream2_idea
 			}
-		}
+				# available of its own
+				539 = {
+				is_owned_and_controlled_by = GER
+			}
+			NOT = {
+				has_completed_focus = GER_cancel_russian_deals
+			}
+			SOV = {
+				has_country_flag = SOV_gazprom_mechanic_nord_stream2
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GER_propose_nordstream_two"
@@ -2574,6 +2624,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_expand_automobile
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = rubber_production
 
 		x = 4
@@ -2593,14 +2644,20 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			NOT = {
 				45 = {
 					is_owned_and_controlled_by = GER
 				}
 			}
 			has_civil_war = no
-		}
+				# available of its own
+				has_completed_focus = GER_real_steel
+			45 = {
+				is_owned_and_controlled_by = GER
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GER_expand_automobile"
@@ -5015,6 +5072,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_control_over_the_market
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = control_judiciary
 
 		x = -4
@@ -5258,6 +5317,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_manage_workers
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Focus_Socialist_Worker
 
 		x = -2
@@ -5355,6 +5416,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_increase_government_jobs
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_improve_the_administration
 
 		x = 1
@@ -5391,6 +5454,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_federal_employment_agency
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = government_beu
 
 		x = 1
@@ -5415,7 +5479,8 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			NOT = {
 				OR = {
 					43 = {
@@ -5430,7 +5495,17 @@ focus_tree = {
 				}
 			}
 			has_civil_war = no
-		}
+				# available of its own
+				43 = {
+				is_owned_and_controlled_by = GER
+			}
+			45 = {
+				is_owned_and_controlled_by = GER
+			}
+			38 = {
+				is_owned_and_controlled_by = GER
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GER_federal_employment_agency"
@@ -5479,6 +5554,7 @@ focus_tree = {
 	# # #
 	focus = {
 		id = GER_free_market_approach
+		available = { mdr_2020_open_road = yes }
 		icon = market_economy
 
 		x = 4
@@ -5933,6 +6009,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Establish_Streitkrafte_basis
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bundeswehr_reserve
 
 		x = 0
@@ -5968,6 +6046,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Einsatzfuhrungskommando
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = einsfukdobw
 
 		x = 31
@@ -5999,6 +6079,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_the_balanced_Army
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = german_shield
 
 		x = 0
@@ -6086,6 +6168,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Crisis_management_doctrine
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = soldiers
 
 		x = 0
@@ -6116,6 +6200,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Infantry_Spezialisation
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Army_Focus_Red02
 
 		x = 0
@@ -6147,6 +6233,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Combined_exersice
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = coalition_army
 
 		x = 0
@@ -6177,6 +6265,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Balance_act
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Focus_Machine_Gun_Crew
 
 		x = 0
@@ -6208,6 +6298,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Delay_training
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Soldiers_Defense
 
 		x = 0
@@ -6240,6 +6332,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_security_intervention
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NATO_squad_doctrine
 
 		x = 0
@@ -6274,6 +6368,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_Ready_to_transform
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = german_modernization
 
 		x = 6
@@ -6542,6 +6639,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_KRK_army #centraliced commando
+		available = { mdr_2020_open_road = yes }
 		icon = German_Specialist
 
 		x = -7
@@ -7025,6 +7123,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_HVK_army
+		available = { mdr_2020_open_road = yes }
 		icon = bundeswehr_reserve
 
 		x = 7
@@ -11476,6 +11575,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_NEW_depardments
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = recruitment
 
 		x = -4
@@ -11593,6 +11694,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Cyber_and_Information_Doman_Service
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = cyberwarfare
 
 		x = 2
@@ -12136,6 +12239,9 @@ focus_tree = {
 	#Foreign_Tree
 	focus = {
 		id = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = peace
 
 		x = -18
@@ -13657,6 +13763,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_Found_InWent
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = treaty3
 
 		x = -4
@@ -13689,6 +13798,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_Suitable_Agriculture_programs
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_ARG_capitalize_the_beef_industry
 
 		x = 1
@@ -13779,6 +13891,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_Found_the_GIZ
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = construction
 
 		x = 0
@@ -15232,6 +15347,9 @@ focus_tree = {
 	#SPD Tree
 	focus = {
 		id = GER_shroders_legacy
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = schroeder_ii
 
 		x = 3
@@ -15298,6 +15416,9 @@ focus_tree = {
 	#
 	focus = {
 		id = GER_social_cuts
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = better_money_on_fire
 
 		x = 2
@@ -15335,6 +15456,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_health_cuts
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_healthcare
 
 		x = 0
@@ -15372,6 +15496,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_deregulations
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_deregulation_new
 
 		x = -2
@@ -15405,6 +15532,9 @@ focus_tree = {
 	#
 	focus = {
 		id = GER_economic_growth
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = coins
 
 		x = 0
@@ -15437,6 +15567,7 @@ focus_tree = {
 	#
 	focus = {
 		id = GER_hartz_reform
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = german_parliament
 
 		x = -3
@@ -15458,7 +15589,14 @@ focus_tree = {
 			western_social_democrats_are_in_power = yes
 		}
 
-		bypass = { NOT = { 545 = { is_owned_and_controlled_by = GER } } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { 545 = { is_owned_and_controlled_by = GER } }
+				# available of its own
+				545 = {
+				is_owned_and_controlled_by = GER
+			}
+			western_social_democrats_are_in_power = yes
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GER_hartz_reform"
@@ -15492,6 +15630,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_hartz_ii
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = MEX_Mexican_government
 
 		x = -1
@@ -15535,6 +15676,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_hartz_iii
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = MEX_Corrupt_government
 
 		x = 0
@@ -15572,6 +15716,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_psas
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = grey_market_sheep
 
 		x = 1
@@ -15608,6 +15755,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_tax_cuts
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = radical_tax_reform
 
 		x = 3
@@ -15635,7 +15783,8 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			NOT = {
 				OR = {
 					42 = {
@@ -15650,7 +15799,18 @@ focus_tree = {
 				}
 			}
 			has_civil_war = no
-		}
+				# available of its own
+				western_social_democrats_are_in_power = yes
+			42 = {
+				is_owned_and_controlled_by = GER
+			}
+			39 = {
+				is_owned_and_controlled_by = GER
+			}
+			43 = {
+				is_owned_and_controlled_by = GER
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GER_tax_cuts"
@@ -15702,6 +15862,9 @@ focus_tree = {
 	#
 	focus = {
 		id = GER_condemn_american_aggro
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = usa
 
 		x = 0
@@ -15740,6 +15903,9 @@ focus_tree = {
 	#
 	focus = {
 		id = GER_friend_of_east
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = plan_east
 
 		x = 0
@@ -15770,6 +15936,9 @@ focus_tree = {
 	#
 	focus = {
 		id = GER_partnership_with_companies
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_russia
 
 		x = 1
@@ -15820,6 +15989,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_chinese_visit
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_china
 
 		x = -1
@@ -15902,6 +16074,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_bmvi
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = german_confederation2
 
 		x = -4
@@ -15930,6 +16105,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_digitalrat
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = german_greencard
 
 		x = -5
@@ -16036,6 +16214,9 @@ focus_tree = {
 	#
 	focus = {
 		id = GER_nuclear_confusion
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = fusion_science
 
 		x = 0
@@ -16136,6 +16317,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_shutdown_plants
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = nuclear_banned_1
 
 		x = -1
@@ -16190,7 +16374,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_EXPENDITURE }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { mdr_2020_open_road = yes western_conservatism_are_in_power = yes }
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GER_nuclear_lifeline"
@@ -22653,6 +22837,7 @@ focus_tree = {
 	# # #
 	focus = {
 		id = GER_Form_Daimler_Chrysler_AG
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = mercedes_logo2
 
 		x = -2
@@ -22667,14 +22852,17 @@ focus_tree = {
 
 		available = { 42 = { is_owned_and_controlled_by = GER } }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			NOT = {
 				42 = {
 					is_owned_and_controlled_by = GER
 				}
 			}
 			has_civil_war = no
-		}
+				# available of its own
+				42 = { is_owned_and_controlled_by = GER }
+		} } } # end 2020
 
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -22772,6 +22960,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_Volkswagen_Crisis
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = volkswagen
 
 		x = 0
@@ -22786,14 +22975,17 @@ focus_tree = {
 
 		available = { 38 = { is_owned_and_controlled_by = GER } }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			NOT = {
 				38 = {
 					is_owned_and_controlled_by = GER
 				}
 			}
 			has_civil_war = no
-		}
+				# available of its own
+				38 = { is_owned_and_controlled_by = GER }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GER_Volkswagen_Crisis"
@@ -23001,6 +23193,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Deutsche_Post
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_mail
 
 		x = -4
@@ -23023,6 +23217,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_UMTS_License_auction
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = money
 
 		x = 0
@@ -23049,6 +23245,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Schulen_ans_Netz
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = autonomy
 
 		x = -2
@@ -23071,6 +23269,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Digitale_Agenda
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = computer
 
 		x = 0
@@ -23096,6 +23296,8 @@ focus_tree = {
 	#
 	focus = {
 		id = GER_duetches_telekom
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = telekom_german
 
 		x = 1
@@ -23372,6 +23574,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Regional_Innovation_Center
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = research
 
 		x = 0
@@ -23397,6 +23601,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_Startup_Investments
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = focus_trade_republic
 
 		x = 1
@@ -23411,7 +23616,11 @@ focus_tree = {
 
 		available = { 45 = { is_owned_and_controlled_by = GER } }
 
-		bypass = { NOT = { 45 = { is_owned_and_controlled_by = GER } } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { 45 = { is_owned_and_controlled_by = GER } }
+				# available of its own
+				45 = { is_owned_and_controlled_by = GER }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GER_Startup_Investments"
@@ -23443,6 +23652,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Neuer_Markt
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_bank
 
 		x = 0
@@ -23517,6 +23728,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Tech_DAX
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = goal_JAP_valueeven
 
 		x = 1
@@ -23689,6 +23902,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Deutsche_Bahn
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = deutsche_bahn
 
 		x = 4
@@ -23723,6 +23938,9 @@ focus_tree = {
 
 	focus = {
 		id = GER_Deutsche_Post_AG
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = IND_silkroad
 
 		x = -1
@@ -23750,6 +23968,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_DHL
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_airline
 
 		x = -1
@@ -23778,6 +23998,8 @@ focus_tree = {
 
 	focus = {
 		id = GER_Deutsche_Bahn_AG
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = construction2
 
 		x = 0

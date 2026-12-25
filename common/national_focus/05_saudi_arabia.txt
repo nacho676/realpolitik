@@ -10,7 +10,7 @@ focus_tree = {
 	}
 
 	default = no
-	continuous_focus_position = { x = 0 y = 1000 }
+	continuous_focus_position = { x = 80 y = 1504 }
 
 	shortcut = { name = SAU_economic_tree_shortcut target = SAU_saudi_economic_focus_tree scroll_wheel_factor = 0.80 }
 	shortcut = { name = SAU_foreign_tree_shortcut target = SAU_saudi_foreign_policy scroll_wheel_factor = 0.80 }
@@ -1691,6 +1691,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_saudi_armed_forces
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = arab_focus_saud
 
 		x = 9
@@ -1775,6 +1777,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_general_staff
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = general_staff
 
 		x = 11
@@ -2353,6 +2357,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_royal_saudi_air_force
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Royal_Saudi_Air_Force_1
 
 		x = 16
@@ -2418,6 +2424,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_f_15c_d_eagle_squadrons
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = fighters2
 
 		x = 17
@@ -2469,7 +2478,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SAU_the_european_typhoon_al_salam_deal }
 		mutually_exclusive = { focus = SAU_panavia_tornado }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			has_country_flag = SAU_f15_approved
 			has_war_support > 0.3
 			has_stability > 0.4
@@ -2515,7 +2524,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SAU_panavia_tornado }
 		mutually_exclusive = { focus = SAU_the_european_typhoon_al_salam_deal }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			has_country_flag = SAU_tornado_approved
 			has_war_support > 0.25
 			has_stability > 0.35
@@ -2560,7 +2569,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SAU_tornado_gr4 }
 		mutually_exclusive = { focus = SAU_the_european_typhoon_al_salam_deal }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			has_country_flag = SAU_panavia_approved
 			has_war_support > 0.25
 			has_stability > 0.35
@@ -2590,6 +2599,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_european_typhoon_al_salam_deal
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Jet_Fighters
 
 		x = 19
@@ -2955,6 +2967,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_establish_sagia
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = SAGIA
 
 		x = -8
@@ -2971,12 +2984,17 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				has_war = no
+
+			controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_establish_sagia"
@@ -3383,6 +3401,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_modon_industrial_cities
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = industry_civilian
 
 		x = 8
@@ -3398,12 +3417,15 @@ focus_tree = {
 			controls_state = 174
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 174 }
 			}
-		}
+				# available of its own
+				controls_state = 174
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_modon_industrial_cities (MODON Industrial Cities)"
@@ -3428,6 +3450,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_return_of_national_capital
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = coins
 
 		x = 12
@@ -3457,6 +3482,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_jeddah_islamic_port_expansion
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = naval_dockyard
 
 		x = 16
@@ -3472,12 +3498,15 @@ focus_tree = {
 			controls_state = 177
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 177 }
 			}
-		}
+				# available of its own
+				controls_state = 177
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_jeddah_islamic_port_expansion (Jeddah Islamic Port Expansion)"
@@ -3499,6 +3528,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_supreme_economic_council
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = economic_prosperity
 
 		x = 14
@@ -3514,12 +3544,15 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_supreme_economic_council (The Supreme Economic Council)"
@@ -3543,6 +3576,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_sabics_global_expansion
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = generic_factory
 
 		x = 10
@@ -3558,12 +3592,15 @@ focus_tree = {
 			controls_state = 174
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 174 }
 			}
-		}
+				# available of its own
+				controls_state = 174
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_sabics_global_expansion (SABICs Global Expansion)"
@@ -3629,6 +3666,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_saudi_export_program
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = ExpandTrade
 
 		x = 18
@@ -3644,12 +3682,15 @@ focus_tree = {
 			controls_state = 177
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 177 }
 			}
-		}
+				# available of its own
+				controls_state = 177
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_saudi_export_program (The Saudi Export Program)"
@@ -3672,6 +3713,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_sabic_agri_nutrients
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = sustainable_development
 
 		x = 8
@@ -3688,12 +3730,15 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_sabic_agri_nutrients (SABIC Agri-Nutrients)"
@@ -3716,6 +3761,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_king_abdullah_financial_district
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = generic_banks
 
 		x = 11
@@ -3733,12 +3779,15 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_king_abdullah_financial_district (King Abdullah Financial District)"
@@ -3765,6 +3814,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_economic_diversification
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = sustainable_development
 
 		x = 13
@@ -3799,6 +3850,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_non_oil_exports
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = expand_trade_fleet
 
 		x = 16
@@ -3864,6 +3918,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_sabic_technology_and_innovation
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = research3
 
 		x = 8
@@ -3887,6 +3943,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_2000s_oil_boom
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = money
 
 		x = 14
@@ -3948,6 +4006,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_mining_sector
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = resource_extraction
 
 		x = 9
@@ -3963,12 +4022,15 @@ focus_tree = {
 			controls_state = 174
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 174 }
 			}
-		}
+				# available of its own
+				controls_state = 174
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_mining_sector (The Mining Sector)"
@@ -3993,6 +4055,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_tourism_sector
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = economic_tourism
 
 		x = 11
@@ -4008,12 +4071,15 @@ focus_tree = {
 			controls_state = 177
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 177 }
 			}
-		}
+				# available of its own
+				controls_state = 177
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_tourism_sector (The Tourism Sector)"
@@ -4035,6 +4101,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_construction_boom
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = crane_and_tower
 
 		x = 13
@@ -4050,12 +4117,15 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_construction_boom (The Construction Boom)"
@@ -4121,6 +4191,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_eighth_development_plan
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = balance_buget
 
 		x = 13
@@ -4137,12 +4208,15 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_eighth_development_plan (The Eighth Development Plan)"
@@ -4213,6 +4287,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_balanced_path
+		available = { mdr_2020_open_road = yes }
 		icon = market_economy
 
 		x = 15
@@ -4236,6 +4311,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_ninth_development_plan
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = economic_prosperity
 
 		x = 14
@@ -4253,12 +4329,15 @@ focus_tree = {
 			controls_state = 174
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 174 }
 			}
-		}
+				# available of its own
+				controls_state = 174
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_ninth_development_plan (The Ninth Development Plan)"
@@ -4292,7 +4371,7 @@ focus_tree = {
 		prerequisite = { focus = SAU_the_labour_law_of_2005 }
 		mutually_exclusive = { focus = SAU_the_ninth_development_plan }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 
 			controls_state = 176
 		}
@@ -4321,6 +4400,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_stc_privatization
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_internet
 
 		x = 8
@@ -4377,7 +4459,7 @@ focus_tree = {
 		prerequisite = { focus = SAU_king_fahd_medical_city }
 		mutually_exclusive = { focus = SAU_stc_privatization }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 
 			controls_state = 174
 		}
@@ -4456,6 +4538,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_real_estate_development_fund
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = family
 
 		x = 11
@@ -4473,12 +4556,15 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_real_estate_development_fund (The Real Estate Development Fund)"
@@ -4501,6 +4587,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_north_south_railway
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = Generic_Train
 
 		x = 11
@@ -4516,12 +4603,15 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_north_south_railway (The North-South Railway)"
@@ -4544,6 +4634,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_king_abdullah_economic_city
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = construct_infrastructure
 
 		x = 9
@@ -4559,12 +4650,15 @@ focus_tree = {
 			controls_state = 177
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 177 }
 			}
-		}
+				# available of its own
+				controls_state = 177
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_king_abdullah_economic_city (King Abdullah Economic City)"
@@ -4586,6 +4680,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_labour_law_of_2005
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = welfare
 
 		x = 13
@@ -4612,6 +4708,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_tatweer_education_reform
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = education_reform
 
 		x = 10
@@ -4646,6 +4744,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_king_fahd_medical_city
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = generic_hospital
 
 		x = 8
@@ -4661,12 +4760,15 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_king_fahd_medical_city (King Fahd Medical City)"
@@ -4686,6 +4788,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_kaust
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = research4
 
 		x = 12
@@ -4759,6 +4864,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_royal_decree_m_30_capital_market_law
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = generic_banks
 
 		x = 0
@@ -4775,12 +4881,17 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				has_war = no
+
+			controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_royal_decree_m_30_capital_market_law (Royal Decree M/30)"
@@ -4804,6 +4915,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_2007_legal_reforms
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = market_economy
 
 		x = -4
@@ -4821,12 +4933,18 @@ focus_tree = {
 			date > 2007.1.1
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				has_war = no
+
+			controls_state = 176
+			date > 2007.1.1
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_2007_legal_reforms (2007 Legal Reforms)"
@@ -4850,6 +4968,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_qualified_foreign_investor_program
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = business_man
 
 		x = 2
@@ -4866,12 +4985,17 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				has_war = no
+
+			controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_qualified_foreign_investor_program (QFI Program 2015)"
@@ -4992,6 +5116,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_aramco_ipo
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = coins
 
 		x = 4
@@ -5008,12 +5133,17 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				has_war = no
+
+			controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_aramco_ipo (Aramco IPO Dec 2019)"
@@ -5111,6 +5241,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_capital_market_authority
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = balance_buget
 
 		x = 0
@@ -5127,12 +5258,17 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				has_war = no
+
+			controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_capital_market_authority (Establishment of CMA)"
@@ -5283,6 +5419,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_saudi_sukuk_programme
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = money
 
 		x = 2
@@ -5299,12 +5436,17 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				has_war = no
+
+			controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_saudi_sukuk_programme (Sukuk Programme)"
@@ -5329,6 +5471,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_limited_liability_company_llc
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = market_economy
 
 		x = -4
@@ -5345,12 +5488,17 @@ focus_tree = {
 			controls_state = 176
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				has_war = no
+
+			controls_state = 176
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_limited_liability_company_llc (LLC)"
@@ -5528,6 +5676,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_foreign_investment_law_of_2000
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = business_man
 
 		x = -10
@@ -5545,12 +5694,18 @@ focus_tree = {
 			has_stability > 0.5
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 176 }
 			}
-		}
+				# available of its own
+				has_war = no
+
+			controls_state = 176
+			has_stability > 0.5
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_foreign_investment_law_of_2000 (Foreign Investment Law of 2000)"
@@ -5784,6 +5939,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_ras_tanura_and_abqaiq
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = abqaiq_refineries
 
 		x = 34
@@ -5799,12 +5955,15 @@ focus_tree = {
 			controls_state = 174
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 174 }
 			}
-		}
+				# available of its own
+				controls_state = 174
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_ras_tanura_and_abqaiq (Ras Tanura & Abqaiq)"
@@ -5827,6 +5986,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_downstream_integration
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = Imperial_oil
 
 		x = 34
@@ -5846,12 +6006,15 @@ focus_tree = {
 			controls_state = 174
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 174 }
 			}
-		}
+				# available of its own
+				controls_state = 174
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_downstream_integration (Downstream Integration)"
@@ -5877,6 +6040,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_petrorabigh_and_satorp
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = abqaiq_refineries
 
 		x = 34
@@ -5892,12 +6056,15 @@ focus_tree = {
 			controls_state = 174
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 174 }
 			}
-		}
+				# available of its own
+				controls_state = 174
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_petrorabigh_and_satorp (PetroRabigh & SATORP)"
@@ -5921,6 +6088,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_complete_nationalization
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = complete_nationalization
 
 		x = 36
@@ -5944,6 +6113,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_master_gas_system
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = enbw_energy
 
 		x = 32
@@ -5959,12 +6129,15 @@ focus_tree = {
 			controls_state = 174
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				 has_civil_war = yes
 				NOT = { controls_state = 174 }
 			}
-		}
+				# available of its own
+				controls_state = 174
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SAU_the_master_gas_system (The Master Gas System)"
@@ -6050,7 +6223,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SAU_downstream_integration }
 		mutually_exclusive = { focus = SAU_doctrine_export_powerhouse }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 
 			controls_state = 174
 			controls_state = 175
@@ -6096,7 +6269,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SAU_doctrine_maximize_production }
 		mutually_exclusive = { focus = SAU_downstream_integration }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 
 			has_war = no
 		}
@@ -6185,6 +6358,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_council_of_economic_and_development_affairs
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = national_unity
 
 		x = 32
@@ -6230,7 +6406,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SAU_the_council_of_economic_and_development_affairs }
 		mutually_exclusive = { focus = SAU_the_national_transformation_program }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 
 			custom_trigger_tooltip = { tooltip = SAU_the_worlds_most_valuable_company_gdp_tt check_variable = { gdp_total > 1799.999 } }
 		}
@@ -6262,7 +6438,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SAU_the_worlds_most_valuable_company }
 		mutually_exclusive = { focus = SAU_the_council_of_economic_and_development_affairs }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 
 			has_stability > 0.3
 		}
@@ -6283,6 +6459,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_nazaha_the_anti_corruption_authority
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = democratic_stability
 
 		x = 33
@@ -6313,6 +6492,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_judicial_reform_of_2007
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = diplomacy
 
 		x = 31
@@ -6343,6 +6525,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_tayseer_regulatory_reform
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = balance_buget
 
 		x = 35
@@ -6374,6 +6559,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_ministry_of_investment_misa
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = market_economy
 
 		x = 37
@@ -6428,6 +6616,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_strong_saudi_banks
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_banks
 
 		x = 39
@@ -6503,6 +6693,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_a_saudi_bond_market
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = coins
 
 		x = 35
@@ -6526,6 +6718,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_sakani_housing_program
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = family
 
 		x = 38
@@ -6559,6 +6753,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_national_housing_company
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = crane_and_tower
 
 		x = 31
@@ -6885,6 +7081,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_digital_government_authority
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_internet
 
 		x = 29
@@ -6920,6 +7118,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_e_commerce_boom
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ExpandTrade
 
 		x = 31
@@ -6945,6 +7145,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_fintech_saudi
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = coins
 
 		x = 33
@@ -6975,6 +7177,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_kacst_science_and_technology
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = research3
 
 		x = 29
@@ -7001,6 +7205,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_human_capability_program
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = self_management
 
 		x = 31
@@ -7036,6 +7242,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_national_technology_development_program
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = research2
 
 		x = 33
@@ -7066,6 +7274,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_saudi_space_commission
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_rocketry
 
 		x = 32
@@ -7100,6 +7310,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_saudi_satellites_and_arabsat
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_rocketry
 
 		x = 30
@@ -7130,6 +7342,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_sami_saudi_arabian_military_industries
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = industry_military
 
 		x = 34
@@ -7166,6 +7380,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_gami_localise_the_arms_industry
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = industry_military
 
 		x = 35
@@ -7233,6 +7449,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_national_cybersecurity_authority
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = cyberspace_protection
 
 		x = 29
@@ -7268,6 +7486,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_sdaia_data_and_artificial_intelligence
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = research4
 
 		x = 33
@@ -7300,6 +7521,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_national_data_centres
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_factory
 
 		x = 35
@@ -7388,6 +7611,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_health_sector_transformation
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_hospital
 
 		x = 37
@@ -7495,6 +7720,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_sakaka_solar_plant
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_solar
 
 		x = 39
@@ -8687,6 +8914,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_tenth_five_year_plan
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_factory
 
 		x = 0
@@ -8714,6 +8944,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_a_new_kingdom
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_saudi_arabia
 
 		x = 2
@@ -8743,6 +8976,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_consolidating_the_crown
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = goal_generic_support_monarchy
 
 		x = -2
@@ -8772,6 +9008,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_scholarship_programs_abroad
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = research3
 
 		x = -1
@@ -8805,6 +9044,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_expand_the_national_guard
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = military_mission
 
 		x = -3
@@ -8842,6 +9084,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_joining_the_wto
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ExpandTrade
 
 		x = 1
@@ -8871,6 +9116,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_al_saud_national_dialogue
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Focus_AUS_lawmaking_leniency
 
 		x = 3
@@ -8900,6 +9148,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_counter_terrorism_cooperation
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = terrorism
 
 		x = 2
@@ -8944,6 +9195,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_ground_broken_at_rabigh
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_prosperity2
 
 		x = 0
@@ -8983,6 +9237,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_hold_municipal_elections
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = elections4
 
 		x = -2
@@ -9013,6 +9270,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_establish_the_peoples_council
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Parliament_monarchism
 
 		x = -1
@@ -9069,7 +9329,7 @@ focus_tree = {
 		prerequisite = { focus = SAU_counter_terrorism_cooperation }
 		mutually_exclusive = { focus = SAU_establish_the_peoples_council }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			salafist_kingdom_are_in_power = yes
 		}
 
@@ -9093,6 +9353,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_intervention_in_bahrain
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bahrein_allied
 
 		x = 0
@@ -9160,6 +9423,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_women_in_the_shura_council
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = parliament_monarchism_two_party
 
 		x = -2
@@ -9189,6 +9455,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_the_oil_defense_strategy
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = oil
 
 		x = -1
@@ -9218,6 +9487,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_national_security_threats
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = arabia_saudi
 
 		x = 1
@@ -9251,6 +9523,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_the_riyadh_meeting_operation_decisive_storm
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = yemenmap
 
 		x = 0
@@ -9325,6 +9600,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_aramco_ipo
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = saudi_aramco
 
 		x = -2
@@ -9362,6 +9640,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_vision_2030_announced
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = crane_and_tower
 
 		x = -1
@@ -9460,7 +9741,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SAU_the_ritz_carlton_purge }
 		mutually_exclusive = { focus = SAU_backdoor_deals }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			salafist_kingdom_are_in_power = yes
 		}
 
@@ -9478,6 +9759,9 @@ focus_tree = {
 	}
 	focus = {
 		id = SAU_the_ritz_carlton_purge
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = arabia_saudi
 
 		x = 0
@@ -9518,7 +9802,7 @@ focus_tree = {
 		cost = 5
 		search_filters = { FOCUS_FILTER_HOUSE_OF_AL_SAUD FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			salafist_kingdom_are_in_power = yes
 		}
 
@@ -13545,6 +13829,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_confront_the_literacy_crisis
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = education_reform
 
 		x = -4
@@ -14220,6 +14506,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_anglo_style_curriculum
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_britain
 
 		x = -6
@@ -14248,6 +14536,7 @@ focus_tree = {
 
 	focus = {
 		id = SAU_domestic_secondary_tracks
+		available = { mdr_2020_open_road = yes }
 		icon = saudi_royalty
 
 		x = -2
@@ -14273,6 +14562,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_king_fahd_university_of_petroleum_and_minerals
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = continuous_research
 
 		x = -6
@@ -14405,6 +14696,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_king_abdullah_university_of_science_and_technology
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = blue_democracy
 
 		x = -4
@@ -14471,6 +14764,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_king_abdullah_scholarship_program
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Green_book
 
 		x = -2
@@ -15002,6 +15297,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_nitaqat_decree
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_full_employment
 
 		x = 7
@@ -16162,6 +16459,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_arab_peace_initiative
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = arm_gagick_peace_deal
 
 		x = 22
@@ -17157,6 +17457,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_levant_strategy
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = befriend_middle_east
 
 		x = -10
@@ -17207,6 +17509,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_yemeni_civil_war
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = flames_of_rebellion
 
 		x = -3
@@ -17254,7 +17559,7 @@ focus_tree = {
 
 		prerequisite = { focus = SAU_the_yemeni_civil_war }
 		mutually_exclusive = { focus = SAU_direct_intervention_in_yemen }
-		available = {
+		available = { mdr_2020_open_road = yes
 			custom_trigger_tooltip = {
 				tooltip = SAU_coalition_three_tt
 				check_variable = { SAU_coalition_partners > 2 }
@@ -17283,6 +17588,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_direct_intervention_in_yemen
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = military_mission
 
 		x = -2
@@ -17428,7 +17735,7 @@ focus_tree = {
 		prerequisite = { focus = SAU_the_iraq_war }
 		mutually_exclusive = { focus = SAU_saddam_falls }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			custom_trigger_tooltip = {
 				tooltip = SAU_saddam_endures_tt
 				IRQ = {
@@ -17450,6 +17757,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_saddam_falls
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_iraq2
 
 		x = 4
@@ -17481,6 +17791,8 @@ focus_tree = {
 
 	focus = {
 		id = SAU_the_iraq_war
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = militarized_iraq
 
 		x = 3
@@ -17709,6 +18021,9 @@ focus_tree = {
 
 	focus = {
 		id = SAU_fund_the_free_syrian_army
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_syrian_rebels
 
 		x = -8

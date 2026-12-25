@@ -1,0 +1,16 @@
+# Political power a country needs to invite or nationalize a foreign company (paid in mdr_mnc.txt).
+mdr_mnc_can_pay_invite = {
+	has_political_power > 24
+	OR = { NOT = { has_idea = mdr_inv_approval } has_political_power > 32 }
+	OR = { NOT = { has_idea = mdr_inv_partner } has_political_power > 40 }
+}
+
+mdr_mnc_can_pay_nat_ext = {
+	has_political_power > 32
+	OR = {
+		has_political_power > 49
+		has_idea = mdr_res_mixed
+		has_idea = mdr_res_state
+		AND = { has_idea = mdr_res_royalties has_political_power > 38 }
+	}
+}

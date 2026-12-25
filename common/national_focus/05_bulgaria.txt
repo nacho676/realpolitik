@@ -37,6 +37,8 @@ focus_tree = {
 
 	focus = {
 		id = BUL_industrial_effort
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BUL_economic_start
 
 		x = 68
@@ -430,6 +432,8 @@ focus_tree = {
 
 	focus = {
 		id = BUL_general_bank
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BUL_ubb
 
 		x = -2
@@ -465,6 +469,8 @@ focus_tree = {
 
 	focus = {
 		id = BUL_post_bank
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BUL_postbank
 
 		x = -3
@@ -804,6 +810,8 @@ focus_tree = {
 
 	focus = {
 		id = BUL_generic_political_effort
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = promote_bulgarian_nationalism
 
 		x = 5
@@ -841,6 +849,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_collectivist_ethos
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = MEX_Left_wing_radicals
 
 		x = -6
@@ -860,12 +869,18 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_government = communism
 				has_government = nationalist
 				}
-		}
+				# available of its own
+				OR = {
+				nationalist > 0.3
+				communism > 0.3
+			}
+		} } } # end 2020
 
 		available_if_capitulated = yes
 
@@ -1171,6 +1186,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_nationalism_focus
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Bulgaria_Monarchy
 
 		x = -5
@@ -1316,6 +1334,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_steady
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Bulgaria_Republic
 
 		x = 20
@@ -1370,6 +1391,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_liberty_ethos
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_ROM_puppet_bulgaria
 
 		x = 20
@@ -2257,6 +2281,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_interventionism_focus
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bsp_parti
 
 		x = 4
@@ -3066,6 +3093,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_volunteer_corps
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = social_paternalism
 
 		x = 0
@@ -3095,6 +3125,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_foreign_expeditions
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = social_democracy_2
 
 		x = 1
@@ -3565,6 +3598,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_generic_simeon_prime_minister
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = power_to_the_tsar
 
 		x = -3
@@ -3695,6 +3731,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_us_military_in_bul
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = goal_USA_marine_corps
 
 		x = 0
@@ -3744,6 +3783,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_bosnian_cooperation
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BOS_army
 
 		x = 2
@@ -3794,6 +3836,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_KFOR_base
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = un_kosovo_protection
 
 		x = 2
@@ -3839,6 +3884,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_novo_selo
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = usa_aircraft_advancements
 
 		x = 0
@@ -3873,6 +3921,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_why_we_fight
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bulgarian_democracy
 
 		x = -5
@@ -3964,6 +4015,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_nato_joining
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = nato_nation
 
 		x = -8
@@ -4107,6 +4161,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_generic_extra_tech_slot
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = blr_market_economy
 
 		x = 0
@@ -4159,6 +4216,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_generic_extra_tech_slot_3
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_healthcare
 
 		x = 0
@@ -7713,6 +7773,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_align_to_usa
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bul_usa_friendship
 
 		x = 1
@@ -8089,6 +8152,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_align_to_nato2
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = bul_nato
 
 		x = 2
@@ -8106,7 +8170,12 @@ focus_tree = {
 			is_subject = no
 		}
 
-		bypass = { has_completed_focus = BUL_nato_joining }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { has_completed_focus = BUL_nato_joining
+				# available of its own
+				has_government = democratic
+			is_subject = no
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus BUL_align_to_nato2 executed"
@@ -8224,6 +8293,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_tennesi
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bul_tennesi_coop
 
 		x = 2
@@ -8284,6 +8356,9 @@ focus_tree = {
 
 	focus = {
 		id = BUL_military_objects
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bul_usa_army_coop
 
 		x = 3

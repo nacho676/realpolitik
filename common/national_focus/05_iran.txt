@@ -325,6 +325,8 @@ focus_tree = {
 
 	focus = {
 		id = PER_irost_budget_increase
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = irost_new
 
 		x = -1
@@ -448,6 +450,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_natanz_nuclear_facility
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = PER_Natanz
 
 		x = 0
@@ -486,6 +491,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_the_grand_bargain
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = nukes_under_usa
 
 		x = -2
@@ -548,6 +556,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_joint_scientific_collaboration
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = science2
 
 		x = -3
@@ -627,6 +638,7 @@ focus_tree = {
 
 	focus = {
 		id = PER_iaea_autonomy
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = PER_IAEA
 
 		x = -1
@@ -641,7 +653,11 @@ focus_tree = {
 
 		available = { NOT = { has_country_flag = PER_sanctioned } }
 
-		bypass = { has_country_flag = no_more_nuke }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { has_country_flag = no_more_nuke
+				# available of its own
+				NOT = { has_country_flag = PER_sanctioned }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus PER_iaea_autonomy"
@@ -688,6 +704,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_tehran_agreement
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = treaty2
 
 		x = -2
@@ -748,7 +767,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_IRANIAN_NUCLEAR_DEV FOCUS_FILTER_MILITARY_LAWS FOCUS_FILTER_AIRCRAFT }
 
-		available = { NOT = { has_country_flag = PER_sanctioned } }
+		available = { mdr_2020_open_road = yes NOT = { has_country_flag = PER_sanctioned } }
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus PER_nspa"
@@ -776,6 +795,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_jcpoa
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = PER_JCPOA
 
 		x = -1
@@ -1601,6 +1623,8 @@ focus_tree = {
 
 	focus = {
 		id = PER_the_third_development_plan
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_AFG_a_modern_economy
 
 		x = -26
@@ -1630,6 +1654,8 @@ focus_tree = {
 
 	focus = {
 		id = PER_iran_first
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = iran_junta_
 
 		x = 0
@@ -2895,6 +2921,7 @@ focus_tree = {
 
 	focus = {
 		id = PER_embracing_the_open_market
+		available = { mdr_2020_open_road = yes }
 		icon = focus_PER_invite_oil_nations
 
 		x = 6
@@ -4478,6 +4505,8 @@ focus_tree = {
 
 	focus = {
 		id = PER_paralyzed_prosperity
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = better_money_on_fire
 
 		x = -10
@@ -5385,6 +5414,8 @@ focus_tree = {
 
 	focus = {
 		id = PER_sins_of_charity
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_RAJ_war_taxes
 
 		x = -4
@@ -5413,6 +5444,7 @@ focus_tree = {
 
 	focus = {
 		id = PER_dismantling_the_monopoly
+		available = { mdr_2020_open_road = yes }
 		icon = rally_the_industrialists
 
 		x = -1
@@ -5451,6 +5483,8 @@ focus_tree = {
 
 	focus = {
 		id = PER_grip_of_the_state
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = integration_of_puppet_economies
 
 		x = 1
@@ -5516,6 +5550,8 @@ focus_tree = {
 
 	focus = {
 		id = PER_trial_zanjani
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = stability
 
 		x = 0
@@ -7513,6 +7549,8 @@ focus_tree = {
 
 	focus = {
 		id = PER_self_sufficient_drive
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = iranian_islamic_army_helmet
 
 		x = 4
@@ -7550,6 +7588,8 @@ focus_tree = {
 
 	focus = {
 		id = PER_naze_at_rockets_in_tabriz
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = IRGC_missile
 
 		x = 5
@@ -7617,6 +7657,8 @@ focus_tree = {
 
 	focus = {
 		id = PER_research_and_development
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = research3
 
 		x = 4
@@ -7653,6 +7695,8 @@ focus_tree = {
 
 	focus = {
 		id = PER_repair_old_ch_c
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = toufan_helicopter
 
 		x = 3
@@ -7716,6 +7760,8 @@ focus_tree = {
 
 	focus = {
 		id = PER_zulfiqar_tank_productions
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = tank_t62
 
 		x = 5
@@ -7774,6 +7820,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_karrar_productions
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = tanks5
 
 		x = 4
@@ -7840,6 +7889,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_revolutionary_blueprint
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = irgc_iran
 
 		x = -16
@@ -8349,6 +8401,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_rearm_the_nation
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = central_planned_economy2
 
 		x = -1
@@ -9125,6 +9180,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_ballistic_shift
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_rocketry
 
 		x = -2
@@ -9188,6 +9246,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_irgc_aerospace_force
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = nehsa
 
 		x = -2
@@ -9301,6 +9362,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_bastion_of_islam
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = qadire_khom
 
 		x = -8
@@ -9842,6 +9906,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_establish_cyber_police
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = cyber_police
 
 		x = 5
@@ -9927,6 +9994,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_great_fire_wall
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = cyberspace_protection
 
 		x = 4
@@ -9998,7 +10068,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESEARCH FOCUS_FILTER_COLLAPSE_ISLAMIC_REPUBLIC }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			OR = {
 				emerging_hardline_shiite_are_in_power = yes
 				emerging_moderate_shiite_are_in_power = yes
@@ -10044,6 +10114,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_warrants_on_problematic_people
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_RAJ_seven_shackles
 
 		x = 5
@@ -10100,6 +10173,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_increased_guidance_patrol
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_funds_to_rj_police
 
 		x = 4
@@ -10176,7 +10252,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_COLLAPSE_ISLAMIC_REPUBLIC FOCUS_FILTER_COUNTER_DEBUFF FOCUS_FILTER_CORRUPTION }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			OR = {
 				emerging_hardline_shiite_are_in_power = yes
 				emerging_moderate_shiite_are_in_power = yes
@@ -10954,6 +11030,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_the_road_to_jerusalem
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = iran_and_its_allies
 
 		x = 2
@@ -11043,6 +11122,7 @@ focus_tree = {
 
 	focus = {
 		id = PER_descend_on_iraq
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = saddamsreign
 
 		x = -1
@@ -11085,7 +11165,37 @@ focus_tree = {
 			}
 		}
 
-		bypass = { IRQ = { NOT = { has_country_leader = { name = "Saddam Hussein" ruling_only = yes } } } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { IRQ = { NOT = { has_country_leader = { name = "Saddam Hussein" ruling_only = yes } } }
+				# available of its own
+				if = {
+				limit = {
+					is_ai = yes
+					IRQ = { is_ai = yes }
+					OR = {
+						date > 2005.01.01
+						AND = {
+							is_historical_focus_on = no
+							USA = { is_ai = yes }
+						}
+					}
+				}
+				has_war = no
+				has_country_leader = { name = "Saddam Hussein" ruling_only = yes }
+			}
+			else = {
+				OR = {
+					emerging_hardline_shiite_are_in_power = yes
+					emerging_moderate_shiite_are_in_power = yes
+				}
+				has_war = no
+				IRQ = {
+					has_war = no
+					has_country_leader = { name = "Saddam Hussein" ruling_only = yes }
+					influence_higher_30 = yes
+				}
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus PER_descend_on_iraq"
@@ -11447,6 +11557,7 @@ focus_tree = {
 
 	focus = {
 		id = PER_hashd_al_shaabi
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = pmf_iran
 
 		x = -2
@@ -11471,7 +11582,19 @@ focus_tree = {
 			}
 		}
 
-		bypass = { NOT = { country_exists = IRQ } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { country_exists = IRQ }
+				# available of its own
+				custom_trigger_tooltip = {
+				tooltip = PER_cant_do_pmf_untill_100_days_after
+				NOT = { has_country_flag = PER_cant_do_pmf_untill_100_days_after }
+			}
+			country_exists = IRQ
+			OR = {
+				emerging_hardline_shiite_are_in_power = yes
+				emerging_moderate_shiite_are_in_power = yes
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus PER_hashd_al_shaabi"
@@ -11607,6 +11730,7 @@ focus_tree = {
 
 	focus = {
 		id = PER_corridor_to_hezbollah
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = middle_eastern_hezbollah
 
 		x = 0
@@ -11633,12 +11757,25 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = ISR }
 				NOT = { country_exists = HEZ }
 			}
-		}
+				# available of its own
+				has_at_least_regional_power_status = yes
+			OR = {
+				country_exists = HEZ
+				201 = {
+					is_owned_and_controlled_by = PER
+				}
+			}
+			OR = {
+				emerging_hardline_shiite_are_in_power = yes
+				emerging_moderate_shiite_are_in_power = yes
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus PER_corridor_to_hezbollah"
@@ -11875,6 +12012,7 @@ focus_tree = {
 
 	focus = {
 		id = PER_alawites_in_syria
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = ties_with_syria
 
 		x = 1
@@ -11913,14 +12051,38 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = SYR }
 				SYR = { is_subject_of = PER }
 				is_subject_of = SYR
 				is_subject = yes
 			}
-		}
+				# available of its own
+				has_at_least_regional_power_status = yes
+			OR = {
+				emerging_hardline_shiite_are_in_power = yes
+				emerging_moderate_shiite_are_in_power = yes
+			}
+			country_exists = SYR
+			is_subject = no
+			NOT = {
+				OR = {
+					has_idea = intervention_isolation
+					has_idea = intervention_local_security
+				}
+			}
+			NOT = {
+				OR = {
+					has_war_with = SYR
+					any_allied_country = { has_war_with = SYR }
+				}
+			}
+			SYR = {
+				influence_higher_15 = yes
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus PER_alawites_in_syria"
@@ -11984,6 +12146,7 @@ focus_tree = {
 
 	focus = {
 		id = PER_damascus_corridor
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = Bashar_al_Assad
 
 		x = 2
@@ -12022,7 +12185,8 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = SYR }
 				PER = {
@@ -12035,7 +12199,30 @@ focus_tree = {
 					}
 				}
 			}
-		}
+				# available of its own
+				OR = {
+				emerging_hardline_shiite_are_in_power = yes
+				emerging_moderate_shiite_are_in_power = yes
+			}
+			country_exists = SYR
+			is_subject = no
+			NOT = {
+				OR = {
+					has_idea = intervention_isolation
+					has_idea = intervention_local_security
+				}
+			}
+			NOT = {
+				OR = {
+					has_war_with = SYR
+					any_allied_country = { has_war_with = SYR }
+				}
+			}
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				NOT = { is_embargoed_by = SYR }
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus PER_damascus_corridor"
@@ -12072,6 +12259,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_al_abbas_brigade
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = syria_iran
 
 		x = 2
@@ -12133,6 +12323,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_palestinian_frontism
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = sibereen
 
 		x = 3
@@ -17213,6 +17406,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_turmoil_in_the_ghanistan
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = AFG_Attack_TAL
 
 		x = 8
@@ -17253,6 +17449,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_support_shah_massoud
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = AFG_Massoud
 
 		x = -2
@@ -17292,6 +17491,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_fighting_the_taliban
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_AFG_against_kabul
 
 		x = -3
@@ -17346,7 +17548,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INFLUENCE }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			if = {
 				limit = {
 					country_exists = AFG
@@ -26781,6 +26983,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_ahmadinejads_opportunity
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = mahmoud_bust
 
 		x = 18
@@ -26810,6 +27015,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_naft_ro_sofreh
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = oil_production
 
 		x = -2
@@ -26846,6 +27054,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_price_control_on_essentials
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = MEX_Social_investments
 
 		x = -3
@@ -26884,6 +27095,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_subsidies_for_food_and_fuel
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = mechanized_agriculture
 
 		x = -3
@@ -26920,6 +27134,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_mahmoudenomics
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = better_money_on_fire
 
 		x = -2
@@ -27019,6 +27236,9 @@ focus_tree = {
 
 	focus = {
 		id = PER_between_capitalism_and_socialism
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_RAJ_crush_the_anathema
 
 		x = -2

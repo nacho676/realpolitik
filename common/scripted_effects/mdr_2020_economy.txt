@@ -1,0 +1,421 @@
+# Economy of the 17 August 2020 start (common/bookmarks/mdr_2020.txt). Tables: mdr_2020_economy_gen.txt (herramientas/make_2020_economy.py).
+# mdr_real_economy_start (mdr_real_economy.txt) calls mdr_2020_economy instead of the 2000 targets, sets the debt, and ends with mdr_2020_economy_finish.
+# Order matters: people, buildings, deposits, productivity, then the GDP calibration, then interest and budget on top of real figures.
+# Nothing here runs in the 2000 start (mdr_start_2020).
+
+# Any country scope, once. Everything that does not need Millennium Dawn's weekly calculation.
+mdr_2020_economy = {
+	if = { limit = { mdr_start_2020 = yes NOT = { has_global_flag = mdr_2020_eco_done } }
+		set_global_flag = mdr_2020_eco_done
+		# Mines the weekly historical passes would add on top: the tables already hold them.
+		set_global_flag = mdr_hu_2009_kazakhstan
+		set_global_flag = mdr_hree_2002_mountain_pass
+		set_global_flag = mdr_hree_2011_mount_weld
+		set_global_flag = mdr_hree_2012_mountain_pass
+		set_global_flag = mdr_hree_2015_kachin
+		# The Vatican: 8 billion invested and a tithe of 50 billion a year for 790 people (mdr_small_economies.txt).
+		if = { limit = { country_exists = HLS } HLS = { set_country_flag = mdr_small_economy mdr_small_portfolio = yes } }
+		mdr_2020_eco_population = yes
+		mdr_2020_eco_buildings = yes
+		# The naval works of Tivat (Montenegro) stay: removing a special project site by script can close the game the next day. 00_money_system.txt waives its cost.
+		mdr_2020_eco_resources = yes
+		mdr_2020_eco_productivity = yes
+		mdr_2020_eco_countries = yes
+		mdr_2020_eco_europe = yes
+		mdr_2020_eco_sanctions = yes
+		# Companies born after 2000 (Tesla, Meta, Moderna...) open with their own calendar, silently; then the levels of 2020.
+		mdr_mnc_births = yes
+		mdr_2020_eco_mnc = yes
+		# No expropriation by the AI (nor its notice to the headquarters) in the first two years: make_mnc.py reads it.
+		set_global_flag = { flag = mdr_mnc_ai_quiet days = 730 value = 1 }
+		mdr_2020_eco_oil = yes
+	}
+}
+
+# Sanctions, defaults and subsidies as they were in August 2020.
+mdr_2020_eco_sanctions = {
+	# Iraq and Libya: the United Nations embargoes of 2000 are long gone.
+	if = { limit = { IRQ = { has_idea = IRQ_international_sanctions } } IRQ = { remove_ideas = IRQ_international_sanctions } }
+	if = { limit = { LBA = { has_idea = international_sanctions } } LBA = { remove_ideas = international_sanctions } }
+	if = { limit = { country_exists = SYR SYR = { NOT = { has_idea = international_sanctions } } } SYR = { add_ideas = international_sanctions } }
+	if = { limit = { country_exists = SOV SOV = { NOT = { has_idea = mdr_2020_sanctions_sectoral } } } SOV = { add_ideas = mdr_2020_sanctions_sectoral } }
+	if = { limit = { country_exists = VEN VEN = { NOT = { has_idea = mdr_2020_sanctions_oil } } } VEN = { add_ideas = mdr_2020_sanctions_oil } }
+	# Iran: maximum pressure since 2018 (Millennium Dawn's own modifier), and out of SWIFT like North Korea.
+	if = { limit = { country_exists = PER }
+		PER = {
+			set_variable = { PER_sanction_trade_opinion_factor = -0.41 }
+			set_variable = { PER_sanction_oil_export_multiplier_modifier = -0.77 }
+			set_variable = { PER_sanction_productivity_growth_modifier = -0.23 }
+			force_update_dynamic_modifier = yes
+			if = { limit = { NOT = { has_idea = mdr_swift_cut_idea } }
+				set_country_flag = mdr_swift_cut
+				set_country_flag = { flag = mdr_swift_recent days = 730 value = 1 }
+				set_variable = { mdr_swift_frozen = 0 }
+				add_ideas = mdr_swift_cut_idea
+			}
+		}
+	}
+	if = { limit = { country_exists = NKO } NKO = { add_ideas = mdr_2020_fuel_ration } }
+	if = { limit = { country_exists = NKO NKO = { NOT = { has_idea = mdr_swift_cut_idea } } }
+		NKO = {
+			set_country_flag = mdr_swift_cut
+			set_country_flag = { flag = mdr_swift_recent days = 730 value = 1 }
+			set_variable = { mdr_swift_frozen = 0 }
+			add_ideas = mdr_swift_cut_idea
+		}
+	}
+	# Lebanon stopped paying in March 2020 and Venezuela in 2017; Argentina and Ecuador close their debt swaps on 31 August.
+	if = { limit = { country_exists = LEB } LEB = { add_ideas = mdr_2020_default } }
+	if = { limit = { country_exists = VEN } VEN = { add_ideas = mdr_2020_default } }
+	if = { limit = { country_exists = ARG } ARG = { add_timed_idea = { idea = mdr_2020_restructuring days = 21 } } }
+	if = { limit = { country_exists = ECU } ECU = { add_timed_idea = { idea = mdr_2020_restructuring days = 21 } } }
+	# Fuel subsidies ended before 2020.
+	if = { limit = { IND = { has_idea = mdr_fuel_subsidies } } IND = { remove_ideas = mdr_fuel_subsidies } }
+	if = { limit = { UAE = { has_idea = mdr_fuel_subsidies } } UAE = { remove_ideas = mdr_fuel_subsidies } }
+	if = { limit = { MAY = { has_idea = mdr_fuel_subsidies } } MAY = { remove_ideas = mdr_fuel_subsidies } }
+}
+
+# Cheap oil of mid 2020: the shocks of 2003 to March 2020 are marked as done and the price starts low, back to normal from early 2021.
+mdr_2020_eco_oil = {
+	if = { limit = { NOT = { has_global_flag = mdr_shocks_init } }
+		set_global_flag = mdr_shocks_init
+		set_variable = { global.mdr_shock_grain = 1 }
+		set_variable = { global.mdr_shock_uranium = 1 }
+		set_variable = { global.mdr_shock_ree = 1 }
+		set_variable = { global.mdr_shock_grain_target = 1 }
+		set_variable = { global.mdr_shock_uranium_target = 1 }
+		set_variable = { global.mdr_shock_ree_target = 1 }
+		set_variable = { global.mdr_base_oil_price = global.starting_oil_price }
+		if = { limit = { check_variable = { global.mdr_base_oil_price < 0.1 } } set_variable = { global.mdr_base_oil_price = 7.2 } }
+	}
+	set_temp_variable = { mdr_shock_mute = 1 }
+	mdr_shocks_historical = yes
+	set_temp_variable = { mdr_shock_mute = 0 }
+	set_variable = { global.mdr_shock_oil = 0.67 }
+	set_variable = { global.mdr_shock_oil_target = 0.67 }
+	set_variable = { global.mdr_shock_oil_weeks = 23 }
+	set_variable = { global.starting_oil_price = { value = global.mdr_base_oil_price multiply = 0.67 } }
+	set_variable = { global.oil_price = global.starting_oil_price }
+}
+
+# Any country scope, after the debt is set.
+mdr_2020_economy_finish = {
+	if = { limit = { has_global_flag = mdr_2020_eco_done NOT = { has_global_flag = mdr_2020_eco_finished } }
+		set_global_flag = mdr_2020_eco_finished
+		# The world productivity average is counted again with the figures of 2020.
+		set_variable = { global.cumulative_world_productivity = 0 }
+		set_variable = { global.world_population = 0 }
+		every_country = {
+			limit = { has_variable = mdr_2020_gdpc }
+			mdr_2020_eco_recalculate = yes
+			set_fuel_ratio = 1
+			add_to_variable = {
+				var = global.cumulative_world_productivity
+				value = {
+					value = overall_productivity
+					multiply = 0.001
+					multiply = population_total_m
+				}
+			}
+			add_to_variable = { global.world_population = population_total_m }
+		}
+		set_power_ranking_ideas_for_every_country = yes
+		log = "[GetDateText]: MDR 2020 ECO: economy set up"
+		USA = {
+			country_event = { id = mdr_2020_eco.1 days = 1 }
+			country_event = { id = mdr_2020_eco.3 days = 8 }
+			country_event = { id = mdr_2020_eco.3 days = 22 }
+			country_event = { id = mdr_2020_eco.2 days = 35 }
+		}
+	}
+}
+
+# Country scope: the full weekly calculation of Millennium Dawn, then interest and budget.
+mdr_2020_eco_recalculate = {
+	set_variable = { gdp_per_capita = mdr_2020_gdpc }
+	set_variable = { gdpc_converging_var = mdr_2020_gdpc } # MD copies the figure too, so workers per factory do not jump
+	clear_array = year_quarter_inflation_tracker
+	resize_array = { array = year_quarter_inflation_tracker value = inflation_rate_var size = 4 }
+	calculate_inflation_effects = yes
+	# Millennium Dawn gives small AI countries a flat 18 billion a year, several times their real GDP. The budget below no longer needs it.
+	if = { limit = { has_idea = MICROSTATE_fix } remove_ideas = MICROSTATE_fix }
+	mdr_debt_confidence = yes
+	mdr_debt_credit = yes
+	ingame_update_setup = yes
+	mdr_2020_eco_interest = yes
+	ingame_update_setup = yes
+	mdr_2020_eco_budget = yes
+	# Fixed incomes and savings of a small country on the first day: the limits of mdr_small_income and mdr_small_price_cap start here.
+	if = { limit = { check_variable = { gdp_total < 27 } NOT = { has_country_flag = mdr_small_economy } }
+		set_variable = { mdr_2020_inc0 = additional_income_rate }
+		set_temp_variable = { mdr_sm_max = { value = gdp_total multiply = 0.31 } }
+		if = { limit = { check_variable = { treasury > mdr_sm_max } } set_country_flag = mdr_2020_saver }
+	}
+	# Without this the jump from 2000 would count as growth and inflation of the first quarter.
+	set_variable = { last_quarter_gdp_total = gdp_total }
+	set_variable = { last_quarter_gdpc_total = gdp_per_capita }
+	set_variable = { last_gdp_check = 0 }
+	calculate_gdp_modifiers = yes
+	force_update_dynamic_modifier = yes
+	# Grain needs of the people of 2020, not of 2000.
+	if = { limit = { has_variable = mdr_food_need } mdr_food_calc = yes }
+	mdr_2020_stores = yes
+}
+
+# Country scope: grain and ammunition of August 2020. The stores were filled before the people, the buildings and the army of 2020 were in place
+# (the Emirates began with the grain of 3 million people, not 10), and 30 days of fighting were less than a thousand boxes for a small army.
+mdr_2020_stores = {
+	if = { limit = { mdr_food_on = yes check_variable = { mdr_food_capacity > 0 } }
+		set_variable = { mdr_food_stock = mdr_food_capacity }
+		if = { limit = { check_variable = { mdr_2020_gdpc > 25 } } multiply_variable = { mdr_food_stock = 0.73 } }
+		else_if = { limit = { check_variable = { mdr_2020_gdpc < 3 } } multiply_variable = { mdr_food_stock = 0.37 } }
+		else = { multiply_variable = { mdr_food_stock = 0.53 } }
+		# Share of the imports that gets through: Hodeida and Taiz, the crossings of Idlib, the roads of Al-Shabaab.
+		if = { limit = { original_tag = HOU } set_variable = { mdr_food_access = 0.86 } }
+		else_if = { limit = { original_tag = NUS } set_variable = { mdr_food_access = 0.87 } }
+		else_if = { limit = { original_tag = YEM } set_variable = { mdr_food_access = 0.91 } }
+		else_if = { limit = { original_tag = SOM } set_variable = { mdr_food_access = 0.91 } }
+		else_if = { limit = { original_tag = PUN } set_variable = { mdr_food_access = 0.93 } }
+		else_if = { limit = { original_tag = AIA } set_variable = { mdr_food_access = 0.83 } }
+		mdr_food_update_display = yes
+	}
+	# Days of all-out fighting in store: 41 for the poorest, up to 113 for a rich country; half more for those already at war. Never above 61% of
+	# the depots (83% at war), and always something for the police and the guard.
+	if = { limit = { mdr_ammo_on = yes }
+		mdr_ammo_update_capacity = yes
+		set_variable = {
+			mdr_ammo_k = {
+				value = mdr_2020_gdpc
+				multiply = 1.7
+				add = 41
+				clamp = { min = 41 max = 113 }
+				multiply = mdr_ammo_use_max_k
+			}
+		}
+		set_temp_variable = { mdr_ammo_roof = mdr_ammo_capacity_k }
+		if = { limit = { has_war = yes } multiply_variable = { mdr_ammo_k = 1.5 } multiply_temp_variable = { mdr_ammo_roof = 0.83 } }
+		else = { multiply_temp_variable = { mdr_ammo_roof = 0.61 } }
+		add_to_variable = { mdr_ammo_k = 0.7 }
+		clamp_variable = { var = mdr_ammo_k max = mdr_ammo_roof }
+		mdr_ammo_update_display = yes
+	}
+}
+
+# Millennium Dawn charges ten points per 100% of debt, so Japan would pay 20%. The gap with what each country really pays (mdr_2020_rate)
+# goes in its own modifier; the years of cheap money end in 2022 and 2023 (mdr_2020_eco_weekly).
+mdr_2020_eco_interest = {
+	if = { limit = { has_variable = mdr_2020_rate check_variable = { debt > 0 } }
+		if = { limit = { NOT = { has_variable = mdr_2020_rate_gap } } set_variable = { mdr_2020_rate_gap = 0 } }
+		set_variable = {
+			mdr_2020_rate_gap = {
+				value = mdr_2020_rate_gap
+				add = mdr_2020_rate
+				subtract = interest_rate
+				clamp = { min = -31 max = 11 }
+			}
+		}
+		mdr_debt_credit = yes # adds it to what moves with the debt (mdr_debt.txt) and refreshes the modifier
+	}
+}
+
+# Taxes first, then the levers of mdr_2020_budget for what taxes cannot reach: oil states with revenue far above their GDP, armies of 2000 on
+# the GDP of a country in ruins, inflation that raises spending but not taxes, and rounding (one point of tax is 14% of GDP in Burundi).
+mdr_2020_eco_budget = {
+	if = { limit = { has_variable = mdr_2020_balance }
+		set_variable = { mdr_2020_adj_exp = 0 }
+		set_variable = { mdr_2020_adj_civ = 0 }
+		set_variable = { mdr_2020_adj_def = 0 }
+		set_variable = { mdr_2020_adj_tax = 0 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = mdr_2020_budget } } }
+			add_dynamic_modifier = { modifier = mdr_2020_budget }
+		}
+		force_update_dynamic_modifier = yes
+		set_variable = { mdr_2020_scale = 1 }
+		ingame_update_setup = yes
+		mdr_2020_eco_taxes = yes
+		mdr_2020_eco_taxes = yes
+		mdr_2020_eco_scale = yes
+		mdr_2020_eco_taxes = yes
+		mdr_2020_eco_balance = yes
+		mdr_2020_eco_balance = yes
+	}
+}
+
+# Millennium Dawn taxes and spends per head, so a poor country moves two to five times its GDP every year and a small change in either side
+# (hunger, one more factory, a lost war) was a deficit of 30% or 130% of GDP. Above 53% of GDP in taxes, taxes and spending are multiplied by
+# the same factor (mdr_2020_scale), which stays for the whole game. The same rule is in fiscal() of make_2020_economy.py.
+mdr_2020_eco_scale = {
+	if = { limit = { check_variable = { tax_gain > 0.0001 } check_variable = { gdp_total > 0.05 } }
+		set_variable = { mdr_2020_scale = { value = gdp_total multiply = 0.0102 divide = tax_gain clamp = { min = 0.07 max = 1 } } }
+		ingame_update_setup = yes
+	}
+}
+
+# Country scope, called from the tax and spending formulas of 00_money_system.txt. Leaves the factor in the temp variable mdr_ms: 1 in every
+# country without a scale (in the 2000 start only small countries have one, mdr_small_economies.txt).
+mdr_money_scale_read = {
+	set_temp_variable = { mdr_ms = 1 }
+	if = { limit = { check_variable = { mdr_2020_scale > 0 } } set_temp_variable = { mdr_ms = mdr_2020_scale } }
+}
+
+# Moves both taxes together until the week closes near the real balance of the country (mdr_2020_balance, % of GDP a year).
+mdr_2020_eco_taxes = {
+	if = { limit = { check_variable = { tax_gain > 0.0001 } }
+		set_temp_variable = {
+			mdr_eco_factor = {
+				value = gdp_total
+				multiply = mdr_2020_balance
+				divide = 5200
+				subtract = treasury_rate
+				divide = tax_gain
+				add = 1
+				clamp = { min = 0.3 max = 2.7 }
+			}
+		}
+		multiply_variable = { population_tax_rate = mdr_eco_factor }
+		multiply_variable = { corporate_tax_rate = mdr_eco_factor }
+		round_variable = population_tax_rate
+		round_variable = corporate_tax_rate
+		clamp_variable = { var = population_tax_rate min = 5 max = 34 }
+		clamp_variable = { var = corporate_tax_rate min = 7 max = 35 }
+		ingame_update_setup = yes
+	}
+}
+
+# Closes the gap that is left with mdr_2020_eco_levers (generated). In millions a week, so small countries do not lose decimals.
+mdr_2020_eco_balance = {
+	if = { limit = { has_variable = mdr_2020_balance has_dynamic_modifier = { modifier = mdr_2020_budget } }
+		set_temp_variable = { mdr_eg = { value = gdp_total multiply = mdr_2020_balance divide = 5.2 subtract = { value = treasury_rate multiply = 1000 } } }
+		set_temp_variable = { mdr_es_exp = { value = resource_sale_rate multiply = 1000 divide = { value = 1 add = modifier@resource_export_multiplier_modifier clamp = { min = 0.05 max = 100 } } } }
+		set_temp_variable = { mdr_es_tax = { value = tax_gain multiply = 1000 divide = { value = 1 add = modifier@tax_gain_multiplier_modifier clamp = { min = 0.05 max = 100 } } } }
+		set_temp_variable = { mdr_es_def = { value = defence_gain multiply = 1000 divide = { value = 1 add = modifier@mdr_defence_spending_factor clamp = { min = 0.1 max = 100 } } } }
+		set_temp_variable = { mdr_es_civ = { value = bureaucracy_gain multiply = 1000 divide = { value = 1 add = modifier@bureaucracy_cost_multiplier_modifier clamp = { min = 0.05 max = 100 } } } }
+		add_to_temp_variable = { mdr_es_civ = { value = security_gain multiply = 1000 divide = { value = 1 add = modifier@police_cost_multiplier_modifier add = ct_police_cost_var clamp = { min = 0.05 max = 100 } } } }
+		add_to_temp_variable = { mdr_es_civ = { value = education_gain multiply = 1000 divide = { value = 1 add = modifier@education_cost_multiplier_modifier add = research_slot_modifier clamp = { min = 0.05 max = 100 } } } }
+		add_to_temp_variable = { mdr_es_civ = { value = health_gain multiply = 1000 divide = { value = 1 add = modifier@health_cost_multiplier_modifier clamp = { min = 0.05 max = 100 } } } }
+		add_to_temp_variable = { mdr_es_civ = { value = welfare_gain multiply = 1000 divide = { value = 1 add = modifier@social_cost_multiplier_modifier clamp = { min = 0.05 max = 100 } } } }
+		add_to_temp_variable = { mdr_es_civ = { value = infra_gain multiply = 1000 divide = { value = 1 add = modifier@infrastructure_cost_multiplier_modifier clamp = { min = 0.05 max = 100 } } } }
+		mdr_2020_eco_levers = yes
+		force_update_dynamic_modifier = yes
+		ingame_update_setup = yes
+	}
+}
+
+# Weekly, world (mdr_real_economy_lock). Ends the slump if the pandemic of the game starts, and dearer credit from 2022 on.
+mdr_2020_eco_weekly = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = mdr_2020_covid_over }
+			OR = {
+				has_global_flag = mdr_covid_launched
+				has_global_flag = COVID_start_of_pandemic
+			}
+		}
+		set_global_flag = mdr_2020_covid_over
+		every_country = {
+			if = { limit = { has_idea = mdr_2020_covid_1 } remove_ideas = mdr_2020_covid_1 }
+			if = { limit = { has_idea = mdr_2020_covid_2 } remove_ideas = mdr_2020_covid_2 }
+		}
+	}
+	if = { limit = { date > 2022.3.1 date < 2023.12.1 }
+		every_country = {
+			limit = { has_variable = mdr_2020_rate_gap }
+			multiply_variable = { mdr_2020_rate_gap = 0.995 }
+		}
+	}
+}
+
+# Country scope, after a budget failure: where the money comes from and goes (millions a week), and the levers.
+mdr_2020_eco_check_detail = {
+	set_temp_variable = { mdr_d1 = { value = tax_gain multiply = 1000 } }
+	set_temp_variable = { mdr_d2 = { value = resource_sale_rate multiply = 1000 } }
+	set_temp_variable = { mdr_d3 = { value = additional_income_rate multiply = 1000 } }
+	set_temp_variable = { mdr_d4 = { value = display_expense multiply = 1000 } }
+	set_temp_variable = { mdr_d5 = { value = defence_gain multiply = 1000 } }
+	set_temp_variable = { mdr_d6 = { value = debt_rate multiply = 1000 } }
+	set_temp_variable = { mdr_d7 = { value = additional_expenses_rate multiply = 1000 } }
+	log = "[GetDateText]: MDR 2020 ECO DETALLE: [THIS.GetTag] impuestos [?mdr_d1|0], exportaciones [?mdr_d2|0], otros ingresos [?mdr_d3|0], gasto [?mdr_d4|0] (defensa [?mdr_d5|0], intereses [?mdr_d6|0], adicionales [?mdr_d7|0]); palancas [?mdr_2020_adj_exp|2] [?mdr_2020_adj_civ|2] [?mdr_2020_adj_def|2] [?mdr_2020_adj_tax|2]"
+}
+
+# Country scope is not needed: writes one line per country in game.log with the diagnostic rule. Solomon Islands and Seychelles may show a
+# huge surplus: they sell their old weapons on the game's market and one contract is worth several times their GDP.
+mdr_2020_eco_check = {
+	if = { limit = { mdr_diag_on = yes }
+		set_variable = { global.mdr_2020_eco_bad = 0 }
+		set_variable = { global.mdr_2020_eco_n = 0 }
+		every_country = {
+			limit = { has_variable = mdr_2020_gdpc }
+			set_temp_variable = { mdr_eco_err = 0 }
+			set_temp_variable = { mdr_eco_g = { value = gdp_total divide = { value = mdr_gdp_target clamp = { min = 0.001 max = 1000000 } } } }
+			set_temp_variable = { mdr_eco_p = { value = population_total_m divide = { value = mdr_2020_pop clamp = { min = 0.001 max = 1000000 } } } }
+			set_temp_variable = { mdr_eco_b = { value = treasury_rate multiply = 5200 divide = { value = gdp_total clamp = { min = 0.01 max = 1000000 } } } }
+			# GDP within 6% of the target (small islands round a lot).
+			if = { limit = { check_variable = { mdr_gdp_target > 1 } OR = { check_variable = { mdr_eco_g < 0.94 } check_variable = { mdr_eco_g > 1.06 } } } add_to_temp_variable = { mdr_eco_err = 1 } log = "[GetDateText]: MDR 2020 ECO FALLA: [THIS.GetTag] PIB [?gdp_total|1], objetivo [?mdr_gdp_target|1], factor [?mdr_gdp_calib|2]" }
+			if = { limit = { check_variable = { mdr_gdp_target > 1 } OR = { check_variable = { mdr_gdp_calib < 0.38 } check_variable = { mdr_gdp_calib > 2.7 } } } add_to_temp_variable = { mdr_eco_err = 1 } log = "[GetDateText]: MDR 2020 ECO FALLA: [THIS.GetTag] factor de PIB en el tope: [?mdr_gdp_calib|2]" }
+			if = { limit = { check_variable = { mdr_2020_pop > 0.1 } OR = { check_variable = { mdr_eco_p < 0.95 } check_variable = { mdr_eco_p > 1.05 } } } add_to_temp_variable = { mdr_eco_err = 1 } log = "[GetDateText]: MDR 2020 ECO FALLA: [THIS.GetTag] poblacion [?population_total_m|2] M, objetivo [?mdr_2020_pop|2] M" }
+			if = { limit = { check_variable = { energy_consumption > 0.05 } check_variable = { energy_balance_value_display < 0.9 } } add_to_temp_variable = { mdr_eco_err = 1 } log = "[GetDateText]: MDR 2020 ECO FALLA: [THIS.GetTag] energia cubierta [?energy_balance_value_display|2] de 1, centrales [?number_of_fossil_pps|0] de [?mdr_2020_fos|0], uso [?energy_consumption|2], combustible [?fuel_k|0]k" }
+			if = { limit = { check_variable = { interest_rate > 28 } } add_to_temp_variable = { mdr_eco_err = 1 } log = "[GetDateText]: MDR 2020 ECO FALLA: [THIS.GetTag] paga [?interest_rate|1] por ciento de interes" }
+			if = { limit = { check_variable = { mdr_gdp_target > 1 } OR = { check_variable = { mdr_eco_b < -9 } AND = { check_variable = { mdr_eco_b > 7 } NOT = { original_tag = SOL } NOT = { original_tag = SEY } } } } add_to_temp_variable = { mdr_eco_err = 1 } log = "[GetDateText]: MDR 2020 ECO FALLA: [THIS.GetTag] resultado fiscal [?mdr_eco_b|1] por ciento del PIB al ano" mdr_2020_eco_check_detail = yes }
+			# Buildings: only at the start, later the country builds on its own.
+			if = { limit = { has_global_flag = mdr_2020_building OR = { NOT = { check_variable = { industrial_complex_total = mdr_2020_civ } } NOT = { check_variable = { office_park_total = mdr_2020_off } } NOT = { check_variable = { number_of_fossil_pps = mdr_2020_fos } } } } add_to_temp_variable = { mdr_eco_err = 1 } log = "[GetDateText]: MDR 2020 ECO FALLA: [THIS.GetTag] fabricas civiles [?industrial_complex_total|0] de [?mdr_2020_civ|0], oficinas [?office_park_total|0] de [?mdr_2020_off|0], centrales [?number_of_fossil_pps|0] de [?mdr_2020_fos|0]" }
+			if = { limit = { check_variable = { mdr_eco_err > 0 } } add_to_variable = { global.mdr_2020_eco_bad = 1 } }
+			else = { log = "[GetDateText]: MDR 2020 ECO OK: [THIS.GetTag] PIB [?gdp_total|1] (factor [?mdr_gdp_calib|2]), por habitante [?gdp_per_capita|1], poblacion [?population_total_m|2] M, deuda [?debt_ratio|2], interes [?interest_rate|1], resultado [?mdr_eco_b|1], energia [?energy_balance_value_display|2], desempleo [?total_unemployed_percentage_display|2]" }
+			add_to_variable = { global.mdr_2020_eco_n = 1 }
+		}
+		# World supply against use: produced, offered abroad and used.
+		set_temp_variable = { mdr_eco_oil = 0 }
+		set_temp_variable = { mdr_eco_fuel = 0 }
+		set_temp_variable = { mdr_eco_chip = 0 }
+		set_temp_variable = { mdr_eco_chip_use = 0 }
+		set_temp_variable = { mdr_eco_steel = 0 }
+		set_temp_variable = { mdr_eco_steel_use = 0 }
+		set_temp_variable = { mdr_eco_ree = 0 }
+		set_temp_variable = { mdr_eco_ree_use = 0 }
+		set_temp_variable = { mdr_eco_wheat = 0 }
+		set_temp_variable = { mdr_eco_wheat_use = 0 }
+		every_country = {
+			limit = { has_variable = mdr_2020_gdpc }
+			add_to_temp_variable = { mdr_eco_oil = resource_produced@oil }
+			set_temp_variable = { mdr_eco_one = powerplants_and_pop_fuel_consumption }
+			divide_temp_variable = { mdr_eco_one = -16 }
+			add_to_temp_variable = { mdr_eco_fuel = mdr_eco_one }
+			add_to_temp_variable = { mdr_eco_chip = resource_produced@microchips }
+			add_to_temp_variable = { mdr_eco_chip_use = resource_consumed@microchips }
+			add_to_temp_variable = { mdr_eco_steel = resource_produced@steel }
+			add_to_temp_variable = { mdr_eco_steel_use = resource_consumed@steel }
+			add_to_temp_variable = { mdr_eco_ree = resource_produced@rare_earths }
+			add_to_temp_variable = { mdr_eco_ree_use = resource_consumed@rare_earths }
+			# Gross harvest: resource_produced already discounts the consumption registered by mdr_wheat_demand.
+			if = { limit = { check_variable = { mdr_wheat_per_cropland > 0 } } add_to_temp_variable = { mdr_eco_wheat = { value = mdr_cropland_total multiply = mdr_wheat_per_cropland } } }
+			set_temp_variable = { mdr_eco_one = mdr_food_need }
+			divide_temp_variable = { mdr_eco_one = 100 }
+			add_to_temp_variable = { mdr_eco_wheat_use = mdr_eco_one }
+		}
+		log = "[GetDateText]: MDR 2020 ECO MUNDO: petroleo [?mdr_eco_oil|0] y gasto [?mdr_eco_fuel|0], microchips [?mdr_eco_chip|0] y [?mdr_eco_chip_use|0], acero [?mdr_eco_steel|0] y [?mdr_eco_steel_use|0], tierras raras [?mdr_eco_ree|0] y [?mdr_eco_ree_use|0], granos [?mdr_eco_wheat|0] y [?mdr_eco_wheat_use|0]"
+		log = "[GetDateText]: MDR 2020 ECO FIN: [?global.mdr_2020_eco_n] paises, [?global.mdr_2020_eco_bad] con fallas"
+	}
+}
+
+# Any country scope, once, one day after the start (mdr_2020_eco.1). Millennium Dawn takes one point of stability per point of income tax, and the
+# taxes that close the budgets of 2020 are high in poor countries: Ukraine, Colombia, Pakistan or Israel began between 0 and 19%. This lifts the
+# base of each one until it reaches a believable figure. Collapsed or divided countries stay where they are.
+mdr_2020_stability = {
+	if = { limit = { NOT = { has_global_flag = mdr_2020_stability_done } }
+		set_global_flag = mdr_2020_stability_done
+		every_country = {
+			limit = { has_variable = mdr_2020_gdpc }
+			set_temp_variable = { mdr_stab_floor = 0.26 }
+			if = { limit = { OR = { original_tag = LBA original_tag = LEB original_tag = VEN original_tag = SYR original_tag = YEM original_tag = SOM original_tag = SUD original_tag = HOU original_tag = ROJ original_tag = NUS original_tag = FSA original_tag = SHN original_tag = WAA original_tag = NKR original_tag = AFG original_tag = TAL original_tag = AIA original_tag = DRC original_tag = CAR original_tag = SSU original_tag = MAL original_tag = HAI } } set_temp_variable = { mdr_stab_floor = 0 } }
+			else_if = { limit = { OR = { original_tag = ISR original_tag = SPR original_tag = RAJ } } set_temp_variable = { mdr_stab_floor = 0.41 } }
+			else_if = { limit = { OR = { original_tag = ERI } } set_temp_variable = { mdr_stab_floor = 0.37 } }
+			else_if = { limit = { OR = { original_tag = ARM original_tag = UKR original_tag = SRI } } set_temp_variable = { mdr_stab_floor = 0.33 } }
+			else_if = { limit = { OR = { original_tag = COL original_tag = ECU original_tag = PRU original_tag = PAK original_tag = KYR original_tag = BOL } } set_temp_variable = { mdr_stab_floor = 0.29 } }
+			if = { limit = { check_variable = { stability < mdr_stab_floor } }
+				set_temp_variable = { mdr_stab_add = mdr_stab_floor }
+				subtract_from_temp_variable = { mdr_stab_add = stability }
+				clamp_temp_variable = { var = mdr_stab_add min = 0 max = 0.35 }
+				add_stability = mdr_stab_add
+			}
+		}
+	}
+}

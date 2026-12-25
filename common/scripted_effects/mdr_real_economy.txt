@@ -10,7 +10,9 @@ mdr_real_economy_start = {
 	if = {
 		limit = { NOT = { has_global_flag = mdr_real_economy_done } }
 		set_global_flag = mdr_real_economy_done
-		mdr_real_economy_targets = yes
+		# 17 August 2020 start: its own people, buildings and targets (mdr_2020_economy.txt); the debt and the calibration below are shared.
+		if = { limit = { mdr_start_2020 = yes } mdr_2020_economy = yes }
+		else = { mdr_real_economy_targets = yes mdr_small_economies_mark = yes }
 		every_country = {
 			limit = { has_variable = mdr_debt_ratio_2000 }
 			# Public debt with the real 2000 debt/GDP ratio, on the real GDP when there is one
@@ -26,6 +28,9 @@ mdr_real_economy_start = {
 			limit = { has_variable = mdr_gdp_target }
 			calculate_gdp = yes # day-1 GDP already real
 		}
+		if = { limit = { mdr_start_2020 = yes } mdr_2020_economy_finish = yes }
+		else = { mdr_small_economies_start = yes mdr_2000_budget = yes }
+		mdr_debt_start = yes # interest really paid and level of the debt (herramientas/make_debt.py)
 		mdr_real_economy_reset_graph = yes
 	}
 }
@@ -53,11 +58,14 @@ mdr_gdp_calibrate = {
 			NOT = { has_global_flag = mdr_gdp_calib_locked }
 			check_variable = { gdp_total > 0.1 }
 		}
+		set_temp_variable = { mdr_calib_floor = 0.37 } # a gap beyond this means MD's own data is off; keep its balance
+		# Small countries of the 2000 start: taxes and spending follow the GDP (mdr_small_economies.txt), so the real figure is safe.
+		if = { limit = { has_country_flag = mdr_small_economy } set_temp_variable = { mdr_calib_floor = 0.011 } }
 		set_variable = {
 			mdr_gdp_calib = {
 				value = mdr_gdp_target
 				divide = gdp_total
-				clamp = { min = 0.37 max = 2.71 } # a gap beyond this means MD's own data is off; keep its balance
+				clamp = { min = mdr_calib_floor max = 2.71 }
 			}
 		}
 	}
@@ -65,14 +73,45 @@ mdr_gdp_calibrate = {
 		limit = { has_variable = mdr_gdp_calib }
 		multiply_variable = { gdp_total = mdr_gdp_calib }
 	}
+	if = { limit = { has_global_flag = mdr_gdp_calib_locked check_variable = { gdp_total > 0.1 } } mdr_gdp_one_building = yes }
 }
 
-# Weekly (mdr_weekly_global): freeze the factors once MD's economy has settled.
+# Millennium Dawn's buildings weigh the same everywhere: one factory was +249% of GDP in the Comoros, +68% in Kosovo and +29% in Jordan (2020 game of
+# 24 December 2026). A jump above the best GDP the country ever had counts at once, but for 7.3% at most: the rest goes into its fixed factor for good.
+# Large economies never reach that. Land won or lost is not a new building: the mark starts again.
+mdr_gdp_one_building = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { check_variable = { mdr_gdp_peak > 0 } }
+				NOT = { check_variable = { mdr_gdp_states = num_controlled_states } }
+			}
+		}
+		set_variable = { mdr_gdp_peak = gdp_total }
+		set_variable = { mdr_gdp_states = num_controlled_states }
+	}
+	else = {
+		set_temp_variable = { mdr_gdp_top = { value = mdr_gdp_peak multiply = 1.073 } }
+		if = { limit = { check_variable = { gdp_total > mdr_gdp_top } }
+			if = { limit = { NOT = { has_variable = mdr_gdp_calib } } set_variable = { mdr_gdp_calib = 1 } }
+			set_variable = { mdr_gdp_calib = { value = mdr_gdp_calib multiply = mdr_gdp_top divide = gdp_total } }
+			set_variable = { gdp_total = mdr_gdp_top }
+		}
+		if = { limit = { check_variable = { gdp_total > mdr_gdp_peak } } set_variable = { mdr_gdp_peak = gdp_total } }
+	}
+}
+
+# Weekly (mdr_weekly_global): freeze the factors once MD's economy has settled, four weeks after either start.
 mdr_real_economy_lock = {
+	if = { limit = { mdr_start_2020 = yes } mdr_2020_eco_weekly = yes }
 	if = {
 		limit = {
 			NOT = { has_global_flag = mdr_gdp_calib_locked }
 			date > 2000.1.28
+			OR = {
+				NOT = { mdr_start_2020 = yes }
+				date > 2020.9.13
+			}
 		}
 		set_global_flag = mdr_gdp_calib_locked
 		mdr_real_economy_reset_graph = yes # the factor moved a little during the first weeks

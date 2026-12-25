@@ -77,10 +77,7 @@ mdr_covid_vaccines = {
 	set_global_flag = mdr_covid_vaccines_started
 	every_country = {
 		limit = {
-			OR = {
-				has_idea = COVID_pandemic_impact
-				has_idea = COVID_pandemic_origin
-			}
+			mdr_pan_has_covid = yes
 		}
 		if = {
 			limit = { check_variable = { gdp_per_capita > 19.999 } }

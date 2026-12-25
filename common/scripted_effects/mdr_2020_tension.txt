@@ -1,0 +1,36 @@
+# World tension of 17 August 2020 and who causes it. Written by hand; called once from mdr_scenario_2020 (make_scenario_2020.py).
+# The 2000 start has none (the wars declared in history add nothing). Total 22.7 %, under 25 % on purpose: above that
+# Millennium Dawn loosens the war rules of factions and opens emergency focuses. Every entry loses 0.02 a day by itself.
+mdr_2020_tension = {
+	if = { limit = { country_exists = SOV SOV = { owns_state = 669 } } SOV = { add_named_threat = { threat = 8.3 name = mdr_2020_threat_crimea } } }
+	if = { limit = { country_exists = CHI } CHI = { add_named_threat = { threat = 5.2 name = mdr_2020_threat_south_china_sea } } }
+	if = { limit = { country_exists = PER } PER = { add_named_threat = { threat = 3.7 name = mdr_2020_threat_iran } } }
+	if = { limit = { country_exists = NKO } NKO = { add_named_threat = { threat = 3.1 name = mdr_2020_threat_north_korea } } }
+	if = { limit = { country_exists = TUR } TUR = { add_named_threat = { threat = 2.4 name = mdr_2020_threat_turkey } } }
+	USA = { country_event = { id = mdr_2020_ten.1 days = 31 } }
+}
+
+# Every month until the invasion of Ukraine: the same quarrels go on, so the tension does not fade to nothing (every entry fades at
+# once, so a quarter was too long: 11 % by January 2021). Together they add 5.3.
+mdr_2020_tension_keep = {
+	if = {
+		limit = { date < 2022.2.24 }
+		if = {
+			limit = { threat < 0.19 }
+			if = { limit = { country_exists = SOV SOV = { owns_state = 669 } } SOV = { add_named_threat = { threat = 1.6 name = mdr_2020_threat_crimea } } }
+			if = { limit = { country_exists = CHI } CHI = { add_named_threat = { threat = 1.4 name = mdr_2020_threat_south_china_sea } } }
+			if = { limit = { country_exists = PER } PER = { add_named_threat = { threat = 0.9 name = mdr_2020_threat_iran } } }
+			if = { limit = { country_exists = NKO } NKO = { add_named_threat = { threat = 0.8 name = mdr_2020_threat_north_korea } } }
+			if = { limit = { country_exists = TUR } TUR = { add_named_threat = { threat = 0.6 name = mdr_2020_threat_turkey } } }
+		}
+		USA = { country_event = { id = mdr_2020_ten.1 days = 31 } }
+	}
+}
+
+# Diagnostic rule only.
+mdr_2020_tension_check = {
+	if = { limit = { mdr_diag_on = yes }
+		if = { limit = { threat > 0.17 threat < 0.25 } log = "[GetDateText]: MDR 2020 OK: tension mundial entre 17 y 25 por ciento" }
+		else = { log = "[GetDateText]: MDR 2020 FALLA: la tension mundial no esta entre 17 y 25 por ciento" }
+	}
+}

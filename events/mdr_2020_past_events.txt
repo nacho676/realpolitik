@@ -1,0 +1,13 @@
+add_namespace = mdr_2020_pas
+
+# Days 1, 30 and 140 of the 2020 start: is the past still in place and the pandemic running? Writes in game.log with the diagnostic rule.
+country_event = {
+	id = mdr_2020_pas.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_2020_pas.1 executed"
+		mdr_2020_past_check = yes
+	}
+}

@@ -338,7 +338,7 @@ R("D9", pre="D34|D35")
 N("D36", "D14", "Danger_Focus_Alt2", [STA, ENV], [stab(-0.01), money(-0.05), idea("mdr_phi_taal_zone")],
   "Nadie vuelve a la isla", "Nobody Goes Back to the Island", "El 12 de enero de 2020 el Taal despierta en veinte minutos. En la isla vivían cinco mil personas dentro de un volcán, y trabajaban de pasear turistas a caballo hasta el cráter.",
   "On 12 January 2020 Taal wakes in twenty minutes. Five thousand people lived on the island, inside a volcano, and made their living taking tourists on horseback up to the crater.", avail=after("2020.1.12"), ai=55)
-idea_def("taal_zone", "COM_typhoon_idea", {"mdr_disaster_resilience": 0.05, "consumer_goods_factor": 0.003}, "Zona prohibida del Taal", "Taal No-Go Zone",
+idea_def("taal_zone", "mdr_sys_disaster_moderate", {"mdr_disaster_resilience": 0.05, "consumer_goods_factor": 0.003}, "Zona prohibida del Taal", "Taal No-Go Zone",
          "Quedaron los caballos blancos, grises de ceniza.", "The white horses stayed, grey with ash.")
 N("D37", "D14", "BOS_horse", [STA], [money(0.04), stab(0.02), pp(5), fire(28, 500)],
   "Los caballos también son casa", "The Horses Are Home Too", "Vuelven en bote a darles de comer, con permiso de ocho horas. Después de doce. Después ya no se firma.",

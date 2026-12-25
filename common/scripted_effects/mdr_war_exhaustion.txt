@@ -137,8 +137,14 @@ mdr_war_exhaustion_step = {
 
 # Country init: the wars already running in 2000 start with their weariness (more the longer and bloodier; rebel movements,
 # more committed, a little less). Any other country at war at the start gets 3.3; countries with a war in the 1990s
-# start with its lasting weariness. Only at the 2000 start.
+# start with its lasting weariness. Only at the start; the wars of 17 August 2020 have their own table (mdr_2020_past_gen.txt).
 mdr_war_exhaustion_start = {
+	if = { limit = { mdr_start_2020 = yes date < 2020.9.17 NOT = { has_variable = mdr_wex } }
+		set_variable = { mdr_wex = 0 }
+		mdr_2020_wex_table = yes
+		set_variable = { mdr_wex_last_casualties_k = casualties_k }
+		if = { limit = { check_variable = { mdr_wex > 0 } } mdr_war_exhaustion_weekly = yes }
+	}
 	if = { limit = { date < 2000.02.01 NOT = { has_variable = mdr_wex } }
 		set_variable = { mdr_wex = 0 }
 		if = { limit = { original_tag = SOV } set_variable = { mdr_wex = 7.1 } } # Second Chechen War, since 1999

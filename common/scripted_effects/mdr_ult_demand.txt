@@ -1,0 +1,540 @@
+# Ultimatum from the right-click menu (common/scripted_diplomatic_actions/mdr_ult_demand_action.txt). Events: events/mdr_ult_demand_events.txt.
+# It shares the queue of mdr_ultimatum.txt (kind 10), so the target answers one at a time whoever sent it.
+# Sender variables: mdr_uld_to (target), mdr_uld_type (1 end a war, 2 a state, 3 nuclear program, 4 embargo, 5 strait, 6 change of government, 7 smaller army), mdr_uld_vic,
+# mdr_uld_state, mdr_uld_strait, mdr_uld_list (states it could ask for), mdr_uld_i (the one shown), mdr_uld_p1..p7 (chance of each demand),
+# mdr_uld_prob (the one sent) and mdr_uld_c_* (the reasons shown). Only one ultimatum per sender at a time, so nothing overlaps.
+# Target variables: mdr_uldr_*, copied when its turn in the queue comes.
+
+# Scope: the target. ROOT: the player. From the diplomatic action.
+mdr_uld_open_for = {
+	ROOT = {
+		set_variable = { mdr_uld_to = PREV.id }
+		set_variable = { mdr_uld_i = 0 }
+		set_country_flag = { flag = mdr_uld_menu days = 9 value = 1 }
+		mdr_uld_build = yes
+		country_event = { id = mdr_uld.1 }
+	}
+}
+
+# Scope: the sender (ROOT too), mdr_uld_to and mdr_uld_i set. What can be demanded and the chance of each.
+mdr_uld_build = {
+	set_variable = { mdr_uld_vic = 0 }
+	set_variable = { mdr_uld_state = 0 }
+	set_variable = { mdr_uld_strait = 0 }
+	mdr_uld_find_party = yes
+	clear_array = mdr_uld_list
+	set_temp_variable = { mdr_t_vic = 0 }
+	set_temp_variable = { mdr_t_ally = 0 }
+	clear_temp_array = mdr_t_land
+	var:mdr_uld_to = {
+		# The country attacked: an ally of ours first.
+		if = {
+			limit = { mdr_uld_has_war = yes }
+			every_enemy_country = {
+				limit = { mdr_uld_victim_ok = yes }
+				if = {
+					limit = {
+						check_variable = { mdr_t_ally = 0 }
+						OR = { check_variable = { mdr_t_vic = 0 } is_in_faction_with = ROOT }
+					}
+					set_temp_variable = { mdr_t_vic = THIS.id }
+					if = { limit = { is_in_faction_with = ROOT } set_temp_variable = { mdr_t_ally = 1 } }
+				}
+			}
+		}
+		every_owned_state = {
+			limit = { mdr_uld_land_ok = yes }
+			add_to_temp_array = { mdr_t_land = THIS.id }
+		}
+	}
+	set_variable = { mdr_uld_vic = mdr_t_vic }
+	for_each_loop = {
+		array = mdr_t_land
+		value = mdr_t_v
+		add_to_array = { mdr_uld_list = mdr_t_v }
+	}
+	set_variable = { mdr_uld_n = mdr_uld_list^num }
+	if = { limit = { NOT = { check_variable = { mdr_uld_i < mdr_uld_n } } } set_variable = { mdr_uld_i = 0 } }
+	if = { limit = { check_variable = { mdr_uld_n > 0 } } set_variable = { mdr_uld_state = mdr_uld_list^mdr_uld_i } }
+	set_variable = { mdr_uld_shown = mdr_uld_i }
+	add_to_variable = { mdr_uld_shown = 1 }
+	if = {
+		limit = { var:mdr_uld_to = { mdr_uld_has_strait = yes } }
+		mdr_uld_find_strait = yes
+	}
+	mdr_uld_calc = yes
+}
+
+# Scope: the sender (ROOT too). mdr_uld_gov: the party that would take over (-1 none); mdr_uld_gk: 1 it is our own party, with some following there,
+# 2 it is the strongest one outside the government.
+mdr_uld_find_party = {
+	set_temp_variable = { mdr_t_mine = ruling_party }
+	set_temp_variable = { mdr_t_gov = -1 }
+	set_temp_variable = { mdr_t_gk = 2 }
+	var:mdr_uld_to = {
+		if = {
+			limit = { mdr_uld_has_gov = yes }
+			set_temp_variable = { mdr_t_best = 0 }
+			for_each_loop = {
+				array = party_pop_array
+				value = mdr_t_v
+				index = mdr_t_ix
+				if = {
+					limit = {
+						check_variable = { mdr_t_v > mdr_t_best }
+						NOT = { check_variable = { ruling_party = mdr_t_ix } }
+						NOT = { check_variable = { party_banned_array^mdr_t_ix = 1 } }
+					}
+					set_temp_variable = { mdr_t_best = mdr_t_v }
+					set_temp_variable = { mdr_t_gov = mdr_t_ix }
+				}
+			}
+			if = {
+				limit = {
+					NOT = { check_variable = { ruling_party = mdr_t_mine } }
+					NOT = { check_variable = { party_banned_array^mdr_t_mine = 1 } }
+					check_variable = { party_pop_array^mdr_t_mine > 0.037 }
+				}
+				set_temp_variable = { mdr_t_gov = mdr_t_mine }
+				set_temp_variable = { mdr_t_gk = 1 }
+			}
+		}
+	}
+	set_variable = { mdr_uld_gov = mdr_t_gov }
+	set_variable = { mdr_uld_gk = mdr_t_gk }
+}
+
+mdr_uld_find_strait = {
+	if = { limit = { has_global_flag = mdr_strait_1_closed NOT = { has_global_flag = mdr_strait_1_natural } check_variable = { global.mdr_strait_1_closer = mdr_uld_to } } set_variable = { mdr_uld_strait = 1 } }
+	else_if = { limit = { has_global_flag = mdr_strait_2_closed NOT = { has_global_flag = mdr_strait_2_natural } check_variable = { global.mdr_strait_2_closer = mdr_uld_to } } set_variable = { mdr_uld_strait = 2 } }
+	else_if = { limit = { has_global_flag = mdr_strait_3_closed check_variable = { global.mdr_strait_3_closer = mdr_uld_to } } set_variable = { mdr_uld_strait = 3 } }
+	else_if = { limit = { has_global_flag = mdr_strait_4_closed check_variable = { global.mdr_strait_4_closer = mdr_uld_to } } set_variable = { mdr_uld_strait = 4 } }
+	else_if = { limit = { has_global_flag = mdr_strait_5_closed check_variable = { global.mdr_strait_5_closer = mdr_uld_to } } set_variable = { mdr_uld_strait = 5 } }
+	else_if = { limit = { has_global_flag = mdr_strait_6_closed check_variable = { global.mdr_strait_6_closer = mdr_uld_to } } set_variable = { mdr_uld_strait = 6 } }
+	else_if = { limit = { has_global_flag = mdr_strait_7_closed check_variable = { global.mdr_strait_7_closer = mdr_uld_to } } set_variable = { mdr_uld_strait = 7 } }
+}
+
+# Scope: the sender (ROOT too). Points of every reason, in percent. The same number is shown to the player and rolled by the AI.
+mdr_uld_calc = {
+	set_temp_variable = { mdr_t_str = -46 }
+	set_temp_variable = { mdr_t_nuke = 0 }
+	set_temp_variable = { mdr_t_ally = 0 }
+	set_temp_variable = { mdr_t_war = 0 }
+	set_temp_variable = { mdr_t_twar = 0 }
+	set_temp_variable = { mdr_t_op = 0 }
+	set_temp_variable = { mdr_t_mood = 0 }
+	set_temp_variable = { mdr_t_bluff = 0 }
+	set_temp_variable = { mdr_t_shield = 0 }
+	set_temp_variable = { mdr_t_never = 0 }
+	set_temp_variable = { mdr_t_rank = 0 }
+	var:mdr_uld_to = {
+		# Its army against ours.
+		if = { limit = { strength_ratio = { tag = ROOT ratio < 0.12 } } set_temp_variable = { mdr_t_str = 43 } }
+		else_if = { limit = { strength_ratio = { tag = ROOT ratio < 0.25 } } set_temp_variable = { mdr_t_str = 34 } }
+		else_if = { limit = { strength_ratio = { tag = ROOT ratio < 0.5 } } set_temp_variable = { mdr_t_str = 21 } }
+		else_if = { limit = { strength_ratio = { tag = ROOT ratio < 0.77 } } set_temp_variable = { mdr_t_str = 9 } }
+		else_if = { limit = { strength_ratio = { tag = ROOT ratio < 1.25 } } set_temp_variable = { mdr_t_str = -7 } }
+		else_if = { limit = { strength_ratio = { tag = ROOT ratio < 2.5 } } set_temp_variable = { mdr_t_str = -24 } }
+		if = { limit = { mdr_uld_nuclear = yes } set_temp_variable = { mdr_t_nuke = -37 } }
+		else_if = { limit = { ROOT = { mdr_uld_nuclear = yes } } set_temp_variable = { mdr_t_nuke = 8 } }
+		if = { limit = { mdr_uld_shielded = yes } set_temp_variable = { mdr_t_ally = -29 } set_temp_variable = { mdr_t_shield = 1 } }
+		else_if = { limit = { is_in_faction = yes } set_temp_variable = { mdr_t_ally = -13 } }
+		else_if = { limit = { any_other_country = { has_guaranteed = PREV } } set_temp_variable = { mdr_t_ally = -9 } }
+		if = { limit = { has_war = yes } add_to_temp_variable = { mdr_t_twar = 11 } }
+		if = { limit = { check_variable = { mdr_wex > 10 } } add_to_temp_variable = { mdr_t_twar = 6 } }
+		if = { limit = { has_opinion = { target = ROOT value > 50 } } set_temp_variable = { mdr_t_op = 6 } }
+		else_if = { limit = { has_opinion = { target = ROOT value < -50 } } set_temp_variable = { mdr_t_op = -7 } }
+		if = { limit = { has_war_support > 0.67 } add_to_temp_variable = { mdr_t_mood = -8 } }
+		if = { limit = { has_stability < 0.33 } add_to_temp_variable = { mdr_t_mood = 4 } }
+		# The bigger the country in Millennium Dawn's ranking, the less it takes orders, whatever they are. France and the United Kingdom rank as regional
+		# powers in 2020, but nobody dictates to a permanent member of the Security Council.
+		if = { limit = { has_idea = super_power } set_temp_variable = { mdr_t_rank = -83 } }
+		else_if = {
+			limit = { OR = { has_idea = great_power original_tag = USA original_tag = SOV original_tag = CHI original_tag = ENG original_tag = FRA } }
+			set_temp_variable = { mdr_t_rank = -57 }
+		}
+		else_if = { limit = { has_idea = large_power } set_temp_variable = { mdr_t_rank = -43 } }
+		else_if = { limit = { has_idea = regional_power } set_temp_variable = { mdr_t_rank = -26 } }
+		else_if = { limit = { has_idea = minor_power } set_temp_variable = { mdr_t_rank = -9 } }
+		# For these the bomb is the survival of the regime or of the State.
+		if = { limit = { OR = { original_tag = NKO original_tag = PER original_tag = PAK original_tag = RAJ original_tag = ISR } } set_temp_variable = { mdr_t_never = -47 } }
+	}
+	if = { limit = { has_war = yes } add_to_temp_variable = { mdr_t_war = -12 } }
+	if = { limit = { check_variable = { mdr_wex > 10 } } add_to_temp_variable = { mdr_t_war = -7 } }
+	# Threats we let lapse, up to three.
+	if = { limit = { has_country_flag = mdr_uld_bluff }
+		set_temp_variable = { mdr_t_bluff = mdr_uld_bluffs }
+		clamp_temp_variable = { var = mdr_t_bluff min = 0 max = 3 }
+		multiply_temp_variable = { mdr_t_bluff = -12 }
+	}
+	set_variable = { mdr_uld_c_str = mdr_t_str }
+	set_variable = { mdr_uld_c_nuke = mdr_t_nuke }
+	set_variable = { mdr_uld_c_ally = mdr_t_ally }
+	set_variable = { mdr_uld_c_war = mdr_t_war }
+	set_variable = { mdr_uld_c_twar = mdr_t_twar }
+	set_variable = { mdr_uld_c_op = mdr_t_op }
+	set_variable = { mdr_uld_c_mood = mdr_t_mood }
+	set_variable = { mdr_uld_c_bluff = mdr_t_bluff }
+	set_variable = { mdr_uld_c_rank = mdr_t_rank }
+	set_variable = { mdr_uld_shield = mdr_t_shield }
+	set_temp_variable = { mdr_t_sum = 17 }
+	add_to_temp_variable = { mdr_t_sum = mdr_t_str }
+	add_to_temp_variable = { mdr_t_sum = mdr_t_nuke }
+	add_to_temp_variable = { mdr_t_sum = mdr_t_ally }
+	add_to_temp_variable = { mdr_t_sum = mdr_t_war }
+	add_to_temp_variable = { mdr_t_sum = mdr_t_twar }
+	add_to_temp_variable = { mdr_t_sum = mdr_t_op }
+	add_to_temp_variable = { mdr_t_sum = mdr_t_mood }
+	add_to_temp_variable = { mdr_t_sum = mdr_t_bluff }
+	add_to_temp_variable = { mdr_t_sum = mdr_t_rank }
+	# How much each demand asks for.
+	set_variable = { mdr_uld_d1 = -11 }
+	set_variable = { mdr_uld_d2 = -47 }
+	set_variable = { mdr_uld_d3 = -29 }
+	add_to_variable = { mdr_uld_d3 = mdr_t_never }
+	set_variable = { mdr_uld_d4 = 12 }
+	set_variable = { mdr_uld_d5 = 7 }
+	# No government throws itself out easily, and another war is only half a reason to (Somalia gave in to Russia with 38%, game of 24 December 2026).
+	set_variable = { mdr_uld_d6 = { value = mdr_t_twar multiply = -0.53 add = -62 round = yes } }
+	set_variable = { mdr_uld_d7 = -39 }
+	if = {
+		limit = { check_variable = { mdr_uld_state > 0 } }
+		# A state that is not even a core of its owner is easier to let go; a populous one, harder.
+		var:mdr_uld_state = {
+			if = { limit = { is_core_of = ROOT NOT = { is_core_of = OWNER } } ROOT = { set_variable = { mdr_uld_d2 = -30 } } }
+			if = { limit = { check_variable = { state_population_k > 1900 } } ROOT = { add_to_variable = { mdr_uld_d2 = -9 } } }
+		}
+	}
+	set_variable = { mdr_uld_p1 = mdr_t_sum }
+	add_to_variable = { mdr_uld_p1 = mdr_uld_d1 }
+	clamp_variable = { var = mdr_uld_p1 min = 2 max = 94 }
+	set_variable = { mdr_uld_p2 = mdr_t_sum }
+	add_to_variable = { mdr_uld_p2 = mdr_uld_d2 }
+	clamp_variable = { var = mdr_uld_p2 min = 2 max = 94 }
+	set_variable = { mdr_uld_p3 = mdr_t_sum }
+	add_to_variable = { mdr_uld_p3 = mdr_uld_d3 }
+	clamp_variable = { var = mdr_uld_p3 min = 2 max = 94 }
+	set_variable = { mdr_uld_p4 = mdr_t_sum }
+	add_to_variable = { mdr_uld_p4 = mdr_uld_d4 }
+	clamp_variable = { var = mdr_uld_p4 min = 2 max = 94 }
+	set_variable = { mdr_uld_p5 = mdr_t_sum }
+	add_to_variable = { mdr_uld_p5 = mdr_uld_d5 }
+	clamp_variable = { var = mdr_uld_p5 min = 2 max = 94 }
+	set_variable = { mdr_uld_p6 = mdr_t_sum }
+	add_to_variable = { mdr_uld_p6 = mdr_uld_d6 }
+	clamp_variable = { var = mdr_uld_p6 min = 2 max = 94 }
+	set_variable = { mdr_uld_p7 = mdr_t_sum }
+	add_to_variable = { mdr_uld_p7 = mdr_uld_d7 }
+	clamp_variable = { var = mdr_uld_p7 min = 2 max = 94 }
+}
+
+# Scope: the sender (ROOT too). Input: mdr_uld_type and mdr_uld_prob. The cost in political power is paid by the option.
+mdr_uld_send = {
+	clr_country_flag = mdr_uld_menu
+	set_country_flag = { flag = mdr_uld_pending days = 120 value = 1 }
+	set_country_flag = { flag = mdr_uld_cd days = 113 value = 1 }
+	add_named_threat = { threat = 0.7 name = mdr_uld_threat }
+	save_event_target_as = mdr_ult_news_sender
+	if = { limit = { check_variable = { mdr_uld_type = 1 } } var:mdr_uld_vic = { save_event_target_as = mdr_uld_nv } }
+	if = { limit = { check_variable = { mdr_uld_type = 2 } } var:mdr_uld_state = { save_event_target_as = mdr_uld_ns } }
+	var:mdr_uld_to = {
+		save_event_target_as = mdr_ult_news_agg
+		ROOT = { set_country_flag = { flag = mdr_uld_cd@PREV days = 397 value = 1 } }
+		add_opinion_modifier = { target = ROOT modifier = mdr_uld_threatened }
+		add_to_array = { mdr_ult_q_s = ROOT.id }
+		add_to_array = { mdr_ult_q_d = 0 }
+		add_to_array = { mdr_ult_q_n = 10 }
+		if = { limit = { NOT = { has_country_flag = mdr_ult_busy } } mdr_ult_next = yes }
+	}
+	news_event = { id = mdr_uld.21 }
+}
+
+# Scope: the target, mdr_ult_sender set. Called by mdr_ult_next when the turn of one of ours comes.
+mdr_uld_open = {
+	set_temp_variable = { mdr_t_a = 0 }
+	set_temp_variable = { mdr_t_b = 0 }
+	set_temp_variable = { mdr_t_c = 0 }
+	set_temp_variable = { mdr_t_d = 0 }
+	set_temp_variable = { mdr_t_e = 0 }
+	set_temp_variable = { mdr_t_f = -1 }
+	set_temp_variable = { mdr_t_g = 2 }
+	var:mdr_ult_sender = {
+		set_temp_variable = { mdr_t_a = mdr_uld_type }
+		set_temp_variable = { mdr_t_b = mdr_uld_vic }
+		set_temp_variable = { mdr_t_c = mdr_uld_state }
+		set_temp_variable = { mdr_t_d = mdr_uld_strait }
+		set_temp_variable = { mdr_t_e = mdr_uld_prob }
+		set_temp_variable = { mdr_t_f = mdr_uld_gov }
+		set_temp_variable = { mdr_t_g = mdr_uld_gk }
+	}
+	set_variable = { mdr_uldr_type = mdr_t_a }
+	set_variable = { mdr_uldr_vic = mdr_t_b }
+	set_variable = { mdr_uldr_state = mdr_t_c }
+	set_variable = { mdr_uldr_strait = mdr_t_d }
+	set_variable = { mdr_uldr_prob = mdr_t_e }
+	set_variable = { mdr_uldr_gov = mdr_t_f }
+	set_variable = { mdr_uldr_gk = mdr_t_g }
+	if = {
+		limit = { mdr_uld_still = yes }
+		set_country_flag = { flag = mdr_ult_busy days = 45 value = 1 }
+		country_event = { id = mdr_uld.2 days = 1 }
+	}
+	# Settled some other way meanwhile: the sender gets its political power back.
+	else = {
+		var:mdr_ult_sender = {
+			clr_country_flag = mdr_uld_pending
+			add_political_power = 67
+		}
+	}
+}
+
+# Scope: the target, from the immediate of its event. The AI rolls the chance the sender saw.
+mdr_uld_roll = {
+	clr_country_flag = mdr_uldr_yes
+	set_temp_variable = { mdr_t_roll = random }
+	multiply_temp_variable = { mdr_t_roll = 100 }
+	if = { limit = { check_variable = { mdr_t_roll < mdr_uldr_prob } } set_country_flag = mdr_uldr_yes }
+	# Diagnostics: a forced answer.
+	if = { limit = { has_country_flag = mdr_uld_force_yes } set_country_flag = mdr_uldr_yes }
+	if = { limit = { has_country_flag = mdr_uld_force_no } clr_country_flag = mdr_uldr_yes }
+	# Somebody who could protect it, the friendliest guarantor or great power.
+	clr_country_flag = mdr_uldr_help
+	var:mdr_ult_sender = { set_country_flag = mdr_uld_asking }
+	random_other_country = {
+		limit = { mdr_uld_helper_ok = yes }
+		save_event_target_as = mdr_uld_h
+		PREV = { set_country_flag = mdr_uldr_help }
+	}
+	var:mdr_ult_sender = { clr_country_flag = mdr_uld_asking }
+}
+
+# Scope: the target (ROOT of the option), event target mdr_uld_s the sender. The demand is carried out.
+mdr_uld_fulfil = {
+	if = {
+		limit = { check_variable = { mdr_uldr_type = 1 } }
+		# mdr_ult_withdraw reads mdr_ult_def, which another ultimatum may be using.
+		set_temp_variable = { mdr_t_def = mdr_ult_def }
+		set_variable = { mdr_ult_def = mdr_uldr_vic }
+		mdr_ult_withdraw = yes
+		set_variable = { mdr_ult_def = mdr_t_def }
+	}
+	else_if = {
+		limit = { check_variable = { mdr_uldr_type = 2 } var:mdr_uldr_state = { is_owned_by = PREV } }
+		event_target:mdr_uld_s = { transfer_state = var:mdr_uld_state }
+	}
+	else_if = {
+		limit = { check_variable = { mdr_uldr_type = 3 } NOT = { has_idea = mdr_ult_inspections } }
+		add_timed_idea = { idea = mdr_ult_inspections days = 1825 }
+		set_temp_variable = { mdr_ult_q_nuke = 1 }
+		mdr_ult_drop_matter = yes
+	}
+	else_if = {
+		limit = { check_variable = { mdr_uldr_type = 4 } has_dlc = "By Blood Alone" is_embargoing = event_target:mdr_uld_s }
+		mdr_uld_lift_embargo = yes
+		# An AI keeps its word for a year (mdr_uld_monthly).
+		set_country_flag = { flag = mdr_uld_embargo_word days = 365 value = 1 }
+		set_variable = { mdr_uld_word_to = mdr_ult_sender }
+	}
+	else_if = {
+		limit = { check_variable = { mdr_uldr_type = 5 } mdr_uld_has_strait = yes }
+		set_temp_variable = { mdr_strait_id = mdr_uldr_strait }
+		mdr_strait_reopen = yes
+		# It cannot close one again for a year (mdr_straits_decisions.txt).
+		set_country_flag = { flag = mdr_uld_strait_word days = 365 value = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { mdr_uldr_type = 6 } check_variable = { mdr_uldr_gov > -1 } NOT = { check_variable = { ruling_party = mdr_uldr_gov } } }
+		set_variable = { mdr_uld_old_party = ruling_party }
+		mdr_uld_new_government = yes
+		add_timed_idea = { idea = mdr_uld_imposed days = 730 }
+		set_temp_variable = { percent_change = 7 }
+		set_temp_variable = { tag_index = mdr_ult_sender }
+		set_temp_variable = { influence_target = THIS.id }
+		change_influence_percentage = yes
+		# Half a year later the country may throw it out.
+		country_event = { id = mdr_uld.8 days = 211 random_days = 90 }
+	}
+	else_if = {
+		limit = { check_variable = { mdr_uldr_type = 7 } }
+		mdr_uld_cut_army = yes
+		add_timed_idea = { idea = mdr_uld_disarmed days = 1460 }
+	}
+}
+
+# Country scope, mdr_uldr_gov: the party that takes office. Elections go on where there were elections.
+mdr_uld_new_government = {
+	set_temp_variable = { rul_party_temp = mdr_uldr_gov }
+	set_temp_variable = { disable_elections = 1 }
+	if = { limit = { has_elections = yes } set_temp_variable = { disable_elections = 0 } }
+	change_ruling_party_effect = yes
+}
+
+# Country scope: 27% of the divisions are disbanded, picked at random.
+mdr_uld_cut_army = {
+	set_temp_variable = { mdr_t_cut = { value = num_divisions multiply = 0.27 round = yes clamp = { min = 1 max = 300 } } }
+	for_loop_effect = {
+		start = 0
+		end = mdr_t_cut
+		value = mdr_t_k
+		random_country_division = { destroy_unit = yes }
+	}
+}
+
+# Country scope, against mdr_ult_sender. With a scope instead of a tag break_embargo did nothing (game of 24 December 2026): Millennium Dawn writes the tag.
+mdr_uld_lift_embargo = {
+	meta_effect = {
+		text = { break_embargo = [WHO] }
+		WHO = "[?mdr_ult_sender.GetTag]"
+	}
+}
+
+mdr_uld_accept = {
+	mdr_uld_fulfil = yes
+	set_truce = { target = event_target:mdr_uld_s days = 365 }
+	add_opinion_modifier = { target = event_target:mdr_uld_s modifier = mdr_uld_humiliated }
+	save_event_target_as = mdr_ult_news_agg
+	event_target:mdr_uld_s = {
+		save_event_target_as = mdr_ult_news_sender
+		clr_country_flag = mdr_uld_pending
+		add_stability = 0.013
+		add_war_support = 0.023
+		country_event = { id = mdr_uld.3 }
+	}
+	news_event = { id = mdr_ult.22 }
+	mdr_ult_next = yes
+}
+
+mdr_uld_reject = {
+	add_opinion_modifier = { target = event_target:mdr_uld_s modifier = mdr_uld_threatened }
+	save_event_target_as = mdr_ult_news_agg
+	event_target:mdr_uld_s = {
+		save_event_target_as = mdr_ult_news_sender
+		clr_country_flag = mdr_uld_pending
+		add_named_threat = { threat = 0.9 name = mdr_uld_threat }
+		# Between two AIs, before 2030 and with the historical rule, it ends in a quarrel: no war goal that could start a war that never was.
+		if = {
+			limit = {
+				is_ai = yes
+				ROOT = { is_ai = yes }
+				date < 2030.1.1
+				has_game_rule = { rule = mdr_rule_world_events option = historical }
+				NOT = { has_country_flag = mdr_uld_test }
+			}
+			add_opinion_modifier = { target = ROOT modifier = mdr_uld_threatened }
+		}
+		else = {
+			mdr_uld_war_goal = yes
+			set_country_flag = { flag = mdr_uld_wg days = 184 value = 1 }
+			# FROM is the country that rejected it.
+			country_event = { id = mdr_uld.5 days = 181 }
+			country_event = { id = mdr_uld.4 }
+		}
+	}
+	news_event = { id = mdr_ult.23 }
+	mdr_ult_next = yes
+}
+
+# Scope: the sender. ROOT: the target. create_wargoal only takes literal states, hence the meta effect.
+mdr_uld_war_goal = {
+	if = {
+		limit = { check_variable = { mdr_uld_type = 2 } check_variable = { mdr_uld_state > 0 } }
+		# A state kept in a variable is not its number but number / 100000 - 10737.41824 (saves of 24 December 2026: -10737.40922 is 902).
+		set_temp_variable = { mdr_t_goal = { value = mdr_uld_state add = 10737.41824 multiply = 100000 round = yes } }
+		meta_effect = {
+			text = {
+				create_wargoal = {
+					type = take_state_focus
+					target = ROOT
+					expire = 180
+					generator = { [STATE] }
+				}
+			}
+			STATE = "[?mdr_t_goal|0]"
+		}
+	}
+	else = { create_wargoal = { type = topple_government target = ROOT expire = 180 } }
+}
+
+# Scope: whoever let a threat lapse. For about two and a half years its ultimatums scare less, 12 points each time.
+mdr_uld_add_bluff = {
+	if = { limit = { NOT = { has_country_flag = mdr_uld_bluff } } set_variable = { mdr_uld_bluffs = 0 } }
+	add_to_variable = { mdr_uld_bluffs = 1 }
+	clamp_variable = { var = mdr_uld_bluffs min = 0 max = 3 }
+	set_country_flag = { flag = mdr_uld_bluff days = 913 value = 1 }
+}
+
+# Every country, monthly (mdr_ult_demand_on_actions.txt). ROOT = THIS.
+mdr_uld_monthly = {
+	if = {
+		limit = { has_country_flag = mdr_uld_embargo_word is_ai = yes has_dlc = "By Blood Alone" is_embargoing = var:mdr_uld_word_to }
+		set_temp_variable = { mdr_t_keep = mdr_ult_sender }
+		set_variable = { mdr_ult_sender = mdr_uld_word_to }
+		mdr_uld_lift_embargo = yes
+		set_variable = { mdr_ult_sender = mdr_t_keep }
+	}
+	if = {
+		limit = { mdr_uld_ai_ready = yes }
+		random = { chance = 13 mdr_uld_ai_try = yes }
+	}
+}
+
+# Scope: an AI that could threaten somebody. It picks one target, and only sends it if it is likely enough to work.
+mdr_uld_ai_try = {
+	set_temp_variable = { mdr_uld_r = random }
+	set_variable = { mdr_uld_to = 0 }
+	random_other_country = {
+		limit = { mdr_uld_ai_target = yes }
+		ROOT = { set_variable = { mdr_uld_to = PREV.id } }
+	}
+	if = {
+		limit = { check_variable = { mdr_uld_to > 0 } }
+		set_variable = { mdr_uld_i = 0 }
+		mdr_uld_build = yes
+		set_variable = { mdr_uld_type = 0 }
+		set_variable = { mdr_uld_prob = 0 }
+		if = {
+			limit = {
+				check_variable = { mdr_uld_state > 0 }
+				OR = { var:mdr_uld_to = { is_ai = no } NOT = { mdr_ai_hist_war_blocked = yes } }
+			}
+			set_variable = { mdr_uld_type = 2 }
+			set_variable = { mdr_uld_prob = mdr_uld_p2 }
+		}
+		else_if = {
+			limit = { check_variable = { mdr_uld_strait > 0 } }
+			set_variable = { mdr_uld_type = 5 }
+			set_variable = { mdr_uld_prob = mdr_uld_p5 }
+		}
+		else_if = {
+			limit = { var:mdr_uld_to = { mdr_uld_has_embargo = yes } }
+			set_variable = { mdr_uld_type = 4 }
+			set_variable = { mdr_uld_prob = mdr_uld_p4 }
+		}
+		else_if = {
+			limit = { check_variable = { mdr_uld_vic > 0 } }
+			set_variable = { mdr_uld_type = 1 }
+			set_variable = { mdr_uld_prob = mdr_uld_p1 }
+		}
+		else_if = {
+			limit = { var:mdr_uld_to = { mdr_uld_has_nuke = yes } }
+			set_variable = { mdr_uld_type = 3 }
+			set_variable = { mdr_uld_prob = mdr_uld_p3 }
+		}
+		# A hostile, much weaker country: its government if that has a chance, or part of its army (mdr_uld_ai_target says against whom).
+		else_if = {
+			limit = { check_variable = { mdr_uld_gov > -1 } check_variable = { mdr_uld_p6 > 36 } }
+			set_variable = { mdr_uld_type = 6 }
+			set_variable = { mdr_uld_prob = mdr_uld_p6 }
+		}
+		else_if = {
+			limit = { var:mdr_uld_to = { mdr_uld_has_army = yes } }
+			set_variable = { mdr_uld_type = 7 }
+			set_variable = { mdr_uld_prob = mdr_uld_p7 }
+		}
+		if = {
+			limit = { check_variable = { mdr_uld_type > 0 } check_variable = { mdr_uld_prob > 36 } }
+			add_political_power = -67
+			mdr_uld_send = yes
+		}
+	}
+}

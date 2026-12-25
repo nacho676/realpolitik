@@ -1,0 +1,293 @@
+capital = 516
+2000.1.1 = {
+	set_variable = { currency_strength = 0.55 }
+	set_cosmetic_tag = LAO_AUTH_S
+	set_variable = { dynamic_flag_variant = 3 }
+	set_country_flag = dynamic_flag
+	set_country_flag = dynamic_rebel_flag
+	set_country_flag = is_getting_cdf_subsidies
+	add_to_array = { global.uncdf_recipients = THIS }
+	add_dynamic_modifier = { modifier = un_aid_subsidies_modifier }
+	set_variable = { gdp_per_capita = 2.805 }
+
+	set_technology = {
+		railway_system_01 = 1
+		infantry_mass_assault = 1
+		infantry_weapons_1 = 1
+		cnc_equipment_1 = 1
+		Anti_tank_1 = 1
+		Heavy_Anti_tank_1 = 1
+		util_vehicle_1 = 1
+		basic_computing = 1
+		integrated_circuit = 1
+		computing_1 = 1
+		radar = 1
+		internet_1 = 1
+		fuel_silos = 1
+		nanofibers_1 = 1
+		printing_1 = 1
+		fuel_refining = 1
+		construction1 = 1
+	}
+
+	if = {
+		limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_1 = 1
+			encryption_1 = 1
+		}
+	}
+	complete_special_project = sp:sp_armoured_vehicle_project
+	if = { limit = { has_dlc = "No Step Back" }
+
+		set_oob = "LAO_2000_nsb"
+		set_technology = {
+			mbt_tech_ops = 1
+			mbt_tech = 1
+			nsb_artillery_1 = 1
+			nsb_Anti_Air_0 = 1
+		}
+
+		else = {
+			set_oob = "LAO_2000_nonnsb"
+			set_technology = {
+				MBT_1 = 1
+				Early_APC = 1
+				APC_1 = 1
+				tech_arty_0 = 1
+				Anti_Air_0 = 1
+				SP_Anti_Air_0 = 1
+				Rec_tank_0 = 1
+			}
+		}
+	}
+	if = { limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "LAO_2000_bba"
+		else = {
+			set_air_oob = "LAO_2000_nonbba"
+		}
+	}
+
+	add_ideas = {
+		fully_nationalized_healthcare
+		economic_motivated_mining
+		standard_maintenance
+		chinese_yuan
+		light_regulations
+
+		corruption_level_08
+		buddism
+		lao_vietnan_treaty
+		fast_growth
+		defence_03
+		edu_02
+		health_01
+		social_01
+		bureau_03
+		police_05
+		draft_army
+		volunteer_women
+		communist_cadres
+		farmers
+		international_bankers
+		consumption_economy
+		multi_ethnic_state_idea
+		officer_advanced_training
+		ASEAN_Member
+		no_currency_backing
+	}
+
+	# Cartel System
+	set_variable = { cartel_political_influence = 25 }
+	set_variable = { strength_of_cartels = 35 }
+
+	add_timed_idea = { idea = asian_crisis days = 580 }
+
+	#Influence system
+	init_influence = yes
+	set_variable = { domestic_influence_amount = 40 }
+	add_to_array = { influence_array = CHI.id }
+	add_to_array = { influence_array_val = 140 }
+	add_to_array = { influence_array = VIE.id }
+	add_to_array = { influence_array_val = 53 }
+	add_to_array = { influence_array = SIA.id }
+	add_to_array = { influence_array_val = 45 }
+	add_to_array = { influence_array = USA.id }
+	add_to_array = { influence_array_val = 2 }
+	add_to_array = { influence_array = FRA.id }
+	add_to_array = { influence_array_val = 8 }
+	sort_influence = yes
+
+	set_variable = { var = debt value = 9.028 }
+	set_variable = { var = corporate_tax_rate value = 20 }
+	set_variable = { var = population_tax_rate value = 14 }
+	set_variable = { inflation_rate_var = 0.25270 }
+	set_variable = { cb_policy_rate = 3 }
+
+	add_opinion_modifier = { target = MAY modifier = asean_relations }
+	reverse_add_opinion_modifier = { target = MAY modifier = asean_relations }
+	add_opinion_modifier = { target = BRM modifier = asean_relations }
+	reverse_add_opinion_modifier = { target = BRM modifier = asean_relations }
+	add_opinion_modifier = { target = PHI modifier = asean_relations }
+	reverse_add_opinion_modifier = { target = PHI modifier = asean_relations }
+	add_opinion_modifier = { target = SIN modifier = asean_relations }
+	reverse_add_opinion_modifier = { target = SIN modifier = asean_relations }
+	add_opinion_modifier = { target = SIA modifier = asean_relations }
+	reverse_add_opinion_modifier = { target = SIA modifier = asean_relations }
+	add_opinion_modifier = { target = VIE modifier = asean_relations }
+	reverse_add_opinion_modifier = { target = VIE modifier = asean_relations }
+
+	add_opinion_modifier = { target = CHI modifier = large_commercial_relations }
+	add_opinion_modifier = { target = VIE modifier = large_commercial_relations }
+	add_opinion_modifier = { target = SIA modifier = large_commercial_relations }
+
+	set_popularities = {
+		democratic = 10.0
+		communism = 85
+		fascism = 0.0
+		neutrality = 5.0
+		nationalist = 0.0
+	}
+	set_politics = {
+		ruling_party = communism
+		last_election = "1932.11.8"
+		election_frequency = 48
+		elections_allowed = no
+	}
+
+	start_politics_input = yes
+
+	### Party Popularities
+	set_variable = { party_pop_array^4 = 1.0 } #communist_state
+
+	### Ruling Party
+	set_variable = { ruling_party = 4 }
+
+	startup_politics = yes
+
+	### Banned Parties & Balance
+	set_partyall_banned = yes
+	add_political_power = 300
+
+	create_country_leader = {
+		name = "Khamtai Siphandon"
+		picture = "Khamtai_Siphandon.dds"
+		ideology = communist_state
+		traits = {
+			emerging_communist_state
+		}
+	}
+
+	set_variable = { term_limit = 2 }
+	set_variable = { current_term = 1 }
+
+	set_variable = { overall_productivity = 373 }
+
+	recruit_character = LAO_khamlieng_outhakaysone
+	recruit_character = LAO_khamlek_sengphachanh
+	recruit_character = LAO_chansamone_chanyalath
+	recruit_character = LAO_phouvong_vongphom
+	recruit_character = LAO_vilay_lakhamphong
+
+
+	# Relation Starting Configuration (moved from on_startup)
+	add_opinion_modifier = { target = CUB modifier = sanctions }
+	add_relation_modifier = { target = USA modifier = USA_World_Economical_Relations }
+	add_relation_modifier = { target = SOV modifier = SOV_World_Economical_Relations }
+	add_relation_modifier = { target = CHI modifier = CHI_World_Economical_Relations }
+	add_relation_modifier = { target = FRA modifier = FRA_World_Economical_Relations }
+	add_relation_modifier = { target = GER modifier = GER_World_Economical_Relations }
+	add_relation_modifier = { target = ENG modifier = ENG_World_Economical_Relations }
+	add_relation_modifier = { target = SPR modifier = SPR_World_Economical_Relations }
+	add_relation_modifier = { target = ITA modifier = ITA_World_Economical_Relations }
+	add_relation_modifier = { target = UKR modifier = UKR_world_economical_relations }
+	add_relation_modifier = { target = ISR modifier = ISR_World_Economical_Relations }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists_Trade }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists_Trade }
+}
+
+# Realpolitik 2020 start (herramientas/make_scenario_2020.py)
+2020.8.17 = {
+	# BEGIN make_2020_tech.py (do not edit by hand)
+	set_technology = {
+		AT_upgrade_1 = 1 Anti_tank_2 = 1 Heavy_Anti_tank_2 = 1 IMV_3 = 1 IMV_4 = 1 agriculture_1 = 1 agriculture_2 = 1 agriculture_3 = 1 body_armor_1 = 1
+		camouflage_1 = 1 camouflage_2 = 1 cnc_equipment_2 = 1 cnc_equipment_3 = 1 combat_eng_equipment = 1 computing_2 = 1 computing_3 = 1 construction2 = 1 construction3 = 1
+		early_renewables = 1 edge = 1 electrification_1 = 1 electrification_2 = 1 energy_efficiency = 1 energy_efficiency2 = 1 energy_efficiency3 = 1 excavation1 = 1 excavation2 = 1
+		excavation3 = 1 fuel_efficiency = 1 fuel_refining2 = 1 fuel_refining3 = 1 genetics_1 = 1 genetics_2 = 1 genetics_3 = 1 gprs = 1 hsupa = 1
+		improved_renewables = 1 infantry_weapons_2 = 1 infantry_weapons_3 = 1 infantry_weapons_4 = 1 internet_2 = 1 internet_3 = 1 internet_4 = 1 internet_access_1 = 1 land_fort_building_1 = 1
+		land_fort_building_2 = 1 mdr_adapt_tech_1 = 1 mdr_ammo_tech_1 = 1 mdr_ammo_tech_2 = 1 mdr_ammo_tech_3 = 1 mdr_ammo_tech_4 = 1 mdr_clean_tech_1 = 1 mdr_clean_tech_2 = 1 microprocessors = 1
+		night_vision_1 = 1 night_vision_2 = 1 night_vision_3 = 1 railway_system_02 = 1 railway_system_03 = 1 railway_system_04 = 1 renewables = 1 special_forces_tech_1 = 1 special_forces_tech_2 = 1
+		special_forces_tech_3 = 1 special_forces_tech_4 = 1 squad_automatic_weapon = 1 stronghold_building_1 = 1 support_weapons = 1 support_weapons2 = 1 support_weapons3 = 1 tandem_charge_warheads = 1 umts = 1
+		util_vehicle_2 = 1 util_vehicle_3 = 1 util_vehicle_4 = 1
+		popup = no
+	}
+	if = { limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			armor_tech = 1 armor_tech_2 = 1 assault_gun_tech = 1 assault_gun_tech_2 = 1 big_autocannon_tech = 1 big_autocannon_tech_2 = 1 defensive_systems = 1 defensive_systems_2 = 1 diesel_engine_tech = 1
+			diesel_engine_tech_2 = 1 diesel_engine_tech_3 = 1 era_tech = 1 era_tech_2 = 1 mbt_tech_1 = 1 medium_gun_tech = 1 medium_gun_tech_2 = 1 nsb_AA_autocannon_1 = 1 nsb_AA_autocannon_2 = 1
+			nsb_AA_upgrade_1 = 1 nsb_Anti_Air_1 = 1 nsb_SHORAD_missile_1 = 1 nsb_SHORAD_missile_2 = 1 nsb_artillery_2 = 1 nsb_artillery_ammo_1 = 1 nsb_artillery_ammo_2 = 1 nsb_arty_upgrade_1 = 1 nsb_barrel_conversions = 1
+			nsb_dual_role_missile_1 = 1 nsb_dual_role_missile_2 = 1 nsb_fire_modes_1 = 1 nsb_gun_technology_1 = 1 nsb_gun_technology_2 = 1 nsb_special_ammo_1 = 1 nsb_special_ammo_2 = 1 small_autocannon_tech = 1 small_autocannon_tech_2 = 1
+			small_medium_gun_tech = 1 small_medium_gun_tech_2 = 1 tank_ammo_1 = 1 tank_ammo_2 = 1 tank_components_tech = 1 tank_components_tech_2 = 1 turbine_engine_tech = 1 turbine_engine_tech_2 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "No Step Back" } }
+		set_technology = {
+			AA_upgrade_1 = 1 APC_2 = 1 APC_3 = 1 Anti_Air_1 = 1 IFV_1 = 1 IFV_2 = 1 IFV_3 = 1 MBT_2 = 1 MBT_3 = 1
+			Rec_tank_1 = 1 SP_Anti_Air_1 = 1 SP_R_arty_0 = 1 SP_R_arty_1 = 1 SP_arty_0 = 1 SP_arty_1 = 1 arty_upgrade_1 = 1 tech_arty_1 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_2 = 1 decryption_3 = 1 encryption_2 = 1 encryption_3 = 1
+			popup = no
+		}
+	}
+	set_grand_doctrine = defence_in_depth
+	set_sub_doctrine = centralized_command
+	set_sub_doctrine = counter_insurgency_ops
+	set_sub_doctrine = reduced_leadership_standards
+	set_sub_doctrine = low_technology_army
+	# END make_2020_tech.py
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		set_oob = "MDR20A_LAO_nsb"
+		else = { set_oob = "MDR20A_LAO_nonnsb" }
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "MDR20V_LAO_bba"
+		else = { set_air_oob = "MDR20V_LAO_nonbba" }
+	}
+	set_variable = { mdr_2020_treasury = treasury }
+	complete_national_focus = GENERIC_build_roads
+	complete_national_focus = GENERIC_build_primary_schools
+	complete_national_focus = GENERIC_international_diplomacy
+	set_variable = { treasury = mdr_2020_treasury }
+	clear_variable = mdr_2020_treasury
+	if = { limit = { has_idea = asian_crisis } remove_ideas = asian_crisis }
+	kill_country_leader = yes
+	set_popularities = { democratic = 0 communism = 97 fascism = 0 neutrality = 3 nationalist = 0 }
+	set_politics = { ruling_party = communism last_election = "2016.8.17" election_frequency = 60 elections_allowed = no }
+	start_politics_input = yes
+	set_variable = { party_pop_array^4 = 0.97 }
+	set_variable = { party_pop_array^19 = 0.03 }
+	set_variable = { ruling_party = 4 }
+	set_country_flag = free_allow_parties
+	set_partyall_allowed = yes
+	set_country_flag = free_ban_parties
+	set_partyall_banned = yes
+	startup_politics = yes
+	set_variable = { term_limit = 0 }
+	set_variable = { current_term = 1 }
+	kill_country_leader = yes
+	create_country_leader = {
+		name = "Bounnhang Vorachith"
+		picture = "gfx/leaders/LAO/Bounnhang_Vorachith.dds"
+		ideology = communist_state
+		traits = { emerging_communist_state military_career }
+	}
+}

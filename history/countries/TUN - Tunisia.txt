@@ -1,0 +1,466 @@
+capital = 388
+2000.1.1 = {
+	set_cosmetic_tag = TUN
+	set_country_flag = dynamic_flag
+	set_country_flag = dynamic_rebel_flag
+	set_country_flag = is_getting_esco_subsidies
+	add_to_array = { global.unesco_recipients = THIS }
+	set_country_flag = is_getting_cdf_subsidies
+	add_to_array = { global.uncdf_recipients = THIS }
+	add_dynamic_modifier = { modifier = un_aid_subsidies_modifier }
+
+	complete_special_project = sp:sp_helicopter_project
+
+	set_technology = {
+		railway_system_01 = 1
+		railway_system_02 = 1
+		railway_system_03 = 1
+		infantry_mass_assault = 1
+
+		infantry_weapons_1 = 1
+		cnc_equipment_1 = 1
+		Anti_tank_1 = 1
+		Heavy_Anti_tank_1 = 1
+		combat_eng_equipment = 1
+		util_vehicle_1 = 1
+
+		SP_Anti_Air_0 = 1
+		night_vision_1 = 1
+
+		basic_computing = 1
+		integrated_circuit = 1
+		computing_1 = 1
+
+		radar = 1
+		internet_1 = 1
+		internet_2 = 1
+		fuel_silos = 1
+
+		nanofibers_1 = 1
+		nanofibers_2 = 1
+		printing_1 = 1
+		printing_2 = 1
+		genetics_1 = 1
+		fuel_refining = 1
+		fuel_refining2 = 1
+		energy_efficiency = 1
+		energy_efficiency2 = 1
+		fuel_efficiency = 1
+		early_renewables = 1
+		renewables = 1
+		electrification_1 = 1
+		construction1 = 1
+	}
+
+	if = {
+		limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_1 = 1
+			encryption_1 = 1
+		}
+	}
+	complete_special_project = sp:sp_armoured_vehicle_project
+	if = {
+		limit = { has_dlc = "No Step Back" }
+
+		set_oob = "TUN_2000_nsb"
+		set_technology = {
+			mbt_tech_ops = 1
+			mbt_tech = 1
+			nsb_artillery_1 = 1
+			nsb_Anti_Air_0 = 1
+			helo_ops_tech = 1
+			nsb_transport_helicopter_1 = 1
+			nsb_attack_helicopter_tech_1 = 1
+		}
+
+		else = {
+			set_oob = "TUN_2000_nonnsb"
+
+			set_technology = {
+				Early_APC = 1
+				APC_1 = 1
+				MBT_1 = 1
+				IFV_1 = 1
+				tech_arty_0 = 1
+				SP_Anti_Air_0 = 1
+				Anti_Air_0 = 1
+				Rec_tank_0 = 1
+				transport_helicopter_1 = 1
+				attack_helicopter_1 = 1
+			}
+		}
+	}
+
+	complete_special_project = sp:sp_aircraft_project
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "TUN_2000_bba"
+
+		set_technology = {
+			early_airframe_designs = 1
+			early_weapons = 1
+			gen_3_light = 1
+		}
+		else = {
+			set_air_oob = "TUN_2000_nonbba"
+
+			set_technology = {
+				early_fighter = 1
+				MR_Fighter1 = 1
+				L_Strike_fighter1 = 1
+				transport_plane1 = 1
+				early_bomber = 1
+			}
+		}
+	}
+
+	add_ideas = {
+		wto_member
+		partially_privatized_healthcare
+		balanced_protections
+		standard_maintenance
+		us_dollar
+		standard_regulations
+
+		corruption_level_06
+		sunni
+		hybrid_regime_western
+		youth_radicalization
+		LoAS_member
+		stagnation
+		defence_02
+		edu_03
+		health_03
+		social_03
+		bureau_03
+		police_03
+		OAU_member
+		moderately_liberal_society
+		al_jazeera_allowed
+		draft_army
+		volunteer_women
+		small_medium_business_owners
+		landowners
+		the_ulema
+		export_economy
+		officer_basic_training
+		pol_isr_boycotte
+		no_currency_backing
+	}
+
+	add_opinion_modifier = {
+		target = ISR
+		modifier = part_blockades_isr
+	}
+
+	#Islamism
+	set_variable = { social_conservatism_government = 45 }
+	set_variable = { social_conservatism_society = 45 }
+	set_country_flag = alcohol
+	set_country_flag = limited_alcohol
+	set_country_flag = relaxed_dress_code
+	#UAR
+	add_to_array = { global.arabic_countries = THIS }	#From is_arabic_nation trigger
+
+	#Influence system
+	init_influence = yes
+	set_variable = { domestic_influence_amount = 90 }
+	add_to_array = { influence_array = ALG.id }
+	add_to_array = { influence_array_val = 20 }
+	add_to_array = { influence_array = EGY.id }
+	add_to_array = { influence_array_val = 13 }
+	add_to_array = { influence_array = FRA.id }
+	add_to_array = { influence_array_val = 30 }
+	add_to_array = { influence_array = ITA.id }
+	add_to_array = { influence_array_val = 20 }
+	add_to_array = { influence_array = TUR.id }
+	add_to_array = { influence_array_val = 25 }
+	sort_influence = yes
+
+	set_variable = { small_medium_business_owners = 75 }
+	set_variable = { landowners_opinion = 60 }
+
+	set_variable = { var = debt value = 37 }
+	set_variable = { var = treasury value = 3 }
+	set_variable = { var = corporate_tax_rate value = 33 }
+	set_variable = { var = population_tax_rate value = 35 }
+	set_variable = { var = int_investments value = 0 }
+	set_variable = { inflation_rate_var = 0.02690 }
+	set_variable = { cb_policy_rate = 3 }
+	set_variable = { gdp_per_capita = 7.674 }
+	set_variable = { currency_strength = 0.6 }
+	set_variable = { literacy_rate = 0.691 }
+	set_variable = { overall_productivity = 560 }
+
+	set_popularities = {
+		democratic = 66.0
+		communism = 0.0
+		fascism = 2.0
+		neutrality = 32.0
+		nationalist = 0.0
+	}
+	set_politics = {
+		ruling_party = democratic
+		last_election = 1999.10.24
+		election_frequency = 60
+		elections_allowed = yes
+	}
+
+	start_politics_input = yes
+
+	### Party Popularities
+	set_variable = { party_pop_array^0 = 0.6 } #Western_Autocracy
+	set_variable = { party_pop_array^1 = 0.01 } #conservatism
+	set_variable = { party_pop_array^2 = 0.04 } #liberalism
+	set_variable = { party_pop_array^3 = 0.01 } #socialism
+	set_variable = { party_pop_array^10 = 0.01 } #Kingdom
+	set_variable = { party_pop_array^11 = 0.01 } #Caliphate
+	set_variable = { party_pop_array^12 = 0.25 } #Neutral_Muslim_Brotherhood
+	set_variable = { party_pop_array^19 = 0.07 } #Neutral_Communism
+
+	### Ruling Party
+	set_variable = { ruling_party = 0 }
+
+	startup_politics = yes
+
+	### Banned Parties & Balance
+	set_variable = { party_banned_array^11 = 1 }
+
+	create_country_leader = {
+		name = "Zine El Abidine Ben Ali"
+		picture = "zine_ben_ali.dds"
+		ideology = Western_Autocracy
+		traits = {
+			western_Western_Autocracy
+		}
+	}
+
+	recruit_character = TUN_rachid_ammar
+	recruit_character = TUN_ismail_fathali
+	recruit_character = TUN_air_chief
+
+	# Relation Starting Configuration (moved from on_startup)
+	add_opinion_modifier = { target = CUB modifier = sanctions }
+	add_relation_modifier = { target = USA modifier = USA_World_Economical_Relations }
+	add_relation_modifier = { target = SOV modifier = SOV_World_Economical_Relations }
+	add_relation_modifier = { target = CHI modifier = CHI_World_Economical_Relations }
+	add_relation_modifier = { target = FRA modifier = FRA_World_Economical_Relations }
+	add_relation_modifier = { target = GER modifier = GER_World_Economical_Relations }
+	add_relation_modifier = { target = ENG modifier = ENG_World_Economical_Relations }
+	add_relation_modifier = { target = SPR modifier = SPR_World_Economical_Relations }
+	add_relation_modifier = { target = ITA modifier = ITA_World_Economical_Relations }
+	add_relation_modifier = { target = UKR modifier = UKR_world_economical_relations }
+	add_relation_modifier = { target = ISR modifier = ISR_World_Economical_Relations }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists_Trade }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists_Trade }
+	add_opinion_modifier = { target = ALG modifier = arab_league_relations }
+	add_opinion_modifier = { target = BHR modifier = arab_league_relations }
+	add_opinion_modifier = { target = COM modifier = arab_league_relations }
+	add_opinion_modifier = { target = DJI modifier = arab_league_relations }
+	add_opinion_modifier = { target = EGY modifier = arab_league_relations }
+	add_opinion_modifier = { target = IRQ modifier = arab_league_relations }
+	add_opinion_modifier = { target = JOR modifier = arab_league_relations }
+	add_opinion_modifier = { target = KUW modifier = arab_league_relations }
+	add_opinion_modifier = { target = LEB modifier = arab_league_relations }
+	add_opinion_modifier = { target = LBA modifier = arab_league_relations }
+	add_opinion_modifier = { target = MAU modifier = arab_league_relations }
+	add_opinion_modifier = { target = MOR modifier = arab_league_relations }
+	add_opinion_modifier = { target = OMA modifier = arab_league_relations }
+	add_opinion_modifier = { target = PAL modifier = arab_league_relations }
+	add_opinion_modifier = { target = QAT modifier = arab_league_relations }
+	add_opinion_modifier = { target = SAU modifier = arab_league_relations }
+	add_opinion_modifier = { target = SOM modifier = arab_league_relations }
+	add_opinion_modifier = { target = SUD modifier = arab_league_relations }
+	add_opinion_modifier = { target = SYR modifier = arab_league_relations }
+	add_opinion_modifier = { target = TUN modifier = arab_league_relations }
+	add_opinion_modifier = { target = UAE modifier = arab_league_relations }
+	add_opinion_modifier = { target = YEM modifier = arab_league_relations }
+	add_opinion_modifier = { target = GAH modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SIE modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MOR modifier = African_Union_Relations }
+	add_opinion_modifier = { target = ALG modifier = African_Union_Relations }
+	add_opinion_modifier = { target = TUN modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MAU modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MAL modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SEN modifier = African_Union_Relations }
+	add_opinion_modifier = { target = GAM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = GUB modifier = African_Union_Relations }
+	add_opinion_modifier = { target = GUI modifier = African_Union_Relations }
+	add_opinion_modifier = { target = CDI modifier = African_Union_Relations }
+	add_opinion_modifier = { target = BFA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = BEN modifier = African_Union_Relations }
+	add_opinion_modifier = { target = TOG modifier = African_Union_Relations }
+	add_opinion_modifier = { target = NIG modifier = African_Union_Relations }
+	add_opinion_modifier = { target = NGR modifier = African_Union_Relations }
+	add_opinion_modifier = { target = CAM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = CAR modifier = African_Union_Relations }
+	add_opinion_modifier = { target = CHA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SUD modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SSU modifier = African_Union_Relations }
+	add_opinion_modifier = { target = ERI modifier = African_Union_Relations }
+	add_opinion_modifier = { target = DJI modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SOM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = EGU modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SAO modifier = African_Union_Relations }
+	add_opinion_modifier = { target = KEN modifier = African_Union_Relations }
+	add_opinion_modifier = { target = UGA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = TNZ modifier = African_Union_Relations }
+	add_opinion_modifier = { target = GAB modifier = African_Union_Relations }
+	add_opinion_modifier = { target = CNG modifier = African_Union_Relations }
+	add_opinion_modifier = { target = RWA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = BUR modifier = African_Union_Relations }
+	add_opinion_modifier = { target = DRC modifier = African_Union_Relations }
+	add_opinion_modifier = { target = AGL modifier = African_Union_Relations }
+	add_opinion_modifier = { target = ZAM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MLW modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MOZ modifier = African_Union_Relations }
+	add_opinion_modifier = { target = ZIM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = BOT modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SWA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = LES modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SML modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MAD modifier = African_Union_Relations }
+	add_opinion_modifier = { target = COM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = MRT modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SEY modifier = African_Union_Relations }
+	add_opinion_modifier = { target = STH modifier = African_Union_Relations }
+	add_opinion_modifier = { target = VER modifier = African_Union_Relations }
+	add_opinion_modifier = { target = CNR modifier = African_Union_Relations }
+	add_opinion_modifier = { target = NAM modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SHA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = ETH modifier = African_Union_Relations }
+	add_opinion_modifier = { target = SAF modifier = African_Union_Relations }
+	add_opinion_modifier = { target = LBA modifier = African_Union_Relations }
+	add_opinion_modifier = { target = EGY modifier = African_Union_Relations }
+}
+
+# Realpolitik 2020 start (herramientas/make_scenario_2020.py)
+2020.8.17 = {
+	# BEGIN make_2020_tech.py (do not edit by hand)
+	set_technology = {
+		AT_upgrade_1 = 1 Anti_tank_2 = 1 Heavy_Anti_tank_2 = 1 IMV_3 = 1 IMV_4 = 1 advanced_renewables = 1 agriculture_1 = 1 agriculture_2 = 1 agriculture_3 = 1
+		agriculture_4 = 1 artificial_intelligence_1 = 1 artificial_intelligence_2 = 1 artificial_intelligence_3 = 1 body_armor_1 = 1 body_armor_2 = 1 camouflage_1 = 1 camouflage_2 = 1 camouflage_3 = 1
+		cnc_equipment_2 = 1 cnc_equipment_3 = 1 computing_2 = 1 computing_3 = 1 computing_4 = 1 construction2 = 1 construction3 = 1 construction4 = 1 crispr_1 = 1
+		edge = 1 electrification_2 = 1 electrification_3 = 1 energy_efficiency3 = 1 energy_efficiency4 = 1 excavation1 = 1 excavation2 = 1 excavation3 = 1 excavation4 = 1
+		fuel_refining3 = 1 genetics_2 = 1 genetics_3 = 1 genetics_4 = 1 gprs = 1 hsupa = 1 improved_renewables = 1 infantry_weapons_2 = 1 infantry_weapons_3 = 1
+		infantry_weapons_4 = 1 internet_3 = 1 internet_4 = 1 internet_access_1 = 1 land_fort_building_1 = 1 land_fort_building_2 = 1 mdr_adapt_tech_1 = 1 mdr_adapt_tech_2 = 1 mdr_ammo_tech_1 = 1
+		mdr_ammo_tech_2 = 1 mdr_ammo_tech_3 = 1 mdr_ammo_tech_4 = 1 mdr_clean_tech_1 = 1 mdr_clean_tech_2 = 1 microprocessors = 1 night_vision_2 = 1 night_vision_3 = 1 railway_system_04 = 1
+		railway_system_05 = 1 special_forces_tech_1 = 1 special_forces_tech_2 = 1 special_forces_tech_3 = 1 special_forces_tech_4 = 1 squad_automatic_weapon = 1 stronghold_building_1 = 1 support_weapons = 1 support_weapons2 = 1
+		support_weapons3 = 1 tandem_charge_warheads = 1 umts = 1 util_vehicle_2 = 1 util_vehicle_3 = 1 util_vehicle_4 = 1
+		popup = no
+	}
+	if = { limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			armor_tech = 1 armor_tech_2 = 1 assault_gun_tech = 1 assault_gun_tech_2 = 1 big_autocannon_tech = 1 big_autocannon_tech_2 = 1 defensive_systems = 1 defensive_systems_2 = 1 defensive_systems_3 = 1
+			diesel_engine_tech = 1 diesel_engine_tech_2 = 1 diesel_engine_tech_3 = 1 diesel_engine_tech_4 = 1 era_tech = 1 era_tech_2 = 1 large_gun_tech = 1 mbt_tech_1 = 1 mbt_tech_2 = 1
+			medium_gun_tech = 1 medium_gun_tech_2 = 1 nsb_AA_autocannon_1 = 1 nsb_AA_autocannon_2 = 1 nsb_AA_upgrade_1 = 1 nsb_Anti_Air_1 = 1 nsb_SHORAD_missile_1 = 1 nsb_SHORAD_missile_2 = 1 nsb_artillery_2 = 1
+			nsb_artillery_ammo_1 = 1 nsb_artillery_ammo_2 = 1 nsb_arty_upgrade_1 = 1 nsb_atgm_tech_1 = 1 nsb_atgm_tech_2 = 1 nsb_attack_helicopter_tech_2 = 1 nsb_barrel_conversions = 1 nsb_defense_tech_1 = 1 nsb_dual_role_missile_1 = 1
+			nsb_dual_role_missile_2 = 1 nsb_engine_tech_1 = 1 nsb_engine_tech_2 = 1 nsb_fire_modes_1 = 1 nsb_gun_pods_tech_1 = 1 nsb_gun_pods_tech_2 = 1 nsb_gun_technology_1 = 1 nsb_gun_technology_2 = 1 nsb_heavy_atgm_tech_1 = 1
+			nsb_heavy_atgm_tech_2 = 1 nsb_light_nose_gun_tech_1 = 1 nsb_light_nose_gun_tech_2 = 1 nsb_multiple_atgm_tech_1 = 1 nsb_multiple_atgm_tech_2 = 1 nsb_rocket_pods_tech_1 = 1 nsb_rocket_pods_tech_2 = 1 nsb_special_ammo_1 = 1 nsb_special_ammo_2 = 1
+			nsb_transport_helicopter_2 = 1 small_autocannon_tech = 1 small_autocannon_tech_2 = 1 small_medium_gun_tech = 1 small_medium_gun_tech_2 = 1 tank_ammo_1 = 1 tank_ammo_2 = 1 tank_components_tech = 1 tank_components_tech_2 = 1
+			tank_components_tech_3 = 1 turbine_engine_tech = 1 turbine_engine_tech_2 = 1 turbine_engine_tech_3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "No Step Back" } }
+		set_technology = {
+			AA_upgrade_1 = 1 APC_2 = 1 APC_3 = 1 APC_4 = 1 Anti_Air_1 = 1 IFV_2 = 1 IFV_3 = 1 IFV_4 = 1 MBT_2 = 1
+			MBT_3 = 1 MBT_4 = 1 Rec_tank_1 = 1 SP_Anti_Air_1 = 1 SP_R_arty_0 = 1 SP_R_arty_1 = 1 SP_arty_0 = 1 SP_arty_1 = 1 arty_upgrade_1 = 1
+			attack_helicopter_2 = 1 tech_arty_1 = 1 transport_helicopter_2 = 1
+			popup = no
+		}
+	}
+	if = { limit = { has_dlc = "By Blood Alone" }
+		set_technology = {
+			ag_weapons_1 = 1 ag_weapons_2 = 1 air_weapons_1 = 1 air_weapons_2 = 1 avionics_1 = 1 countermeasures_1 = 1 countermeasures_2 = 1 engines_2 = 1 flying_wing_design = 1
+			fwdswept_wing_design = 1 gen_3_large = 1 gen_3_medium = 1 gunship_1 = 1 gunship_2 = 1 naval_weapons_1 = 1 naval_weapons_2 = 1 redundant_1 = 1 refueling_1 = 1
+			special_mad_1 = 1 special_mad_2 = 1 tgp_recon_1 = 1 tgp_recon_2 = 1 variable_wing_design = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "By Blood Alone" } }
+		set_technology = {
+			AS_Fighter1 = 1 AS_Fighter2 = 1 AS_Fighter3 = 1 AS_upgrade_1 = 1 CV_L_Strike_fighter1 = 1 CV_L_Strike_fighter2 = 1 CV_MR_Fighter1 = 1 CV_MR_Fighter2 = 1 CV_MR_Fighter3 = 1
+			L_Strike_fighter2 = 1 MR_Fighter2 = 1 MR_Fighter3 = 1 MR_upgrade_1 = 1 Strike_fighter1 = 1 Strike_fighter2 = 1 cas1 = 1 cas2 = 1 naval_plane1 = 1
+			naval_plane2 = 1 naval_plane3 = 1 strategic_bomber1 = 1 strategic_bomber2 = 1 strike_upgrade_1 = 1 transport_plane2 = 1 transport_plane3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_2 = 1 decryption_3 = 1 decryption_4 = 1 encryption_2 = 1 encryption_3 = 1 encryption_4 = 1
+			popup = no
+		}
+	}
+	set_grand_doctrine = defence_in_depth
+	set_sub_doctrine = centralized_command
+	set_sub_doctrine = counter_insurgency_ops
+	set_sub_doctrine = reduced_leadership_standards
+	set_sub_doctrine = low_technology_army
+	set_grand_doctrine = air_battlefield_support
+	set_sub_doctrine = centralized_air_command
+	set_sub_doctrine = multirole_aircraft_designs
+	if = { limit = { has_dlc = "La Resistance" }
+		create_intelligence_agency = { name = "General Directorate of National Security" icon = GFX_intelligence_agency_logo_generic_8 }
+		# Upgrades of the last twenty years were paid long ago: no charge and no change of opinion.
+		set_country_flag = MD_skip_treasury_cost
+		if = { limit = { has_idea = intelligence_community } set_variable = { mdr_2020_ic = intelligence_community_opinion } }
+		upgrade_intelligence_agency = upgrade_passive_defense
+		upgrade_intelligence_agency = upgrade_form_department
+		if = { limit = { has_idea = intelligence_community } set_variable = { intelligence_community_opinion = mdr_2020_ic } clear_variable = mdr_2020_ic }
+		clr_country_flag = MD_skip_treasury_cost
+	}
+	# END make_2020_tech.py
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		set_oob = "MDR20A_TUN_nsb"
+		else = { set_oob = "MDR20A_TUN_nonnsb" }
+	}
+	set_naval_oob = "MDR20N_TUN"
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "MDR20V_TUN_bba"
+		else = { set_air_oob = "MDR20V_TUN_nonbba" }
+	}
+	set_variable = { mdr_2020_treasury = treasury }
+	complete_national_focus = GENERIC_build_roads
+	complete_national_focus = GENERIC_build_primary_schools
+	complete_national_focus = GENERIC_light_industry_investments
+	complete_national_focus = GENERIC_international_diplomacy
+	complete_national_focus = GENERIC_army_reform
+	set_variable = { treasury = mdr_2020_treasury }
+	clear_variable = mdr_2020_treasury
+	if = { limit = { has_idea = hybrid_regime_western } remove_ideas = hybrid_regime_western }
+	kill_country_leader = yes
+	set_popularities = { democratic = 38 communism = 0 fascism = 1 neutrality = 52 nationalist = 9 }
+	set_politics = { ruling_party = neutrality last_election = "2019.10.6" election_frequency = 60 elections_allowed = yes }
+	start_politics_input = yes
+	set_variable = { party_pop_array^0 = 0.09 }
+	set_variable = { party_pop_array^1 = 0.06 }
+	set_variable = { party_pop_array^2 = 0.14 }
+	set_variable = { party_pop_array^3 = 0.09 }
+	set_variable = { party_pop_array^11 = 0.01 }
+	set_variable = { party_pop_array^12 = 0.21 }
+	set_variable = { party_pop_array^14 = 0.28 }
+	set_variable = { party_pop_array^19 = 0.03 }
+	set_variable = { party_pop_array^20 = 0.09 }
+	set_variable = { ruling_party = 14 }
+	add_to_array = { gov_coalition_array = 12 }
+	add_to_array = { gov_coalition_array = 3 }
+	startup_politics = yes
+	set_variable = { term_limit = 2 }
+	set_variable = { current_term = 1 }
+	kill_country_leader = yes
+	create_country_leader = {
+		name = "Kais Saied"
+		picture = "gfx/leaders/TUN/Kais_Saied.dds"
+		ideology = Neutral_conservatism
+		traits = { neutrality_Neutral_conservatism lawyer educator }
+	}
+	if = { limit = { has_idea = OAU_member } remove_ideas = OAU_member }
+	if = { limit = { NOT = { has_idea = AU_member } } add_ideas = AU_member }
+	complete_national_focus = AFRICAN_UNION_shared_focus
+}

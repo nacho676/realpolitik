@@ -47,7 +47,13 @@ mdr_wheat_read = {
 	if = { limit = { has_tech = mdr_fertilizers_8 } add_to_variable = { mdr_wheat_per_cropland = 1 } }
 	if = { limit = { has_tech = mdr_fertilizers_9 } add_to_variable = { mdr_wheat_per_cropland = 1 } }
 	if = { limit = { has_tech = mdr_fertilizers_10 } add_to_variable = { mdr_wheat_per_cropland = 1 } }
+	# The game subtracts what mdr_wheat_demand_modifier registers as consumption from resource_produced: put it back, or every
+	# country would lose the grain it eats twice (measured in a 2020 game: 19,432 units left of 31,632 grown).
 	set_variable = { mdr_wheat_produced = resource_produced@wheat }
+	if = { limit = { has_dynamic_modifier = { modifier = mdr_wheat_demand_modifier } }
+		add_to_variable = { mdr_wheat_produced = mdr_wheat_cost }
+	}
+	clamp_variable = { var = mdr_wheat_produced min = 0 }
 	set_variable = { mdr_wheat_imported = resource_imported@wheat }
 	# Only what importers actually bought (global.mdr_wheat_sold_share, mdr_food_world_market) leaves the country.
 	set_variable = { mdr_wheat_exported = resource_exported@wheat }

@@ -1,0 +1,12 @@
+add_namespace = mdr_area
+
+# A state was handed over in peace: both sides rebuild their land area once the owner has changed (mdr_state_area.txt).
+country_event = {
+	id = mdr_area.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_area.1 executed"
+		mdr_area_recalc = yes
+	}
+}

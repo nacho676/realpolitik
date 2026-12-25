@@ -142,7 +142,7 @@ class Mod:
         if imm:
             body += f"immediate = {{ {imm} }} "
         for i, op in enumerate(opts):
-            k = f"{eid}.{chr(97 + i)}"
+            k = f"{eid}.{'abcefgh'[i]}"     # no "d": that key is the description
             self.loc(k, *op["text"])
             body += f"option = {{ name = {k} "
             if op["trig"]:

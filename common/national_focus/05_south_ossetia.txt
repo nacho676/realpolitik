@@ -39,6 +39,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Raise_Import_Tariffs
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = romanian_economic_development_plan
 
 		x = 4
@@ -64,6 +67,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_the_Russian_bankroll
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = soo_russianbanks
 
 		x = 6
@@ -103,6 +109,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_The_Regal_Relinquishment
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Lyudvig_Chibirov_falling_apart
 
 		x = 14
@@ -129,6 +138,7 @@ focus_tree = {
 
 	focus = {
 		id = SOO_The_Ergneti_market
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_georgia
 
 		x = -5
@@ -147,14 +157,19 @@ focus_tree = {
 			country_exists = GEO
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { GEO = { owns_state = 707 } }
 				NOT = { country_exists = GEO }
 				GEO = { is_subject = yes }
 				GEO = { is_subject_of = SOO }
 			}
-		}
+				# available of its own
+				is_subject = no
+			NOT = { has_war_with = GEO }
+			country_exists = GEO
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: focus SOO_The_Ergneti_market"
@@ -169,6 +184,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Ministry_of_internal_affairs
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Ministry_of_internal_affairs_soo
 
 		x = 4
@@ -193,6 +211,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Reinforce_Parliamentary_administration
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Georgia_Ossetia
 
 		x = -1
@@ -241,6 +261,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Downplay_opposition_forces
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dominant_party
 
 		x = 3
@@ -342,6 +364,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Defenders_of_the_Fatherland
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Ossetian_Army_1
 
 		x = 1
@@ -370,6 +395,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Evaluate_the_existing_constitution
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = nahuy_soo_constitution
 
 		x = 0
@@ -393,6 +420,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Allow_presidential_constitution_changes
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = const_soo_reb
 
 		x = 0
@@ -455,6 +484,7 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Sponsor_the_Georgian_grey_market
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = grey_market_sheep
 
 		x = -1
@@ -473,14 +503,19 @@ focus_tree = {
 			country_exists = GEO
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { GEO = { owns_state = 707 } }
 				NOT = { country_exists = GEO }
 				GEO = { is_subject = yes }
 				GEO = { is_subject_of = SOO }
 			}
-		}
+				# available of its own
+				is_subject = no
+			NOT = { has_war_with = GEO }
+			country_exists = GEO
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: focus SOO_Sponsor_the_Georgian_grey_market"
@@ -493,6 +528,7 @@ focus_tree = {
 
 	focus = {
 		id = SOO_A_Shifting_market
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = cash_grap
 
 		x = 0
@@ -511,14 +547,19 @@ focus_tree = {
 			country_exists = GEO
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { GEO = { owns_state = 707 } }
 				NOT = { country_exists = GEO }
 				GEO = { is_subject = yes }
 				GEO = { is_subject_of = SOO }
 			}
-		}
+				# available of its own
+				is_subject = no
+			NOT = { has_war_with = GEO }
+			country_exists = GEO
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: focus SOO_A_Shifting_market"
@@ -532,6 +573,7 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Promote_contraband
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = BRA_libertarian_economics
 
 		x = -1
@@ -551,14 +593,19 @@ focus_tree = {
 			country_exists = GEO
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { GEO = { owns_state = 707 } }
 				NOT = { country_exists = GEO }
 				GEO = { is_subject = yes }
 				GEO = { is_subject_of = SOO }
 			}
-		}
+				# available of its own
+				is_subject = no
+			NOT = { has_war_with = GEO }
+			country_exists = GEO
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: focus SOO_Promote_contraband"
@@ -777,6 +824,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Reform_the_distribution_of_farmland
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = construction_buldozer
 
 		x = 0
@@ -802,6 +851,7 @@ focus_tree = {
 
 	focus = {
 		id = SOO_The_Kremlin_state
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = soo_kremlin
 
 		x = 0
@@ -820,13 +870,18 @@ focus_tree = {
 			NOT = { has_war_with = SOV }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = SOV }
 				is_subject = yes
 				is_subject_of = SOV
 			}
-		}
+				# available of its own
+				SOV = { has_opinion = { target = SOO value > 14 } }
+			OR = { is_subject = no is_subject_of = SOV }
+			NOT = { has_war_with = SOV }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: focus SOO_The_Kremlin_state"
@@ -845,6 +900,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Ossetian_Patriotism_Reforms
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Ossetia_hat2
 
 		x = -1
@@ -869,6 +926,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_adopted_a_new_constitution
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = const_soo_succ
 
 		x = 1
@@ -892,6 +951,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Enduring_the_Sovereignty_Fight
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Georgia_Ossetia
 
 		x = 1
@@ -939,6 +1000,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_pro_russian
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = soo_russiancourse
 
 		x = 4
@@ -1017,6 +1080,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Tskhinvali_gas_and_electricity_network
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = gazprom_sheep5
 
 		x = 0
@@ -1058,6 +1124,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Dzuarikau_Tskhinvali_pipeline
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = russian_cooperation
 
 		x = 0
@@ -1167,6 +1236,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Roki_Tunnel_tollage
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Payment_on_roads
 
 		x = 0
@@ -1192,6 +1264,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_new_developments_in_Kvaisa
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Hydro_sheep
 
 		x = -1
@@ -1222,6 +1297,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_increase_tolls_on_Roki_Tunnel
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ossetia_car
 
 		x = 1
@@ -1250,6 +1328,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_private_sector
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = goal_JAP_golden_shield
 
 		x = -1
@@ -1284,6 +1364,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Develop_Tskhinvali
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = rebuild_tskhinval
 
 		x = 1
@@ -1466,6 +1549,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Rural_Revitalization
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_SWE_urbanization
 
 		x = 1
@@ -1502,6 +1588,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Tractor_Imports
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Ossetia_tracktor
 
 		x = 0
@@ -1563,6 +1651,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Geared_for_hardship
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Farm_national_movement
 
 		x = 1
@@ -1589,6 +1679,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_Resilient_Commerce
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = gen_coins_n
 
 		x = 0
@@ -1622,6 +1714,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_South_Ossetian_State_University
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = soo_univer
 
 		x = 0
@@ -3727,12 +3821,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_OSSETIA_ANTIGEO }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_war_with = GEO
 				GEO = { has_completed_focus = GEO_tskinvali_attack }
 			}
-		}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: focus SOO_prepare_for_war"
@@ -3835,6 +3930,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_call_abkhazia
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_abkhazia
 
 		x = -1
@@ -3873,6 +3971,7 @@ focus_tree = {
 
 	focus = {
 		id = SOO_ossetia_at_war
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = georgia_war
 
 		x = 0
@@ -3892,12 +3991,18 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_war_with = GEO
 				GEO = { has_completed_focus = GEO_tskinvali_attack }
 			}
-		}
+				# available of its own
+				OR = {
+				has_war_with = GEO
+				GEO = { has_completed_focus = GEO_tskinvali_attack }
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: focus SOO_ossetia_at_war"
@@ -3913,6 +4018,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_lessons_from_war
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = end_ossetian_nationals
 
 		x = 0
@@ -3978,6 +4085,8 @@ focus_tree = {
 
 	focus = {
 		id = SOO_reinforce_sng2
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pmr_cis_2
 
 		x = 0
@@ -4266,6 +4375,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_abkahz_relations
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_abkhazia
 
 		x = 3
@@ -4297,6 +4409,9 @@ focus_tree = {
 
 	focus = {
 		id = SOO_abkahz_def_pact
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Georgia_Abkhazia
 
 		x = 2

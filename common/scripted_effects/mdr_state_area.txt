@@ -27,6 +27,7 @@ mdr_area_recalc = {
 		add_to_temp_variable = { mdr_area_sum = mdr_area_k }
 	}
 	set_variable = { mdr_area_total_k = mdr_area_sum }
+	set_variable = { mdr_area_states = num_owned_states }
 	# Millions of km2 for the big ones (a variable cannot hold more than about 2 million, so km2 only below that).
 	set_variable = { mdr_area_m = mdr_area_sum }
 	divide_variable = { mdr_area_m = 1000 }
@@ -52,5 +53,11 @@ mdr_area_state_changed = {
 		# Only the two owners change: the old one (FROM) and the new one (the state's owner); ROOT is just the controller.
 		FROM = { mdr_area_recalc = yes }
 		FROM.FROM = { owner = { mdr_area_recalc = yes } }
+	}
+	# In peace nobody occupies: it is a transfer whose owner changes right after this (Darfur kept counting for Sudan for a month). An hour later it is done.
+	else_if = {
+		limit = { NOT = { has_war_with = FROM } }
+		country_event = { id = mdr_area.1 hours = 1 }
+		FROM = { country_event = { id = mdr_area.1 hours = 1 } }
 	}
 }

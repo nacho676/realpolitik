@@ -171,7 +171,7 @@ def gen_tree(icons):
             out.append("\t\tai_will_do = {")
             out.append(f"\t\t\tbase = {base}")
             for fac, trig in mods:
-                out.append(f"\t\t\tmodifier = {{ factor = {fac} {trig} }}")
+                out.append(f"\t\t\tmodifier = {{ {fac if isinstance(fac, str) else f'factor = {fac}'} {trig} }}")
             out.append("\t\t}")
         else:
             out.append(f"\t\tai_will_do = {{ base = {x['ai']} }}")
@@ -265,7 +265,7 @@ def main():
     tree, missing, max_x = gen_tree(icons)
     if missing:
         raise SystemExit(f"Icons missing in Millennium Dawn: {missing}")
-    ig = "".join(p.read_text(encoding="utf-8", errors="replace") for p in (MD / "interface").glob("*.gfx"))
+    ig = "".join(p.read_text(encoding="utf-8", errors="replace") for p in [*(MD / "interface").glob("*.gfx"), *(ROOT / "interface").glob("*.gfx")])
     pics = set(re.findall(r'name\s*=\s*"GFX_idea_([^"]+)"', ig))
     badp = sorted({(i["id"], i["picture"]) for i in IDEAS if i["picture"] not in pics})
     if badp:
@@ -297,6 +297,7 @@ def main():
     filipinas_eventos.write()
     __import__("focus_layout")._set_offset("mdr_filipinas_focus", int(max_x) + 4)
     print(f"{len(F)} focuses, tree width {max_x}, {len(IDEAS)} spirits, {len(SHORTCUTS)} guides")
+    __import__("caminos_ia").events()
 
 
 if __name__ == "__main__":

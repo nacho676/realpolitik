@@ -1,0 +1,285 @@
+capital = 878
+2000.1.1 = {
+	set_variable = { currency_strength = 0.55 }
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "SUR_2000_bba"
+		else = {
+			set_air_oob = "SUR_2000_nonbba"
+		}
+	}
+
+	oob = "SUR_2000"
+
+	set_cosmetic_tag = SUR
+	set_country_flag = dynamic_flag
+	set_variable = { gdp_per_capita = 12.849 }
+	add_ideas = {
+		wto_member
+		partially_privatized_healthcare
+		balanced_protections
+		standard_maintenance
+		us_dollar
+		standard_regulations
+
+		#Economic Cycle
+		depression
+		#Corruption
+		corruption_level_07
+		#Faction 1
+		landowners
+		#Faction 2
+		industrial_conglomerates
+		#Faction 3
+		fossil_fuel_industry
+
+		#Bureacracy
+		bureau_03
+		#Military Spending
+		defence_01
+		#Internal Security
+		police_03
+		#Education budget
+		edu_02
+		#Health budget
+		health_02
+		#Social spending
+		social_02
+
+		#Trade Law
+		mixed_economy
+		#Conscription Law
+		volunteer_army
+		#Women in the military
+		volunteer_women
+		#Foreign Intervention Law
+
+		#Officer Training
+		officer_advanced_training
+
+		#Other
+		pluralist
+		rentier_state
+		no_currency_backing
+	}
+
+	# Cartel System
+	set_variable = { cartel_political_influence = 20 }
+	set_variable = { strength_of_cartels = 40 }
+
+	set_technology = {
+
+		railway_system_01 = 1
+		infantry_mass_assault = 1
+		infantry_weapons_1 = 1
+		cnc_equipment_1 = 1
+		Anti_tank_1 = 1
+		util_vehicle_1 = 1
+		Heavy_Anti_tank_1 = 1
+
+		basic_computing = 1
+		integrated_circuit = 1
+		computing_1 = 1
+		radar = 1
+		fuel_silos = 1
+
+		internet_1 = 1
+
+		nanofibers_1 = 1
+		printing_1 = 1
+		fuel_refining = 1
+		construction1 = 1
+	}
+
+	if = {
+		limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_1 = 1
+			encryption_1 = 1
+		}
+	}
+	complete_special_project = sp:sp_armoured_vehicle_project
+	if = {
+		limit = { has_dlc = "No Step Back" }
+
+		set_technology = {
+			mbt_tech_ops = 1
+			mbt_tech = 1
+			nsb_Anti_Air_0 = 1
+		}
+
+		else = {
+			set_technology = {
+				Early_APC = 1
+				APC_1 = 1
+				MBT_1 = 1
+				IFV_1 = 1
+				Anti_Air_0 = 1
+				Rec_tank_0 = 1
+			}
+		}
+	}
+
+	#Influence system
+	init_influence = yes
+	set_variable = { domestic_influence_amount = 50 }
+	add_to_array = { influence_array = USA.id }
+	add_to_array = { influence_array_val = 30 }
+	add_to_array = { influence_array = BRA.id }
+	add_to_array = { influence_array_val = 31 }
+	add_to_array = { influence_array = RAJ.id }
+	add_to_array = { influence_array_val = 29 }
+	add_to_array = { influence_array = HOL.id }
+	add_to_array = { influence_array_val = 34 }
+	add_to_array = { influence_array = IND.id }
+	add_to_array = { influence_array_val = 14 }
+	add_to_array = { influence_array = CHI.id }
+	add_to_array = { influence_array_val = 22 }
+	sort_influence = yes
+
+	set_variable = { var = debt value = 3 }
+	set_variable = { var = treasury value = 3 }
+	set_variable = { var = corporate_tax_rate value = 36 }
+	set_variable = { var = population_tax_rate value = 38 }
+	set_variable = { var = int_investments value = 0 }
+	set_variable = { inflation_rate_var = 0.98773 }
+	set_variable = { cb_policy_rate = 3 }
+	set_variable = { overall_productivity = 684 }
+
+	set_popularities = {
+		democratic = 0.0
+		communism = 0.0
+		fascism = 0.0
+		neutrality = 100.0
+		nationalist = 0.0
+	}
+	set_politics = {
+	ruling_party = neutrality
+		last_election = "1998.5.25"
+		election_frequency = 60
+		elections_allowed = yes
+	}
+
+	start_politics_input = yes
+
+	### Party Popularities
+	set_variable = { party_pop_array^18 = 1.0 } #neutral_Social
+
+	### Ruling Party
+	set_variable = { ruling_party = 18 }
+
+	startup_politics = yes
+
+	create_country_leader = {
+		name = "Ronald Venetiaan"
+		picture = "ronald_venetiaan.dds"
+		ideology = neutral_Social
+		traits = {
+			neutrality_neutral_Social
+		}
+	}
+
+	recruit_character = SUR_egmond_letterboom
+	recruit_character = SUR_marino_acton
+	recruit_character = SUR_adolf_jardim
+	recruit_character = SUR_henri_axeldongen
+
+
+	# Relation Starting Configuration (moved from on_startup)
+	add_opinion_modifier = { target = HAM modifier = HAM_Not_A_Recognized_country }
+	add_opinion_modifier = { target = CUB modifier = sanctions }
+	add_relation_modifier = { target = USA modifier = USA_World_Economical_Relations }
+	add_relation_modifier = { target = SOV modifier = SOV_World_Economical_Relations }
+	add_relation_modifier = { target = CHI modifier = CHI_World_Economical_Relations }
+	add_relation_modifier = { target = FRA modifier = FRA_World_Economical_Relations }
+	add_relation_modifier = { target = GER modifier = GER_World_Economical_Relations }
+	add_relation_modifier = { target = ENG modifier = ENG_World_Economical_Relations }
+	add_relation_modifier = { target = SPR modifier = SPR_World_Economical_Relations }
+	add_relation_modifier = { target = ITA modifier = ITA_World_Economical_Relations }
+	add_relation_modifier = { target = UKR modifier = UKR_world_economical_relations }
+	add_relation_modifier = { target = ISR modifier = ISR_World_Economical_Relations }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists_Trade }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists_Trade }
+}
+
+# Realpolitik 2020 start (herramientas/make_scenario_2020.py)
+2020.8.17 = {
+	# BEGIN make_2020_tech.py (do not edit by hand)
+	set_technology = {
+		AT_upgrade_1 = 1 Anti_tank_2 = 1 Heavy_Anti_tank_2 = 1 IMV_3 = 1 advanced_renewables = 1 agriculture_1 = 1 agriculture_2 = 1 agriculture_3 = 1 agriculture_4 = 1
+		artificial_intelligence_1 = 1 artificial_intelligence_2 = 1 artificial_intelligence_3 = 1 body_armor_1 = 1 camouflage_1 = 1 camouflage_2 = 1 cnc_equipment_2 = 1 combat_eng_equipment = 1 computing_2 = 1
+		computing_3 = 1 computing_4 = 1 construction2 = 1 construction3 = 1 construction4 = 1 crispr_1 = 1 early_renewables = 1 edge = 1 electrification_1 = 1
+		electrification_2 = 1 electrification_3 = 1 energy_efficiency = 1 energy_efficiency2 = 1 energy_efficiency3 = 1 energy_efficiency4 = 1 excavation1 = 1 excavation2 = 1 excavation3 = 1
+		excavation4 = 1 fuel_efficiency = 1 fuel_refining2 = 1 fuel_refining3 = 1 genetics_1 = 1 genetics_2 = 1 genetics_3 = 1 genetics_4 = 1 gprs = 1
+		hsupa = 1 improved_renewables = 1 infantry_weapons_2 = 1 infantry_weapons_3 = 1 internet_2 = 1 internet_3 = 1 internet_4 = 1 internet_access_1 = 1 land_fort_building_1 = 1
+		land_fort_building_2 = 1 mdr_adapt_tech_1 = 1 mdr_adapt_tech_2 = 1 mdr_ammo_tech_1 = 1 mdr_ammo_tech_2 = 1 mdr_ammo_tech_3 = 1 mdr_clean_tech_1 = 1 mdr_clean_tech_2 = 1 microprocessors = 1
+		nanofibers_2 = 1 night_vision_1 = 1 night_vision_2 = 1 night_vision_3 = 1 printing_2 = 1 railway_system_02 = 1 railway_system_03 = 1 railway_system_04 = 1 railway_system_05 = 1
+		renewables = 1 special_forces_tech_1 = 1 special_forces_tech_2 = 1 special_forces_tech_3 = 1 squad_automatic_weapon = 1 stronghold_building_1 = 1 support_weapons = 1 support_weapons2 = 1 tandem_charge_warheads = 1
+		umts = 1 util_vehicle_2 = 1 util_vehicle_3 = 1
+		popup = no
+	}
+	if = { limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			armor_tech = 1 assault_gun_tech = 1 big_autocannon_tech = 1 defensive_systems = 1 defensive_systems_2 = 1 diesel_engine_tech = 1 diesel_engine_tech_2 = 1 era_tech = 1 mbt_tech_1 = 1
+			medium_gun_tech = 1 nsb_AA_autocannon_1 = 1 nsb_AA_upgrade_1 = 1 nsb_SHORAD_missile_1 = 1 nsb_artillery_1 = 1 nsb_artillery_ammo_1 = 1 nsb_arty_upgrade_1 = 1 nsb_barrel_conversions = 1 nsb_dual_role_missile_1 = 1
+			nsb_gun_technology_1 = 1 nsb_special_ammo_1 = 1 small_autocannon_tech = 1 small_autocannon_tech_2 = 1 small_medium_gun_tech = 1 tank_ammo_1 = 1 tank_components_tech = 1 tank_components_tech_2 = 1 turbine_engine_tech = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "No Step Back" } }
+		set_technology = {
+			APC_2 = 1 IFV_2 = 1 MBT_2 = 1 SP_Anti_Air_0 = 1 SP_R_arty_0 = 1 SP_arty_0 = 1 tech_arty_0 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_2 = 1 decryption_3 = 1 decryption_4 = 1 encryption_2 = 1 encryption_3 = 1 encryption_4 = 1
+			popup = no
+		}
+	}
+	set_grand_doctrine = defence_in_depth
+	set_sub_doctrine = centralized_command
+	set_sub_doctrine = counter_insurgency_ops
+	set_sub_doctrine = reduced_leadership_standards
+	set_sub_doctrine = low_technology_army
+	# END make_2020_tech.py
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		set_oob = "MDR20A_SUR_nsb"
+		else = { set_oob = "MDR20A_SUR_nonnsb" }
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "MDR20V_SUR_bba"
+		else = { set_air_oob = "MDR20V_SUR_nonbba" }
+	}
+	set_variable = { mdr_2020_treasury = treasury }
+	complete_national_focus = GENERIC_build_roads
+	complete_national_focus = GENERIC_build_primary_schools
+	complete_national_focus = GENERIC_international_diplomacy
+	set_variable = { treasury = mdr_2020_treasury }
+	clear_variable = mdr_2020_treasury
+	kill_country_leader = yes
+	set_popularities = { democratic = 27 communism = 0 fascism = 0 neutrality = 71 nationalist = 2 }
+	set_politics = { ruling_party = neutrality last_election = "2020.5.25" election_frequency = 60 elections_allowed = yes }
+	start_politics_input = yes
+	set_variable = { party_pop_array^1 = 0.27 }
+	set_variable = { party_pop_array^14 = 0.12 }
+	set_variable = { party_pop_array^18 = 0.59 }
+	set_variable = { party_pop_array^20 = 0.02 }
+	set_variable = { ruling_party = 18 }
+	add_to_array = { gov_coalition_array = 14 }
+	startup_politics = yes
+	set_variable = { term_limit = 0 }
+	set_variable = { current_term = 1 }
+	kill_country_leader = yes
+	create_country_leader = {
+		name = "Chan Santokhi"
+		picture = "gfx/leaders/SUR/Chan_Santokhi.dds"
+		ideology = neutral_Social
+		traits = { neutrality_neutral_Social }
+	}
+}

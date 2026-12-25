@@ -144,11 +144,11 @@ def gen_scripted():
     for (cid, _n, hq, sec, _p, _h), pg, i in rows():
         o += [f"\t\t\tmdr_mn_nat_{cid}_click = {{",
               f'\t\t\t\tlog = "[GetDateText]: [Root.GetName]: MNC tab nationalize {cid}"',
-              "\t\t\t\tadd_political_power = -50"] + M.nat_effect(cid, hq, "\t\t\t\t") + [
+              ] + M.nat_effect(cid, hq, "\t\t\t\t") + [
               "\t\t\t\tinternational_systems_update = yes", "\t\t\t}",
               f"\t\t\tmdr_mn_inv_{cid}_click = {{",
               f'\t\t\t\tlog = "[GetDateText]: [Root.GetName]: MNC tab invite {cid}"',
-              "\t\t\t\tadd_political_power = -25"] + M.inv_effect(cid, "\t\t\t\t") + [
+              ] + M.inv_effect(cid, "\t\t\t\t") + [
               "\t\t\t\tinternational_systems_update = yes", "\t\t\t}"]
     o += ["\t\t}", "", "\t\ttriggers = {"]
     for pid, *_ in PAGES:
@@ -169,10 +169,10 @@ def gen_scripted():
               f"\t\t\tmdr_mn_natst_{cid}_visible = {{ {pgc} {no_lv} {nat} }}",
               f"\t\t\tmdr_mn_out_{cid}_visible = {{ {pgc} {no_lv} NOT = {{ {nat} }} }}",
               f"\t\t\tmdr_mn_nat_{cid}_visible = {{ {pgc} {lv} }}",
-              f"\t\t\tmdr_mn_nat_{cid}_click_enabled = {{", "\t\t\t\thas_political_power > 49"]
+              f"\t\t\tmdr_mn_nat_{cid}_click_enabled = {{"]
         o += M.nat_avail(hq, sec, "\t\t\t\t") + ["\t\t\t}",
               f"\t\t\tmdr_mn_inv_{cid}_visible = {{", f"\t\t\t\t{pgc}"] + vis + ["\t\t\t}",
-              f"\t\t\tmdr_mn_inv_{cid}_click_enabled = {{", "\t\t\t\thas_political_power > 24"] + avail + ["\t\t\t}"]
+              f"\t\t\tmdr_mn_inv_{cid}_click_enabled = {{"] + avail + ["\t\t\t}"]
     o += ["\t\t}", "\t}", "}", ""]
     return "\n".join(o)
 

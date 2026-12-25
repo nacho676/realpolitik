@@ -327,18 +327,13 @@ capital = 508
 
 		helicopter_operator_hull_1 = 1
 
-		carrier_hull_1 = 1
 
 		# Legacy hulls for the Thonburi and Ayutthaya designs below; without them the game rejects
 		# those create_equipment_variant calls at load.
 		cruiser_hull_1 = 1
 		battleship_hull_1 = 1
 
-		attack_submarine_hull_1 = 1
-		attack_submarine_hull_2 = 1
-		attack_submarine_hull_3 = 1
 
-		missile_submarine_hull_1 = 1
 
 		aircraft_carrier_engineering = 1
 		aircraft_heli_engineering_1 = 1
@@ -386,6 +381,10 @@ capital = 508
 
 		tech_landing_craft_1 = 1
 		internet_2 = 1
+	}
+	if = { # Realpolitik: not in the 2020 start
+		limit = { NOT = { has_start_date > 2020.1.1 } }
+		set_technology = { carrier_hull_1 = 1 attack_submarine_hull_1 = 1 attack_submarine_hull_2 = 1 attack_submarine_hull_3 = 1 missile_submarine_hull_1 = 1 }
 	}
 
 	if = {
@@ -601,38 +600,44 @@ capital = 508
 		}
 
 		#Matchanu Class https://en.wikipedia.org/wiki/Matchanu-class_submarine
-		create_equipment_variant = {
-			name = "Matchanu Class"
-			type = attack_submarine_hull_3
-			parent_version = 0 #Current Version: 1
-			modules = {
-				fixed_ship_engine_slot = module_sub_diesel_electric_power
-				fixed_ship_radar_slot = module_sonar_3
-				fixed_ship_auxillary_slot = module_torpedoes_2
-				fixed_ship_auxillary_slot_1 = module_torpedoes_2
-				fixed_ship_auxillary_slot_2 = module_sub_esm_1
-				fixed_ship_auxillary_slot_3 = module_fuel_tank
-				fixed_ship_battery_slot = module_anti_ship_torpedoes_2
+		if = { # Realpolitik: not in the 2020 start
+			limit = { NOT = { has_start_date > 2020.1.1 } }
+			create_equipment_variant = {
+				name = "Matchanu Class"
+				type = attack_submarine_hull_3
+				parent_version = 0 #Current Version: 1
+				modules = {
+					fixed_ship_engine_slot = module_sub_diesel_electric_power
+					fixed_ship_radar_slot = module_sonar_3
+					fixed_ship_auxillary_slot = module_torpedoes_2
+					fixed_ship_auxillary_slot_1 = module_torpedoes_2
+					fixed_ship_auxillary_slot_2 = module_sub_esm_1
+					fixed_ship_auxillary_slot_3 = module_fuel_tank
+					fixed_ship_battery_slot = module_anti_ship_torpedoes_2
+				}
+				role_icon_index = 27
 			}
-			role_icon_index = 27
 		}
 
 		#Naga Class
-		create_equipment_variant = {
-			name = "Naga Class"
-			type = missile_submarine_hull_1
-			parent_version = 0 #Current Version: 1
-			modules = {
-				fixed_ship_engine_slot = module_sub_diesel_electric_power
-				fixed_ship_radar_slot = module_sonar_1
-				fixed_ship_auxillary_slot = module_torpedoes_1
-				fixed_ship_auxillary_slot_1 = module_naval_sub_vls_cells_16
-				fixed_ship_auxillary_slot_2 = empty
-				fixed_ship_auxillary_slot_3 = empty
-				fixed_ship_battery_slot = module_anti_ship_torpedoes_1
-				fixed_ship_missile_ammo_slot = module_naval_sub_ammo_land_attack_1
+		if = { # Realpolitik: not in the 2020 start
+			limit = { NOT = { has_start_date > 2020.1.1 } }
+			create_equipment_variant = {
+				name = "Naga Class"
+				type = missile_submarine_hull_1
+				parent_version = 0 #Current Version: 1
+				modules = {
+					fixed_ship_engine_slot = module_sub_diesel_electric_power
+					fixed_ship_radar_slot = module_sonar_1
+					fixed_ship_auxillary_slot = module_torpedoes_1
+					fixed_ship_auxillary_slot_1 = module_naval_sub_vls_cells_16
+					fixed_ship_auxillary_slot_2 = empty
+					fixed_ship_auxillary_slot_3 = empty
+					fixed_ship_battery_slot = module_anti_ship_torpedoes_1
+					fixed_ship_missile_ammo_slot = module_naval_sub_ammo_land_attack_1
+				}
+				role_icon_index = 27
 			}
-			role_icon_index = 27
 		}
 
 		complete_special_project = sp:sp_naval_vessel_project
@@ -756,4 +761,196 @@ capital = 508
 	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists_Trade }
 	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists }
 	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists_Trade }
+}
+
+# Realpolitik 2020 start (herramientas/make_scenario_2020.py)
+2020.8.17 = {
+	# BEGIN make_2020_tech.py (do not edit by hand)
+	set_technology = {
+		AT_upgrade_1 = 1 Anti_tank_2 = 1 Heavy_Anti_tank_2 = 1 IMV_3 = 1 IMV_4 = 1 IMV_5 = 1 advanced_renewables = 1 agriculture_1 = 1 agriculture_2 = 1
+		agriculture_3 = 1 agriculture_4 = 1 aircraft_heli_engineering_2 = 1 artificial_intelligence_1 = 1 artificial_intelligence_2 = 1 artificial_intelligence_3 = 1 body_armor_2 = 1 camouflage_3 = 1 cnc_equipment_2 = 1
+		cnc_equipment_3 = 1 cnc_equipment_4 = 1 composite_production_1 = 1 computing_3 = 1 computing_4 = 1 construction2 = 1 construction3 = 1 construction4 = 1 crispr_1 = 1
+		crispr_2 = 1 early_renewables = 1 edge = 1 electrification_1 = 1 electrification_2 = 1 electrification_3 = 1 energy_efficiency = 1 energy_efficiency2 = 1 energy_efficiency3 = 1
+		energy_efficiency4 = 1 excavation1 = 1 excavation2 = 1 excavation3 = 1 excavation4 = 1 fuel_efficiency = 1 fuel_refining2 = 1 fuel_refining3 = 1 genetics_1 = 1
+		genetics_2 = 1 genetics_3 = 1 genetics_4 = 1 genetics_5 = 1 helicopter_operator_hull_2 = 1 hsupa = 1 improved_renewables = 1 infantry_weapons_3 = 1 infantry_weapons_4 = 1
+		infantry_weapons_5 = 1 internet_3 = 1 internet_4 = 1 internet_5 = 1 internet_access_1 = 1 internet_access_2 = 1 land_drone_equipment_1 = 1 land_drone_equipment_type = 1 land_fort_building_1 = 1
+		land_fort_building_2 = 1 lte = 1 mdr_adapt_tech_1 = 1 mdr_adapt_tech_2 = 1 mdr_ammo_tech_1 = 1 mdr_ammo_tech_2 = 1 mdr_ammo_tech_3 = 1 mdr_ammo_tech_4 = 1 mdr_ammo_tech_5 = 1
+		mdr_clean_tech_1 = 1 mdr_clean_tech_2 = 1 nanofibers_2 = 1 night_vision_3 = 1 printing_2 = 1 railway_system_04 = 1 railway_system_05 = 1 renewables = 1 special_forces_tech_2 = 1
+		special_forces_tech_3 = 1 special_forces_tech_4 = 1 special_forces_tech_5 = 1 squad_automatic_weapon = 1 stronghold_building_1 = 1 support_weapons2 = 1 support_weapons3 = 1 support_weapons4 = 1 tandem_charge_warheads = 1
+		tech_combat_radar_3 = 1 tech_combat_sonar_3 = 1 tech_diesel_power_systems_2 = 1 tech_landing_craft_2 = 1 tech_landing_craft_3 = 1 tech_landing_craft_4 = 1 tech_point_defense_system_3 = 1 tech_submarine_engineering_2 = 1 tech_submarine_engineering_3 = 1
+		tech_turret_missiles_surface_3 = 1 tech_vls_aa_3 = 1 tech_vls_surface_3 = 1 umts = 1 util_vehicle_4 = 1 util_vehicle_5 = 1
+		popup = no
+	}
+	if = { limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			armor_tech_2 = 1 armor_tech_3 = 1 assault_gun_tech = 1 assault_gun_tech_2 = 1 big_autocannon_tech = 1 big_autocannon_tech_2 = 1 defensive_systems = 1 defensive_systems_2 = 1 defensive_systems_3 = 1
+			diesel_engine_tech_3 = 1 diesel_engine_tech_4 = 1 diesel_engine_tech_5 = 1 era_tech = 1 era_tech_2 = 1 era_tech_3 = 1 large_gun_tech = 1 mbt_tech_2 = 1 medium_gun_tech_2 = 1
+			nsb_AA_autocannon_2 = 1 nsb_AA_autocannon_3 = 1 nsb_AA_upgrade_1 = 1 nsb_AA_upgrade_2 = 1 nsb_Anti_Air_1 = 1 nsb_Anti_Air_2 = 1 nsb_SHORAD_missile_2 = 1 nsb_SHORAD_missile_3 = 1 nsb_artillery_2 = 1
+			nsb_artillery_3 = 1 nsb_artillery_ammo_1 = 1 nsb_artillery_ammo_2 = 1 nsb_artillery_ammo_3 = 1 nsb_arty_upgrade_2 = 1 nsb_atgm_tech_2 = 1 nsb_attack_helicopter_tech_2 = 1 nsb_attack_helicopter_tech_3 = 1 nsb_barrel_conversions = 1
+			nsb_defense_tech_2 = 1 nsb_dual_role_missile_1 = 1 nsb_dual_role_missile_2 = 1 nsb_dual_role_missile_3 = 1 nsb_engine_tech_2 = 1 nsb_engine_tech_3 = 1 nsb_fire_modes_1 = 1 nsb_fire_modes_2 = 1 nsb_gun_pods_tech_2 = 1
+			nsb_gun_pods_tech_3 = 1 nsb_gun_technology_2 = 1 nsb_gun_technology_3 = 1 nsb_heavy_atgm_tech_2 = 1 nsb_light_nose_gun_tech_2 = 1 nsb_light_nose_gun_tech_3 = 1 nsb_multiple_atgm_tech_2 = 1 nsb_rocket_pods_tech_2 = 1 nsb_rocket_pods_tech_3 = 1
+			nsb_special_ammo_1 = 1 nsb_special_ammo_2 = 1 nsb_special_ammo_3 = 1 nsb_transport_helicopter_3 = 1 small_autocannon_tech_2 = 1 small_medium_gun_tech_2 = 1 small_medium_gun_tech_3 = 1 tank_ammo_2 = 1 tank_ammo_3 = 1
+			tank_components_tech_2 = 1 tank_components_tech_3 = 1 turbine_engine_tech = 1 turbine_engine_tech_2 = 1 turbine_engine_tech_3 = 1 turbine_engine_tech_4 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "No Step Back" } }
+		set_technology = {
+			AA_upgrade_1 = 1 AA_upgrade_2 = 1 AA_upgrade_3 = 1 APC_2 = 1 APC_3 = 1 APC_4 = 1 APC_5 = 1 Anti_Air_1 = 1 Anti_Air_2 = 1
+			IFV_2 = 1 IFV_3 = 1 IFV_4 = 1 IFV_5 = 1 MBT_2 = 1 MBT_3 = 1 MBT_4 = 1 Rec_tank_1 = 1 Rec_tank_2 = 1
+			SP_Anti_Air_1 = 1 SP_Anti_Air_2 = 1 SP_R_arty_0 = 1 SP_R_arty_1 = 1 SP_R_arty_2 = 1 SP_arty_1 = 1 SP_arty_2 = 1 arty_upgrade_2 = 1 arty_upgrade_3 = 1
+			attack_helicopter_2 = 1 attack_helicopter_3 = 1 tech_arty_1 = 1 tech_arty_2 = 1 transport_helicopter_3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { has_dlc = "By Blood Alone" }
+		set_technology = {
+			ag_weapons_1 = 1 ag_weapons_2 = 1 air_weapons_2 = 1 avionics_1 = 1 avionics_2 = 1 countermeasures_2 = 1 drone_1 = 1 fwdswept_wing_design = 1 gen_3_large = 1
+			gen_3_light = 1 gunship_1 = 1 gunship_2 = 1 naval_weapons_1 = 1 naval_weapons_2 = 1 redundant_1 = 1 redundant_2 = 1 refueling_2 = 1 special_mad_1 = 1
+			special_mad_2 = 1 suicide_drone_1 = 1 tgp_recon_1 = 1 tgp_recon_2 = 1 variable_wing_design = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "By Blood Alone" } }
+		set_technology = {
+			AS_Fighter1 = 1 AS_Fighter2 = 1 AS_Fighter3 = 1 AS_upgrade_1 = 1 Air_Kamikaze1 = 1 Air_UAV1 = 1 CV_L_Strike_fighter1 = 1 CV_L_Strike_fighter2 = 1 CV_MR_Fighter1 = 1
+			CV_MR_Fighter2 = 1 CV_MR_Fighter3 = 1 L_Strike_fighter1 = 1 L_Strike_fighter2 = 1 MR_Fighter2 = 1 MR_Fighter3 = 1 MR_upgrade_1 = 1 Strike_fighter1 = 1 Strike_fighter2 = 1
+			cas1 = 1 cas2 = 1 naval_plane1 = 1 naval_plane2 = 1 naval_plane3 = 1 strategic_bomber1 = 1 strategic_bomber2 = 1 strike_upgrade_1 = 1 transport_plane2 = 1
+			transport_plane3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { has_dlc = "Gotterdammerung" }
+		set_technology = {
+			SAM1 = 1 SAM2 = 1 SAM3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "Gotterdammerung" } }
+		set_technology = {
+			SAM0_non_got = 1 SAM1_non_got = 1 SAM2_non_got = 1 air_defense_non_got = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_2 = 1 decryption_3 = 1 decryption_4 = 1 encryption_2 = 1 encryption_3 = 1 encryption_4 = 1
+			popup = no
+		}
+	}
+	set_grand_doctrine = combined_arms
+	set_sub_doctrine = centralized_command
+	add_mastery = { amount = 70 sub_doctrine = centralized_command }
+	set_sub_doctrine = counter_insurgency_ops
+	add_mastery = { amount = 70 sub_doctrine = counter_insurgency_ops }
+	set_sub_doctrine = survival_school_focus
+	add_mastery = { amount = 70 sub_doctrine = survival_school_focus }
+	set_sub_doctrine = officer_training_focus
+	add_mastery = { amount = 70 sub_doctrine = officer_training_focus }
+	set_sub_doctrine = common_technology_army
+	add_mastery = { amount = 70 sub_doctrine = common_technology_army }
+	set_grand_doctrine = air_battlefield_support
+	set_sub_doctrine = centralized_air_command
+	set_sub_doctrine = multirole_aircraft_designs
+	set_grand_doctrine = green_water
+	set_sub_doctrine = frigate_capitals
+	set_sub_doctrine = coastal_defense
+	if = { limit = { has_dlc = "La Resistance" }
+		create_intelligence_agency = { name = "National Intelligence Agency (NIA)" icon = GFX_intelligence_agency_logo_sia }
+		# Upgrades of the last twenty years were paid long ago: no charge and no change of opinion.
+		set_country_flag = MD_skip_treasury_cost
+		if = { limit = { has_idea = intelligence_community } set_variable = { mdr_2020_ic = intelligence_community_opinion } }
+		upgrade_intelligence_agency = upgrade_passive_defense
+		upgrade_intelligence_agency = upgrade_counter_terror_operations
+		upgrade_intelligence_agency = upgrade_training_centers
+		upgrade_intelligence_agency = upgrade_form_department
+		upgrade_intelligence_agency = upgrade_establish_cyber_operations_division
+		if = { limit = { has_idea = intelligence_community } set_variable = { intelligence_community_opinion = mdr_2020_ic } clear_variable = mdr_2020_ic }
+		clr_country_flag = MD_skip_treasury_cost
+	}
+	# END make_2020_tech.py
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		set_oob = "MDR20A_SIA_nsb"
+		else = { set_oob = "MDR20A_SIA_nonnsb" }
+	}
+	retire_character = SIA_surayud_chulanont
+	retire_character = SIA_sonthi_boonyaratglin
+	if = { limit = { has_dlc = "Man the Guns" }
+		create_equipment_variant = {
+			name = "Pattani Class"
+			type = corvette_hull_3
+			parent_version = 0
+			modules = {
+				fixed_ship_engine_slot = module_light_surface_diesel_power_1
+				fixed_ship_fire_control_system_slot = module_digital_integrated_fire_control
+				fixed_ship_radar_slot = module_radar_2
+				fixed_ship_auxillary_slot = module_naval_missile_mount_quad
+				fixed_ship_battery_slot = module_127mm_guns_2
+				front_1_custom_slot = module_ciws_1
+				rear_1_custom_slot = module_torpedoes_2
+				fixed_ship_missile_ammo_slot = module_naval_ammo_anti_ship_1
+			}
+		}
+	}
+	set_naval_oob = "MDR20N_SIA"
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "MDR20V_SIA_bba"
+		else = { set_air_oob = "MDR20V_SIA_nonbba" }
+	}
+	retire_character = SIA_chumpol_patchusanont
+	retire_character = SIA_sathiraphan_keyanon
+	create_navy_leader = { name = "Luechai Ruddit" portrait_path = "gfx/leaders/generic_admirals/asia/asia_admiral_2.dds" traits = { } skill = 3 attack_skill = 3 defense_skill = 3 maneuvering_skill = 2 coordination_skill = 3 }
+	set_variable = { mdr_2020_treasury = treasury }
+	complete_national_focus = SIA_ministry_of_defence
+	complete_national_focus = SIA_armed_forces_modernization
+	complete_national_focus = SIA_sufficiency_and_the_crown
+	complete_national_focus = SIA_asean_centrality
+	complete_national_focus = SIA_industrial_estates
+	complete_national_focus = SIA_ptt_energy_champion
+	complete_national_focus = SIA_cp_agribusiness_giant
+	complete_national_focus = SIA_asean_customs_window
+	set_variable = { treasury = mdr_2020_treasury }
+	clear_variable = mdr_2020_treasury
+	if = { limit = { has_idea = SIA_ninth_reign_barami } swap_ideas = { remove_idea = SIA_ninth_reign_barami add_idea = SIA_tenth_reign_barami } }
+	if = { limit = { has_idea = SIA_thaksin_ascendant } remove_ideas = SIA_thaksin_ascendant }
+	set_global_flag = GLOBAL_preah_vihear_resolved
+	set_country_flag = SIA_two_thailands_done
+	if = { limit = { NOT = { has_idea = SIA_guided_democracy } } add_ideas = SIA_guided_democracy }
+	if = { limit = { NOT = { has_idea = SIA_deep_south_insurgency_1 } } add_ideas = SIA_deep_south_insurgency_1 }
+	set_country_flag = SIA_ds_active
+	set_variable = { SIA_insurgency_intensity = 17 }
+	set_variable = { SIA_ds_grievance = 43 }
+	if = { limit = { has_dynamic_modifier = { modifier = SIA_crisis_modifier } } remove_dynamic_modifier = { modifier = SIA_crisis_modifier } }
+	set_variable = { SIA_last_ruling_party = 22 }
+	clr_country_flag = generic_election_killswitch
+	set_country_flag = SIA_peoples_power_founded
+	set_country_flag = SIA_pheu_thai_founded
+	set_country_flag = SIA_bhumjaithai_founded
+	kill_country_leader = yes
+	set_popularities = { democratic = 42 communism = 0 fascism = 0 neutrality = 29 nationalist = 29 }
+	set_politics = { ruling_party = nationalist last_election = "2019.3.14" election_frequency = 50 elections_allowed = yes }
+	start_politics_input = yes
+	set_variable = { party_pop_array^1 = 0.18 }
+	set_variable = { party_pop_array^2 = 0.03 }
+	set_variable = { party_pop_array^3 = 0.21 }
+	set_variable = { party_pop_array^14 = 0.04 }
+	set_variable = { party_pop_array^18 = 0.25 }
+	set_variable = { party_pop_array^22 = 0.27 }
+	set_variable = { party_pop_array^23 = 0.02 }
+	set_variable = { ruling_party = 22 }
+	add_to_array = { gov_coalition_array = 1 }
+	add_to_array = { gov_coalition_array = 14 }
+	startup_politics = yes
+	set_variable = { term_limit = 0 }
+	set_variable = { current_term = 1 }
+	kill_country_leader = yes
+	create_country_leader = {
+		name = "Prayut Chan-o-cha"
+		picture = "gfx/leaders/SIA/Portrait_Prayut_Chan_ocha.dds"
+		ideology = Nat_Autocracy
+		desc = "SIA_prayut_chanocha_desc"
+		traits = { nationalist_Nat_Autocracy military_career pro_china capable ruthless }
+	}
 }

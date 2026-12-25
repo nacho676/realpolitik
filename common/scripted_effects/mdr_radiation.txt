@@ -66,7 +66,7 @@ mdr_radiation_world_monthly = {
 			}
 			if = { limit = { check_variable = { mdr_rad < 1 } }
 				set_variable = { mdr_rad = 0 }
-				remove_dynamic_modifier = { modifier = mdr_radiation_state }
+				if = { limit = { has_dynamic_modifier = { modifier = mdr_radiation_state } } remove_dynamic_modifier = { modifier = mdr_radiation_state } }
 				remove_from_array = { global.mdr_rad_states = THIS }
 			}
 			else = { mdr_radiation_state_update = yes }

@@ -500,6 +500,7 @@ mdr_diag_run_world = {
 	set_temp_variable = { mdr_w_retire = 0 }
 	set_temp_variable = { mdr_w_ammo = 0 }
 	set_temp_variable = { mdr_w_food = 0 }
+	set_temp_variable = { mdr_w_debt = 0 }
 	set_temp_variable = { mdr_w_ai = 0 }
 	set_temp_variable = { mdr_w_civil = 0 }
 	set_temp_variable = { mdr_w_unrest = 0 }
@@ -509,6 +510,8 @@ mdr_diag_run_world = {
 	set_temp_variable = { mdr_w_des = 0 }
 	set_temp_variable = { mdr_w_foodcap = 0 }
 	set_temp_variable = { mdr_w_hdi = 0 }
+	set_temp_variable = { mdr_w_hdi_mod = 0 }
+	set_temp_variable = { mdr_w_hdi_fx = 0 }
 	set_temp_variable = { mdr_w_gdp = 0 }
 	set_temp_variable = { mdr_w_pop = 0 }
 	every_country = {
@@ -519,6 +522,7 @@ mdr_diag_run_world = {
 		if = { limit = { has_country_flag = mdr_country_init NOT = { check_variable = { mdr_retire_level > 0 } } } add_to_temp_variable = { mdr_w_retire = 1 } log = "MDR DIAG DETALLE paises sin edad de jubilacion: [This.GetName]" }
 		if = { limit = { mdr_ammo_on = yes OR = { check_variable = { mdr_ammo_k < 0 } check_variable = { mdr_ammo_k > mdr_ammo_capacity_k } } } add_to_temp_variable = { mdr_w_ammo = 1 } log = "MDR DIAG DETALLE paises con municion fuera de rango: [This.GetName]" }
 		if = { limit = { mdr_food_on = yes check_variable = { mdr_food_stock < 0 } } add_to_temp_variable = { mdr_w_food = 1 } log = "MDR DIAG DETALLE paises con comida negativa: [This.GetName]" }
+		if = { limit = { OR = { check_variable = { mdr_debt_level < 0 } check_variable = { mdr_debt_level > 3 } check_variable = { mdr_debt_conf < 0 } check_variable = { mdr_debt_conf > 100 } } } add_to_temp_variable = { mdr_w_debt = 1 } log = "MDR DIAG DETALLE paises con nivel o confianza de deuda fuera de rango: [This.GetName]" }
 		if = { limit = { check_variable = { mdr_pow_ai_held < 0 } } add_to_temp_variable = { mdr_w_ai = 1 } log = "MDR DIAG DETALLE paises con prisioneros negativos: [This.GetName]" }
 		if = { limit = { has_country_flag = mdr_country_init NOT = { check_variable = { mdr_assembly_level > 0 } } } add_to_temp_variable = { mdr_w_civil = 1 } log = "MDR DIAG DETALLE paises sin leyes civiles: [This.GetName]" }
 		if = { limit = { OR = { check_variable = { mdr_unrest_hidden < 0 } check_variable = { mdr_unrest_hidden > 100 } } } add_to_temp_variable = { mdr_w_unrest = 1 } log = "MDR DIAG DETALLE paises con descontento fuera de rango: [This.GetName]" }
@@ -528,6 +532,8 @@ mdr_diag_run_world = {
 		if = { limit = { check_variable = { mdr_desertion_k < 0 } } add_to_temp_variable = { mdr_w_des = 1 } log = "MDR DIAG DETALLE paises con desercion negativa: [This.GetName]" }
 		if = { limit = { mdr_food_on = yes check_variable = { mdr_food_stock > mdr_food_capacity } check_variable = { mdr_food_capacity > 0 } } add_to_temp_variable = { mdr_w_foodcap = 1 } log = "MDR DIAG DETALLE paises con comida por encima de la capacidad: [This.GetName]" }
 		if = { limit = { has_variable = mdr_hdi OR = { check_variable = { mdr_hdi < 0 } check_variable = { mdr_hdi > 1 } } } add_to_temp_variable = { mdr_w_hdi = 1 } log = "MDR DIAG DETALLE paises con IDH fuera de 0 a 1: [This.GetName]" }
+		if = { limit = { has_variable = mdr_hdi NOT = { has_dynamic_modifier = { modifier = mdr_hdi_effects } } } add_to_temp_variable = { mdr_w_hdi_mod = 1 } log = "MDR DIAG DETALLE paises con IDH y sin el modificador de desarrollo humano: [This.GetName]" }
+		if = { limit = { OR = { check_variable = { mdr_hdi_fx_pop < -0.04 } check_variable = { mdr_hdi_fx_pop > 0.04 } check_variable = { mdr_hdi_fx_corr < -0.1 } check_variable = { mdr_hdi_fx_corr > 0.105 } check_variable = { mdr_hdi_fx_drift < -0.07 } check_variable = { mdr_hdi_fx_drift > 0.07 } check_variable = { mdr_hdi_fx_train < -0.05 } check_variable = { mdr_hdi_fx_train > 0.05 } } } add_to_temp_variable = { mdr_w_hdi_fx = 1 } log = "MDR DIAG DETALLE paises con efectos del IDH fuera de rango: [This.GetName]" }
 		if = { limit = { NOT = { check_variable = { gdp_total > 0 } } } add_to_temp_variable = { mdr_w_gdp = 1 } log = "MDR DIAG DETALLE paises con PBI no positivo: [This.GetName]" }
 		if = { limit = { OR = { check_variable = { mdr_diag_pop_sum < 0.95 } check_variable = { mdr_diag_pop_sum > 1.05 } } } add_to_temp_variable = { mdr_w_pop = 1 } log = "MDR DIAG DETALLE paises cuyos partidos no suman 100%: [This.GetName] suma [?mdr_diag_pop_sum]" }
 		set_country_flag = mdr_diag_seen
@@ -570,6 +576,14 @@ mdr_diag_run_world = {
 	}
 	else = {
 		log = "MDR DIAG FALLA Mundo: paises con comida negativa (valor [?mdr_w_food]) [Root.GetName] [GetDateText]"
+		add_to_variable = { global.mdr_diag_bad = 1 }
+	}
+	if = { limit = { check_variable = { mdr_w_debt = 0 } }
+		log = "MDR DIAG OK Mundo: paises con nivel o confianza de deuda fuera de rango"
+		add_to_variable = { global.mdr_diag_ok = 1 }
+	}
+	else = {
+		log = "MDR DIAG FALLA Mundo: paises con nivel o confianza de deuda fuera de rango (valor [?mdr_w_debt]) [Root.GetName] [GetDateText]"
 		add_to_variable = { global.mdr_diag_bad = 1 }
 	}
 	if = { limit = { check_variable = { mdr_w_ai = 0 } }
@@ -642,6 +656,22 @@ mdr_diag_run_world = {
 	}
 	else = {
 		log = "MDR DIAG FALLA Mundo: paises con IDH fuera de 0 a 1 (valor [?mdr_w_hdi]) [Root.GetName] [GetDateText]"
+		add_to_variable = { global.mdr_diag_bad = 1 }
+	}
+	if = { limit = { check_variable = { mdr_w_hdi_mod = 0 } }
+		log = "MDR DIAG OK Mundo: paises con IDH y sin el modificador de desarrollo humano"
+		add_to_variable = { global.mdr_diag_ok = 1 }
+	}
+	else = {
+		log = "MDR DIAG FALLA Mundo: paises con IDH y sin el modificador de desarrollo humano (valor [?mdr_w_hdi_mod]) [Root.GetName] [GetDateText]"
+		add_to_variable = { global.mdr_diag_bad = 1 }
+	}
+	if = { limit = { check_variable = { mdr_w_hdi_fx = 0 } }
+		log = "MDR DIAG OK Mundo: paises con efectos del IDH fuera de rango"
+		add_to_variable = { global.mdr_diag_ok = 1 }
+	}
+	else = {
+		log = "MDR DIAG FALLA Mundo: paises con efectos del IDH fuera de rango (valor [?mdr_w_hdi_fx]) [Root.GetName] [GetDateText]"
 		add_to_variable = { global.mdr_diag_bad = 1 }
 	}
 	if = { limit = { check_variable = { mdr_w_gdp = 0 } }

@@ -92,6 +92,7 @@ my @world = (
 	['Mundo','paises sin edad de jubilacion','mdr_w_retire','has_country_flag = mdr_country_init NOT = { check_variable = { mdr_retire_level > 0 } }'],
 	['Mundo','paises con municion fuera de rango','mdr_w_ammo','mdr_ammo_on = yes OR = { check_variable = { mdr_ammo_k < 0 } check_variable = { mdr_ammo_k > mdr_ammo_capacity_k } }'],
 	['Mundo','paises con comida negativa','mdr_w_food','mdr_food_on = yes check_variable = { mdr_food_stock < 0 }'],
+	['Mundo','paises con nivel o confianza de deuda fuera de rango','mdr_w_debt','OR = { check_variable = { mdr_debt_level < 0 } check_variable = { mdr_debt_level > 3 } check_variable = { mdr_debt_conf < 0 } check_variable = { mdr_debt_conf > 100 } }'],
 	['Mundo','paises con prisioneros negativos','mdr_w_ai','check_variable = { mdr_pow_ai_held < 0 }'],
 	['Mundo','paises sin leyes civiles','mdr_w_civil','has_country_flag = mdr_country_init NOT = { check_variable = { mdr_assembly_level > 0 } }'],
 	['Mundo','paises con descontento fuera de rango','mdr_w_unrest','OR = { check_variable = { mdr_unrest_hidden < 0 } check_variable = { mdr_unrest_hidden > 100 } }'],
@@ -101,6 +102,8 @@ my @world = (
 	['Mundo','paises con desercion negativa','mdr_w_des','check_variable = { mdr_desertion_k < 0 }'],
 	['Mundo','paises con comida por encima de la capacidad','mdr_w_foodcap','mdr_food_on = yes check_variable = { mdr_food_stock > mdr_food_capacity } check_variable = { mdr_food_capacity > 0 }'],
 	['Mundo','paises con IDH fuera de 0 a 1','mdr_w_hdi','has_variable = mdr_hdi OR = { check_variable = { mdr_hdi < 0 } check_variable = { mdr_hdi > 1 } }'],
+	['Mundo','paises con IDH y sin el modificador de desarrollo humano','mdr_w_hdi_mod','has_variable = mdr_hdi NOT = { has_dynamic_modifier = { modifier = mdr_hdi_effects } }'],
+	['Mundo','paises con efectos del IDH fuera de rango','mdr_w_hdi_fx','OR = { check_variable = { mdr_hdi_fx_pop < -0.04 } check_variable = { mdr_hdi_fx_pop > 0.04 } check_variable = { mdr_hdi_fx_corr < -0.1 } check_variable = { mdr_hdi_fx_corr > 0.105 } check_variable = { mdr_hdi_fx_drift < -0.07 } check_variable = { mdr_hdi_fx_drift > 0.07 } check_variable = { mdr_hdi_fx_train < -0.05 } check_variable = { mdr_hdi_fx_train > 0.05 } }'],
 	['Millennium Dawn','paises con PBI no positivo','mdr_w_gdp','NOT = { check_variable = { gdp_total > 0 } }'],
 	['Millennium Dawn','paises cuyos partidos no suman 100%','mdr_w_pop','OR = { check_variable = { mdr_diag_pop_sum < 0.95 } check_variable = { mdr_diag_pop_sum > 1.05 } }'],
 );

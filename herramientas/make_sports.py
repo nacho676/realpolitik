@@ -130,6 +130,27 @@ def effects():
                   "\t\t}"]
         o += ["\t}", "}", ""]
 
+    # Second start, 17 August 2020 (mdr_2020_past.txt): what was already awarded or held, without news or payments.
+    start = date(2020, 8, 17)
+    o += ["# 17 August 2020 start: games already held or awarded. Tokyo waits for July 2021; the works that were under way go on.",
+          "mdr_sports_mark_2020 = {"]
+    for eid, kind, hosts, opening, award, md, es, en in EVENTS:
+        opens = date(*map(int, opening.split(".")))
+        if award and date(*map(int, award.split("."))) > start:
+            continue
+        if opens <= start:
+            o += [f"\tset_global_flag = mdr_sp_{eid}_open"] + ([f"\tset_global_flag = mdr_sp_{eid}_awarded"] if award else [])
+            continue
+        o += [f"\tset_global_flag = mdr_sp_{eid}_awarded",
+              f"\tif = {{ limit = {{ country_exists = {hosts[0]} }}",
+              f"\t\tset_variable = {{ global.mdr_sp_{eid}_host = {hosts[0]}.id }}",
+              f"\t\tset_global_flag = mdr_sp_{eid}_hist",
+              f"\t\t{hosts[0]} = {{ save_global_event_target_as = mdr_sp_{eid}_t }}", "\t}"]
+        days = (opens - start).days
+        if days < 1095:
+            o += [f"\tif = {{ limit = {{ country_exists = {h} NOT = {{ {h} = {{ has_idea = mdr_sp_works }} }} }} {h} = {{ add_timed_idea = {{ idea = mdr_sp_works days = {days} }} }} }}" for h in hosts]
+    o += ["}", ""]
+
     o += ["# Host scope; temp variable mdr_sp_share (share of GDP it pays). Works and stadiums until the opening.",
           "mdr_sp_prepare = {",
           "\tif = { limit = { check_variable = { treasury > 0 } }",

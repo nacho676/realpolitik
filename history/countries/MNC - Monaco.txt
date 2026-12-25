@@ -1,0 +1,312 @@
+capital = 946
+oob = "GENERIC_OOB"
+2000.1.1 = {
+	set_variable = { currency_strength = 0.65 }
+	set_variable = { gdp_per_capita = 128.656 }
+
+	add_ideas = {
+		partially_privatized_healthcare
+		balanced_protections
+		standard_maintenance
+		us_dollar
+		strong_regulations
+
+		stable_growth
+		corruption_level_03
+		international_bankers
+		labour_unions
+		small_medium_business_owners
+		MNC_city_of_casino
+		bureau_03
+		defence_00
+		police_03
+		edu_04
+		health_04
+		social_06
+		consumption_economy
+		no_military
+		volunteer_women
+		intervention_limited_interventionism
+		officer_international_education
+		christian
+		western_country
+		no_currency_backing
+	}
+
+	#Internal Factions Flags
+	set_variable = { international_bankers_opinion = 80 }
+	set_variable = { small_medium_business_owners_opinion = 80 }
+	set_variable = { labour_unions_opinion = 60 }
+
+	#Influence System
+	init_influence = yes
+	set_variable = { domestic_influence_amount = 80 }
+	add_to_array = { influence_array = FRA.id }
+	add_to_array = { influence_array_val = 50 }
+	add_to_array = { influence_array = SWI.id }
+	add_to_array = { influence_array_val = 5 }
+	add_to_array = { influence_array = ITA.id }
+	add_to_array = { influence_array_val = 5 }
+	sort_influence = yes
+
+	set_variable = { debt = 0 } #No Debt
+	set_variable = { int_investments = 21.34 }
+	set_variable = { treasury = 4 }
+	set_variable = { var = corporate_tax_rate value = 18 }
+	set_variable = { var = population_tax_rate value = 21 }
+
+	set_technology = {
+
+		railway_system_01 = 1
+		superior_firepower = 1
+
+		infantry_weapons_1 = 1
+		infantry_weapons_2 = 1
+		infantry_weapons_3 = 1
+		infantry_weapons_4 = 1
+		support_weapons = 1
+		support_weapons2 = 1
+		support_weapons3 = 1
+		tandem_charge_warheads = 1
+		squad_automatic_weapon = 1
+		special_forces_tech_1 = 1
+		special_forces_tech_2 = 1
+
+		cnc_equipment_1 = 1
+		cnc_equipment_2 = 1
+		cnc_equipment_3 = 1
+
+		land_drone_equipment_type = 1
+		land_drone_equipment_1 = 1
+		land_drone_equipment_tech_2 = 1
+
+		Anti_tank_1 = 1
+		util_vehicle_1 = 1
+		Anti_tank_2 = 1
+		AT_upgrade_1 = 1
+
+		Heavy_Anti_tank_1 = 1
+		Heavy_Anti_tank_2 = 1
+
+		combat_eng_equipment = 1
+
+		night_vision_1 = 1
+		night_vision_2 = 1
+		night_vision_3 = 1
+
+		body_armor_1 = 1
+		body_armor_2 = 1
+		camouflage_1 = 1
+		camouflage_2 = 1
+
+		basic_computing = 1
+		integrated_circuit = 1
+		computing_1 = 1
+		microprocessors = 1
+		computing_2 = 1
+
+		radar = 1
+		internet_1 = 1 	#1G
+		internet_2 = 1
+		gprs = 1
+		fuel_silos = 1
+
+		nanofibers_1 = 1
+		nanofibers_2 = 1
+		nanofibers_3 = 1
+		printing_1 = 1
+		printing_2 = 1
+		printing_3 = 1
+		genetics_1 = 1
+		genetics_2 = 1
+		fuel_refining = 1
+		fuel_refining2 = 1
+		energy_efficiency = 1
+		energy_efficiency2 = 1
+		fuel_efficiency = 1
+		early_renewables = 1
+		renewables = 1
+		electrification_1 = 1
+		construction1 = 1
+		stronghold_building_1 = 1
+		land_fort_building_1 = 1
+		construction2 = 1
+	}
+
+	if = {
+		limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_1 = 1
+			decryption_2 = 1
+			encryption_1 = 1
+			encryption_2 = 1
+		}
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+
+		set_technology = {
+			early_airframe_designs = 1
+		}
+		else = {
+			set_technology = {
+				early_fighter = 1
+			}
+		}
+	}
+	if = {
+		limit = { has_dlc = "No Step Back" }
+
+		set_technology = {
+
+			nsb_artillery_1 = 1
+			nsb_artillery_2 = 1
+			nsb_arty_upgrade_1 = 1
+			nsb_artillery_3 = 1 #SBT 155/52 SIAC
+
+
+			nsb_Anti_Air_0 = 1
+			nsb_Anti_Air_1 = 1
+			nsb_AA_upgrade_1 = 1
+			nsb_arty_upgrade_2 = 1
+		}
+
+		else = {
+			set_technology = {
+				SP_arty_0 = 1
+				tech_arty_0 = 1
+				tech_arty_1 = 1
+				arty_upgrade_1 = 1
+				tech_arty_2 = 1 #SBT 155/52 SIAC
+				SP_Anti_Air_0 = 1
+				SP_Anti_Air_1 = 1
+				Anti_Air_0 = 1
+				Anti_Air_1 = 1
+				AA_upgrade_1 = 1
+				arty_upgrade_2 = 1
+			}
+		}
+	}
+
+	set_popularities = {
+		democratic = 89.1
+		communism = 0
+		fascism = 0.0
+		neutrality = 0.0
+		nationalist = 10.9
+	}
+	set_politics = {
+		ruling_party = democratic
+		last_election = "1998.2.1"
+		election_frequency = 60
+		elections_allowed = yes
+	}
+
+	start_politics_input = yes
+	### Party Popularities
+	set_variable = { party_pop_array^0 = 0.495 } #Western_Autocracy
+	set_variable = { party_pop_array^1 = 0.396 } #conservatism
+	set_variable = { party_pop_array^20 = 0.109 } #Nat_Populism
+
+	##Ruling Party
+	set_variable = { ruling_party = 0 } #Western Autocracy
+	startup_politics = yes
+
+	create_country_leader = {
+		name = "Patrick Leclercq"
+		picture = "patrick_leclercq.dds"
+		ideology = Western_Autocracy
+		traits = {
+			western_Western_Autocracy
+			career_politician
+		}
+	}
+
+	recruit_character = MNC_air_chief
+
+
+	# Relation Starting Configuration (moved from on_startup)
+	add_opinion_modifier = { target = CUB modifier = sanctions }
+	add_relation_modifier = { target = USA modifier = USA_World_Economical_Relations }
+	add_relation_modifier = { target = SOV modifier = SOV_World_Economical_Relations }
+	add_relation_modifier = { target = CHI modifier = CHI_World_Economical_Relations }
+	add_relation_modifier = { target = FRA modifier = FRA_World_Economical_Relations }
+	add_relation_modifier = { target = GER modifier = GER_World_Economical_Relations }
+	add_relation_modifier = { target = ENG modifier = ENG_World_Economical_Relations }
+	add_relation_modifier = { target = SPR modifier = SPR_World_Economical_Relations }
+	add_relation_modifier = { target = ITA modifier = ITA_World_Economical_Relations }
+	add_relation_modifier = { target = UKR modifier = UKR_world_economical_relations }
+	add_relation_modifier = { target = ISR modifier = ISR_World_Economical_Relations }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists_Trade }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists_Trade }
+	set_variable = { overall_productivity = 1000 }
+	set_variable = { cb_policy_rate = 3 }
+}
+
+# Realpolitik 2020 start (herramientas/make_scenario_2020.py)
+2020.8.17 = {
+	# BEGIN make_2020_tech.py (do not edit by hand)
+	set_technology = {
+		IMV_3 = 1 advanced_renewables = 1 agriculture_1 = 1 agriculture_2 = 1 agriculture_3 = 1 agriculture_4 = 1 agriculture_5 = 1 artificial_intelligence_1 = 1 artificial_intelligence_2 = 1
+		artificial_intelligence_3 = 1 artificial_intelligence_4 = 1 computing_3 = 1 computing_4 = 1 construction3 = 1 construction4 = 1 construction5 = 1 crispr_1 = 1 crispr_2 = 1
+		edge = 1 electrification_2 = 1 electrification_3 = 1 electrification_4 = 1 energy_efficiency3 = 1 energy_efficiency4 = 1 energy_efficiency5 = 1 excavation1 = 1 excavation2 = 1
+		excavation3 = 1 excavation4 = 1 excavation5 = 1 fuel_refining3 = 1 fuel_refining4 = 1 genetics_3 = 1 genetics_4 = 1 genetics_5 = 1 hsupa = 1
+		improved_renewables = 1 internet_3 = 1 internet_4 = 1 internet_5 = 1 internet_access_1 = 1 internet_access_2 = 1 land_fort_building_2 = 1 land_fort_building_3 = 1 lte = 1
+		mdr_adapt_tech_1 = 1 mdr_adapt_tech_2 = 1 mdr_ammo_tech_1 = 1 mdr_ammo_tech_2 = 1 mdr_ammo_tech_3 = 1 mdr_clean_tech_1 = 1 mdr_clean_tech_2 = 1 mdr_clean_tech_3 = 1 modern_renewables = 1
+		nanofibers_4 = 1 nanofibers_5 = 1 printing_4 = 1 printing_5 = 1 railway_system_02 = 1 railway_system_03 = 1 railway_system_04 = 1 railway_system_05 = 1 railway_system_06 = 1
+		special_forces_tech_3 = 1 umts = 1 util_vehicle_2 = 1 util_vehicle_3 = 1 utility_scale_battery_storage = 1 utility_scale_battery_storage2 = 1
+		popup = no
+	}
+	if = { limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			nsb_AA_autocannon_1 = 1 nsb_SHORAD_missile_1 = 1 nsb_artillery_ammo_1 = 1 nsb_barrel_conversions = 1 nsb_dual_role_missile_1 = 1 nsb_gun_technology_1 = 1 nsb_special_ammo_1 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "No Step Back" } }
+		set_technology = {
+			SP_R_arty_0 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_3 = 1 decryption_4 = 1 encryption_3 = 1 encryption_4 = 1
+			popup = no
+		}
+	}
+	set_grand_doctrine = defence_in_depth
+	set_sub_doctrine = centralized_command
+	set_sub_doctrine = counter_insurgency_ops
+	set_sub_doctrine = reduced_leadership_standards
+	set_sub_doctrine = low_technology_army
+	# END make_2020_tech.py
+	set_variable = { mdr_2020_treasury = treasury }
+	complete_national_focus = GENERIC_political_reform
+	complete_national_focus = GENERIC_international_diplomacy
+	complete_national_focus = GENERIC_build_primary_schools
+	set_variable = { treasury = mdr_2020_treasury }
+	clear_variable = mdr_2020_treasury
+	kill_country_leader = yes
+	set_popularities = { democratic = 98 communism = 0 fascism = 0 neutrality = 2 nationalist = 0 }
+	set_politics = { ruling_party = democratic last_election = "2018.2.5" election_frequency = 60 elections_allowed = yes }
+	start_politics_input = yes
+	set_variable = { party_pop_array^0 = 0.17 }
+	set_variable = { party_pop_array^1 = 0.24 }
+	set_variable = { party_pop_array^2 = 0.02 }
+	set_variable = { party_pop_array^3 = 0.55 }
+	set_variable = { party_pop_array^15 = 0.02 }
+	set_variable = { ruling_party = 3 }
+	startup_politics = yes
+	set_variable = { term_limit = 0 }
+	set_variable = { current_term = 1 }
+	kill_country_leader = yes
+	create_country_leader = {
+		name = "Serge Telle"
+		picture = "gfx/leaders/MNC/serge_telle.dds"
+		ideology = socialism
+		traits = { western_socialism }
+	}
+}

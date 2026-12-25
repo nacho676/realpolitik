@@ -13,10 +13,13 @@ focus_tree = {
 	shared_focus = USoE001
 	shared_focus = POTEF001
 
-	continuous_focus_position = { x = 5000 y = 2500 }
+	continuous_focus_position = { x = 1696 y = 1616 }
 
 	focus = {
 		id = GEO_gergiandream2013
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = georgian_dream_party
 
 		x = 10
@@ -112,6 +115,9 @@ focus_tree = {
 	#geo_elections2013
 	focus = {
 		id = GEO_geo_elections2013
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = geo_elections_ico
 
 		x = 16
@@ -172,6 +178,8 @@ focus_tree = {
 	#shervad_victory
 	focus = {
 		id = GEO_shervad_victory
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = edik_sher_victory
 
 		x = 12
@@ -194,6 +202,9 @@ focus_tree = {
 	#polt_crisis_aknowl
 	focus = {
 		id = GEO_polt_crisis_aknowl
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Georgia_Flag_icon
 
 		x = -2
@@ -224,6 +235,7 @@ focus_tree = {
 	#crush_opposition_dreams
 	focus = {
 		id = GEO_crush_opposition_dreams
+		available = { mdr_2020_open_road = yes }
 		icon = hong_kong_protest
 
 		x = -6
@@ -1935,6 +1947,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_epoch_of_peace
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = govno
 
 		x = 12
@@ -1969,6 +1983,7 @@ focus_tree = {
 	#tskinvali_attack
 	focus = {
 		id = GEO_tskinvali_attack
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = georgian_war_lessons
 
 		x = 12
@@ -1988,12 +2003,19 @@ focus_tree = {
 			divisions_in_state = { size > 0 state = 708 }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				GEO = { controls_state = 705 }
 				SOO = { is_subject_of = ROOT }
 			}
-		}
+				# available of its own
+				date > 2008.06.2
+			controls_state = 708
+			708 = { NOT = { has_border_war = yes } }
+			705 = { NOT = { has_border_war = yes } }
+			divisions_in_state = { size > 0 state = 708 }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_tskinvali_attack"
@@ -2042,6 +2064,7 @@ focus_tree = {
 			}
 			modifier = { factor = 25 GEO_ai_except_russian_nationalist_communist_path = yes }
 			modifier = { factor = 0 GEO_ai_not_except_russian_nationalist_communist_path = yes }
+			modifier = { factor = 0 mdr_start_2020 = yes date < 2030.1.1 } # Realpolitik: 2020 start (make_scenario_2020.py)
 		}
 	}
 	#pmc_support_instr
@@ -2088,6 +2111,9 @@ focus_tree = {
 	#fail_war_geo2008
 	focus = {
 		id = GEO_fail_war_geo2008
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = lostwar_osset
 
 		x = 10
@@ -2132,7 +2158,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			has_country_flag = GEO_won2008_war
 			is_subject = no
 		}
@@ -2310,6 +2336,8 @@ focus_tree = {
 	#bezhenci_help_of_uf
 	focus = {
 		id = GEO_bezhenci_help_of_uf
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = migranti_geo
 
 		x = 10
@@ -2432,6 +2460,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_constitutional_reforms
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dominant_party
 
 		x = 12
@@ -2467,6 +2497,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_anti_corruption_measures
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = goverment_building_sheep
 
 		x = 12
@@ -2514,7 +2546,9 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		bypass = { has_completed_focus = GEO_priznat_abkhazosset }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { has_completed_focus = GEO_priznat_abkhazosset
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_stop_the_war_geo"
@@ -2557,6 +2591,7 @@ focus_tree = {
 	#ukrainian_volunteers_unso
 	focus = {
 		id = GEO_ukrainian_volunteers_unso
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = ukr_nationalist_merc
 
 		x = 12
@@ -2571,14 +2606,17 @@ focus_tree = {
 
 		available = { has_country_flag = GEO_flag_chose_atak }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 			AND = {
 			GEO = { controls_state = 705 }
 			}
 			SOO = { is_subject_of = ROOT }
 			}
-		}
+				# available of its own
+				has_country_flag = GEO_flag_chose_atak
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_ukrainian_volunteers_unso"
@@ -2652,7 +2690,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_EXPENDITURE }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 			SOO = { is_subject_of = ROOT }
 			AND = {
@@ -2660,7 +2699,7 @@ focus_tree = {
 			SOO = { is_subject_of = ROOT }
 			}
 			}
-		}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_us_help_in_war_geo"
@@ -2774,14 +2813,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 			AND = {
 			GEO = { controls_state = 705 }
 			}
 			SOO = { is_subject_of = ROOT }
 			}
-		}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_prepare_for2008_war"
@@ -2814,7 +2854,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { has_country_flag = GEO_flag_chose_peace }
+		available = { mdr_2020_open_road = yes has_country_flag = GEO_flag_chose_peace }
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_compromiss_with_russia"
@@ -2872,6 +2912,8 @@ focus_tree = {
 	#befriend_azeri_geo
 	focus = {
 		id = GEO_befriend_azeri_geo
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = azer_coa
 
 		x = 13
@@ -2908,6 +2950,8 @@ focus_tree = {
 	#befriend_eu
 	focus = {
 		id = GEO_befriend_eu
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = European_Society
 
 		x = 15
@@ -2943,6 +2987,8 @@ focus_tree = {
 	#Government_strenght
 	focus = {
 		id = GEO_government_strenght
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_ETH_re-convene_the_parliament
 
 		x = 10
@@ -2975,6 +3021,8 @@ focus_tree = {
 	#kill_zhvania
 	focus = {
 		id = GEO_kill_zhvania
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = kill_zhvania
 
 		x = 10
@@ -3033,6 +3081,7 @@ focus_tree = {
 	#compromiss_oppos
 	focus = {
 		id = GEO_compromiss_oppos
+		available = { mdr_2020_open_road = yes }
 		icon = BRA_decentralization
 
 		x = 11
@@ -3060,6 +3109,8 @@ focus_tree = {
 	#babax_po_oppos
 	focus = {
 		id = GEO_babax_po_oppos
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = general_strike
 
 		x = 9
@@ -3097,6 +3148,8 @@ focus_tree = {
 	#befriend_ukraine_geo
 	focus = {
 		id = GEO_befriend_ukraine_geo
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pro_ukraine_parties_sheep
 
 		x = 13
@@ -3133,6 +3186,8 @@ focus_tree = {
 	#send_troops_toiraq
 	focus = {
 		id = GEO_send_troops_toiraq
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = iraq_geo_militar
 
 		x = 8
@@ -3160,6 +3215,8 @@ focus_tree = {
 	#adjara_crisis
 	focus = {
 		id = GEO_adjara_crisis
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = adjaria_crisis
 
 		x = 14
@@ -3195,6 +3252,8 @@ focus_tree = {
 	#political_reforms_saak
 	focus = {
 		id = GEO_political_reforms_saak
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = constitut_reforms
 
 		x = 8
@@ -3225,6 +3284,8 @@ focus_tree = {
 	#kviciani_myatezh
 	focus = {
 		id = GEO_kviciani_myatezh
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = kviciani_myatezh
 
 		x = 18
@@ -3258,6 +3319,8 @@ focus_tree = {
 	#clear_adjaria
 	focus = {
 		id = GEO_clear_adjaria
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = clear_adjara
 
 		x = 13
@@ -3293,6 +3356,7 @@ focus_tree = {
 	#discuss_adjara_release
 	focus = {
 		id = GEO_discuss_adjara_release
+		available = { mdr_2020_open_road = yes }
 		icon = free_adjara
 
 		x = 15
@@ -3324,6 +3388,8 @@ focus_tree = {
 	#deal_with_turkey_adjara
 	focus = {
 		id = GEO_deal_with_turkey_adjara
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = turkish_authoritarianism
 
 		x = 14
@@ -3371,6 +3437,9 @@ focus_tree = {
 	#close_monadire
 	focus = {
 		id = GEO_close_monadire
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = kviciani_kill
 
 		x = 17
@@ -3449,7 +3518,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			CHE = { NOT = { is_subject_of = SOV } }
 			has_country_flag = GEO_kvic_acc
 		}
@@ -3475,6 +3544,9 @@ focus_tree = {
 	#deal_with_monadire
 	focus = {
 		id = GEO_deal_with_monadire
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = kviciani_dogovor
 
 		x = 19
@@ -3514,6 +3586,8 @@ focus_tree = {
 	#raskol_soyuz_gruz
 	focus = {
 		id = GEO_raskol_soyuz_gruz
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = shervan_party
 
 		x = 10
@@ -3550,6 +3624,9 @@ focus_tree = {
 	#geo_elections2003
 	focus = {
 		id = GEO_geo_elections2003
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = geo_elections_ico
 
 		x = 10
@@ -3571,6 +3648,9 @@ focus_tree = {
 	#another_victory_shervad
 	focus = {
 		id = GEO_another_victory_shervad
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = eduard_shervan_wins
 
 		x = 10
@@ -3603,6 +3683,8 @@ focus_tree = {
 	#rose_revolution
 	focus = {
 		id = GEO_rose_revolution
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = harsh_revol_podav
 
 		x = 10
@@ -3640,6 +3722,8 @@ focus_tree = {
 	#vneochered_elections
 	focus = {
 		id = GEO_vneochered_elections
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = GEO_Mountain_gulags
 
 		x = 10
@@ -3669,6 +3753,8 @@ focus_tree = {
 	#epoch_of_saakash
 	focus = {
 		id = GEO_epoch_of_saakash
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = saakashvili
 
 		x = 12
@@ -3710,6 +3796,9 @@ focus_tree = {
 	#rustavitwo
 	focus = {
 		id = GEO_rustavitwo
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = rustavi2
 
 		x = -2
@@ -3749,6 +3838,8 @@ focus_tree = {
 	#help_chechens_pankis
 	focus = {
 		id = GEO_help_chechens_pankis
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pankis_help_chechens
 
 		x = 2
@@ -3777,6 +3868,8 @@ focus_tree = {
 	#ensure_for_russians
 	focus = {
 		id = GEO_ensure_for_russians
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = che_rus_deal
 
 		x = 0
@@ -3812,6 +3905,7 @@ focus_tree = {
 	#give_boevikstorussia
 	focus = {
 		id = GEO_give_boevikstorussia
+		available = { mdr_2020_open_road = yes }
 		icon = terror_che
 
 		x = 1
@@ -3850,6 +3944,9 @@ focus_tree = {
 	#release_boeviks
 	focus = {
 		id = GEO_release_boeviks
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = free_chechens
 
 		x = -1
@@ -3892,6 +3989,8 @@ focus_tree = {
 	#pankis_resolve
 	focus = {
 		id = GEO_pankis_resolve
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = contraband_truck
 
 		x = 1
@@ -6201,6 +6300,8 @@ focus_tree = {
 	#prowestern_shervad
 	focus = {
 		id = GEO_prowestern_shervad
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Talk_with_US
 
 		x = 6
@@ -6748,6 +6849,9 @@ focus_tree = {
 	#investigate_saakash
 	focus = {
 		id = GEO_investigate_saakash
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = saakash_nvestig
 
 		x = 12
@@ -7074,6 +7178,8 @@ focus_tree = {
 	#salome_zurab
 	focus = {
 		id = GEO_salome_zurab
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = zurabishvili
 
 		x = 10
@@ -7301,7 +7407,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			eu_trade_above_80 = yes
 			has_completed_focus = GEO_epoch_of_peace
 		}
@@ -7824,7 +7930,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			cis_trade_above_50 = yes
 			has_completed_focus = GEO_epoch_of_peace
 		}
@@ -8001,7 +8107,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			cis_trade_above_50 = yes
 			has_completed_focus = GEO_epoch_of_peace
 		}
@@ -8109,6 +8215,8 @@ focus_tree = {
 	#Georgian Economics
 	focus = {
 		id = GEO_money_from_outside
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = wto
 
 		x = 40
@@ -8150,6 +8258,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_unesco_bablo
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_united_nations
 
 		x = 47
@@ -8186,6 +8296,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_foreign_planning
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = position_armies
 
 		x = 47
@@ -8739,6 +8851,9 @@ focus_tree = {
 
 	focus = {
 		id = GEO_baku_supsa
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = baku_supsa
 
 		x = 51
@@ -8809,6 +8924,9 @@ focus_tree = {
 
 	focus = {
 		id = GEO_tbilisi_ceyhan
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = oil_trade
 
 		x = 0
@@ -8883,6 +9001,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_baku_erzurum
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = baku_erzurum
 
 		x = 0
@@ -9021,6 +9141,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_polminmeet
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_poland3
 
 		x = 1
@@ -9044,6 +9166,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_guam_meeting
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = guam_reorganization
 
 		x = 0
@@ -9108,6 +9232,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_transit_tax
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BLR_Anti_Corruption
 
 		x = 38
@@ -9133,6 +9259,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_tax_reforms
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = better_money_on_fire
 
 		x = 36
@@ -9154,6 +9282,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_tax_amnisty_2004
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_crisis
 
 		x = 36
@@ -9175,6 +9305,7 @@ focus_tree = {
 
 	focus = {
 		id = GEO_privatization_geo
+		available = { mdr_2020_open_road = yes }
 		icon = BRA_economic_liberalization
 
 		x = 35
@@ -9205,6 +9336,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_give_to_our_guys
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_georgia
 
 		x = 37
@@ -9233,6 +9366,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_aboba
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = GEO_Industrialize_the_Countryside
 
 		x = 36
@@ -9790,6 +9925,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_electro_problems
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = electricity
 
 		x = 15
@@ -9820,6 +9957,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_georgian_oil
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = barrels
 
 		x = 0
@@ -10066,6 +10205,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_zestaponi
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ferro_factory
 
 		x = 38
@@ -10182,6 +10323,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_migrant_programs
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = blr_migrant_crisis
 
 		x = 39
@@ -10206,6 +10349,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_prepare_for_crisis2008
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = sing_on_rise
 
 		x = 41
@@ -10297,6 +10442,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_ask_west_for_help
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = eu_investments
 
 		x = 38
@@ -10332,6 +10479,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_kulev_terminal
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = oilrig_design
 
 		x = 38
@@ -11307,6 +11456,8 @@ focus_tree = {
 	#Georgian Military
 	focus = {
 		id = GEO_Military
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Georgian_Armed_Forces_1
 
 		x = 46
@@ -11333,6 +11484,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_kick_russian_troops
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Georgian_Army_1
 
 		x = 46
@@ -11373,6 +11526,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_otkos_army
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = restrictive_gun_laws
 
 		x = 44
@@ -11407,6 +11562,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_traind_and_equip
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = trainandequip
 
 		x = 44
@@ -11434,6 +11591,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_training_sustainability
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = GEO_Artillery_Tactics
 
 		x = 44
@@ -11497,6 +11656,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_mrpi
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = mrpi
 
 		x = 48
@@ -11524,6 +11685,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_iraq_stuff_prepare
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = op_enduring_freedom
 
 		x = 48
@@ -11555,6 +11718,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_reorganization_army
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = georgian_army
 
 		x = 48
@@ -11587,6 +11752,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_lithuania_treaty
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_baltic_states
 
 		x = 46
@@ -11624,6 +11791,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_m4
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = small_arms_west
 
 		x = 49
@@ -13252,6 +13421,8 @@ focus_tree = {
 
 	focus = {
 		id = GEO_afghanistan_intervene
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ger_enduring_freedom
 
 		x = 49

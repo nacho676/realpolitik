@@ -9,9 +9,9 @@ country_event = {
 	desc = { text = mdr_mer.1.d0 trigger = { check_variable = { global.mdr_mer_vote < 90 } } }
 	desc = { text = mdr_mer.1.d1 trigger = { check_variable = { global.mdr_mer_vote > 89 } } }
 	picture = GFX_country_event_mercosur
-	option = { name = mdr_mer.1.a hidden_effect = { mdr_mer_vote_yes = yes } ai_chance = { base = 50 } }
-	option = { name = mdr_mer.1.b hidden_effect = { mdr_mer_vote_no = yes } ai_chance = { base = 10 } }
-	option = { name = mdr_mer.1.c custom_effect_tooltip = mdr_mer_1_c_tt ai_chance = { base = 1 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_mer.1.a executed" name = mdr_mer.1.a hidden_effect = { mdr_mer_vote_yes = yes } ai_chance = { base = 50 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_mer.1.b executed" name = mdr_mer.1.b hidden_effect = { mdr_mer_vote_no = yes } ai_chance = { base = 10 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_mer.1.c executed" name = mdr_mer.1.c custom_effect_tooltip = mdr_mer_1_c_tt ai_chance = { base = 1 } }
 }
 
 # 30 days later: count the votes.
@@ -19,7 +19,7 @@ country_event = {
 	id = mdr_mer.2
 	is_triggered_only = yes
 	hidden = yes
-	immediate = { mdr_mer_resolve = yes }
+	immediate = { log = "[GetDateText]: [This.GetName]: mdr_mer.2 executed" mdr_mer_resolve = yes }
 }
 
 country_event = {
@@ -29,7 +29,7 @@ country_event = {
 	desc = { text = mdr_mer.3.d0 trigger = { has_global_flag = mdr_mer_last_passed } }
 	desc = { text = mdr_mer.3.d1 trigger = { NOT = { has_global_flag = mdr_mer_last_passed } } }
 	picture = GFX_country_event_mercosur
-	option = { name = mdr_mer.3.a ai_chance = { base = 100 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_mer.3.a executed" name = mdr_mer.3.a ai_chance = { base = 100 } }
 }
 
 news_event = {
@@ -50,6 +50,7 @@ country_event = {
 	desc = mdr_mer.5.d
 	picture = GFX_country_event_mercosur
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.5.a executed"
 		name = mdr_mer.5.a
 		set_temp_variable = { treasury_change = 0.9 }
 		modify_treasury_effect = yes
@@ -58,6 +59,7 @@ country_event = {
 		ai_chance = { base = 30 modifier = { factor = 2 mdr_mer_right = yes } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.5.b executed"
 		name = mdr_mer.5.b
 		add_stability = 0.017
 		for_each_scope_loop = {
@@ -68,6 +70,7 @@ country_event = {
 		ai_chance = { base = 30 modifier = { factor = 2 mdr_mer_left = yes } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.5.c executed"
 		name = mdr_mer.5.c
 		add_political_power = 43
 		set_temp_variable = { mdr_mer_add = -3 }
@@ -93,12 +96,14 @@ country_event = {
 	desc = mdr_mer.10.d
 	picture = GFX_country_event_mercosur
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.10.a executed"
 		name = mdr_mer.10.a
 		add_political_power = -17
 		set_country_flag = mdr_mer_wants_back
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.10.b executed"
 		name = mdr_mer.10.b
 		add_war_support = 0.03
 		add_stability = 0.013
@@ -110,6 +115,7 @@ country_event = {
 		ai_chance = { base = 30 modifier = { factor = 3 original_tag = VEN } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.10.c executed"
 		name = mdr_mer.10.c
 		set_country_flag = mdr_mer_looks_east
 		if = {
@@ -132,6 +138,7 @@ country_event = {
 	desc = mdr_mer.11.d
 	picture = GFX_country_event_mercosur
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.11.a executed"
 		name = mdr_mer.11.a
 		add_political_power = 23
 		set_temp_variable = { mdr_mer_add = 5 }
@@ -139,6 +146,7 @@ country_event = {
 		ai_chance = { base = 70 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.11.b executed"
 		name = mdr_mer.11.b
 		set_country_flag = mdr_mer_grudge
 		add_war_support = 0.017
@@ -166,6 +174,7 @@ country_event = {
 	desc = mdr_mer.20.d
 	picture = GFX_report_event_Sicily_Farms
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.20.a executed"
 		name = mdr_mer.20.a
 		custom_effect_tooltip = mdr_mer_20_a_tt
 		set_global_flag = mdr_mer_aftosa_hidden
@@ -175,6 +184,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.20.b executed"
 		name = mdr_mer.20.b
 		add_stability = -0.017
 		set_temp_variable = { treasury_change = -1.9 }
@@ -199,6 +209,7 @@ country_event = {
 	desc = mdr_mer.21.d
 	picture = GFX_report_event_Closed_Factory_1
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.21.a executed"
 		name = mdr_mer.21.a
 		set_temp_variable = { treasury_change = -2.3 }
 		modify_treasury_effect = yes
@@ -226,6 +237,7 @@ country_event = {
 	desc = mdr_mer.22.d
 	picture = GFX_report_event_Mazzette
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.22.a executed"
 		name = mdr_mer.22.a
 		set_temp_variable = { treasury_change = -1.3 }
 		modify_treasury_effect = yes
@@ -236,6 +248,7 @@ country_event = {
 		ai_chance = { base = 50 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.22.b executed"
 		name = mdr_mer.22.b
 		custom_effect_tooltip = mdr_mer_22_b_tt
 		add_political_power = -31
@@ -254,12 +267,14 @@ country_event = {
 	desc = mdr_mer.30.d
 	picture = GFX_ivory_coast_football
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.30.a executed"
 		name = mdr_mer.30.a
 		add_political_power = -7
 		country_event = { id = mdr_mer.31 days = 35 }
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.30.b executed"
 		name = mdr_mer.30.b
 		custom_effect_tooltip = mdr_mer_30_b_tt
 		random_list = { 40 = { add_stability = 0.023 } 60 = { add_stability = -0.031 } }
@@ -274,6 +289,7 @@ country_event = {
 	desc = mdr_mer.31.d
 	picture = GFX_ivory_coast_football
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.31.a executed"
 		name = mdr_mer.31.a
 		add_stability = 0.013
 		if = {
@@ -292,6 +308,7 @@ country_event = {
 	desc = mdr_mer.40.d
 	picture = GFX_report_event_Infrastructure_1
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.40.a executed"
 		name = mdr_mer.40.a
 		one_random_industrial_complex = yes
 		set_temp_variable = { treasury_change = 1.3 }
@@ -301,6 +318,7 @@ country_event = {
 		ai_chance = { base = 95 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.40.b executed"
 		name = mdr_mer.40.b
 		add_political_power = -29
 		set_temp_variable = { treasury_change = 0.4 }
@@ -325,6 +343,7 @@ country_event = {
 	desc = mdr_mer.41.d
 	picture = GFX_brazilian_nativers
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.41.a executed"
 		name = mdr_mer.41.a
 		add_political_power = 27
 		add_war_support = 0.013
@@ -338,6 +357,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.41.b executed"
 		name = mdr_mer.41.b
 		add_stability = -0.031
 		add_political_power = -23
@@ -362,6 +382,7 @@ country_event = {
 	desc = mdr_mer.42.d
 	picture = GFX_const_court_arm
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.42.a executed"
 		name = mdr_mer.42.a
 		add_stability = -0.023
 		clr_global_flag = mdr_mer_bridge_cut
@@ -377,6 +398,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.42.b executed"
 		name = mdr_mer.42.b
 		add_political_power = 13
 		set_temp_variable = { mdr_mer_add = 2 }
@@ -396,6 +418,7 @@ country_event = {
 	desc = mdr_mer.43.d
 	picture = GFX_const_court_arm
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.43.a executed"
 		name = mdr_mer.43.a
 		clr_global_flag = mdr_mer_bridge_cut
 		add_political_power = 17
@@ -412,6 +435,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.43.b executed"
 		name = mdr_mer.43.b
 		add_stability = -0.027
 		add_war_support = 0.017
@@ -433,6 +457,7 @@ country_event = {
 	desc = mdr_mer.50.d
 	picture = GFX_ecu_protest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.50.a executed"
 		name = mdr_mer.50.a
 		add_stability = -0.043
 		add_political_power = 31
@@ -440,6 +465,7 @@ country_event = {
 		ai_chance = { base = 95 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.50.b executed"
 		name = mdr_mer.50.b
 		add_stability = -0.017
 		add_political_power = -37
@@ -459,11 +485,13 @@ country_event = {
 	desc = mdr_mer.51.d
 	picture = GFX_country_event_mercosur
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.51.a executed"
 		name = mdr_mer.51.a
 		hidden_effect = { mdr_mer_par_yes = yes }
 		ai_chance = { base = 80 modifier = { factor = 2 mdr_mer_left = yes } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.51.b executed"
 		name = mdr_mer.51.b
 		add_political_power = -13
 		FROM = { add_opinion_modifier = { target = ROOT modifier = mdr_mer_grateful } }
@@ -481,6 +509,7 @@ country_event = {
 	desc = mdr_mer.52.d
 	picture = GFX_country_event_mercosur
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.52.a executed"
 		name = mdr_mer.52.a
 		custom_effect_tooltip = mdr_mer_52_a_tt
 		hidden_effect = { mdr_mer_ven_enter = yes }
@@ -488,6 +517,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.52.b executed"
 		name = mdr_mer.52.b
 		set_temp_variable = { mdr_mer_add = 3 }
 		mdr_mer_integ_add = yes
@@ -520,6 +550,7 @@ country_event = {
 	desc = mdr_mer.60.d
 	picture = GFX_venez_carac
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.60.a executed"
 		name = mdr_mer.60.a
 		add_political_power = 23
 		add_war_support = 0.017
@@ -529,6 +560,7 @@ country_event = {
 		ai_chance = { base = 95 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.60.b executed"
 		name = mdr_mer.60.b
 		add_political_power = -41
 		set_temp_variable = { mdr_mer_add = -2 }
@@ -550,6 +582,7 @@ country_event = {
 	desc = { text = mdr_mer.61.d1 trigger = { NOT = { has_country_flag = mdr_mer_grudge } } }
 	picture = GFX_country_event_mercosur
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.61.a executed"
 		name = mdr_mer.61.a
 		hidden_effect = { mdr_mer_ven_no = yes }
 		ai_chance = {
@@ -559,6 +592,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.61.b executed"
 		name = mdr_mer.61.b
 		set_temp_variable = { mdr_mer_add = -3 }
 		mdr_mer_integ_add = yes
@@ -576,7 +610,7 @@ country_event = {
 	id = mdr_mer.62
 	is_triggered_only = yes
 	hidden = yes
-	immediate = { mdr_mer_ven_deadline = yes }
+	immediate = { log = "[GetDateText]: [This.GetName]: mdr_mer.62 executed" mdr_mer_ven_deadline = yes }
 }
 
 country_event = {
@@ -586,6 +620,7 @@ country_event = {
 	desc = mdr_mer.70.d
 	picture = GFX_country_event_mercosur
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.70.a executed"
 		name = mdr_mer.70.a
 		set_country_flag = mdr_mer_solo_fta
 		add_political_power = 19
@@ -602,6 +637,7 @@ country_event = {
 		ai_chance = { base = 80 modifier = { factor = 0.3 mdr_mer_left = yes } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.70.b executed"
 		name = mdr_mer.70.b
 		custom_effect_tooltip = mdr_mer_70_b_tt
 		set_temp_variable = { mdr_mer_add = 6 }
@@ -618,6 +654,7 @@ country_event = {
 	desc = mdr_mer.71.d
 	picture = GFX_country_event_mercosur
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.71.a executed"
 		name = mdr_mer.71.a
 		add_political_power = 11
 		FROM = {
@@ -628,6 +665,7 @@ country_event = {
 		ai_chance = { base = 60 modifier = { factor = 2 mdr_mer_left = yes } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.71.b executed"
 		name = mdr_mer.71.b
 		set_temp_variable = { mdr_mer_add = -3 }
 		mdr_mer_integ_add = yes
@@ -644,6 +682,7 @@ country_event = {
 	desc = mdr_mer.72.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.72.a executed"
 		name = mdr_mer.72.a
 		clr_country_flag = mdr_mer_solo_fta
 		set_temp_variable = { mdr_mer_add = 5 }
@@ -652,6 +691,7 @@ country_event = {
 		ai_chance = { base = 70 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.72.b executed"
 		name = mdr_mer.72.b
 		clr_country_flag = mdr_mer_solo_fta
 		set_temp_variable = { treasury_change = 1.3 }
@@ -671,12 +711,14 @@ country_event = {
 	desc = mdr_mer.80.d
 	picture = GFX_report_event_Infrastructure_1
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.80.a executed"
 		name = mdr_mer.80.a
 		add_political_power = -13
 		if = { limit = { country_exists = BRA } BRA = { country_event = { id = mdr_mer.81 days = 9 } } }
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.80.b executed"
 		name = mdr_mer.80.b
 		add_political_power = 11
 		if = {
@@ -694,6 +736,7 @@ country_event = {
 	desc = mdr_mer.81.d
 	picture = GFX_country_event_mercosur
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.81.a executed"
 		name = mdr_mer.81.a
 		set_temp_variable = { treasury_change = -1.1 }
 		modify_treasury_effect = yes
@@ -710,6 +753,7 @@ country_event = {
 		ai_chance = { base = 60 modifier = { factor = 3 mdr_mer_left = yes } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.81.b executed"
 		name = mdr_mer.81.b
 		add_political_power = 13
 		PAR = {
@@ -730,6 +774,7 @@ country_event = {
 	desc = { text = mdr_mer.82.d1 trigger = { NOT = { has_country_flag = mdr_mer_itaipu_grudge } } }
 	picture = GFX_report_event_Infrastructure_1
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.82.a executed"
 		name = mdr_mer.82.a
 		set_temp_variable = { treasury_change = 2.3 }
 		modify_treasury_effect = yes
@@ -741,6 +786,7 @@ country_event = {
 		ai_chance = { base = 30 modifier = { factor = 3 has_country_flag = mdr_mer_itaipu_grudge } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.82.b executed"
 		name = mdr_mer.82.b
 		one_random_industrial_complex = yes
 		set_temp_variable = { treasury_change = -0.7 }
@@ -748,6 +794,7 @@ country_event = {
 		ai_chance = { base = 40 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.82.c executed"
 		name = mdr_mer.82.c
 		set_temp_variable = { treasury_change = 1.3 }
 		modify_treasury_effect = yes
@@ -768,6 +815,7 @@ country_event = {
 	desc = mdr_mer.90.d
 	picture = GFX_report_event_Gun_2
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.90.a executed"
 		name = mdr_mer.90.a
 		custom_effect_tooltip = mdr_mer_90_a_tt
 		army_experience = 13
@@ -779,6 +827,7 @@ country_event = {
 		ai_chance = { base = 40 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.90.b executed"
 		name = mdr_mer.90.b
 		set_temp_variable = { treasury_change = -0.3 }
 		modify_treasury_effect = yes
@@ -791,6 +840,7 @@ country_event = {
 		ai_chance = { base = 40 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.90.c executed"
 		name = mdr_mer.90.c
 		remove_ideas = mdr_mer_blue_helmets
 		clr_global_flag = mdr_mer_haiti_on
@@ -812,6 +862,7 @@ country_event = {
 	}
 	picture = GFX_report_event_Terremoto_2009
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.91.a executed"
 		name = mdr_mer.91.a
 		set_temp_variable = { treasury_change = -0.9 }
 		modify_treasury_effect = yes
@@ -832,7 +883,7 @@ country_event = {
 		}
 		ai_chance = { base = 80 }
 	}
-	option = { name = mdr_mer.91.b add_political_power = -11 ai_chance = { base = 10 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_mer.91.b executed" name = mdr_mer.91.b add_political_power = -11 ai_chance = { base = 10 } }
 }
 
 country_event = {
@@ -842,6 +893,7 @@ country_event = {
 	desc = mdr_mer.100.d
 	picture = GFX_brazilian_nativers
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.100.a executed"
 		name = mdr_mer.100.a
 		add_political_power = 7
 		set_temp_variable = { mdr_mer_add = 5 }
@@ -849,6 +901,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.100.b executed"
 		name = mdr_mer.100.b
 		add_stability = 0.017
 		set_temp_variable = { mdr_mer_add = -5 }
@@ -856,6 +909,7 @@ country_event = {
 		ai_chance = { base = 25 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.100.c executed"
 		name = mdr_mer.100.c
 		add_stability = 0.007
 		if = {
@@ -874,6 +928,7 @@ country_event = {
 	desc = mdr_mer.101.d
 	picture = GFX_report_event_Money_ITA_1
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.101.a executed"
 		name = mdr_mer.101.a
 		add_political_power = 13
 		set_temp_variable = { mdr_mer_add = 6 }
@@ -881,6 +936,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.101.b executed"
 		name = mdr_mer.101.b
 		set_temp_variable = { treasury_change = 0.23 }
 		modify_treasury_effect = yes
@@ -889,6 +945,7 @@ country_event = {
 		ai_chance = { base = 20 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.101.c executed"
 		name = mdr_mer.101.c
 		custom_effect_tooltip = mdr_mer_101_c_tt
 		set_global_flag = mdr_mer_gaucho_found
@@ -905,6 +962,7 @@ country_event = {
 	desc = mdr_mer.102.d
 	picture = GFX_report_event_Gun_Smuggling_1
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.102.a executed"
 		name = mdr_mer.102.a
 		add_political_power = -37
 		decrease_corruption = yes
@@ -913,6 +971,7 @@ country_event = {
 		ai_chance = { base = 50 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.102.b executed"
 		name = mdr_mer.102.b
 		custom_effect_tooltip = mdr_mer_102_b_tt
 		add_political_power = -7
@@ -927,8 +986,9 @@ country_event = {
 	title = mdr_mer.110.t
 	desc = mdr_mer.110.d
 	picture = GFX_fire_the_farmer
-	option = { name = mdr_mer.110.a add_political_power = -19 add_stability = 0.013 ai_chance = { base = 80 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_mer.110.a executed" name = mdr_mer.110.a add_political_power = -19 add_stability = 0.013 ai_chance = { base = 80 } }
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.110.b executed"
 		name = mdr_mer.110.b
 		set_temp_variable = { treasury_change = 1.7 }
 		modify_treasury_effect = yes
@@ -948,6 +1008,7 @@ country_event = {
 	desc = mdr_mer.120.d
 	picture = GFX_report_event_Mazzette
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.120.a executed"
 		name = mdr_mer.120.a
 		add_political_power = -31
 		add_stability = -0.013
@@ -956,12 +1017,14 @@ country_event = {
 		ai_chance = { base = 50 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.120.b executed"
 		name = mdr_mer.120.b
 		add_to_variable = { mdr_mer_debt = 0.37 }
 		add_political_power = -11
 		ai_chance = { base = 40 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.120.c executed"
 		name = mdr_mer.120.c
 		custom_effect_tooltip = mdr_mer_120_c_tt
 		hidden_effect = { mdr_mer_default = yes }
@@ -976,6 +1039,7 @@ country_event = {
 	desc = mdr_mer.121.d
 	picture = GFX_report_event_Closed_Shop
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.121.a executed"
 		name = mdr_mer.121.a
 		set_temp_variable = { treasury_change = -1.9 }
 		modify_treasury_effect = yes
@@ -984,6 +1048,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_mer.121.b executed"
 		name = mdr_mer.121.b
 		add_timed_idea = { idea = mdr_mer_contagion days = 270 }
 		set_temp_variable = { mdr_mer_add = -5 }
@@ -997,5 +1062,5 @@ country_event = {
 	id = mdr_mer.73
 	is_triggered_only = yes
 	hidden = yes
-	immediate = { if = { limit = { has_country_flag = mdr_mer_solo_fta } country_event = { id = mdr_mer.72 } } }
+	immediate = { log = "[GetDateText]: [This.GetName]: mdr_mer.73 executed" if = { limit = { has_country_flag = mdr_mer_solo_fta } country_event = { id = mdr_mer.72 } } }
 }

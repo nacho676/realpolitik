@@ -12,13 +12,13 @@ The law table is herramientas/mercosur_data.py and the events are herramientas/m
 Millennium Dawn's own MERCOSUR (member array, modifier, invitations, accession) is used as it is, never copied.
 Run from the mod folder:  python herramientas/make_mercosur.py
 """
-import struct
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mercosur_eventos
 import mercosur_mapa as MAP
+from org_base import btn, chain, frame, lst, ring_button, save_dds, txt, win
 from mdr_gen import DYN, HIST, MD, ROOT, Mod, influence, money, story
 from mercosur_data import CATS, DECLARATIONS, LAWS, MODS, OFFICES
 
@@ -75,7 +75,7 @@ USED_MODS = [k for k in MODS if any(k in l["mods"] for l in LAWS.values())]
 # ================================================================ triggers
 def triggers():
     t = f"""
-    # Latin American countries: they get the MERCOSUR button instead of the European Union one.
+    # Latin American countries: this window is the first one they see, and only they can campaign for or against the bloc.
     mdr_mer_latam = {{ {tags(LATAM)} }}
     mdr_mer_member = {{ is_in_array = {{ array = {MEMBERS} value = THIS }} }}
     # Government families by Millennium Dawn's ruling party slot (left: 3-7 and 17-19; right: 0-2, 14-16 and 20-23).
@@ -127,14 +127,6 @@ def triggers():
 
 
 # ================================================================ effects
-def chain(var, cases):
-    """if / else_if on a variable: cases = [(value, body)]."""
-    out = ""
-    for n, (v, body) in enumerate(cases):
-        out += f"{'if' if n == 0 else 'else_if'} = {{ limit = {{ check_variable = {{ {var} = {v} }} }} {body} }}\n"
-    return out
-
-
 def hist_date(l):
     return l["hist"] if l["hist"] not in (None, "start") else None
 
@@ -289,7 +281,7 @@ def effects():
     }}
 
     mdr_mer_drop_perks = {{
-        remove_dynamic_modifier = {{ modifier = mdr_mercosur_modifier }}
+        if = {{ limit = {{ has_dynamic_modifier = {{ modifier = mdr_mercosur_modifier }} }} remove_dynamic_modifier = {{ modifier = mdr_mercosur_modifier }} }}
         {leave_offices}
         if = {{ limit = {{ has_idea = mdr_mer_office_1 }} remove_ideas = mdr_mer_office_1 }}
         if = {{ limit = {{ has_idea = mdr_mer_sucre }} remove_ideas = mdr_mer_sucre }}
@@ -779,6 +771,16 @@ def effects():
             }}
         }}
     }}
+    # Player scope: opens the window (mdr_org_show in mdr_orgs.txt, page of the shared button). Outsiders only look.
+    mdr_mer_show = {{
+        set_country_flag = mdr_mer_open
+        if = {{ limit = {{ mdr_mer_latam = yes }} mdr_mer_init_country = yes }}
+        if = {{ limit = {{ NOT = {{ check_variable = {{ mdr_mer_tab > 0 }} }} }} set_variable = {{ mdr_mer_tab = 1 }} }}
+        mdr_mer_shares = yes
+        mdr_mer_odds_calc = yes
+        clr_country_flag = mdr_mer_leave_ask
+        mdr_mer_touch = yes
+    }}
     mdr_mer_adopt_currency = {{ if = {{ limit = {{ has_idea = mdr_mer_sucre }} remove_ideas = mdr_mer_sucre }} add_ideas = mdr_mer_currency add_stability = -0.013 mdr_mer_touch = yes }}
 
     # What reaches the table when nobody is voting. Historical: the real law in its real date. Dynamic: something possible, about twice a year.
@@ -925,8 +927,6 @@ def texts():
           f"§Y{en}§!\\n{den}\\n\\nCosts 35 political power. It needs half the seats: today §Y[?mdr_mer_decl_score|0]%§! would back it. If it fails, we lose 9 more.")
         L(f"MDR_MER_DEC{n}_DTT", f"[!mdr_mer_dec_{n}_click_enabled]", f"[!mdr_mer_dec_{n}_click_enabled]")
     for k, es, en in [
-        ("MDR_MER_OPEN_TT", "§YMERCOSUR§! (Mayús + I)", "§YMERCOSUR§! (Shift + I)"),
-        ("MDR_MER_OPEN_DTT", "Cargos, leyes, Parlasur, Consejo y Banco del Sur.", "Offices, laws, Parlasur, Council and Bank of the South."),
         ("MDR_MER_TITLE", "MERCOSUR", "MERCOSUR"),
         ("MDR_MER_TAB_1", "Cargos", "Offices"), ("MDR_MER_TAB_2", "Información", "Information"), ("MDR_MER_TAB_3", "Parlasur", "Parlasur"),
         ("MDR_MER_TAB_4", "Consejo", "Council"), ("MDR_MER_TAB_5", "Banco", "Bank"),
@@ -960,7 +960,7 @@ def texts():
         ("MDR_MER_C_BM", "En contra (bloque)", "Against (bloc)"), ("MDR_MER_C_BM_TT", "Campaña contra la integración en todo el bloque: entre 1 y 5 puntos menos. Cuesta 91 (61 si presidimos la Comisión de Representantes). Los integracionistas no lo perdonan.", "Campaign against integration across the bloc: 1 to 5 points less. Costs 91 (61 if we chair the Representatives Committee). Integrationists do not forgive it."),
         ("MDR_MER_LEAVE", "Salir del bloque", "Leave the bloc"), ("MDR_MER_LEAVE_TT", "§RAbandonar el MERCOSUR.§! Cuesta 100 de poder político y 3,1% de estabilidad. Perdemos las leyes, los cargos y la moneda del bloque, y quedamos como asociado. El primer clic pregunta; el segundo firma.", "§RLeave MERCOSUR.§! Costs 100 political power and 3.1% stability. We lose the bloc's laws, offices and currency, and stay as an associate. The first click asks; the second signs."),
         ("MDR_MER_LEAVE2", "¿Seguro? Firmar", "Sure? Sign"),
-        ("MDR_MER_PARL_T", "Parlamento del MERCOSUR — [?global.mdr_mer_seats_all|0] bancas", "Parliament of MERCOSUR — [?global.mdr_mer_seats_all|0] seats"),
+        ("MDR_MER_PARL_T", "Parlamento del MERCOSUR: [?global.mdr_mer_seats_all|0] bancas", "Parliament of MERCOSUR: [?global.mdr_mer_seats_all|0] seats"),
         ("MDR_MER_BL1", "§GIntegracionistas§!: §Y[?global.mdr_mer_bl_1|0]§!", "§GIntegrationists§!: §Y[?global.mdr_mer_bl_1|0]§!"), ("MDR_MER_BL2", "§RSoberanistas§!: §Y[?global.mdr_mer_bl_2|0]§!", "§RSovereigntists§!: §Y[?global.mdr_mer_bl_2|0]§!"), ("MDR_MER_BL3", "§CLiberales§!: §Y[?global.mdr_mer_bl_3|0]§!", "§CLiberals§!: §Y[?global.mdr_mer_bl_3|0]§!"),
         ("MDR_MER_H_SEATS", "Bancas", "Seats"), ("MDR_MER_ROW_SEATS", "[?THIS.mdr_mer_seats|Y0]", "[?THIS.mdr_mer_seats|Y0]"),
         ("MDR_MER_DEC_T", "Declaraciones del plenario", "Plenary declarations"),
@@ -1011,7 +1011,7 @@ def tb(var):
 
 def scripted_gui():
     tabs = " ".join(f"mdr_mer_tab_{n}_click = {{ {tb(n)} }}" for n in range(1, 6))
-    sub = lambda n, extra="": f"""context_type = player_context parent_scripted_gui = mdr_mer_gui dirty = global.mdr_mer_dirty
+    sub = lambda n, extra="": f"""context_type = player_context parent_scripted_gui = mdr_org_gui dirty = global.mdr_mer_dirty
         visible = {{ is_ai = no has_country_flag = mdr_mer_open check_variable = {{ mdr_mer_tab = {n} }} {extra} }} ai_enabled = {{ always = no }}"""
     off_props = " ".join(f'mdr_mer_off_{o}_flag = {{ image = "[?global.mdr_mer_off_{o}.GetFlag]" }}' for o in OFFICES)
     off_vis = " ".join(f"mdr_mer_off_{o}_flag_visible = {{ check_variable = {{ global.mdr_mer_off_{o} > 0 }} }}" for o in OFFICES)
@@ -1026,21 +1026,9 @@ def scripted_gui():
     dec_click = " ".join(f"mdr_mer_dec_{n}_click = {{ add_political_power = -35 mdr_mer_declare_{n} = yes }}" for n in DECLARATIONS)
     g = f"""
     scripted_gui = {{
-    # The button sits exactly where the European Union one is, only for Latin American countries (that one is hidden for them).
-    mdr_mer_open_gui = {{
-        context_type = player_context window_name = mdr_mer_open_window
-        visible = {{ is_ai = no mdr_mer_latam = yes }}
-        ai_enabled = {{ always = no }}
-        triggers = {{ mdr_mer_open_button_click_enabled = {{ is_ai = no }} }}
-        effects = {{ mdr_mer_open_button_click = {{
-            if = {{ limit = {{ has_country_flag = mdr_mer_open }} clr_country_flag = mdr_mer_open }}
-            else = {{ set_country_flag = mdr_mer_open mdr_mer_init_country = yes if = {{ limit = {{ NOT = {{ check_variable = {{ mdr_mer_tab > 0 }} }} }} set_variable = {{ mdr_mer_tab = 1 }} }} mdr_mer_shares = yes mdr_mer_odds_calc = yes }}
-            clr_country_flag = mdr_mer_leave_ask
-            mdr_mer_touch = yes }} }}
-        properties = {{ mdr_mer_open_button = {{ x = global.var_missiles_button_x }} }}
-    }}
+    # The button and the arrows are shared by every organisation (make_orgs.py); this window opens with mdr_mer_show.
     mdr_mer_gui = {{
-        context_type = player_context window_name = mdr_mer_window dirty = global.mdr_mer_dirty
+        context_type = player_context window_name = mdr_mer_window parent_scripted_gui = mdr_org_gui dirty = global.mdr_mer_dirty
         visible = {{ is_ai = no has_country_flag = mdr_mer_open }}
         ai_enabled = {{ always = no }}
         triggers = {{ mdr_mer_leave_visible = {{ mdr_mer_member = yes NOT = {{ has_country_flag = mdr_mer_leave_ask }} }}
@@ -1048,7 +1036,6 @@ def scripted_gui():
             mdr_mer_leave_click_enabled = {{ has_political_power > 99.9 has_war = no }} }}
         effects = {{
             {tabs}
-            mdr_mer_close_click = {{ clr_country_flag = mdr_mer_open clr_country_flag = mdr_mer_leave_ask }}
             mdr_mer_leave_click = {{ set_country_flag = mdr_mer_leave_ask mdr_mer_touch = yes }}
             mdr_mer_leave2_click = {{ clr_country_flag = mdr_mer_leave_ask mdr_mer_leave = yes }}
         }}
@@ -1063,8 +1050,8 @@ def scripted_gui():
         triggers = {{
             mdr_mer_susp_btn_click_enabled = {{ mdr_mer_suspendable = yes NOT = {{ tag = ROOT }} ROOT = {{ mdr_mer_can_table = yes }} }}
             mdr_mer_susp_btn_visible = {{ NOT = {{ tag = ROOT }} mdr_mer_suspendable = yes }}
-            mdr_mer_c_hp_click_enabled = {{ has_political_power > 30.9 NOT = {{ has_country_flag = mdr_mer_camp_cd }} }}
-            mdr_mer_c_hm_click_enabled = {{ has_political_power > 30.9 NOT = {{ has_country_flag = mdr_mer_camp_cd }} }}
+            mdr_mer_c_hp_click_enabled = {{ mdr_mer_latam = yes has_political_power > 30.9 NOT = {{ has_country_flag = mdr_mer_camp_cd }} }}
+            mdr_mer_c_hm_click_enabled = {{ mdr_mer_latam = yes has_political_power > 30.9 NOT = {{ has_country_flag = mdr_mer_camp_cd }} }}
             mdr_mer_c_bp_click_enabled = {{ mdr_mer_member = yes NOT = {{ has_country_flag = mdr_mer_campb_cd }} OR = {{ has_political_power > 90.9 AND = {{ check_variable = {{ global.mdr_mer_off_7 = THIS.id }} has_political_power > 60.9 }} }} }}
             mdr_mer_c_bm_click_enabled = {{ mdr_mer_member = yes NOT = {{ has_country_flag = mdr_mer_campb_cd }} OR = {{ has_political_power > 90.9 AND = {{ check_variable = {{ global.mdr_mer_off_7 = THIS.id }} has_political_power > 60.9 }} }} }}
         }}
@@ -1175,36 +1162,14 @@ def scripted_gui():
 def interface():
     o = []
 
-    def txt(name, x, y, w, key, font="hoi_16mbs", align="left", h=20, tt=None):
-        t = f'pdx_tooltip = "{tt}"' if tt else ""
-        return f'instantTextBoxType = {{ name = "{name}" position = {{ x = {x} y = {y} }} font = "{font}" text = "{key}" maxWidth = {w} maxHeight = {h} fixedsize = yes format = {align} {t} }}'
-
-    def btn(name, x, y, key, tt=None, sprite="GFX_euro_general_button_small", font="hoi_16mbs", dtt=None, extra=""):
-        t = f'pdx_tooltip = "{tt}"' if tt else ""
-        d = f'pdx_tooltip_delayed = "{dtt}"' if dtt else ""
-        return f'buttonType = {{ name = "{name}" position = {{ x = {x} y = {y} }} quadTextureSprite = "{sprite}" buttonFont = "{font}" buttonText = "{key}" clicksound = click_default {t} {d} {extra} }}'
-
-    def lst(name, grid, x, y, w, h, sw, sh, cols=1):
-        return (f'containerWindowType = {{ name = "{name}" position = {{ x = {x} y = {y} }} size = {{ width = {w} height = {h} }} margin = {{ top = 4 bottom = 4 }} verticalScrollbar = "right_vertical_slider" '
-                f'background = {{ name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }} '
-                f'gridboxType = {{ name = "{grid}" position = {{ x = 0 y = 0 }} size = {{ width = 100%% height = 100%% }} slotsize = {{ width = {sw} height = {sh} }} format = "UPPER_LEFT" max_slots_horizontal = {cols} }} }}')
-
-    def win(name, body, x=0, y=0, w=659, h=665):
-        return f'containerWindowType = {{ name = "{name}" position = {{ x = {x} y = {y} }} size = {{ width = {w} height = {h} }} {body} }}'
-
-    # button, same place and scale as Millennium Dawn's European Union button
-    o.append('''containerWindowType = { name = "mdr_mer_open_window" position = { x = 742 y = 38 }
-        buttonType = { name = "mdr_mer_open_button" spriteType = "GFX_mdr_mer_button" position = { x = 0 y = 0 } shortcut = "shift+i" pdx_tooltip = "MDR_MER_OPEN_TT" pdx_tooltip_delayed = "MDR_MER_OPEN_DTT" scale = 0.9 } }''')
     main = txt("mdr_mer_title", 180, 35, 295, "MDR_MER_TITLE", "hoi_36header", "center", 40)
     main += btn("mdr_mer_map_btn", 575, 15, "", "MDR_MER_MAP_BTN_TT", "GFX_help_button_custom", dtt="MDR_MER_MAP_BTN_DTT", extra=f'web_link = "{LINK.format("es")}"')
     main += btn("mdr_mer_map_btn_en", 545, 21, "MDR_MER_LIST_EN", "MDR_MER_LIST_EN_TT", "GFX_tiled_window_transparent", extra=f'size = {{ x = 28 y = 22 }} web_link = "{LINK.format("en")}"')
-    main += btn("mdr_mer_close", 610, 15, "", "DIPLOMACY_CLOSE", "GFX_closebutton", extra='shortcut = "ESCAPE"')
     for n in range(1, 6):
         main += btn(f"mdr_mer_tab_{n}", 15 + (n - 1) * 125, 105, f"MDR_MER_TAB_{n}", f"MDR_MER_TAB_{n}_TT", font="hoi_18mbs")
     main += btn("mdr_mer_leave", 18, 600, "MDR_MER_LEAVE", "MDR_MER_LEAVE_TT") + btn("mdr_mer_leave2", 18, 600, "MDR_MER_LEAVE2", "MDR_MER_LEAVE_TT")
     main += txt("mdr_mer_foot", 160, 612, 480, "MDR_MER_LAWS_N", align="right")
-    o.append(f'''containerWindowType = {{ name = "mdr_mer_window" size = {{ width = 659 height = 665 }} position = {{ x = 215 y = 0 }} clipping = no orientation = center origo = center moveable = yes
-        background = {{ name = "Background" quadTextureSprite = "GFX_mdr_mer_background" }} {main} }}''')
+    o.append(win("mdr_mer_window", main))       # a page of mdr_org_window (make_orgs.py), that has the background, the close button and the dragging
     # tab 1: offices, 3 x 3 on the grid of the European Union window
     b = ""
     for o_id in OFFICES:
@@ -1281,17 +1246,10 @@ def interface():
 def art():
     import numpy as np
     from PIL import Image, ImageDraw, ImageFilter
-    OUT.mkdir(parents=True, exist_ok=True)
-
-    def save(img, name):
-        a = np.array(img.convert("RGBA"), dtype=np.uint8)
-        h, w = a.shape[:2]
-        head = struct.pack("<4s7I", b"DDS ", 124, 0x100F, h, w, w * 4, 0, 1) + b"\0" * 44
-        head += struct.pack("<2I4s5I", 32, 0x41, b"\0\0\0\0", 32, 0xFF0000, 0xFF00, 0xFF, 0xFF000000) + struct.pack("<5I", 0x1000, 0, 0, 0, 0)
-        (OUT / f"{name}.dds").write_bytes(head + a[:, :, [2, 1, 0, 3]].tobytes())
+    save = lambda img, name: save_dds(img, OUT / f"{name}.dds")
 
     # The bloc's emblem as in Millennium Dawn's event picture: four stars of the Southern Cross over a green horizon.
-    STARS = [(0.455, 0.175), (0.36, 0.285), (0.565, 0.245), (0.49, 0.48)]
+    STARS = MAP.STARS
 
     def emblem(size, bg, star, arc):
         s = size * 8
@@ -1312,35 +1270,15 @@ def art():
         d.ellipse([s / 2 - R + 0.12 * s, cy - R, s / 2 + R + 0.12 * s, cy + R], outline=arc, width=int(0.055 * s))
         return im
 
-    eu = Image.open(MD / "gfx/interface/help_gui/EU_help_button_custom.dds").convert("RGBA")
-    w, h = eu.size
-    A = np.array(eu).astype(float)
-    # Inside of the ring: keep Millennium Dawn's frame, shadow and shine, replace only the blue field with its stars.
-    yy, xx = np.mgrid[0:h, 0:w]
-    cx, cy = (w - 1) / 2, (h - 1) / 2
-    rad = np.hypot(xx - cx, yy - cy)
-    blue = (A[:, :, 2] > A[:, :, 0] + 25) & (A[:, :, 3] > 200)
-    r_in = rad[blue].max()
-    face = emblem(w, (244, 246, 250, 255), (23, 62, 140, 255), (35, 150, 62, 255)).resize((w, h), Image.LANCZOS)
-    F_ = np.array(face).astype(float)
-    # shading of the original field: brighter on top, darker at the bottom and near the rim
-    shade = np.clip(1.06 - 0.20 * (yy / h) - 0.24 * np.clip((rad / r_in - 0.72) / 0.28, 0, 1) ** 2, 0, 1.05)
-    F_[:, :, :3] = np.clip(F_[:, :, :3] * shade[:, :, None], 0, 255)
-    k = np.clip(r_in + 0.5 - rad, 0, 1)[:, :, None]
-    res = A.copy()
-    res[:, :, :3] = A[:, :, :3] * (1 - k) + F_[:, :, :3] * k
-    save(Image.fromarray(res.astype(np.uint8), "RGBA"), "button")
+    save(ring_button(lambda w: emblem(w, (244, 246, 250, 255), (23, 62, 140, 255), (35, 150, 62, 255))), "button")
 
     # Window: Millennium Dawn's European frame; the header trades the circuit pattern for the southern sky.
-    bg = Image.open(MD / "gfx/interface/euro/eu_ui_rework.dds").convert("RGBA")
-    sky = Image.new("RGBA", bg.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(sky)
     rng = np.random.default_rng(7)
 
-    def band(x0, y0, x1, y1, group):
-        g = Image.new("RGBA", (x1 - x0, y1 - y0))
+    def band(w, H, top):
+        x0, x1, group = 0, w, [66, 570] if top else []
+        g = Image.new("RGBA", (w, H))
         gd = ImageDraw.Draw(g)
-        H = y1 - y0
         for y in range(H):
             t = y / H
             gd.line([(0, y), (x1 - x0, y)], fill=(int(10 + 10 * t), int(26 + 26 * t), int(58 + 34 * t), 255))
@@ -1353,24 +1291,7 @@ def art():
                 gd.polygon([(X, Y - r), (X + r * .28, Y - r * .28), (X + r, Y), (X + r * .28, Y + r * .28), (X, Y + r), (X - r * .28, Y + r * .28), (X - r, Y), (X - r * .28, Y - r * .28)], fill=(226, 236, 255, 255))
         gd.arc([-400, H - 9, x1 - x0 + 400, H + 60], 180, 360, fill=(44, 138, 70, 255), width=2)
         return g
-    base = np.array(bg).astype(float)
-    for (x0, y0, x1, y1, grp) in ((13, 13, 637, 92, [66, 570]), (13, 582, 637, 634, [])):
-        g = np.array(band(x0, y0, x1, y1, grp)).astype(float)
-        cut = base[y0:y1, x0:x1].copy()
-        # only where the original shows the blue pattern (the title plate stays)
-        mask = Image.fromarray(((cut[:, :, 2] >= cut[:, :, 0] - 4) * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(5))
-        if grp:
-            pm = np.array(mask)
-            pm[:, :] = 255
-            pm[14:70, 126:502] = 0
-            mask = Image.fromarray(pm)
-        else:
-            mask = Image.fromarray(np.full(cut.shape[:2], 255, np.uint8))
-        k = (np.array(mask) / 255.0)[:, :, None]
-        ed = np.minimum.reduce([np.arange(y1 - y0)[:, None].repeat(x1 - x0, 1), (y1 - y0 - 1 - np.arange(y1 - y0))[:, None].repeat(x1 - x0, 1), np.arange(x1 - x0)[None, :].repeat(y1 - y0, 0), (x1 - x0 - 1 - np.arange(x1 - x0))[None, :].repeat(y1 - y0, 0)])
-        g[:, :, :3] *= np.clip(0.35 + ed / 9.0, 0.35, 1)[:, :, None]
-        base[y0:y1, x0:x1, :3] = cut[:, :, :3] * (1 - k) + g[:, :, :3] * k
-    save(Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), "RGBA"), "background")
+    save(frame(band), "background")
 
     # Row of the law list in the Council tab: Millennium Dawn's own button, widened.
     bt = Image.open(MD / "gfx/interface/euro/euro_general_button_small.dds").convert("RGBA")
@@ -1378,7 +1299,7 @@ def art():
     # The law list itself, for the browser.
     (ROOT / "docs").mkdir(exist_ok=True)
     for k, lg in enumerate(("es", "en")):
-        MAP.draw(k, STARS).save(ROOT / f"docs/leyes_mercosur_{lg}.png", optimize=True)
+        MAP.draw(k).save(ROOT / f"docs/leyes_mercosur_{lg}.png", optimize=True)
 
 
 if __name__ == "__main__":

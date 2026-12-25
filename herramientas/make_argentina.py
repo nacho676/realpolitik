@@ -202,7 +202,7 @@ def gen_tree(icons):
             out.append("\t\tai_will_do = {")
             out.append(f"\t\t\tbase = {base}")
             for fac, trig in mods:
-                out.append(f"\t\t\tmodifier = {{ factor = {fac} {trig} }}")
+                out.append(f"\t\t\tmodifier = {{ {fac if isinstance(fac, str) else f'factor = {fac}'} {trig} }}")
             out.append("\t\t}")
         else:
             out.append(f"\t\tai_will_do = {{ base = {x['ai']} }}")
@@ -298,6 +298,7 @@ def main():
     alts = sum(any(len(g) > 1 for g in x["pre"]) for x in F)
     print(f"{joins} joins, {alts} with alternatives, {sum(bool(x['mutex']) for x in F)} exclusive, {len(F) - len(kids)} ends")
     print(f"{len(F)} focuses, tree width {max_x}, {len(IDEAS)} spirits, {len(SHORTCUTS)} guides")
+    __import__("caminos_ia").events()
 
 
 if __name__ == "__main__":

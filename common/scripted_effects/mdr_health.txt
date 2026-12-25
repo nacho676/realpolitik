@@ -184,7 +184,7 @@ mdr_pan_deaths = {
 	if = { limit = { check_variable = { population_total_m > 0.4 } } set_temp_variable = { mdr_pan_pop = population_total_m } }
 	set_temp_variable = { mdr_pan_month = 0 }
 	# COVID: 0.095 thousand per million inhabitants a month at full strength.
-	if = { limit = { OR = { has_idea = COVID_pandemic_impact has_idea = COVID_pandemic_origin } }
+	if = { limit = { mdr_pan_has_covid = yes }
 		set_temp_variable = { mdr_pan_add = mdr_pan_pop }
 		multiply_temp_variable = { mdr_pan_add = 95 }
 		divide_temp_variable = { mdr_pan_add = 1000 }
@@ -281,7 +281,7 @@ mdr_pan_shield_ready = {
 
 # Country scope; ROOT pays for a vaccine campaign against whatever is loose (see mdr_health_decisions.txt).
 mdr_pan_vaccinate = {
-	if = { limit = { OR = { has_idea = COVID_pandemic_impact has_idea = COVID_pandemic_origin } }
+	if = { limit = { mdr_pan_has_covid = yes }
 		country_event = { id = mdr_covid.1 days = 30 }
 	}
 	else_if = { limit = { OR = { has_idea = pandemic_swine_flu_impact has_idea = pandemic_swine_flu_origin } }

@@ -1,5 +1,14 @@
 # Pandemic panel conditions (mdr_health.txt).
 
+# COVID-19 in the country: Millennium Dawn's two spirits, or ours in the 17 August 2020 start (no economic blow, mdr_2020_past.txt).
+mdr_pan_has_covid = {
+	OR = {
+		has_idea = COVID_pandemic_impact
+		has_idea = COVID_pandemic_origin
+		has_idea = mdr_covid_wave
+	}
+}
+
 mdr_pandemic_active_any = {
 	NOT = { has_game_rule = { rule = mdr_rule_covid option = disabled } }
 	OR = {
@@ -15,6 +24,7 @@ mdr_pan_is_sick = {
 	OR = {
 		has_idea = COVID_pandemic_impact
 		has_idea = COVID_pandemic_origin
+		has_idea = mdr_covid_wave
 		has_idea = pandemic_swine_flu_impact
 		has_idea = pandemic_swine_flu_origin
 		has_idea = pandemic_ebola_outbreak
@@ -27,10 +37,18 @@ mdr_pan_is_sick = {
 mdr_pan_vaccines_available = {
 	OR = {
 		AND = {
-			OR = { has_idea = COVID_pandemic_impact has_idea = COVID_pandemic_origin }
+			mdr_pan_has_covid = yes
 			OR = {
 				has_global_flag = mdr_covid_vaccines_started
-				AND = { has_global_flag = mdr_out_covid date > 2020.9.1 }
+				AND = {
+					has_global_flag = mdr_out_covid
+					date > 2020.9.1
+					# A game that starts in August 2020 waits for the real approvals, or for its own random date.
+					OR = {
+						NOT = { mdr_start_2020 = yes }
+						AND = { date > 2020.12.7 NOT = { has_game_rule = { rule = mdr_rule_covid option = dynamic } } }
+					}
+				}
 			}
 		}
 		AND = {

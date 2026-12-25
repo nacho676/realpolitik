@@ -53,6 +53,13 @@ mdr_ammo_update_capacity = {
 	# All-out fighting: 40 boxes a day per thousand soldiers deployed.
 	set_variable = { mdr_ammo_use_max_k = deployed_army_manpower_k }
 	multiply_variable = { mdr_ammo_use_max_k = 0.04 }
+	# 2020 start, countries without one arms factory. In peace, routine purchases that cover most of the drills; at war (Houthis, Yemen, Somalia,
+	# Taliban), workshops, foreign friends and smugglers: about what a quiet front spends.
+	if = { limit = { mdr_start_2020 = yes check_variable = { num_of_military_factories < 1 } }
+		set_variable = { mdr_ammo_gain_k = mdr_ammo_use_max_k }
+		if = { limit = { has_war = yes } multiply_variable = { mdr_ammo_gain_k = 0.13 } }
+		else = { multiply_variable = { mdr_ammo_gain_k = 0.031 } }
+	}
 	# Price of the production focus decision: 0.075% of GDP.
 	set_variable = { mdr_ammo_focus_cost = gdp_total }
 	multiply_variable = { mdr_ammo_focus_cost = 0.00075 }
@@ -101,6 +108,13 @@ mdr_ammo_weekly = {
 		clamp_temp_variable = { var = mdr_ammo_training min = 0 }
 		multiply_temp_variable = { mdr_ammo_training = 2 }
 		divide_temp_variable = { mdr_ammo_training = 7 }
+		# 2020 start: experience also comes from advisers, missions abroad and doctrine, so Monaco, without a single division, fired 60 boxes a
+		# day. At most about ten days of all-out fighting a year.
+		if = { limit = { mdr_start_2020 = yes }
+			set_temp_variable = { mdr_ammo_training_max = mdr_ammo_use_max_k }
+			multiply_temp_variable = { mdr_ammo_training_max = 0.027 }
+			clamp_temp_variable = { var = mdr_ammo_training max = mdr_ammo_training_max }
+		}
 		add_to_variable = { mdr_ammo_drill_k = mdr_ammo_training }
 	}
 	add_to_variable = { mdr_ammo_use_k = mdr_ammo_drill_k }

@@ -1,0 +1,394 @@
+add_namespace = mdr_uld
+
+# Ultimatums from the right-click menu (common/scripted_effects/mdr_ult_demand.txt). In every window the first option is what silence means.
+
+# The player chooses what to demand. Everything was worked out in mdr_uld_build.
+country_event = {
+	id = mdr_uld.1
+	title = mdr_uld.1.t
+	desc = mdr_uld.1.d
+	picture = GFX_politics_negotiations
+	is_triggered_only = yes
+	timeout_days = 7
+
+	immediate = {
+		hidden_effect = {
+			var:mdr_uld_to = { save_event_target_as = mdr_uld_t }
+			if = { limit = { check_variable = { mdr_uld_vic > 0 } } var:mdr_uld_vic = { save_event_target_as = mdr_uld_v } }
+			if = { limit = { check_variable = { mdr_uld_state > 0 } } var:mdr_uld_state = { save_event_target_as = mdr_uld_st } }
+		}
+	}
+
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.1.a executed"
+		name = mdr_uld.1.a
+		hidden_effect = { clr_country_flag = mdr_uld_menu }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.1.war executed"
+		name = mdr_uld.1.war
+		trigger = { has_political_power > 66 check_variable = { mdr_uld_vic > 0 } }
+		custom_effect_tooltip = mdr_uld_war_tt
+		custom_effect_tooltip = mdr_uld_send_tt
+		add_political_power = -67
+		hidden_effect = {
+			set_variable = { mdr_uld_type = 1 }
+			set_variable = { mdr_uld_prob = mdr_uld_p1 }
+			mdr_uld_send = yes
+		}
+		ai_chance = { base = 0 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.1.land executed"
+		name = mdr_uld.1.land
+		trigger = { has_political_power > 66 check_variable = { mdr_uld_state > 0 } }
+		custom_effect_tooltip = mdr_uld_land_tt
+		custom_effect_tooltip = mdr_uld_send_tt
+		add_political_power = -67
+		hidden_effect = {
+			set_variable = { mdr_uld_type = 2 }
+			set_variable = { mdr_uld_prob = mdr_uld_p2 }
+			mdr_uld_send = yes
+		}
+		ai_chance = { base = 0 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.1.nuke executed"
+		name = mdr_uld.1.nuke
+		trigger = { has_political_power > 66 event_target:mdr_uld_t = { mdr_uld_has_nuke = yes } }
+		custom_effect_tooltip = mdr_uld_nuke_tt
+		custom_effect_tooltip = mdr_uld_send_tt
+		add_political_power = -67
+		hidden_effect = {
+			set_variable = { mdr_uld_type = 3 }
+			set_variable = { mdr_uld_prob = mdr_uld_p3 }
+			mdr_uld_send = yes
+		}
+		ai_chance = { base = 0 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.1.embargo executed"
+		name = mdr_uld.1.embargo
+		trigger = { has_political_power > 66 event_target:mdr_uld_t = { mdr_uld_has_embargo = yes } }
+		custom_effect_tooltip = mdr_uld_embargo_tt
+		custom_effect_tooltip = mdr_uld_send_tt
+		add_political_power = -67
+		hidden_effect = {
+			set_variable = { mdr_uld_type = 4 }
+			set_variable = { mdr_uld_prob = mdr_uld_p4 }
+			mdr_uld_send = yes
+		}
+		ai_chance = { base = 0 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.1.strait executed"
+		name = mdr_uld.1.strait
+		trigger = { has_political_power > 66 check_variable = { mdr_uld_strait > 0 } }
+		custom_effect_tooltip = mdr_uld_strait_tt
+		custom_effect_tooltip = mdr_uld_send_tt
+		add_political_power = -67
+		hidden_effect = {
+			set_variable = { mdr_uld_type = 5 }
+			set_variable = { mdr_uld_prob = mdr_uld_p5 }
+			mdr_uld_send = yes
+		}
+		ai_chance = { base = 0 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.1.gov executed"
+		name = mdr_uld.1.gov
+		trigger = { has_political_power > 66 check_variable = { mdr_uld_gov > -1 } }
+		custom_effect_tooltip = mdr_uld_gov_tt
+		custom_effect_tooltip = mdr_uld_send_tt
+		add_political_power = -67
+		hidden_effect = {
+			set_variable = { mdr_uld_type = 6 }
+			set_variable = { mdr_uld_prob = mdr_uld_p6 }
+			mdr_uld_send = yes
+		}
+		ai_chance = { base = 0 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.1.army executed"
+		name = mdr_uld.1.army
+		trigger = { has_political_power > 66 event_target:mdr_uld_t = { mdr_uld_has_army = yes } }
+		custom_effect_tooltip = mdr_uld_army_tt
+		custom_effect_tooltip = mdr_uld_send_tt
+		add_political_power = -67
+		hidden_effect = {
+			set_variable = { mdr_uld_type = 7 }
+			set_variable = { mdr_uld_prob = mdr_uld_p7 }
+			mdr_uld_send = yes
+		}
+		ai_chance = { base = 0 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.1.next executed"
+		name = mdr_uld.1.next
+		trigger = { check_variable = { mdr_uld_n > 1 } }
+		custom_effect_tooltip = mdr_uld_next_tt
+		hidden_effect = {
+			add_to_variable = { mdr_uld_i = 1 }
+			set_country_flag = { flag = mdr_uld_menu days = 9 value = 1 }
+			mdr_uld_build = yes
+			country_event = { id = mdr_uld.1 }
+		}
+		ai_chance = { base = 0 }
+	}
+}
+
+# The target answers. The AI follows the roll of mdr_uld_roll, that is, the chance the sender saw.
+country_event = {
+	id = mdr_uld.2
+	title = mdr_uld.2.t
+	desc = { text = mdr_uld.2.d_war trigger = { check_variable = { mdr_uldr_type = 1 } } }
+	desc = { text = mdr_uld.2.d_land trigger = { check_variable = { mdr_uldr_type = 2 } } }
+	desc = { text = mdr_uld.2.d_nuke trigger = { check_variable = { mdr_uldr_type = 3 } } }
+	desc = { text = mdr_uld.2.d_embargo trigger = { check_variable = { mdr_uldr_type = 4 } } }
+	desc = { text = mdr_uld.2.d_strait trigger = { check_variable = { mdr_uldr_type = 5 } } }
+	desc = { text = mdr_uld.2.d_gov trigger = { check_variable = { mdr_uldr_type = 6 } } }
+	desc = { text = mdr_uld.2.d_army trigger = { check_variable = { mdr_uldr_type = 7 } } }
+	picture = GFX_politics_negotiations
+	is_triggered_only = yes
+	timeout_days = 7
+
+	immediate = {
+		hidden_effect = {
+			var:mdr_ult_sender = { save_event_target_as = mdr_uld_s }
+			if = { limit = { check_variable = { mdr_uldr_type = 1 } } var:mdr_uldr_vic = { save_event_target_as = mdr_uld_v } }
+			if = { limit = { check_variable = { mdr_uldr_type = 2 } } var:mdr_uldr_state = { save_event_target_as = mdr_uld_st } }
+			mdr_uld_roll = yes
+		}
+	}
+
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.2.a executed"
+		name = mdr_uld.2.a
+		custom_effect_tooltip = mdr_uld_reject_tt
+		add_war_support = 0.037
+		hidden_effect = { mdr_uld_reject = yes }
+		ai_chance = {
+			base = 10
+			modifier = { factor = 0 has_country_flag = mdr_uldr_yes }
+		}
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.2.b executed"
+		name = mdr_uld.2.b
+		if = { limit = { check_variable = { mdr_uldr_type = 1 } } custom_effect_tooltip = mdr_uld_yes_war_tt }
+		if = { limit = { check_variable = { mdr_uldr_type = 2 } } custom_effect_tooltip = mdr_uld_yes_land_tt }
+		if = { limit = { check_variable = { mdr_uldr_type = 3 } } custom_effect_tooltip = mdr_uld_yes_nuke_tt }
+		if = { limit = { check_variable = { mdr_uldr_type = 4 } } custom_effect_tooltip = mdr_uld_yes_embargo_tt }
+		if = { limit = { check_variable = { mdr_uldr_type = 5 } } custom_effect_tooltip = mdr_uld_yes_strait_tt }
+		if = { limit = { check_variable = { mdr_uldr_type = 6 } } custom_effect_tooltip = mdr_uld_yes_gov_tt }
+		if = { limit = { check_variable = { mdr_uldr_type = 7 } } custom_effect_tooltip = mdr_uld_yes_army_tt }
+		custom_effect_tooltip = mdr_uld_accept_tt
+		add_stability = -0.057
+		add_war_support = -0.043
+		add_political_power = -43
+		hidden_effect = { mdr_uld_accept = yes }
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 has_country_flag = mdr_uldr_yes }
+		}
+	}
+	# Refuse and look for a protector. Within its own faction it needs none: they are already bound to it.
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.2.c executed"
+		name = mdr_uld.2.c
+		trigger = { has_country_flag = mdr_uldr_help }
+		custom_effect_tooltip = mdr_uld_help_tt
+		custom_effect_tooltip = mdr_uld_reject_tt
+		add_political_power = -19
+		hidden_effect = {
+			save_event_target_as = mdr_uld_t
+			mdr_uld_reject = yes
+			event_target:mdr_uld_h = { country_event = { id = mdr_uld.6 } }
+		}
+		ai_chance = {
+			base = 14
+			modifier = { factor = 0 has_country_flag = mdr_uldr_yes }
+			modifier = { factor = 0 is_in_faction = yes }
+		}
+	}
+}
+
+# The sender: accepted.
+country_event = {
+	id = mdr_uld.3
+	title = mdr_uld.3.t
+	desc = mdr_uld.3.d
+	picture = GFX_treaty
+	is_triggered_only = yes
+
+	immediate = { hidden_effect = { var:mdr_uld_to = { save_event_target_as = mdr_uld_t } } }
+
+	option = { log = "[GetDateText]: [This.GetName]: mdr_uld.3.a executed" name = mdr_uld.3.a ai_chance = { base = 100 } }
+}
+
+# The sender: rejected.
+country_event = {
+	id = mdr_uld.4
+	title = mdr_uld.4.t
+	desc = mdr_uld.4.d
+	picture = GFX_treaty_rejected
+	is_triggered_only = yes
+
+	immediate = { hidden_effect = { var:mdr_uld_to = { save_event_target_as = mdr_uld_t } } }
+
+	option = { log = "[GetDateText]: [This.GetName]: mdr_uld.4.a executed" name = mdr_uld.4.a ai_chance = { base = 100 } }
+}
+
+# Hidden, on the sender when its war goal runs out. FROM rejected the ultimatum. No war with it, and no peace after one: an empty threat.
+country_event = {
+	id = mdr_uld.5
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.5 executed"
+		if = {
+			limit = {
+				has_country_flag = mdr_uld_wg
+				check_variable = { mdr_uld_to = FROM.id }
+				FROM = { exists = yes }
+				NOT = { has_war_with = FROM }
+				NOT = { has_truce_with = FROM }
+				NOT = { FROM = { is_subject_of = ROOT } }
+			}
+			add_political_power = -73
+			add_stability = -0.017
+			add_war_support = -0.037
+			mdr_uld_add_bluff = yes
+			save_event_target_as = mdr_ult_news_sender
+			FROM = { save_event_target_as = mdr_ult_news_agg }
+			news_event = { id = mdr_ult.27 }
+		}
+		clr_country_flag = mdr_uld_wg
+	}
+}
+
+# The country with an imposed government, seven to ten months later. The weaker it is, the likelier that the old party comes back.
+country_event = {
+	id = mdr_uld.8
+	title = mdr_uld.8.t
+	desc = mdr_uld.8.d
+	picture = GFX_politics_negotiations
+	is_triggered_only = yes
+	trigger = {
+		has_idea = mdr_uld_imposed
+		is_subject = no
+		has_civil_war = no
+		check_variable = { mdr_uld_old_party > -1 }
+		NOT = { check_variable = { ruling_party = mdr_uld_old_party } }
+	}
+
+	# Hold on to the government they gave us.
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.8.a executed"
+		name = mdr_uld.8.a
+		add_political_power = -47
+		add_stability = -0.027
+		ai_chance = { base = 60 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.8.b executed"
+		name = mdr_uld.8.b
+		custom_effect_tooltip = mdr_uld_back_tt
+		add_war_support = 0.043
+		hidden_effect = {
+			set_variable = { mdr_uldr_gov = mdr_uld_old_party }
+			mdr_uld_new_government = yes
+			remove_ideas = mdr_uld_imposed
+			if = {
+				limit = { check_variable = { mdr_ult_sender > 0 } }
+				var:mdr_ult_sender = { if = { limit = { exists = yes } add_opinion_modifier = { target = ROOT modifier = mdr_uld_threatened } } }
+			}
+		}
+		ai_chance = {
+			base = 23
+			modifier = { add = 47 has_stability < 0.4 }
+		}
+	}
+}
+
+# A guarantor or a great power is asked for protection.
+country_event = {
+	id = mdr_uld.6
+	title = mdr_uld.6.t
+	desc = mdr_uld.6.d
+	picture = GFX_negotiations
+	is_triggered_only = yes
+	timeout_days = 7
+
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.6.a executed"
+		name = mdr_uld.6.a
+		event_target:mdr_uld_t = { add_opinion_modifier = { target = ROOT modifier = mdr_uld_abandoned } }
+		ai_chance = {
+			base = 60
+			modifier = { add = 60 has_opinion = { target = event_target:mdr_uld_s value > 25 } }
+		}
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_uld.6.b executed"
+		name = mdr_uld.6.b
+		custom_effect_tooltip = mdr_uld_protect_tt
+		add_political_power = -31
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_guaranteed = event_target:mdr_uld_t } }
+				give_guarantee = event_target:mdr_uld_t
+			}
+			event_target:mdr_uld_t = { add_opinion_modifier = { target = ROOT modifier = mdr_uld_protected } }
+			event_target:mdr_uld_s = {
+				add_opinion_modifier = { target = ROOT modifier = mdr_uld_threatened }
+				save_event_target_as = mdr_uld_s
+				country_event = { id = mdr_uld.7 }
+			}
+			save_event_target_as = mdr_uld_h
+		}
+		ai_chance = {
+			base = 23
+			modifier = { add = 37 has_opinion = { target = event_target:mdr_uld_s value < -23 } }
+			modifier = { factor = 0 has_war = yes }
+			modifier = { factor = 0 event_target:mdr_uld_s = { strength_ratio = { tag = ROOT ratio > 0.9 } } }
+			modifier = {
+				factor = 0.3
+				event_target:mdr_uld_s = { is_ai = yes }
+				event_target:mdr_uld_t = { is_ai = yes }
+				has_game_rule = { rule = mdr_rule_world_events option = historical }
+			}
+		}
+	}
+}
+
+# The sender learns that somebody stands behind the target.
+country_event = {
+	id = mdr_uld.7
+	title = mdr_uld.7.t
+	desc = mdr_uld.7.d
+	picture = GFX_politics_negotiations
+	is_triggered_only = yes
+
+	immediate = { hidden_effect = { FROM = { save_event_target_as = mdr_uld_h } } }
+
+	option = { log = "[GetDateText]: [This.GetName]: mdr_uld.7.a executed" name = mdr_uld.4.a ai_chance = { base = 100 } }
+}
+
+news_event = {
+	id = mdr_uld.21
+	title = mdr_ult.21.t
+	desc = { text = mdr_uld.21.d_war trigger = { event_target:mdr_ult_news_sender = { check_variable = { mdr_uld_type = 1 } } } }
+	desc = { text = mdr_uld.21.d_land trigger = { event_target:mdr_ult_news_sender = { check_variable = { mdr_uld_type = 2 } } } }
+	desc = { text = mdr_uld.21.d_nuke trigger = { event_target:mdr_ult_news_sender = { check_variable = { mdr_uld_type = 3 } } } }
+	desc = { text = mdr_uld.21.d_embargo trigger = { event_target:mdr_ult_news_sender = { check_variable = { mdr_uld_type = 4 } } } }
+	desc = { text = mdr_uld.21.d_strait trigger = { event_target:mdr_ult_news_sender = { check_variable = { mdr_uld_type = 5 } } } }
+	desc = { text = mdr_uld.21.d_gov trigger = { event_target:mdr_ult_news_sender = { check_variable = { mdr_uld_type = 6 } } } }
+	desc = { text = mdr_uld.21.d_army trigger = { event_target:mdr_ult_news_sender = { check_variable = { mdr_uld_type = 7 } } } }
+	picture = GFX_news_press_conference
+	is_triggered_only = yes
+	major = yes
+	option = { name = mdr_ult.news.a ai_chance = { base = 100 } }
+}

@@ -5,12 +5,8 @@ mdr_reprisal_category = {
 		cost = 25
 		fire_only_once = no
 
-		target_root_trigger = { check_variable = { treasury > 0 } }
+		target_root_trigger = { has_country_flag = mdr_rep_any }
 		target_trigger = {
-			FROM = { exists = yes }
-			has_country_flag = mdr_rep_open@FROM
-		}
-		visible = {
 			FROM = { exists = yes }
 			has_country_flag = mdr_rep_open@FROM
 		}

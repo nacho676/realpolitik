@@ -2649,6 +2649,9 @@ focus_tree = {
 
 	focus = {
 		id = DEN_refurbish_air_force_officers_school
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_university
 
 		x = 0
@@ -3081,6 +3084,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Reform_equipment
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_SMB_purchase_aircraft
 
 		x = 0
@@ -3139,7 +3144,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			OR = {
 			ENG = {
 				if = {
@@ -3222,6 +3227,9 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Update_F16
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = fighters
 
 		x = 1
@@ -3292,6 +3300,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_form_Kommando_Luftwaffe
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_DEN_domestic_designs
 
 		x = 0
@@ -3325,6 +3335,7 @@ focus_tree = {
 
 	focus = {
 		id = DEN_F35_Programme
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = f35
 
 		x = -1
@@ -3361,7 +3372,8 @@ focus_tree = {
 				}
 			}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			if = {
 				limit = { has_dlc = "By Blood Alone" }
 				has_tech = gen_5_light
@@ -3369,7 +3381,21 @@ focus_tree = {
 			else = {
 				has_tech = MR_Fighter4
 			}
-		}
+				# available of its own
+				USA = {
+					has_opinion = {
+						target = DEN
+						value > 25
+					}
+					if = {
+						limit = { has_dlc = "By Blood Alone" }
+						has_tech = gen_5_light
+					}
+					else = {
+						has_tech = MR_Fighter4
+					}
+				}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus DEN_F35_Programme"
@@ -3429,7 +3455,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			OR = {
 			FRA = {
 				has_opinion = {
@@ -4317,6 +4343,9 @@ focus_tree = {
 
 	focus = {
 		id = DEN_status_of_the_colonies
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = pass_legislation
 
 		x = -6
@@ -4342,6 +4371,9 @@ focus_tree = {
 
 	focus = {
 		id = DEN_release_the_holdings
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bread_and_peace
 
 		x = -1
@@ -4417,7 +4449,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TFV_AUTONOMY }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			OR = {
 				AND = {
 					40_percent_government_popularity = yes
@@ -4456,6 +4488,9 @@ focus_tree = {
 
 	focus = {
 		id = DEN_greenlandic_referendum
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Denmark_-_Greenland_3
 
 		x = 0
@@ -5942,6 +5977,8 @@ focus_tree = {
 	###IDEOLOGY TREE
 	focus = {
 		id = DEN_the_politics_of_denmark
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_freedom_council
 
 		x = 36
@@ -8117,6 +8154,9 @@ focus_tree = {
 	###Monarchist Tree
 	focus = {
 		id = DEN_the_queens_truth
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = DEN_king_and_queen
 
 		x = -30
@@ -8166,6 +8206,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_increase_royal_influence
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = increase_presidential_powers
 
 		x = 0
@@ -8206,6 +8248,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_the_wedding_of_crone_prince_frederik
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = royal_wedding
 
 		x = 0
@@ -13634,6 +13678,9 @@ focus_tree = {
 	###Western Tree
 	focus = {
 		id = DEN_western_Democracy
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = democracy4
 
 		x = 14
@@ -13681,6 +13728,9 @@ focus_tree = {
 
 	focus = {
 		id = DEN_the_euro_question
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = euro
 
 		x = 0
@@ -13713,6 +13763,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_reform_the_public_sector
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_improve_the_administration
 
 		x = 0
@@ -13752,6 +13804,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_expand_the_workforce
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_civil_industry
 
 		x = 0
@@ -13792,6 +13846,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_refugees_welcome
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = national_unity
 
 		x = -2
@@ -13845,6 +13901,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Integrate_to_workforce
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = grey_market_sheep
 
 		x = -1
@@ -13902,6 +13960,7 @@ focus_tree = {
 
 	focus = {
 		id = DEN_refugee_welfare
+		available = { mdr_2020_open_road = yes }
 		icon = politics_human_rights
 
 		x = 1
@@ -13959,6 +14018,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Famliy_visa
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ITA_Focus_Passport
 
 		x = 0
@@ -14026,7 +14087,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
 
-		available = { DEN_right_wing_in_power = yes }
+		available = { mdr_2020_open_road = yes DEN_right_wing_in_power = yes }
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus DEN_restrict_immigration"
@@ -14231,6 +14292,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Industries
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = construct_factory
 
 		x = -9
@@ -14275,6 +14338,7 @@ focus_tree = {
 
 	focus = {
 		id = DEN_sustainable_Production
+		available = { mdr_2020_open_road = yes }
 		icon = sustainable_development
 
 		x = -2
@@ -14526,6 +14590,9 @@ focus_tree = {
 
 	focus = {
 		id = DEN_no_industrial_nonsense
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = powerplant
 
 		x = 2
@@ -14655,6 +14722,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_hightech_from_DEN
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = komplukter
 
 		x = 1
@@ -14707,6 +14776,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_conventional_Industry
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = industrialization
 
 		x = 0
@@ -15375,6 +15446,8 @@ focus_tree = {
 	###Network
 	focus = {
 		id = DEN_explore_digital_possibilitys
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = radar
 
 		x = -5
@@ -15409,6 +15482,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_life_long_learning
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = science2
 
 		x = -2
@@ -15443,6 +15518,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_digital_gouverment_act
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = komplukter
 
 		x = 0
@@ -15482,6 +15559,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_mobile_broadband
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = safari
 
 		x = 2
@@ -15559,6 +15638,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_NemID
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = DEN_nemid
 
 		x = 0
@@ -15594,6 +15675,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Digital_post
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = DEN_digitalpost
 
 		x = -2
@@ -15665,6 +15748,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_NemKonto
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = computerisationukr
 
 		x = 0
@@ -15695,6 +15780,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_BorDEN_dk
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = radio_communications
 
 		x = 2
@@ -15726,6 +15813,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Government_app
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = DEN_gov_app
 
 		x = 0
@@ -15763,6 +15852,8 @@ focus_tree = {
 	###state company
 	focus = {
 		id = DEN_Reform_Independent_public_Company
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_State_Socialism
 
 		x = -11
@@ -15794,6 +15885,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Energinet_dk
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = DEN_energinet
 
 		x = -2
@@ -15838,6 +15931,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Naviair
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = DEN_navair
 
 		x = 0
@@ -15881,6 +15976,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Danske_Statsbaner
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = DEN_dsb
 
 		x = 2
@@ -15936,7 +16033,9 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE }
 
-		bypass = { SWE = { has_completed_focus = SWE_form_Postnord } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { SWE = { has_completed_focus = SWE_form_Postnord }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus DEN_form_Postnord"
@@ -15966,6 +16065,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Finansiel_Stabilitet
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = stability
 
 		x = 1
@@ -16007,6 +16108,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Copenhagen_Metro
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = metro
 
 		x = 12
@@ -16113,6 +16216,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_copenhagen_opera_house
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = broadway
 
 		x = -2
@@ -16353,6 +16458,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_future_of_welfare
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = welfare
 
 		x = 9
@@ -16402,6 +16509,7 @@ focus_tree = {
 
 	focus = {
 		id = DEN_minimal_welfare
+		available = { mdr_2020_open_road = yes }
 		icon = neu_path
 
 		x = -3
@@ -16658,6 +16766,7 @@ focus_tree = {
 
 	focus = {
 		id = DEN_basic_welfare
+		available = { mdr_2020_open_road = yes }
 		icon = liberalism
 
 		x = 0
@@ -16825,6 +16934,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_keep_welfare
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = social_democracy_2
 
 		x = 3
@@ -16863,7 +16974,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		completion_reward = {
+		completion_reward = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: done in history in 2020 (make_scenario_2020.py)
 			log = "[GetDateText]: [Root.GetName]: Focus DEN_keep_welfare"
 			mark_focus_tree_layout_dirty = yes
 			add_political_power = 50
@@ -16874,6 +16985,7 @@ focus_tree = {
 			add_to_variable = { DEN_social_cost_multiplier_modifier_var = 0.075 tooltip = social_cost_multiplier_modifier_tt }
 			increase_social_spending = yes
 			block_social_decrease = yes
+} # end 2020 reward
 		}
 
 		ai_will_do = {
@@ -16896,6 +17008,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_increase_taxes
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_commodities_boom
 
 		x = -1
@@ -16952,6 +17066,7 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Tax_the_rich
+		available = { mdr_2020_open_road = yes }
 		icon = BRA_deregulation_new
 
 		x = 1
@@ -17008,6 +17123,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_stabilisation_of_Welfare
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = industry_democratic3
 
 		x = 0
@@ -17065,6 +17182,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_found_Alternatived
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_government
 
 		x = 0
@@ -17271,6 +17390,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_found_New_Aliance
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = media_awareness
 
 		x = 0
@@ -17479,6 +17600,8 @@ focus_tree = {
 
 	focus = {
 		id = DEN_found_Nye_Borgerlige
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = DEN_new_right
 
 		x = 0

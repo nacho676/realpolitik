@@ -43,7 +43,8 @@ def claim(s): return f"add_state_claim = {s}"
 def ev(i, days=None): return f"country_event = {{ id = {i}" + (f" days = {days}" if days else "") + " }"
 def fx(name): return f"{name} = yes"
 def tb(name, cat, bonus=0.5, uses=1):
-    return f"add_tech_bonus = {{ name = {name} bonus = {bonus} uses = {uses} category = CAT_{cat} }}"
+    s = f"add_tech_bonus = {{ name = {name} bonus = {bonus} uses = {uses} category = CAT_{cat} }}"
+    return f'if = {{ limit = {{ has_dlc = "Gotterdammerung" }} {s} }}' if cat == "intercontinental_ballistic_missiles" else s
 def thr(n): return f"add_threat = {n}"
 def treaty(i): return f"set_temp_variable = {{ mdr_treaty_id = {i} }}\n\t\t\tmdr_treaty_join = yes"
 def res(kind, n, state): return f"add_resource = {{ type = {kind} amount = {n} state = {state} }}"
@@ -211,7 +212,7 @@ def gen_tree(icons):
             out.append("\t\tai_will_do = {")
             out.append(f"\t\t\tbase = {base}")
             for fac, trig in mods:
-                out.append(f"\t\t\tmodifier = {{ factor = {fac} {trig} }}")
+                out.append(f"\t\t\tmodifier = {{ {fac if isinstance(fac, str) else f'factor = {fac}'} {trig} }}")
             out.append("\t\t}")
         else:
             out.append(f"\t\tai_will_do = {{ base = {x['ai']} }}")
@@ -362,6 +363,7 @@ def main():
     pakistan_eventos.write()
     __import__("focus_layout")._set_offset("mdr_pakistan_focus", int(max_x) + 4)
     print(f"{len(F)} focuses, tree width {max_x}, {len(IDEAS)} spirits, {len(SHORTCUTS)} guides")
+    __import__("caminos_ia").events()
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 # Ultimatums (events/mdr_ultimatum_events.txt). An offensive war, or a new military nuclear program, reaches the five
 # permanent powers: ultimatum, Security Council, condemnation or nothing. Aggressor variables: mdr_ult_def (the country
 # attacked), mdr_ult_sender, and the queue of ultimatums waiting (arrays mdr_ult_q_s: sender, mdr_ult_q_d: country attacked,
-# mdr_ult_q_n: 1 if it is about a nuclear program). Power variables: mdr_ult_agg (only for the Council motion), mdr_ult_nuc,
+# mdr_ult_q_n: 1 if it is about a nuclear program, 10 if it comes from mdr_ult_demand.txt). Power variables: mdr_ult_agg (only for the Council motion), mdr_ult_nuc,
 # mdr_ult_target (who its war goal is against).
 
 # From on_declare_war: ROOT the attacker, FROM the defender. Also used by the diagnostics decision.
@@ -12,6 +12,9 @@ mdr_ult_on_war = {
 		set_variable = { mdr_ult_def = FROM }
 		# The powers react a few days later (hidden event), once the war has started.
 		country_event = { id = mdr_ult.1 days = 4 }
+		# Whatever the powers do, the General Assembly may condemn it three weeks later (mdr_un.txt).
+		set_variable = { mdr_un_gvic = FROM }
+		country_event = { id = mdr_un.6 days = 23 }
 	}
 }
 
@@ -32,45 +35,9 @@ mdr_ult_call_powers = {
 	}
 }
 
-# Power scope (ROOT of the option), mdr_ult_agg set. Veto: another permanent member is the accused, is allied to it or
-# likes it. If it passes, Millennium Dawn's own "end all offensive wars" mission or sanctions apply.
-mdr_ult_to_council = {
-	set_temp_variable = { mdr_ult_veto = 0 }
-	var:mdr_ult_agg = { save_event_target_as = mdr_ult_c_agg }
-	for_each_scope_loop = {
-		array = global.p5_sc_members
-		if = {
-			limit = {
-				NOT = { tag = ROOT }
-				OR = {
-					tag = var:ROOT.mdr_ult_agg
-					var:ROOT.mdr_ult_agg = { is_in_faction_with = PREV }
-					has_opinion = { target = event_target:mdr_ult_c_agg value > 40 }
-				}
-			}
-			set_temp_variable = { mdr_ult_veto = 1 }
-			set_variable = { ROOT.mdr_ult_vetoer = THIS }
-		}
-	}
-	var:mdr_ult_agg = { save_event_target_as = mdr_ult_news_agg }
-	save_event_target_as = mdr_ult_news_sender
-	if = { limit = { check_variable = { mdr_ult_veto = 1 } }
-		var:mdr_ult_vetoer = { save_event_target_as = mdr_ult_news_vetoer }
-		add_political_power = -10
-		news_event = { id = mdr_ult.24 days = 1 }
-	}
-	else = {
-		var:mdr_ult_agg = {
-			if = { limit = { has_offensive_war = yes }
-				set_country_flag = has_end_war_mission
-				activate_mission = UNSC_end_all_offensive_wars
-			}
-			else = { apply_united_nations_sanctions = yes }
-			add_opinion_modifier = { target = ROOT modifier = mdr_ult_hostile }
-		}
-		news_event = { id = mdr_ult.25 days = 1 }
-	}
-}
+# Power scope (ROOT of the option), mdr_ult_agg set. Input: temp variable mdr_un_s, the country attacked (or the accused itself over a nuclear
+# program). The Council really votes it (mdr_un.txt): 210 days to end the war, or sanctions, only if it passes. The power always gets an answer (mdr_un.5).
+mdr_ult_to_council = { mdr_un_petition = yes }
 
 # Aggressor scope: end the war with the country attacked (and whoever joined it), give back what was occupied, truce.
 mdr_ult_withdraw = {
@@ -118,6 +85,11 @@ mdr_ult_next = {
 			limit = { check_variable = { mdr_ult_k = 1 } var:mdr_ult_sender = { exists = yes } }
 			set_country_flag = mdr_ult_nuke_case
 			mdr_ult_open = yes
+		}
+		# Kind 10: a demand from the right-click menu (mdr_ult_demand.txt).
+		else_if = {
+			limit = { check_variable = { mdr_ult_k = 10 } var:mdr_ult_sender = { exists = yes } }
+			mdr_uld_open = yes
 		}
 		# A war already over needs no answer.
 		else_if = {

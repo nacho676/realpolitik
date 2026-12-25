@@ -1,0 +1,67 @@
+add_namespace = mdr_2020
+
+# Hidden follow-ups of the 2020 start (common/scripted_effects/mdr_scenario_2020.txt), sent to the USA at start-up.
+
+# One hour in: safety net for the subjects (does nothing if the set-up went as expected) and second check.
+country_event = {
+	id = mdr_2020.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_2020.1 executed"
+		mdr_2020_subjects_repair = yes
+		mdr_2020_tension_check = yes
+		mdr_2020_politics_repair = yes
+		# From here on a player's own choices (made while paused) stand: resources only for the AI, factions only if no player left one.
+		set_global_flag = mdr_2020_hour
+		if = { limit = { NOT = { any_country = { is_ai = no has_country_flag = mdr_2020_started_in_faction is_in_faction = no } } }
+			mdr_2020_factions = yes
+		}
+		mdr_2020_resources = yes
+		mdr_2020_check = yes
+		mdr_2020_pol_check = yes
+		mdr_2020_factions_check = yes
+		mdr_2020_army_check = yes
+		if = { limit = { mdr_diag_on = yes } mdr_2020_navair_check = yes }
+	}
+}
+
+# Days 30 and 130: does the map still hold? Writes in game.log with the diagnostic rule.
+country_event = {
+	id = mdr_2020.2
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_2020.2 executed"
+		mdr_2020_check = yes
+	}
+}
+
+# After each election (on_new_term_election): a real winner that Millennium Dawn's lists of leaders do not have (table SUCCESSORS of politica_2020.py).
+country_event = {
+	id = mdr_2020.3
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_2020.3 executed"
+		mdr_2020_successors = yes
+	}
+}
+
+# Day 30: leaders, parties, elections and focuses. Writes in game.log with the diagnostic rule.
+country_event = {
+	id = mdr_2020.4
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_2020.4 executed"
+		mdr_2020_pol_check = yes
+		mdr_2020_factions_check = yes
+		mdr_2020_army_check = yes
+		if = { limit = { mdr_diag_on = yes } mdr_2020_navair_check = yes }
+	}
+}

@@ -14,10 +14,12 @@ focus_tree = {
 		}
 	}
 
-	continuous_focus_position = { x = 150 y = 1900 }
+	continuous_focus_position = { x = 1888 y = 2128 }
 
 	focus = {
 		id = CES_our_state_kaz
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR original_tag = UZB } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = {
 			kazakhstan_start = {
 				original_tag = KAZ
@@ -73,6 +75,8 @@ focus_tree = {
 
 	focus = {
 		id = CES_oligarchic_drift
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR original_tag = UZB } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = aristocratic_funding
 
 		x = -13
@@ -103,6 +107,8 @@ focus_tree = {
 
 	focus = {
 		id = CES_populistic_sentiment
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR original_tag = UZB } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = grey_market_sheep
 
 		x = 0
@@ -167,6 +173,8 @@ focus_tree = {
 
 	focus = {
 		id = CES_common_soviet_legacy
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR original_tag = UZB } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_ETH_callout_to_the_world
 
 		x = -1
@@ -207,6 +215,9 @@ focus_tree = {
 
 	focus = {
 		id = CES_cis_ties
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR original_tag = UZB } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = cis_union
 
 		x = -1
@@ -367,6 +378,9 @@ focus_tree = {
 
 	focus = {
 		id = CES_russian_debt_negotiations
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = russian_ruble
 
 		x = -1
@@ -463,6 +477,8 @@ focus_tree = {
 
 	focus = {
 		id = CES_econ_Partnership
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = goal_JAP_valueup
 
 		x = -1
@@ -543,6 +559,8 @@ focus_tree = {
 
 	focus = {
 		id = CES_our_stance
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = molotov_ribbentrop_pact
 
 		x = 0
@@ -748,6 +766,9 @@ focus_tree = {
 
 	focus = {
 		id = CES_partner_cis_un
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_cis
 
 		x = 2
@@ -929,6 +950,9 @@ focus_tree = {
 
 	focus = {
 		id = CES_full_eaeu_integr
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = eaeu_union_icon
 
 		x = 2
@@ -1399,6 +1423,7 @@ focus_tree = {
 
 	focus = {
 		id = CES_entering_CSTO
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = csto_nation
 
 		x = 2
@@ -1431,7 +1456,23 @@ focus_tree = {
 			}
 		}
 
-		bypass = { NOT = { country_exists = SOV } }
+		bypass = { OR = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { country_exists = SOV }
+				# available of its own
+				is_subject = no
+			country_exists = SOV
+			country_exists = BLR
+			NOT = { has_war_with = SOV }
+			NOT = { has_war_with = BLR }
+			OR = {
+				SOV = {
+					has_opinion = { target = ROOT value > 49 }
+				}
+				BLR = {
+					has_opinion = { target = ROOT value > 49 }
+				}
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus CES_entering_CSTO executed"
@@ -1584,6 +1625,9 @@ focus_tree = {
 
 	focus = {
 		id = CES_raise_from_ash
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR original_tag = UZB } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = raise_from_ash
 
 		x = 10
@@ -1627,6 +1671,9 @@ focus_tree = {
 
 	focus = {
 		id = CES_establ_absolu_loy
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = money_laundering
 
 		x = 0
@@ -1672,6 +1719,9 @@ focus_tree = {
 
 	focus = {
 		id = CES_our_beloved_autocrat_kaz
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = {
 			elbasy_love = {
 				original_tag = KAZ
@@ -1769,6 +1819,9 @@ focus_tree = {
 
 	focus = {
 		id = CES_empow_famil_mem
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = goal_JAP_immoral_television
 
 		x = -2
@@ -1949,6 +2002,9 @@ focus_tree = {
 
 	focus = {
 		id = CES_befr_oligrachs
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_simplify_the_tax_system
 
 		x = -2
@@ -1989,6 +2045,9 @@ focus_tree = {
 
 	focus = {
 		id = CES_form_new_gov
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = {
 			align_to_kazakhstan = {
 				original_tag = KAZ
@@ -2037,6 +2096,9 @@ focus_tree = {
 
 	focus = {
 		id = CES_national_consolidation
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = immigration_kommission
 
 		x = 0
@@ -2241,6 +2303,9 @@ focus_tree = {
 
 	focus = {
 		id = CES_changing_city_names
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = new_york_night
 
 		x = 4
@@ -3553,6 +3618,8 @@ focus_tree = {
 
 	focus = {
 		id = CES_economic_affairs
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR original_tag = UZB } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = {
 			kazahbased_ec_b = {
 				original_tag = KAZ
@@ -3705,6 +3772,8 @@ focus_tree = {
 
 	focus = {
 		id = CES_establishing_relations_with_world_bank
+		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = wto
 
 		x = 0

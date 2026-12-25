@@ -62,6 +62,8 @@ focus_tree = {
 
 	focus = {
 		id = FIJ_focus_increased_security
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = democratic_stability
 
 		x = 0
@@ -130,6 +132,9 @@ focus_tree = {
 	###2000 Coup Aftermath/2001 Eletion Lead Up
 	focus = {
 		id = FIJ_focus_isolated_terror_attacks
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Execute_Dissidents02
 
 		x = 0
@@ -161,6 +166,8 @@ focus_tree = {
 
 	focus = {
 		id = FIJ_focus_military_disunity
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = executions
 
 		x = 0
@@ -191,6 +198,8 @@ focus_tree = {
 
 	focus = {
 		id = FIJ_focus_political_legitimacy
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = investigation
 
 		x = 0
@@ -217,6 +226,8 @@ focus_tree = {
 
 	focus = {
 		id = FIJ_focus_political_stagnation
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_establishment
 
 		x = 0
@@ -248,6 +259,8 @@ focus_tree = {
 
 	focus = {
 		id = FIJ_focus_political_challenge
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = checkmate
 
 		x = 0
@@ -282,6 +295,9 @@ focus_tree = {
 
 	focus = {
 		id = FIJ_focus_2001_elections
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = parliament_box
 
 		x = 0
@@ -1510,6 +1526,9 @@ focus_tree = {
 
 	focus = {
 		id = FIJ_focus_the_2006_general_election
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Factionalism
 
 		x = 34
@@ -1574,6 +1593,8 @@ focus_tree = {
 
 	focus = {
 		id = FIJ_focus_drafting_the_reconciliation_bill
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_embrace_agrarian_society
 
 		x = 0
@@ -4095,6 +4116,7 @@ focus_tree = {
 	####Military Junta Path####
 	focus = {
 		id = FIJ_focus_military_radicals_force_a_junta
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = position_armies
 
 		x = 2
@@ -4112,7 +4134,14 @@ focus_tree = {
 			has_completed_focus = FIJ_focus_subtle_ethnic_illusions
 		}
 
-		bypass = { has_country_flag = fiji_fast_tracked_military_junta }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { has_country_flag = fiji_fast_tracked_military_junta
+				# available of its own
+				has_country_flag = fiji_2006_coup_military_junta
+			has_completed_focus = FIJ_focus_assessing_the_farmland_leases
+			has_completed_focus = FIJ_focus_drafting_the_reconciliation_bill
+			has_completed_focus = FIJ_focus_subtle_ethnic_illusions
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIJ_focus_military_radicals_force_a_junta"

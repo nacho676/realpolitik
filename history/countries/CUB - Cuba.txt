@@ -1,0 +1,720 @@
+capital = 854
+2000.1.1 = {
+	set_variable = { currency_strength = 0.5 }
+	set_cosmetic_tag = CUB
+	set_country_flag = dynamic_flag
+	set_country_flag = dynamic_rebel_flag
+	set_country_flag = formed_country_formable
+	set_country_flag = is_getting_cdf_subsidies
+	add_to_array = { global.uncdf_recipients = THIS }
+	add_dynamic_modifier = { modifier = un_aid_subsidies_modifier }
+
+	set_variable = { var = alba_completed value = 0 }
+
+	# Starting tech
+	set_technology = {
+		railway_system_01 = 1
+		railway_system_02 = 1
+		railway_system_03 = 1
+		infantry_mass_assault = 1
+		infantry_weapons_1 = 1
+		infantry_weapons_2 = 1
+		infantry_weapons_3 = 1
+		support_weapons = 1
+		special_forces_tech_1 = 1
+		cnc_equipment_1 = 1
+		Anti_tank_1 = 1
+		Heavy_Anti_tank_1 = 1
+		combat_eng_equipment = 1
+
+		util_vehicle_1 = 1
+
+		night_vision_1 = 1
+
+		body_armor_1 = 1
+
+		basic_computing = 1
+		integrated_circuit = 1
+		computing_1 = 1
+		internet_1 = 1
+		radar = 1
+		fuel_silos = 1
+		corvette_hull_1 = 1
+		corvette_hull_2 = 1
+
+		frigate_hull_1 = 1
+		frigate_hull_2 = 1
+
+		attack_submarine_hull_1 = 1
+
+		tech_submarine_engineering_1 = 1
+
+		tech_naval_systems_engineering = 1
+		tech_power_systems_1 = 1
+		tech_power_systems_2 = 1
+
+		tech_combat_support_systems = 1
+		tech_fire_control_1 = 1
+		tech_fire_control_2 = 1
+		tech_combat_radar_1 = 1
+		tech_combat_radar_2 = 1
+		tech_combat_sonar_1 = 1
+		tech_combat_sonar_2 = 1
+
+		tech_early_naval_weapon_systems = 1
+		tech_naval_weapon_systems = 1
+		tech_light_guns_1 = 1
+		tech_light_guns_2 = 1
+
+		tech_point_defense_chain_gun = 1
+
+		tech_turret_missiles_surface_1 = 1
+
+		tech_turret_missiles_aa_1 = 1
+
+		tech_vls_surface_1 = 1
+
+		tech_vls_aa_1 = 1
+
+		tech_torpedoes_1 = 1
+		tech_torpedoes_2 = 1
+		tech_landing_craft_1 = 1
+
+		aircraft_carrier_engineering = 1
+		aircraft_heli_engineering_1 = 1
+	}
+
+	if = {
+		limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_1 = 1
+			encryption_1 = 1
+		}
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "CUB_2000_bba"
+		else = {
+			set_air_oob = "CUB_2000_nonbba"
+		}
+	}
+	complete_special_project = sp:sp_helicopter_project
+	complete_special_project = sp:sp_space_program
+	complete_special_project = sp:sp_naval_vessel_project
+
+	complete_special_project = sp:sp_armoured_vehicle_project
+	if = {
+		limit = { has_dlc = "No Step Back" }
+
+		set_oob = "CUB_2000_nsb"
+		set_technology = {
+			mbt_tech_ops = 1
+			mbt_tech = 1
+			mbt_tech_1 = 1
+			tank_ammo_1 = 1
+			defensive_systems = 1
+			nsb_gun_technology_1 = 1
+			nsb_barrel_conversions = 1
+			nsb_artillery_ammo_1 = 1
+			nsb_special_ammo_1 = 1
+			nsb_AA_autocannon_1 = 1
+			nsb_SHORAD_missile_1 = 1
+			tank_ammo_2 = 1
+			defensive_systems_2 = 1
+			nsb_gun_technology_2 = 1
+			nsb_artillery_ammo_2 = 1
+			nsb_special_ammo_2 = 1
+			nsb_AA_autocannon_2 = 1
+			nsb_SHORAD_missile_2 = 1
+			tank_components_tech = 1
+			armor_tech = 1
+			armor_tech_2 = 1
+			diesel_engine_tech = 1
+			diesel_engine_tech_2 = 1
+			small_medium_gun_tech = 1
+			small_medium_gun_tech_2 = 1
+			medium_gun_tech = 1
+			medium_gun_tech_2 = 1
+			small_autocannon_tech = 1
+			assault_gun_tech = 1
+			nsb_artillery_1 = 1
+			nsb_arty_upgrade_1 = 1
+			nsb_artillery_2 = 1
+			nsb_arty_upgrade_2 = 1
+			nsb_Anti_Air_0 = 1
+			nsb_AA_upgrade_1 = 1
+			nsb_Anti_Air_1 = 1
+			helo_ops_tech = 1
+			nsb_attack_helicopter_tech_1 = 1
+			nsb_transport_helicopter_1 = 1
+			nsb_transport_helicopter_2 = 1
+		}
+		create_equipment_variant = {
+			name = "CBI-73M" #Alos BTR-60-73M
+			type = medium_tank_flame_chassis_1
+			parent_version = 0
+			modules = {
+				main_armament_slot = afv_assault_gun
+				secondary_armament_slot = afv_coax_machine_gun_2
+				reload_type_slot = automatic_loading
+				ammunition_load_slot = mixed_main_ammo_1
+				turret_type_slot = tank_base_tank_turret
+				suspension_type_slot = tank_wheeled_suspension_medium
+				armor_type_slot = tank_steel_armor_gen1
+				engine_type_slot = afv_gasoline_engine_gen1
+				special_type_slot_2 = afv_gun_ports
+				special_type_slot_3 = afv_troop_capacity
+				special_type_slot_4 = tank_battlestation_1
+			}
+			upgrades = {
+				tank_nsb_armor_upgrade = 2
+			}
+			icon = "gfx/interface/technologies/CUB/LAND/IFV1.dds"
+			model = "SOV_BMP1_entity"
+		}
+		create_equipment_variant = {
+			name = "CBAF-100" #also BTR-100
+			type = medium_tank_destroyer_chassis_1
+			allow_without_tech = yes
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_small_medium_cannon
+				secondary_armament_slot = afv_coax_machine_gun_2
+				reload_type_slot = manual_loading
+				ammunition_load_slot = mixed_main_ammo_1
+				turret_type_slot = tank_soviet_turret
+				suspension_type_slot = tank_wheeled_suspension_medium
+				armor_type_slot = tank_steel_armor_gen1
+				engine_type_slot = afv_gasoline_engine_gen1
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+				special_type_slot_4 = tank_battlestation_1
+			}
+			upgrades = {
+				tank_nsb_armor_upgrade = 2
+			}
+			icon = "gfx/interface/technologies/CUB/LAND/REC1.dds"
+			model = "SOV_BMP1_entity"
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_destroyer_chassis_1
+			variant_name = "CBAF-100"
+			amount = 20
+		}
+		create_equipment_variant = {
+			name = "CBAF-115" #also BTR-115
+			type = medium_tank_destroyer_chassis_1
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_small_medium_cannon_2
+				secondary_armament_slot = afv_coax_machine_gun_2
+				reload_type_slot = manual_loading
+				ammunition_load_slot = mixed_main_ammo_2
+				turret_type_slot = tank_soviet_turret
+				suspension_type_slot = tank_wheeled_suspension_medium
+				armor_type_slot = tank_steel_armor_gen1
+				engine_type_slot = afv_gasoline_engine_gen1
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+				special_type_slot_4 = tank_battlestation_1
+			}
+			upgrades = {
+				tank_nsb_armor_upgrade = 2
+			}
+			icon = "gfx/interface/technologies/CUB/LAND/REC2.dds"
+			model = "SOV_BMP1_entity"
+		}
+		create_equipment_variant = {
+			name = "C-AP Jupiter"
+			type = medium_tank_artillery_chassis_0
+			parent_version = 1
+			modules = {
+				main_armament_slot = art_med_gun_gen1
+				reload_type_slot = automatic_loading
+				ammunition_load_slot = artillery_medium_ammo_1
+				turret_type_slot = tank_no_turret
+				suspension_type_slot = tank_wheeled_suspension_medium
+				engine_type_slot = afv_gasoline_engine_gen1
+
+				special_type_slot_1 = empty
+				special_type_slot_4 = tank_battlestation_1
+			}
+			upgrades = {
+				tank_nsb_fire_upgrade = 1
+			}
+			icon = "gfx/interface/technologies/CUB/LAND/SPG1.dds"
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_artillery_chassis_0
+			variant_name = "C-AP Jupiter"
+			amount = 20
+		}
+		create_equipment_variant = {
+			name = "C-AP BMP-122"
+			type = medium_tank_artillery_chassis_0
+			parent_version = 1
+			modules = {
+				main_armament_slot = art_med_gun_gen1
+				reload_type_slot = automatic_loading
+				ammunition_load_slot = artillery_medium_ammo_1
+				turret_type_slot = tank_no_turret
+				suspension_type_slot = tank_torsion_bar_suspension_light
+				engine_type_slot = tank_diesel_engine_gen1
+
+				special_type_slot_1 = empty
+				special_type_slot_4 = tank_battlestation_1
+			}
+			upgrades = {
+				tank_nsb_fire_upgrade = 1
+			}
+			icon = "gfx/interface/technologies/CUB/LAND/SPG2.dds"
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_artillery_chassis_0
+			variant_name = "C-AP BMP-122"
+			amount = 40
+		}
+		create_equipment_variant = {
+			name = "C-AP Jupiter III"
+			type = medium_tank_artillery_chassis_1
+			parent_version = 1
+			modules = {
+				main_armament_slot = art_med_gun_gen2
+				reload_type_slot = automatic_loading
+				ammunition_load_slot = artillery_medium_ammo_2
+				turret_type_slot = tank_no_turret
+				suspension_type_slot = tank_wheeled_suspension_medium
+				engine_type_slot = afv_gasoline_engine_gen2
+
+				special_type_slot_1 = empty
+				special_type_slot_4 = tank_battlestation_1
+			}
+			upgrades = {
+				tank_nsb_fire_upgrade = 1
+			}
+			icon = "gfx/interface/technologies/CUB/LAND/SPG3.dds"
+		}
+		create_equipment_variant = {
+			name = "Duplex-T-57"
+			type = medium_tank_aa_chassis_0
+			parent_version = 0
+			modules = {
+				main_armament_slot = spaa_autocannon_1
+				reload_type_slot = automatic_loading
+				turret_type_slot = tank_base_tank_turret
+				ammunition_load_slot = proximity_fuze_autocannon_ammo_1
+				suspension_type_slot = tank_torsion_bar_suspension_medium
+				engine_type_slot = tank_diesel_engine_gen2
+				secondary_armament_slot = empty
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+				special_type_slot_4 = spaa_optical_guidance_gen1
+			}
+			upgrades = {
+				tank_nsb_fire_upgrade = 1
+			}
+			obsolete = yes
+			icon = "gfx/interface/technologies/SOV/LAND/Zu57_2.dds"
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_aa_chassis_0
+			variant_name = "Duplex-T-57"
+			amount = 10
+		}
+		create_equipment_variant = {
+			name = "Yatare-23"
+			type = medium_tank_aa_chassis_0
+			parent_version = 0
+			modules = {
+				main_armament_slot = spaa_autocannon_1
+				reload_type_slot = automatic_loading
+				turret_type_slot = tank_base_tank_turret
+				ammunition_load_slot = proximity_fuze_autocannon_ammo_1
+				suspension_type_slot = tank_wheeled_suspension_medium
+				engine_type_slot = tank_diesel_engine_gen1
+
+				secondary_armament_slot = empty
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+				special_type_slot_4 = spaa_optical_guidance_gen1
+			}
+			upgrades = {
+				tank_nsb_fire_upgrade = 2
+			}
+			obsolete = yes
+			icon = "gfx/interface/technologies/CUB/LAND/SPA1.dds"
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_aa_chassis_0
+			variant_name = "Yatare-23"
+			amount = 40
+		}
+		create_equipment_variant = {
+			name = "BTR-23"
+			type = medium_tank_aa_chassis_1
+			allow_without_tech = yes
+			parent_version = 0
+			modules = {
+				main_armament_slot = spaa_autocannon_1
+				reload_type_slot = automatic_loading
+				turret_type_slot = tank_base_tank_turret
+				ammunition_load_slot = proximity_fuze_autocannon_ammo_1
+				suspension_type_slot = tank_wheeled_suspension_medium
+				armor_type_slot = tank_steel_armor_gen1
+				engine_type_slot = afv_gasoline_engine_gen1
+
+				secondary_armament_slot = empty
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+				special_type_slot_4 = spaa_optical_guidance_gen1
+			}
+			upgrades = {
+				tank_nsb_fire_upgrade = 2
+			}
+			obsolete = yes
+			icon = "gfx/interface/technologies/CUB/LAND/SPA2.dds"
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_aa_chassis_1
+			variant_name = "BTR-23"
+			amount = 30
+		}
+		create_equipment_variant = {
+			name = "Duplex-BTR-37"
+			type = medium_tank_aa_chassis_1
+			parent_version = 0
+			modules = {
+				main_armament_slot = spaa_autocannon_2
+				reload_type_slot = automatic_loading
+				turret_type_slot = tank_base_tank_turret
+				ammunition_load_slot = proximity_fuze_autocannon_ammo_2
+				suspension_type_slot = tank_wheeled_suspension_medium
+				armor_type_slot = tank_steel_armor_gen1
+				engine_type_slot = afv_gasoline_engine_gen2
+
+				secondary_armament_slot = empty
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+				special_type_slot_4 = spaa_optical_guidance_gen1
+			}
+			upgrades = {
+				tank_nsb_fire_upgrade = 2
+			}
+			icon = "gfx/interface/technologies/CUB/LAND/SPA3.dds"
+		}
+
+		else = {
+			set_oob = "CUB_2000_nonnsb"
+			set_technology = {
+				transport_helicopter_1 = 1
+				MBT_1 = 1
+				Early_APC = 1
+				Rec_tank_0 = 1
+				APC_1 = 1
+				IFV_1 = 1
+				tech_arty_0 = 1
+				SP_arty_0 = 1
+				Anti_Air_0 = 1
+				SP_Anti_Air_0 = 1
+			}
+		}
+	}
+	complete_special_project = sp:sp_missile_project
+	if = { limit = { has_dlc = "Gotterdammerung" }
+		set_technology = {
+			air_defense = 1
+			SAM = 1
+			SAM0 = 1
+		}
+	}
+	set_naval_oob = "CUB_2000_naval_mtg"
+
+	add_ideas = {
+		wto_member
+		fully_nationalized_healthcare
+		economic_motivated_mining
+		standard_maintenance
+		no_foreign_reserve
+		standard_regulations
+
+		recession
+		corruption_level_06
+		labour_unions
+		farmers
+		bureau_03
+		defence_02
+		police_04
+		edu_02
+		health_02
+		social_02
+		md_closed_economy
+		draft_army
+		drafted_women
+		officer_advanced_training
+		christian
+		communist_cadres
+		# Special
+		CUB_idea_special_period
+		CUB_idea_blockade1
+		CUB_disorg_in_army_idea_1
+		CUB_land_of_freedom_idea
+		CUB_old_command_economy
+		CUB_cpc_idea1
+		CUB_destoryed_agriculture_idea
+		CUB_idea_migration_crisis
+		at_member
+		no_currency_backing
+	}
+
+	#Influence system
+	init_influence = yes
+	set_variable = { domestic_influence_amount = 180 }
+	add_to_array = { influence_array = USA.id }
+	add_to_array = { influence_array_val = 1 }
+	add_to_array = { influence_array = SOV.id }
+	add_to_array = { influence_array_val = 48 }
+	add_to_array = { influence_array = CHI.id }
+	add_to_array = { influence_array_val = 8 }
+	add_to_array = { influence_array = VEN.id }
+	add_to_array = { influence_array_val = 14 }
+	add_to_array = { influence_array = MEX.id }
+	add_to_array = { influence_array_val = 1 }
+	sort_influence = yes
+
+	set_variable = { var = debt value = 28 }
+	set_variable = { var = int_investments value = 0 }
+	set_variable = { var = treasury value = 3 }
+	set_variable = { var = corporate_tax_rate value = 22 }
+	set_variable = { var = population_tax_rate value = 37 }
+	set_variable = { cb_policy_rate = 7 }
+	set_variable = { inflation_rate_var = -0.03 }
+	set_variable = { gdp_per_capita = 8.881 }
+	set_variable = { overall_productivity = 520 }
+
+	add_opinion_modifier = { target = USA modifier = CUB_USA_Embargo }
+
+	add_opinion_modifier = { target = PAN modifier = spanish_speaking }
+	reverse_add_opinion_modifier = { target = PAN modifier = spanish_speaking }
+	add_opinion_modifier = { target = URG modifier = spanish_speaking }
+	reverse_add_opinion_modifier = { target = URG modifier = spanish_speaking }
+
+	set_popularities = {
+		democratic = 8
+		fascism = 0
+		communism = 73
+		neutrality = 17
+		nationalist = 2
+	}
+	set_politics = {
+
+		ruling_party = communism
+		last_election = "1959.6.13"
+		election_frequency = 60
+		elections_allowed = no
+	}
+	start_politics_input = yes
+
+	set_variable = { party_pop_array^0 = 0.003 } #Western_Autocracy
+	set_variable = { party_pop_array^2 = 0.005 } #liberalism
+	set_variable = { party_pop_array^4 = 0.073 } #communist_state
+	set_variable = { party_pop_array^16 = 0.007 } #Neutral_Libertarian
+	set_variable = { party_pop_array^19 = 0.01 } #Neutral_Communism
+	set_variable = { party_pop_array^22 = 0.002 } #Nat_Autocracy
+	#Government:
+	set_variable = { ruling_party = 4 } #communist_state
+	add_to_array = { gov_coalition_array = 0 }
+	add_to_array = { gov_coalition_array = 19 }
+
+	startup_politics = yes
+
+	### Banned Parties & Balance
+	CUB_initialize_party_bans = yes
+
+	create_country_leader = {
+		name = "Fidel Castro"
+		picture = "fidel_castro.dds"
+		ideology = communist_state
+		traits = {
+			emerging_communist_state
+			emotional
+			likeable
+			dictator
+			triumphant_revolutionary
+		}
+	}
+
+	recruit_character = CUB_alvaro_lopez_miera
+	recruit_character = CUB_pedro_mendiondo_gomez
+	recruit_character = CUB_ulises_rosales_del_toro
+	recruit_character = CUB_leopoldo_cintra_frias
+	recruit_character = CUB_ramon_espinosa_martin
+	recruit_character = CUB_ruben_martinez_puente
+	recruit_character = CUB_pedro_perez_betancourt
+
+	if = {
+		limit = {
+			has_dlc = "La Resistance"
+		}
+		create_intelligence_agency = {
+			name = "Direccion de Inteligencia (DI)"
+			icon = GFX_intelligence_agency_logo_cub
+		}
+		set_country_flag = MD_skip_treasury_cost
+		upgrade_intelligence_agency = upgrade_form_department
+		upgrade_intelligence_agency = upgrade_establish_cyber_operations_division
+		clr_country_flag = MD_skip_treasury_cost
+	}
+
+	# Relation Starting Configuration (moved from on_startup)
+	add_relation_modifier = { target = USA modifier = USA_World_Economical_Relations }
+	add_relation_modifier = { target = SOV modifier = SOV_World_Economical_Relations }
+	add_relation_modifier = { target = CHI modifier = CHI_World_Economical_Relations }
+	add_relation_modifier = { target = FRA modifier = FRA_World_Economical_Relations }
+	add_relation_modifier = { target = GER modifier = GER_World_Economical_Relations }
+	add_relation_modifier = { target = ENG modifier = ENG_World_Economical_Relations }
+	add_relation_modifier = { target = SPR modifier = SPR_World_Economical_Relations }
+	add_relation_modifier = { target = ITA modifier = ITA_World_Economical_Relations }
+	add_relation_modifier = { target = UKR modifier = UKR_world_economical_relations }
+	add_relation_modifier = { target = ISR modifier = ISR_World_Economical_Relations }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists_Trade }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists_Trade }
+}
+
+# Realpolitik 2020 start (herramientas/make_scenario_2020.py)
+2020.8.17 = {
+	# BEGIN make_2020_tech.py (do not edit by hand)
+	set_technology = {
+		AT_upgrade_1 = 1 Anti_tank_2 = 1 Heavy_Anti_tank_2 = 1 IMV_3 = 1 IMV_4 = 1 agriculture_1 = 1 agriculture_2 = 1 agriculture_3 = 1 attack_submarine_hull_2 = 1
+		camouflage_1 = 1 camouflage_2 = 1 cnc_equipment_2 = 1 cnc_equipment_3 = 1 computing_2 = 1 computing_3 = 1 construction1 = 1 construction2 = 1 construction3 = 1
+		crispr_1 = 1 crispr_2 = 1 early_renewables = 1 edge = 1 electrification_1 = 1 electrification_2 = 1 energy_efficiency = 1 energy_efficiency2 = 1 energy_efficiency3 = 1
+		excavation1 = 1 excavation2 = 1 excavation3 = 1 fuel_efficiency = 1 fuel_refining = 1 fuel_refining2 = 1 fuel_refining3 = 1 genetics_1 = 1 genetics_2 = 1
+		genetics_3 = 1 genetics_4 = 1 genetics_5 = 1 gprs = 1 hsupa = 1 improved_renewables = 1 infantry_weapons_4 = 1 internet_2 = 1 internet_3 = 1
+		internet_4 = 1 internet_access_1 = 1 land_fort_building_1 = 1 land_fort_building_2 = 1 mdr_adapt_tech_1 = 1 mdr_ammo_tech_1 = 1 mdr_ammo_tech_2 = 1 mdr_ammo_tech_3 = 1 mdr_ammo_tech_4 = 1
+		mdr_clean_tech_1 = 1 mdr_clean_tech_2 = 1 microprocessors = 1 nanofibers_1 = 1 night_vision_2 = 1 night_vision_3 = 1 printing_1 = 1 railway_system_04 = 1 renewables = 1
+		special_forces_tech_2 = 1 special_forces_tech_3 = 1 special_forces_tech_4 = 1 squad_automatic_weapon = 1 stronghold_building_1 = 1 support_weapons2 = 1 support_weapons3 = 1 tandem_charge_warheads = 1 tech_diesel_power_systems_1 = 1
+		tech_diesel_power_systems_2 = 1 tech_landing_craft_2 = 1 tech_landing_craft_3 = 1 tech_point_defense_system_1 = 1 tech_point_defense_system_2 = 1 tech_submarine_engineering_2 = 1 tech_submarine_engineering_3 = 1 tech_turret_missiles_aa_2 = 1 tech_turret_missiles_surface_2 = 1
+		tech_vls_aa_2 = 1 tech_vls_surface_2 = 1 umts = 1 util_vehicle_2 = 1 util_vehicle_3 = 1 util_vehicle_4 = 1
+		popup = no
+	}
+	if = { limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			assault_gun_tech_2 = 1 big_autocannon_tech = 1 big_autocannon_tech_2 = 1 diesel_engine_tech_3 = 1 era_tech = 1 era_tech_2 = 1 nsb_atgm_tech_1 = 1 nsb_atgm_tech_2 = 1 nsb_attack_helicopter_tech_2 = 1
+			nsb_defense_tech_1 = 1 nsb_dual_role_missile_1 = 1 nsb_dual_role_missile_2 = 1 nsb_engine_tech_1 = 1 nsb_engine_tech_2 = 1 nsb_fire_modes_1 = 1 nsb_gun_pods_tech_1 = 1 nsb_gun_pods_tech_2 = 1 nsb_heavy_atgm_tech_1 = 1
+			nsb_heavy_atgm_tech_2 = 1 nsb_light_nose_gun_tech_1 = 1 nsb_light_nose_gun_tech_2 = 1 nsb_multiple_atgm_tech_1 = 1 nsb_multiple_atgm_tech_2 = 1 nsb_rocket_pods_tech_1 = 1 nsb_rocket_pods_tech_2 = 1 small_autocannon_tech_2 = 1 tank_components_tech_2 = 1
+			turbine_engine_tech = 1 turbine_engine_tech_2 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "No Step Back" } }
+		set_technology = {
+			AA_upgrade_1 = 1 APC_2 = 1 APC_3 = 1 Anti_Air_1 = 1 IFV_2 = 1 IFV_3 = 1 MBT_2 = 1 MBT_3 = 1 Rec_tank_1 = 1
+			SP_Anti_Air_1 = 1 SP_R_arty_0 = 1 SP_R_arty_1 = 1 SP_arty_1 = 1 arty_upgrade_1 = 1 attack_helicopter_1 = 1 tech_arty_1 = 1
+			popup = no
+		}
+	}
+	if = { limit = { has_dlc = "Gotterdammerung" }
+		set_technology = {
+			SAM1 = 1 SAM2 = 1 SAM3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "Gotterdammerung" } }
+		set_technology = {
+			SAM0_non_got = 1 SAM1_non_got = 1 SAM2_non_got = 1 air_defense_non_got = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_2 = 1 decryption_3 = 1 encryption_2 = 1 encryption_3 = 1
+			popup = no
+		}
+	}
+	set_grand_doctrine = defence_in_depth
+	set_sub_doctrine = centralized_command
+	set_sub_doctrine = counter_insurgency_ops
+	set_sub_doctrine = reduced_leadership_standards
+	set_sub_doctrine = low_technology_army
+	if = { limit = { has_dlc = "La Resistance" }
+		# Upgrades of the last twenty years were paid long ago: no charge and no change of opinion.
+		set_country_flag = MD_skip_treasury_cost
+		if = { limit = { has_idea = intelligence_community } set_variable = { mdr_2020_ic = intelligence_community_opinion } }
+		upgrade_intelligence_agency = upgrade_passive_defense
+		upgrade_intelligence_agency = upgrade_passive_defense
+		upgrade_intelligence_agency = upgrade_passive_defense
+		upgrade_intelligence_agency = upgrade_counter_terror_operations
+		upgrade_intelligence_agency = upgrade_invisible_ink
+		upgrade_intelligence_agency = upgrade_invisible_ink
+		upgrade_intelligence_agency = upgrade_training_centers
+		if = { limit = { has_idea = intelligence_community } set_variable = { intelligence_community_opinion = mdr_2020_ic } clear_variable = mdr_2020_ic }
+		clr_country_flag = MD_skip_treasury_cost
+	}
+	# END make_2020_tech.py
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		set_oob = "MDR20A_CUB_nsb"
+		add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis_1 amount = -20 producer = CUB variant_name = "CBAF-100" }
+		add_equipment_to_stockpile = { type = medium_tank_artillery_chassis_0 amount = -20 producer = CUB variant_name = "C-AP Jupiter" }
+		add_equipment_to_stockpile = { type = medium_tank_artillery_chassis_0 amount = -40 producer = CUB variant_name = "C-AP BMP-122" }
+		add_equipment_to_stockpile = { type = medium_tank_aa_chassis_0 amount = -10 producer = CUB variant_name = "Duplex-T-57" }
+		add_equipment_to_stockpile = { type = medium_tank_aa_chassis_0 amount = -40 producer = CUB variant_name = "Yatare-23" }
+		add_equipment_to_stockpile = { type = medium_tank_aa_chassis_1 amount = -30 producer = CUB variant_name = "BTR-23" }
+		else = { set_oob = "MDR20A_CUB_nonnsb" }
+	}
+	add_manpower = 19432
+	set_naval_oob = "MDR20N_CUB"
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "MDR20V_CUB_bba"
+		else = { set_air_oob = "MDR20V_CUB_nonbba" }
+	}
+	set_variable = { mdr_2020_treasury = treasury }
+	complete_national_focus = CUB_economic
+	complete_national_focus = CUB_army_reorganisation
+	complete_national_focus = CUB_allow_foreign_inv
+	complete_national_focus = CUB_tourism_projects2
+	complete_national_focus = CUB_legalize_dollar
+	complete_national_focus = CUB_oil
+	complete_national_focus = CUB_hotels
+	complete_national_focus = CUB_new_model_economy
+	complete_national_focus = CUB_cooperation_with_ven
+	set_variable = { treasury = mdr_2020_treasury }
+	clear_variable = mdr_2020_treasury
+	if = { limit = { has_idea = CUB_encouraged_foreign_investments_idea } remove_ideas = CUB_encouraged_foreign_investments_idea }
+	if = { limit = { has_idea = CUB_idea_tourist_industry_1 } remove_ideas = CUB_idea_tourist_industry_1 }
+	if = { limit = { has_idea = CUB_oil_repair_idea1 } remove_ideas = CUB_oil_repair_idea1 }
+	if = { limit = { has_idea = CUB_cpc_idea1 } remove_ideas = CUB_cpc_idea1 }
+	if = { limit = { NOT = { has_idea = CUB_cpc_bad } } add_ideas = CUB_cpc_bad }
+	kill_country_leader = yes
+	set_popularities = { democratic = 13 communism = 77 fascism = 0 neutrality = 9 nationalist = 1 }
+	set_politics = { ruling_party = communism last_election = "2016.8.17" election_frequency = 60 elections_allowed = no }
+	start_politics_input = yes
+	set_variable = { party_pop_array^0 = 0.02 }
+	set_variable = { party_pop_array^1 = 0.04 }
+	set_variable = { party_pop_array^2 = 0.03 }
+	set_variable = { party_pop_array^3 = 0.04 }
+	set_variable = { party_pop_array^4 = 0.77 }
+	set_variable = { party_pop_array^14 = 0.02 }
+	set_variable = { party_pop_array^18 = 0.02 }
+	set_variable = { party_pop_array^19 = 0.05 }
+	set_variable = { party_pop_array^22 = 0.01 }
+	set_variable = { ruling_party = 4 }
+	startup_politics = yes
+	set_variable = { term_limit = 0 }
+	set_variable = { current_term = 1 }
+	kill_country_leader = yes
+	create_country_leader = {
+		name = "Miguel Díaz-Canel"
+		picture = "miguel_diaz_canel.dds"
+		ideology = communist_state
+		traits = { emerging_communist_state career_politician }
+	}
+}

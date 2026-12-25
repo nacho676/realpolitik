@@ -1,0 +1,11 @@
+# Written by hand. No AI buys nuclear missiles on the arms market. The market sets aside part of every surplus and the strategies that limit sales do
+# not take the type nuclear_missile ("Malformed token", game of 24 December 2026), but this one takes the archetype: a country only buys when it
+# misses more than that many.
+mdr_nukes_not_for_sale = {
+	allowed = { always = yes }
+	enable = { is_ai = yes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_market_buying_threshold id = nuclear_missile_equipment value = -100000 }
+	ai_strategy = { type = equipment_market_buying_threshold id = nuclear_ballistic_missile_equipment value = -100000 }
+}

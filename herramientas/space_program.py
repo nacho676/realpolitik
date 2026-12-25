@@ -267,7 +267,7 @@ def write_triggers():
     for a, _ in ACTIONS:
         name, sci, money, reqs = a[0], a[6], a[7], a[9]
         s += f"mdr_sa_{name}_reqs = {{\n" + "".join(f"\t{req_trigger(r)}\n" for r in reqs) + "}\n\n"
-        s += f"mdr_sa_{name}_can = {{\n\tNOT = {{ has_country_flag = mdr_sa_{name}_done has_country_flag = mdr_sa_{name}_run }}\n\tmdr_sa_{name}_reqs = yes\n\tcheck_variable = {{ mdr_space_science > {sci - 1} }}\n\tcheck_variable = {{ treasury > {money} }}\n}}\n\n"
+        s += f"mdr_sa_{name}_can = {{\n\tNOT = {{ OR = {{ has_country_flag = mdr_sa_{name}_done has_country_flag = mdr_sa_{name}_run }} }}\n\tmdr_sa_{name}_reqs = yes\n\tcheck_variable = {{ mdr_space_science > {sci - 1} }}\n\tcheck_variable = {{ treasury > {money} }}\n}}\n\n"
     for g in GOALS:
         s += f"mdr_sg_{g[0]}_met = {{\n" + "".join(f"\t{req_trigger(r)}\n" for r in g[5]) + "}\n\n"
     # Private companies: whether one can be hired now, and whether the one shown for a service can.
@@ -924,7 +924,7 @@ def action_rows(rows, text, panel, button, picture=None, icon=None, row_h=ROW_H,
         eff += f"\t\t\tmdr_sa_{name}_start_click = {{\n\t\t\t\tmdr_sa_{name}_begin = yes\n\t\t\t}}\n"
         eff += f"\t\t\tmdr_sa_{name}_queue_click = {{\n\t\t\t\tset_country_flag = mdr_sa_{name}_queued\n\t\t\t\tadd_to_variable = {{ global.international_systems_updated = 1 }}\n\t\t\t}}\n"
         eff += f"\t\t\tmdr_sa_{name}_unqueue_click = {{\n\t\t\t\tclr_country_flag = mdr_sa_{name}_queued\n\t\t\t\tadd_to_variable = {{ global.international_systems_updated = 1 }}\n\t\t\t}}\n"
-        idle = f"NOT = {{ has_country_flag = mdr_sa_{name}_done has_country_flag = mdr_sa_{name}_run has_country_flag = mdr_sa_{name}_queued }}"
+        idle = f"NOT = {{ OR = {{ has_country_flag = mdr_sa_{name}_done has_country_flag = mdr_sa_{name}_run has_country_flag = mdr_sa_{name}_queued }} }}"
         free = "check_variable = { var = mdr_space_active compare = less_than value = mdr_space_slots }"
         trig += f"\t\t\tmdr_sa_{name}_start_visible = {{ {idle} {free} }}\n\t\t\tmdr_sa_{name}_start_click_enabled = {{ mdr_sa_{name}_can = yes }}\n"
         trig += f"\t\t\tmdr_sa_{name}_queue_visible = {{ {idle} NOT = {{ {free} }} }}\n\t\t\tmdr_sa_{name}_queue_click_enabled = {{ mdr_sa_{name}_reqs = yes }}\n"

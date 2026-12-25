@@ -18,6 +18,7 @@ country_event = {
 	trigger = { var:mdr_post_target = { exists = yes NOT = { has_war_with = PREV } } }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.1.a executed"
 		name = mdr_post.1.a
 		custom_effect_tooltip = mdr_post_aid_tt
 		add_political_power = -40
@@ -32,6 +33,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.1.b executed"
 		name = mdr_post.1.b
 		custom_effect_tooltip = mdr_post_occupy_tt
 		add_war_support = 0.011
@@ -44,6 +46,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.1.c executed"
 		name = mdr_post.1.c
 		custom_effect_tooltip = mdr_post_leave_tt
 		hidden_effect = { mdr_post_withdraw = yes }
@@ -66,6 +69,7 @@ country_event = {
 	trigger = { var:mdr_post_victor = { exists = yes } }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.2.a executed"
 		name = mdr_post.2.a
 		custom_effect_tooltip = mdr_post_accept_tt
 		add_stability = 0.011
@@ -80,6 +84,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.2.b executed"
 		name = mdr_post.2.b
 		add_stability = -0.013
 		add_war_support = 0.029
@@ -102,6 +107,7 @@ country_event = {
 	trigger = { has_country_flag = mdr_post_occupied }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.3.a executed"
 		name = mdr_post.3.a
 		add_stability = 0.013
 		custom_effect_tooltip = mdr_post_cooperate_tt
@@ -113,6 +119,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.3.b executed"
 		name = mdr_post.3.b
 		add_war_support = 0.043
 		add_stability = -0.019
@@ -128,7 +135,7 @@ country_event = {
 	desc = mdr_post.4.d
 	picture = GFX_treaty
 	is_triggered_only = yes
-	option = { name = mdr_post.4.a ai_chance = { base = 1 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_post.4.a executed" name = mdr_post.4.a ai_chance = { base = 1 } }
 }
 
 # The money runs out.
@@ -142,6 +149,7 @@ country_event = {
 	trigger = { has_country_flag = mdr_post_financing var:mdr_post_target = { has_country_flag = mdr_post_aided } }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.5.a executed"
 		name = mdr_post.5.a
 		custom_effect_tooltip = mdr_post_cut_tt
 		add_political_power = -35
@@ -154,6 +162,7 @@ country_event = {
 		ai_chance = { base = 55 modifier = { factor = 0.3 has_government = democratic check_variable = { gdp_per_capita > 20 } } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.5.b executed"
 		name = mdr_post.5.b
 		add_stability = -0.013
 		custom_effect_tooltip = mdr_post_borrow_tt
@@ -170,6 +179,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.6.a executed"
 		name = mdr_post.6.a
 		add_political_power = 65
 		add_stability = 0.019
@@ -188,6 +198,7 @@ country_event = {
 	trigger = { has_country_flag = mdr_post_financing var:mdr_post_target = { has_country_flag = mdr_post_aided } }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.7.a executed"
 		name = mdr_post.7.a
 		add_political_power = -45
 		custom_effect_tooltip = mdr_post_audit_tt
@@ -200,6 +211,7 @@ country_event = {
 		ai_chance = { base = 50 modifier = { factor = 2 has_government = democratic } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.7.b executed"
 		name = mdr_post.7.b
 		add_stability = -0.007
 		custom_effect_tooltip = mdr_post_look_away_tt
@@ -239,6 +251,7 @@ country_event = {
 	}
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.8.a executed"
 		name = mdr_post.8.a
 		add_political_power = -35
 		add_manpower = -900
@@ -247,6 +260,7 @@ country_event = {
 		ai_chance = { base = 45 modifier = { factor = 2 OR = { has_government = communism has_government = fascism has_government = nationalist } } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.8.b executed"
 		name = mdr_post.8.b
 		add_political_power = -50
 		set_temp_variable = { treasury_change = -0.6 }
@@ -256,6 +270,7 @@ country_event = {
 		ai_chance = { base = 35 modifier = { factor = 2 has_government = democratic } modifier = { factor = 0 check_variable = { treasury < 2 } } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.8.c executed"
 		name = mdr_post.8.c
 		custom_effect_tooltip = mdr_post_leave_tt
 		add_stability = -0.009
@@ -276,6 +291,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.9.a executed"
 		name = mdr_post.9.a
 		add_stability = 0.023
 		ai_chance = { base = 1 }
@@ -293,6 +309,7 @@ country_event = {
 	trigger = { has_country_flag = mdr_post_occupying var:mdr_post_target = { has_country_flag = mdr_post_occupied } }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.11.a executed"
 		name = mdr_post.11.a
 		custom_effect_tooltip = mdr_post_leave_tt
 		add_political_power = 30
@@ -302,6 +319,7 @@ country_event = {
 		ai_chance = { base = 70 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.11.b executed"
 		name = mdr_post.11.b
 		add_stability = -0.017
 		ai_chance = { base = 30 modifier = { factor = 2 OR = { has_government = communism has_government = nationalist } } }
@@ -319,12 +337,14 @@ country_event = {
 	trigger = { var:mdr_post_target = { exists = yes } NOT = { has_country_flag = mdr_post_occupying } }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.12.a executed"
 		name = mdr_post.12.a
 		custom_effect_tooltip = mdr_post_occupy_tt
 		hidden_effect = { mdr_post_start_occupation = yes }
 		ai_chance = { base = 30 modifier = { factor = 3 OR = { has_government = communism has_government = fascism has_government = nationalist } } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.12.b executed"
 		name = mdr_post.12.b
 		custom_effect_tooltip = mdr_post_leave_tt
 		hidden_effect = { mdr_post_withdraw = yes }
@@ -353,6 +373,7 @@ country_event = {
 	trigger = { has_country_flag = mdr_post_occupying var:mdr_post_target = { has_country_flag = mdr_post_occupied } }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.14.a executed"
 		name = mdr_post.14.a
 		custom_effect_tooltip = mdr_post_leave_tt
 		add_political_power = 15
@@ -360,6 +381,7 @@ country_event = {
 		ai_chance = { base = 30 modifier = { factor = 2.5 has_government = democratic } modifier = { factor = 2 check_variable = { mdr_wex > 9 } } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_post.14.b executed"
 		name = mdr_post.14.b
 		custom_effect_tooltip = mdr_post_stay_tt
 		hidden_effect = { var:mdr_post_target = { set_variable = { mdr_post_risk = 11 } add_war_support = 0.019 add_stability = -0.019 } }

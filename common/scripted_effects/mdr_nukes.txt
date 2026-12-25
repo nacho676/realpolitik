@@ -1,0 +1,27 @@
+# Nuclear warheads on missiles: the arsenals of 2000. The count of the Politics window is in scripted_localisation/mdr_nukes_loc.txt.
+# In Millennium Dawn a nuclear weapon is a missile in the stockpile (ICBM or IRBM); the game's own bomb counter is always 0.
+
+# Any country scope, once, only in the 2000 start (2020 has its own files, herramientas/mar_aire_2020.py): what MD's files leave out or give in excess.
+mdr_nukes_start_2000 = {
+	# China: DF-3 and DF-21. India: the first bombs after Pokhran.
+	if = { limit = { country_exists = CHI } CHI = { add_equipment_to_stockpile = { type = nuclear_ballistic_missile_equipment_1 amount = 93 producer = CHI } } }
+	# The missile does not exist for a country that never researched one: without the technology the game gave India none (seen in a save of August 2000).
+	if = { limit = { country_exists = RAJ } RAJ = { if = { limit = { NOT = { has_tech = NIRBM1 } } set_technology = { NIRBM1 = 1 popup = no } } add_equipment_to_stockpile = { type = nuclear_ballistic_missile_equipment_1 amount = 14 producer = RAJ } } }
+	# Pakistan had some 14 to 20 warheads, not 40.
+	if = { limit = { country_exists = PAK }
+		PAK = {
+			add_equipment_to_stockpile = { type = nuclear_ballistic_missile_equipment_2 amount = -13 producer = PAK }
+			add_equipment_to_stockpile = { type = nuclear_ballistic_missile_equipment_3 amount = -10 producer = PAK }
+		}
+	}
+	if = { limit = { has_dlc = "By Blood Alone" }
+		if = { limit = { country_exists = ISR } ISR = { add_equipment_to_stockpile = { type = nuclear_missile_equipment_2 amount = -50 producer = ISR } } }
+	}
+	# Without By Blood Alone MD forgets the British and French missiles and gives North Korea warheads six years early.
+	else = {
+		if = { limit = { country_exists = ISR } ISR = { add_equipment_to_stockpile = { type = nuclear_missile_equipment_2 amount = 50 producer = ISR } } }
+		if = { limit = { country_exists = ENG } ENG = { add_equipment_to_stockpile = { type = nuclear_missile_equipment_3 amount = 200 producer = ENG } } }
+		if = { limit = { country_exists = FRA } FRA = { add_equipment_to_stockpile = { type = nuclear_missile_equipment_4 amount = 200 producer = FRA } } }
+		if = { limit = { country_exists = NKO } NKO = { add_equipment_to_stockpile = { type = nuclear_ballistic_missile_equipment_1 amount = -40 producer = NKO } } }
+	}
+}

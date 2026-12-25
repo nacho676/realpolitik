@@ -16,6 +16,7 @@ mdr_reprisal_open = {
 			}
 			add_to_variable = { mdr_rep_loss@PREV = mdr_rep_loss }
 			set_country_flag = { flag = mdr_rep_open@PREV days = 1825 value = 1 }
+			set_country_flag = { flag = mdr_rep_any days = 1825 value = 1 }
 		}
 		# A second company of the same country adds to the open dispute without a new answer.
 		if = { limit = { check_variable = { mdr_rep_new = 1 } }
@@ -42,6 +43,7 @@ mdr_reprisal_react_protest = {
 
 mdr_reprisal_react_tariffs = {
 	mdr_reprisal_set_cost = yes
+	mdr_wn_reprisal_tariffs = yes
 	add_timed_idea = { idea = mdr_rep_tariffs days = 730 }
 	add_opinion_modifier = { target = PREV modifier = mdr_rep_hostility }
 	PREV = { add_timed_idea = { idea = mdr_rep_tariff_cost days = 730 } }
@@ -64,6 +66,7 @@ mdr_reprisal_react_freeze = {
 		multiply_temp_variable = { treasury_change = -1 }
 		modify_treasury_effect = yes
 	}
+	mdr_wn_reprisal_freeze = yes
 	add_timed_idea = { idea = mdr_rep_assets_frozen days = 730 }
 	country_event = { id = mdr_rep.2 }
 }

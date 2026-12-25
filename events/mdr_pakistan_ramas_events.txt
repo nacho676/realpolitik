@@ -8,8 +8,9 @@ country_event = {
 	desc = mdr_pakx.1.d
 	picture = GFX_court
 	trigger = { has_country_flag = mdr_pak_nro }
-	option = { name = mdr_pakx.1.a add_political_power = -23 add_stability = -0.02 ai_chance = { base = 90 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_pakx.1.a executed" name = mdr_pakx.1.a add_political_power = -23 add_stability = -0.02 ai_chance = { base = 90 } }
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.1.b executed"
 		name = mdr_pakx.1.b
 		decrease_corruption = yes
 		add_political_power = -37
@@ -21,6 +22,7 @@ country_event = {
 		ai_chance = { base = 10 modifier = { factor = 0 mdr_ai_hist_war_blocked = yes } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.1.c executed"
 		name = mdr_pakx.1.c
 		add_political_power = 19
 		add_stability = -0.05
@@ -36,6 +38,7 @@ country_event = {
 	desc = mdr_pakx.2.d
 	picture = GFX_politics_protest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.2.a executed"
 		name = mdr_pakx.2.a
 		add_stability = 0.05
 		set_temp_variable = { party_index = 3 }
@@ -44,9 +47,10 @@ country_event = {
 		change_relative_party_popularity = yes
 		set_country_flag = mdr_pak_benazir_alive
 		hidden_effect = { country_event = { id = mdr_pakx.31 days = 900 } }
-		ai_chance = { base = 70 }
+		ai_chance = { base = 70 modifier = { add = 900 has_global_flag = mdr_path_pak_paz } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.2.b executed"
 		name = mdr_pakx.2.b
 		add_stability = 0.07
 		set_temp_variable = { party_index = 3 }
@@ -59,7 +63,7 @@ country_event = {
 		change_relative_party_popularity = yes
 		add_political_power = -13
 		set_country_flag = mdr_pak_benazir_alive
-		ai_chance = { base = 30 }
+		ai_chance = { base = 30 modifier = { factor = 0 has_global_flag = mdr_path_pak_paz } }
 	}
 }
 
@@ -70,6 +74,7 @@ country_event = {
 	desc = mdr_pakx.31.d
 	picture = GFX_politics_negotiations
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.31.a executed"
 		name = mdr_pakx.31.a
 		add_stability = 0.05
 		add_political_power = -19
@@ -77,6 +82,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.31.b executed"
 		name = mdr_pakx.31.b
 		add_stability = -0.03
 		add_political_power = 41
@@ -96,6 +102,7 @@ country_event = {
 	desc = mdr_pakx.3.d
 	picture = GFX_court
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.3.a executed"
 		name = mdr_pakx.3.a
 		add_political_power = 23
 		add_stability = -0.05
@@ -106,6 +113,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.3.b executed"
 		name = mdr_pakx.3.b
 		add_stability = 0.02
 		add_political_power = -19
@@ -120,6 +128,7 @@ country_event = {
 		ai_chance = { base = 10 modifier = { factor = 0 mdr_ai_hist_war_blocked = yes } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.3.c executed"
 		name = mdr_pakx.3.c
 		add_stability = 0.04
 		add_political_power = -31
@@ -135,6 +144,7 @@ country_event = {
 	picture = GFX_politics_protest
 	trigger = { has_country_flag = mdr_pak_form47 }
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.4.a executed"
 		name = mdr_pakx.4.a
 		add_stability = -0.05
 		add_political_power = 19
@@ -145,6 +155,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.4.b executed"
 		name = mdr_pakx.4.b
 		add_stability = 0.03
 		add_political_power = -41
@@ -160,6 +171,7 @@ country_event = {
 	desc = mdr_pakx.5.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.5.a executed"
 		name = mdr_pakx.5.a
 		add_political_power = -17
 		add_stability = -0.03
@@ -171,6 +183,7 @@ country_event = {
 		ai_chance = { base = 80 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.5.b executed"
 		name = mdr_pakx.5.b
 		add_timed_idea = { idea = mdr_pakx_proliferator days = 1825 }
 		add_war_support = 0.05
@@ -194,6 +207,7 @@ country_event = {
 	desc = mdr_pakx.6.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.6.a executed"
 		name = mdr_pakx.6.a
 		add_political_power = 7
 		set_temp_variable = { party_index = 12 }
@@ -203,6 +217,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.6.b executed"
 		name = mdr_pakx.6.b
 		add_stability = -0.03
 		set_temp_variable = { party_index = 12 }
@@ -225,6 +240,7 @@ country_event = {
 	desc = mdr_pakx.7.d
 	picture = GFX_politics_negotiations
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.7.a executed"
 		name = mdr_pakx.7.a
 		if = {
 			limit = { country_exists = PAK }
@@ -236,6 +252,7 @@ country_event = {
 		ai_chance = { base = 45 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.7.b executed"
 		name = mdr_pakx.7.b
 		hidden_effect = {
 			if = { limit = { country_exists = PAK } PAK = { country_event = { id = mdr_pakx.25 days = 7 } } }
@@ -251,6 +268,7 @@ country_event = {
 	desc = mdr_pakx.24.d
 	picture = GFX_generic_soldiers
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.24.a executed"
 		name = mdr_pakx.24.a
 		set_temp_variable = { treasury_change = 0.31 }
 		modify_treasury_effect = yes
@@ -274,7 +292,7 @@ country_event = {
 	title = mdr_pakx.25.t
 	desc = mdr_pakx.25.d
 	picture = GFX_politics_negotiations
-	option = { name = mdr_pakx.25.a add_political_power = 5 ai_chance = { base = 100 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_pakx.25.a executed" name = mdr_pakx.25.a add_political_power = 5 ai_chance = { base = 100 } }
 }
 
 country_event = {
@@ -284,6 +302,7 @@ country_event = {
 	desc = mdr_pakx.8.d
 	picture = GFX_politics_negotiations
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.8.a executed"
 		name = mdr_pakx.8.a
 		add_stability = 0.04
 		add_political_power = -47
@@ -294,14 +313,15 @@ country_event = {
 		hidden_effect = {
 			if = { limit = { country_exists = PAK } PAK = { country_event = { id = mdr_pakx.26 days = 7 } } }
 		}
-		ai_chance = { base = 35 modifier = { factor = 0 mdr_ai_hist_war_blocked = yes } }
+		ai_chance = { base = 35 modifier = { factor = 0 mdr_ai_hist_war_blocked = yes } modifier = { add = 900 has_global_flag = mdr_path_pak_paz } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.8.b executed"
 		name = mdr_pakx.8.b
 		hidden_effect = {
 			if = { limit = { country_exists = PAK } PAK = { country_event = { id = mdr_pakx.27 days = 7 } } }
 		}
-		ai_chance = { base = 65 }
+		ai_chance = { base = 65 modifier = { factor = 0 has_global_flag = mdr_path_pak_paz } }
 	}
 }
 
@@ -312,6 +332,7 @@ country_event = {
 	desc = mdr_pakx.26.d
 	picture = GFX_politics_negotiations
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.26.a executed"
 		name = mdr_pakx.26.a
 		add_stability = 0.07
 		add_political_power = 43
@@ -320,6 +341,7 @@ country_event = {
 		ai_chance = { base = 80 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.26.b executed"
 		name = mdr_pakx.26.b
 		add_stability = 0.02
 		add_political_power = 29
@@ -335,6 +357,7 @@ country_event = {
 	desc = mdr_pakx.32.d
 	picture = GFX_generic_soldiers
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.32.a executed"
 		name = mdr_pakx.32.a
 		add_political_power = -31
 		add_stability = 0.02
@@ -342,6 +365,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.32.b executed"
 		name = mdr_pakx.32.b
 		add_stability = -0.04
 		if = {
@@ -360,6 +384,7 @@ country_event = {
 	desc = mdr_pakx.27.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.27.a executed"
 		name = mdr_pakx.27.a
 		add_political_power = -11
 		if = {
@@ -377,6 +402,7 @@ country_event = {
 	desc = mdr_pakx.9.d
 	picture = GFX_generic_soldiers
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.9.a executed"
 		name = mdr_pakx.9.a
 		add_stability = 0.02
 		set_temp_variable = { treasury_change = 0.07 }
@@ -384,14 +410,15 @@ country_event = {
 		hidden_effect = {
 			if = { limit = { country_exists = PAK } PAK = { country_event = { id = mdr_pakx.28 days = 7 } } }
 		}
-		ai_chance = { base = 30 modifier = { factor = 0 mdr_ai_hist_war_blocked = yes } }
+		ai_chance = { base = 30 modifier = { factor = 0 mdr_ai_hist_war_blocked = yes } modifier = { add = 900 has_global_flag = mdr_path_pak_paz } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.9.b executed"
 		name = mdr_pakx.9.b
 		hidden_effect = {
 			if = { limit = { country_exists = PAK } PAK = { country_event = { id = mdr_pakx.29 days = 7 } } }
 		}
-		ai_chance = { base = 70 }
+		ai_chance = { base = 70 modifier = { factor = 0 has_global_flag = mdr_path_pak_paz } }
 	}
 }
 
@@ -402,6 +429,7 @@ country_event = {
 	desc = mdr_pakx.28.d
 	picture = GFX_TAJ_red_sign_snow_ice
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.28.a executed"
 		name = mdr_pakx.28.a
 		add_stability = 0.04
 		add_political_power = 19
@@ -419,8 +447,9 @@ country_event = {
 	title = mdr_pakx.29.t
 	desc = mdr_pakx.29.d
 	picture = GFX_TAJ_red_sign_snow_ice
-	option = { name = mdr_pakx.29.a add_stability = 0.01 add_political_power = -13 ai_chance = { base = 60 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_pakx.29.a executed" name = mdr_pakx.29.a add_stability = 0.01 add_political_power = -13 ai_chance = { base = 60 } }
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.29.b executed"
 		name = mdr_pakx.29.b
 		add_ideas = mdr_pak_siachen
 		add_political_power = 9
@@ -437,6 +466,7 @@ country_event = {
 	desc = mdr_pakx.10.d
 	picture = GFX_AFG_Drone_Event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.10.a executed"
 		name = mdr_pakx.10.a
 		add_stability = -0.02
 		add_political_power = -17
@@ -447,6 +477,7 @@ country_event = {
 		ai_chance = { base = 50 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.10.b executed"
 		name = mdr_pakx.10.b
 		add_war_support = 0.05
 		add_stability = -0.05
@@ -465,8 +496,9 @@ country_event = {
 	title = mdr_pakx.11.t
 	desc = mdr_pakx.11.d
 	picture = GFX_letter_event
-	option = { name = mdr_pakx.11.a add_political_power = 7 add_stability = -0.02 ai_chance = { base = 90 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_pakx.11.a executed" name = mdr_pakx.11.a add_political_power = 7 add_stability = -0.02 ai_chance = { base = 90 } }
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.11.b executed"
 		name = mdr_pakx.11.b
 		decrease_corruption = yes
 		add_political_power = -29
@@ -482,8 +514,9 @@ country_event = {
 	title = mdr_pakx.12.t
 	desc = mdr_pakx.12.d
 	picture = GFX_letter_event
-	option = { name = mdr_pakx.12.a add_political_power = -9 ai_chance = { base = 90 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_pakx.12.a executed" name = mdr_pakx.12.a add_political_power = -9 ai_chance = { base = 90 } }
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.12.b executed"
 		name = mdr_pakx.12.b
 		set_temp_variable = { treasury_change = 0.17 }
 		modify_treasury_effect = yes
@@ -491,6 +524,7 @@ country_event = {
 		ai_chance = { base = 10 modifier = { factor = 0 mdr_ai_hist_war_blocked = yes } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.12.c executed"
 		name = mdr_pakx.12.c
 		set_temp_variable = { treasury_change = 0.29 }
 		modify_treasury_effect = yes
@@ -508,6 +542,7 @@ country_event = {
 	desc = mdr_pakx.13.d
 	picture = GFX_politics_negotiations
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.13.a executed"
 		name = mdr_pakx.13.a
 		add_political_power = -7
 		set_temp_variable = { treasury_change = -0.05 }
@@ -516,6 +551,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.13.b executed"
 		name = mdr_pakx.13.b
 		set_temp_variable = { treasury_change = 0.03 }
 		modify_treasury_effect = yes
@@ -524,6 +560,7 @@ country_event = {
 		ai_chance = { base = 10 modifier = { factor = 0 mdr_ai_hist_war_blocked = yes } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.13.c executed"
 		name = mdr_pakx.13.c
 		add_stability = 0.01
 		set_temp_variable = { treasury_change = -0.05 }
@@ -542,6 +579,7 @@ country_event = {
 	desc = mdr_pakx.33.d
 	picture = GFX_politics_negotiations
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.33.a executed"
 		name = mdr_pakx.33.a
 		set_temp_variable = { treasury_change = 0.19 }
 		modify_treasury_effect = yes
@@ -558,6 +596,7 @@ country_event = {
 	desc = mdr_pakx.14.d
 	picture = GFX_politics_protest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.14.a executed"
 		name = mdr_pakx.14.a
 		set_temp_variable = { treasury_change = -0.17 }
 		modify_treasury_effect = yes
@@ -576,6 +615,7 @@ country_event = {
 		ai_chance = { base = 40 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.14.b executed"
 		name = mdr_pakx.14.b
 		add_stability = -0.07
 		add_political_power = 11
@@ -597,6 +637,7 @@ country_event = {
 	picture = GFX_court
 	trigger = { NOT = { has_completed_focus = mdr_pak_C48 } }
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.15.a executed"
 		name = mdr_pakx.15.a
 		add_political_power = -23
 		set_temp_variable = { treasury_change = -0.05 }
@@ -609,6 +650,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.15.b executed"
 		name = mdr_pakx.15.b
 		set_temp_variable = { treasury_change = -0.13 }
 		modify_treasury_effect = yes
@@ -625,6 +667,7 @@ country_event = {
 	desc = mdr_pakx.16.d
 	picture = GFX_generic_soldiers
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.16.a executed"
 		name = mdr_pakx.16.a
 		add_timed_idea = { idea = mdr_pakx_baloch_anger days = 1825 }
 		army_experience = 9
@@ -632,6 +675,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.16.b executed"
 		name = mdr_pakx.16.b
 		add_political_power = -37
 		add_stability = 0.04
@@ -646,6 +690,7 @@ country_event = {
 	desc = mdr_pakx.17.d
 	picture = GFX_report_event_Arrest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.17.a executed"
 		name = mdr_pakx.17.a
 		add_stability = -0.03
 		add_political_power = 7
@@ -653,6 +698,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.17.b executed"
 		name = mdr_pakx.17.b
 		add_stability = 0.05
 		add_political_power = -31
@@ -667,6 +713,7 @@ country_event = {
 	desc = mdr_pakx.18.d
 	picture = GFX_politics_negotiations
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.18.a executed"
 		name = mdr_pakx.18.a
 		add_political_power = 7
 		if = {
@@ -680,6 +727,7 @@ country_event = {
 		ai_chance = { base = 70 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.18.b executed"
 		name = mdr_pakx.18.b
 		add_fuel = 390
 		set_temp_variable = { treasury_change = -0.05 }
@@ -703,6 +751,7 @@ country_event = {
 	desc = mdr_pakx.19.d
 	picture = GFX_generic_islamic_rally
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.19.a executed"
 		name = mdr_pakx.19.a
 		add_stability = -0.05
 		add_political_power = -23
@@ -710,6 +759,7 @@ country_event = {
 		ai_chance = { base = 40 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.19.b executed"
 		name = mdr_pakx.19.b
 		add_stability = 0.01
 		add_political_power = -31
@@ -728,12 +778,14 @@ country_event = {
 	desc = mdr_pakx.20.d
 	picture = GFX_powerplant
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.20.a executed"
 		name = mdr_pakx.20.a
 		421 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 		add_political_power = 7
 		ai_chance = { base = 70 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.20.b executed"
 		name = mdr_pakx.20.b
 		set_temp_variable = { treasury_change = 0.09 }
 		modify_treasury_effect = yes
@@ -750,6 +802,7 @@ country_event = {
 	desc = mdr_pakx.21.d
 	picture = GFX_iran_arm_pipeline
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.21.a executed"
 		name = mdr_pakx.21.a
 		set_temp_variable = { treasury_change = -0.05 }
 		modify_treasury_effect = yes
@@ -764,6 +817,7 @@ country_event = {
 		ai_chance = { base = 50 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.21.b executed"
 		name = mdr_pakx.21.b
 		add_political_power = -11
 		if = {
@@ -781,6 +835,7 @@ country_event = {
 	desc = mdr_pakx.22.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.22.a executed"
 		name = mdr_pakx.22.a
 		add_stability = -0.04
 		add_manpower = -1900
@@ -788,6 +843,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.22.b executed"
 		name = mdr_pakx.22.b
 		custom_effect_tooltip = mdr_pakx_22_b_tt
 		random_list = {
@@ -802,6 +858,7 @@ country_event = {
 		ai_chance = { base = 10 modifier = { factor = 0 mdr_ai_hist_war_blocked = yes } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.22.c executed"
 		name = mdr_pakx.22.c
 		set_temp_variable = { treasury_change = -0.19 }
 		modify_treasury_effect = yes
@@ -818,6 +875,7 @@ country_event = {
 	desc = mdr_pakx.23.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.23.a executed"
 		name = mdr_pakx.23.a
 		add_stability = 0.03
 		if = {
@@ -830,6 +888,7 @@ country_event = {
 		ai_chance = { base = 80 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.23.b executed"
 		name = mdr_pakx.23.b
 		add_stability = 0.02
 		if = {
@@ -850,6 +909,7 @@ country_event = {
 	desc = mdr_pakx.30.d
 	picture = GFX_politics_negotiations
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.30.a executed"
 		name = mdr_pakx.30.a
 		add_political_power = 23
 		add_stability = 0.02
@@ -866,6 +926,7 @@ country_event = {
 	desc = mdr_pakx.34.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.34.a executed"
 		name = mdr_pakx.34.a
 		set_temp_variable = { treasury_change = -0.07 }
 		modify_treasury_effect = yes
@@ -874,6 +935,7 @@ country_event = {
 		ai_chance = { base = 45 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pakx.34.b executed"
 		name = mdr_pakx.34.b
 		add_political_power = -11
 		if = {

@@ -10,9 +10,6 @@ mdr_swift_category = {
 		target_trigger = {
 			FROM = { mdr_sec_can_be_targeted = yes }
 		}
-		visible = {
-			FROM = { mdr_sec_can_be_targeted = yes }
-		}
 		available = {
 			FROM = { exists = yes NOT = { has_country_flag = mdr_sec_active } NOT = { is_in_faction_with = ROOT } }
 		}
@@ -54,9 +51,6 @@ mdr_swift_category = {
 
 		target_root_trigger = { mdr_swift_is_power = yes }
 		target_trigger = {
-			FROM = { has_country_flag = mdr_sec_active }
-		}
-		visible = {
 			FROM = { has_country_flag = mdr_sec_active check_variable = { mdr_sec_imposer = ROOT } }
 		}
 
@@ -82,9 +76,6 @@ mdr_swift_category = {
 		target_trigger = {
 			FROM = { mdr_te_can_target = yes }
 		}
-		visible = {
-			FROM = { mdr_te_can_target = yes }
-		}
 		available = {
 			FROM = { exists = yes }
 		}
@@ -102,6 +93,8 @@ mdr_swift_category = {
 			modifier = { factor = 40 original_tag = USA date > 2022.10.6 FROM = { original_tag = CHI } }
 			modifier = { factor = 10 FROM = { original_tag = PER mdr_is_under_western_sanctions = yes } }
 			modifier = { factor = 10 date > 2006.10.1 FROM = { original_tag = NKO } }
+			# An invader condemned by the UN (mdr_un.txt), unless we like it.
+			modifier = { factor = 7 FROM = { mdr_un_pressed = yes } NOT = { has_opinion = { target = FROM value > 0 } } }
 			modifier = {
 				factor = 0
 				has_game_rule = { rule = mdr_rule_world_events option = historical }
@@ -111,6 +104,7 @@ mdr_swift_category = {
 						AND = { date > 2022.10.6 FROM = { original_tag = CHI } }
 						FROM = { original_tag = PER mdr_is_under_western_sanctions = yes }
 						AND = { date > 2006.10.1 FROM = { original_tag = NKO } }
+						FROM = { is_ai = no mdr_un_pressed = yes }
 					}
 				}
 			}
@@ -124,9 +118,6 @@ mdr_swift_category = {
 
 		target_root_trigger = { mdr_te_is_power = yes }
 		target_trigger = {
-			FROM = { has_country_flag = mdr_te_active }
-		}
-		visible = {
 			FROM = { has_country_flag = mdr_te_active check_variable = { mdr_te_imposer = ROOT } }
 		}
 

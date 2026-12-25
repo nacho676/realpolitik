@@ -14,7 +14,7 @@ idea_def("mdr_mon_deliberation", "KOR_democracy", {"stability_factor": 0.03, "po
          "Democracia deliberativa", "Deliberative Democracy", "Los ciudadanos sorteados discuten las reformas antes de votarlas.", "Citizens chosen by lot debate reforms before they are voted on.")
 idea_def("mdr_mon_party_youth", "national_unity", {"political_power_gain": 0.07, "war_support_factor": 0.03},
          "Juventud del partido", "Party Youth", "Una cantera de cuadros fieles desde la escuela.", "A nursery of loyal cadres from school age.")
-idea_def("mdr_mon_nomenklatura", "CZE_reform_of_the_ministries_idea", {"political_power_factor": 0.07, "stability_factor": -0.02},
+idea_def("mdr_mon_nomenklatura", "tat_ministers_idea", {"political_power_factor": 0.07, "stability_factor": -0.02},
          "Nomenklatura", "Nomenklatura", "Los cargos se reparten desde la cúpula del partido.", "Posts are handed out from the top of the party.")
 idea_def("mdr_mon_state_fiefs", "bul_nationalized_industry", {"political_power_gain": 0.05, "productivity_growth_modifier": -0.003},
          "Empresas estatales como feudos", "State Firms as Fiefdoms", "Cada empresa pública tiene un jefe de partido.", "Every state company has a party boss.")

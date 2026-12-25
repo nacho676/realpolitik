@@ -22,7 +22,7 @@ my %sys = (
 	mdr_economy=>'Economia', mdr_economic=>'Economia', mdr_shock=>'Shocks', mdr_trade=>'Comercio', mdr_strait=>'Estrechos', mdr_disaster=>'Desastres',
 	mdr_covid=>'COVID', mdr_treat=>'Tratados', mdr_military=>'Militar', mdr_nuclear=>'Nuclear',
 	mdr_pow=>'Prisioneros', mdr_prison=>'Prisioneros', mdr_sale=>'Venta de barcos', mdr_ship=>'Venta de barcos', mdr_sell=>'Venta de barcos',
-	mdr_space=>'Espacio', mdr_alert=>'Alertas', mdr_demo=>'Demografia', mdr_diag=>'Diagnostico', mdr_arctic=>'Mapa', mdr_rule=>'Reglas', mdr_ai=>'IA', mdr_dpais=>'Paises: prueba automatica',
+	mdr_space=>'Espacio', mdr_org=>'Organizaciones', mdr_bri=>'Organizaciones', mdr_afu=>'Organizaciones', mdr_gcc=>'Organizaciones', mdr_sco=>'Organizaciones', mdr_ase=>'Organizaciones', mdr_arl=>'Organizaciones', mdr_alert=>'Alertas', mdr_demo=>'Demografia', mdr_diag=>'Diagnostico', mdr_arctic=>'Mapa', mdr_rule=>'Reglas', mdr_ai=>'IA', mdr_dpais=>'Paises: prueba automatica',
 );
 sub system_of { my $l = shift; for my $k (sort { length $b <=> length $a } keys %sys) { return $sys{$k} if $l =~ /\b$k/i; } 'Otros de Realpolitik' }
 
@@ -75,8 +75,87 @@ push @out, '';
 	}
 }
 
+# 2020 start: map, peace and countries (mdr_scenario_2020.txt), at the start, one hour in, and 30 and 130 days later.
+if (my @y = grep { /MDR 2020 (OK|FALLA|DATO|FIN)/ } @tail) {
+	my $runs = grep { /MDR 2020 FIN/ } @y; my @bad = grep { /MDR 2020 (FALLA|DATO)/ } @y;
+	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
+	push @out, "== Inicio de 2020: $runs controles, ".scalar(grep { /FALLA/ } @bad)." fallas", (map { "  $_" } @bad), '';
+}
+
+# 2020 start: leaders, parties, elections and focuses (mdr_2020_politics.txt), at the start, one hour in and 30 days later.
+if (my @y = grep { /MDR 2020 POL (OK|FALLA|FIN)/ } @tail) {
+	my $runs = grep { /POL FIN/ } @y; my %seen; my @bad = grep { /POL FALLA/ } @y;
+	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
+	push @out, "== Politica de 2020: $runs controles, ".scalar(@bad)." fallas", (map { "  $_" } grep { !$seen{$_}++ } @bad), '';
+}
+
+# 2020 start: factions and organisations (mdr_2020_factions.txt).
+if (my @y = grep { /MDR 2020 FAC (OK|FALLA|FIN)/ } @tail) {
+	my $runs = grep { /FAC FIN/ } @y; my %seen; my @bad = grep { /FAC FALLA/ } @y;
+	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
+	push @out, "== Facciones de 2020: $runs controles, ".scalar(@bad)." fallas", (map { "  $_" } grep { !$seen{$_}++ } @bad), '';
+}
+
+# Inicio de 2020: espiritus nacionales (espiritus_2020.py)
+if (my @y = grep { /MDR 2020 ESP (OK|FALLA|FIN)/ } @tail) {
+	my $runs = grep { /ESP FIN/ } @y; my %seen; my @bad = grep { /ESP FALLA/ } @y;
+	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
+	push @out, "== Espiritus de 2020: $runs controles, ".scalar(@bad)." fallas", (map { "  $_" } grep { !$seen{$_}++ } @bad), '';
+}
+
+# Inicio de 2020: tecnologias, agencias y leyes (make_2020_tech.py)
+if (my @y = grep { /MDR 2020 TEC (OK|FALLA|FIN)/ } @tail) {
+	my @bad = grep { /MDR 2020 TEC FALLA/ } @y; my $ok = grep { /MDR 2020 TEC OK/ } @y; my $runs = grep { /MDR 2020 TEC FIN/ } @y;
+	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
+	push @out, "== Inicio de 2020, tecnologias y agencias: $runs controles, $ok paises bien, ".scalar(@bad)." fallas", (map { "  $_" } @bad), '';
+}
+
+# Inicio de 2020: economia (make_2020_economy.py)
+if (my @e = grep { /MDR 2020 ECO (OK|FALLA|DETALLE|MUNDO|FIN)/ } @tail) {
+	my @bad = grep { /MDR 2020 ECO (FALLA|DETALLE)/ } @e; my $n = grep { /FALLA/ } @bad; my $ok = grep { /MDR 2020 ECO OK/ } @e; my @sum = grep { /MDR 2020 ECO (MUNDO|FIN)/ } @e;
+	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad, @sum;
+	push @out, "== Inicio de 2020, economia: $ok paises bien, $n fallas", (map { "  $_" } @sum, @bad), '';
+}
+
+# Inicio de 2020: lo ya ocurrido y el COVID (make_2020_past.py)
+if (my @v = grep { /MDR 2020 ORG / } @tail) { s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @v; push @out, "== Organizaciones regionales en el inicio de 2020", (map { "  $_" } @v), ''; }
+if (my @p = grep { /MDR 2020 PAS (OK|FALLA|MUNDO|FIN)/ } @tail) {
+	my @bad = grep { /MDR 2020 PAS FALLA/ } @p; my $ok = grep { /MDR 2020 PAS OK/ } @p; my @sum = grep { /MDR 2020 PAS (MUNDO|FIN)/ } @p;
+	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad, @sum;
+	push @out, "== Inicio de 2020, pasado y COVID: $ok controles bien, ".scalar(@bad)." fallas", (map { "  $_" } @sum, @bad), '';
+}
+
+if (my @y = grep { /MDR 2020 EJE (OK|FALLA|FIN)/ } @tail) {
+	my @bad = grep { /MDR 2020 EJE FALLA/ } @y; my $ok = grep { /MDR 2020 EJE OK/ } @y; my $runs = grep { /MDR 2020 EJE FIN/ } @y;
+	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
+	push @out, "== Inicio de 2020, ejercito: $runs controles, $ok paises bien, ".scalar(@bad)." fallas", (map { "  $_" } @bad), '';
+}
+
+if (my @y = grep { /MDR 2020 MAR (OK|FALLA|FIN)/ } @tail) {
+	my @bad = grep { /MDR 2020 MAR FALLA/ } @y; my $ok = grep { /MDR 2020 MAR OK/ } @y; my $runs = grep { /MDR 2020 MAR FIN/ } @y;
+	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
+	push @out, "== Inicio de 2020, marina y aviacion: $runs controles, $ok paises bien, ".scalar(@bad)." fallas", (map { "  $_" } @bad), '';
+}
+
+# Every vote of ours that closed, in any game (make_un_votes.py).
+if (my @v = grep { /MDR ONU (ga|sc)/ } @tail) { s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @v; push @out, "== Votaciones de la ONU por crisis (41-46 Asamblea, 31-34 Consejo)", (map { "  $_" } @v), ''; }
+
+# Inicio de 2020: sucesos y diplomacia (make_2020_after.py)
+if (my @e = grep { /MDR 2020 SUC (OK|FALLA|SALTEADO|ELEGIDO|FIN)/ } @tail) {
+	my $ok = grep { /MDR 2020 SUC OK/ } @e; my @bad = grep { /MDR 2020 SUC (FALLA|SALTEADO|ELEGIDO)/ } @e; my @fin = grep { /MDR 2020 SUC FIN/ } @e;
+	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad, @fin;
+	push @out, "== Inicio de 2020, sucesos: $ok bien", (map { "  $_" } @fin, @bad), '';
+}
+
 # In-game diagnostic.
 my @diag = grep { /MDR DIAG/ } @tail;
+# Newest systems (make_diag_recientes.py) and, in 2020, whether Russia arrives ready at its war: they do not need the long run below.
+for my $q (['Recientes', 'Lo mas nuevo (make_diag_recientes.py)', '', ''], ['Ultimatums', 'Ultimatums historicos, cambios de gobierno', '', ''], ['Rusia', 'Rusia antes de Ucrania (2020, noviembre de 2021 a febrero de 2022)', '', '']) {
+	my ($k, $t, $end, $hint) = @$q; my @u = grep { /MDR DIAG (OK|FALLA|INFO) $k:/ } @diag or next;
+	my @bad = grep { /FALLA $k:/ } @u; my @inf = grep { /INFO $k:/ } @u; my $fin = !$end || grep { /$end/ } @diag;
+	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad, @inf;
+	push @out, "== $t: ".scalar(grep { /OK $k:/ } @u)." bien, ".scalar(@bad)." fallas".($fin ? '' : ", SIN TERMINAR ($hint)"), (map { "  $_" } @bad, @inf), '';
+}
 # Automatic mode: the whole session, not just the last run. Same message on other days counts once.
 my @auto = grep { /MDR DIAG (FALLA|AVISO|PRUEBA|AUTO)/ } @diag;
 if (grep { /MDR DIAG AUTO/ } @auto) {
@@ -84,6 +163,17 @@ if (grep { /MDR DIAG AUTO/ } @auto) {
 	for (@auto) { (my $m = $_) =~ s/^\[[^\]]*\]\[[^\]]*\]:\s*//; my $k = $m; $k =~ s/\s*\[?\d{1,2} \w+,? \d{4}\]?.*$// if $k =~ /FALLA|AVISO/; push @order, $k unless $n{$k}++; }
 	my @fa = grep { /FALLA/ } @order; my @av = grep { /AVISO/ } @order; my @pr = grep { /PRUEBA|AUTO/ } @order;
 	my ($runs) = scalar grep { /MDR DIAG FIN/ } @diag;
+	{ my ($g) = grep { /MDR DIAG GUERRAS FIN/ } reverse @diag; my $any = grep { /PRUEBA Guerras/ } @diag;
+	  push @out, "== Guerras y OTAN forzadas: ".($g ? do { (my $x = $g) =~ s/^\[[^\]]*\]\[[^\]]*\]:\s*//; $x } : $any ? "SIN TERMINAR (dejar correr hasta el dia 300)" : "no empezaron (dia 238 del inicio de 2000)"); }
+	{ my @u = grep { /MDR DIAG (OK|FALLA|PRUEBA) ONU|MDR DIAG ONU FIN/ } @diag; my @bad = grep { /FALLA ONU/ } @u; my ($g) = grep { /ONU FIN/ } reverse @u;
+	  s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
+	  push @out, "== Votaciones de la ONU (make_un_votes.py): ".(!@u ? "no empezaron (dia 12 del inicio de 2000)" : scalar(grep { /OK ONU/ } @u)." bien, ".scalar(@bad)." fallas".($g ? "" : ", SIN TERMINAR (dejar correr hasta el dia 146)")), map { "  $_" } @bad; }
+	{ my @u = grep { /MDR DIAG (OK|FALLA|PRUEBA) Novedades|MDR DIAG NOVEDADES FIN/ } @diag; my @bad = grep { /FALLA Novedades/ } @u; my ($g) = grep { /NOVEDADES FIN/ } reverse @u;
+	  s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
+	  push @out, "== Novedades de la 1.2.7 (make_diag_novedades.py): ".(!@u ? "no empezaron (dia 2)" : scalar(grep { /OK Novedades/ } @u)." bien, ".scalar(@bad)." fallas".($g ? "" : ", SIN TERMINAR (dejar correr hasta el dia 162)")), map { "  $_" } @bad; }
+	{ my @u = grep { /MDR DIAG (OK|FALLA|PRUEBA) Organizaciones|MDR DIAG ORGANIZACIONES FIN/ } @diag; my @bad = grep { /FALLA Organizaciones/ } @u; my ($g) = grep { /ORGANIZACIONES FIN/ } reverse @u;
+	  s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
+	  push @out, "== Organizaciones regionales (make_orgs.py): ".(!@u ? "no empezaron (dia 236 del inicio de 2000)" : scalar(grep { /OK Organizaciones/ } @u)." bien, ".scalar(@bad)." fallas".($g ? "" : ", SIN TERMINAR (dejar correr hasta el dia 237)")), map { "  $_" } @bad; }
 	push @out, "== Modo automatico: $runs controles completos, ".scalar(@fa)." fallas distintas, ".scalar(@av)." avisos distintos";
 	push @out, "-- Fallas (xN = cuantas veces se repitio)", (map { "  x$n{$_}  $_" } @fa), '' if @fa;
 	push @out, "-- Avisos (pueden ser casualidad; mirarlos)", (map { "  x$n{$_}  $_" } @av), '' if @av;
@@ -100,7 +190,28 @@ if (@diag) {
 	push @out, (map { "  $_" } @f), '';
 	push @out, "-- Datos", (map { "  $_" } @info), '' if @info;
 }
-else { push @out, "== Autodiagnostico: no se corrio en esta sesion (decision Diagnostico completo).", ''; }
+else { push @out, "== Autodiagnostico: no se corrio en esta sesion (corre solo con la regla Activado).", ''; }
+
+# Coverage: which options of our own events ran in this session, and which never did. The trees are counted below, with their forced run.
+{
+	my (%ran, %na); for (@tail) { $ran{$1}++ if /: ?(mdr_\w+\.\d+(?:\.\w+)?) executed/; if (/MDR OPCION (\S+) no corresponde/) { $na{$1}++ } elsif (/MDR OPCION (\S+)/) { $ran{$1}++ } }
+	my $fin = grep { /MDR DIAG OPCIONES FIN/ } @tail; my $any = grep { /MDR OPCION / } @tail;
+	my ($all, $done, @rows) = (0, 0);
+	for my $f (sort glob('events/mdr_*events.txt')) {
+		next if $f =~ /diag|argentina|mongolia|pakistan|mexico|taiwan|sudafrica|vietnam|filipinas/;
+		my %o = map { $_ => 1 } slurp($f) =~ /: (mdr_\w+\.\d+(?:\.\w+)?) executed/g; my @o = sort keys %o or next;
+		my @no = map { $na{$_} ? "$_(no corresponde)" : $_ } grep { !$ran{$_} } @o; $all += @o; $done += @o - @no; (my $n = $f) =~ s{events/mdr_|_events\.txt}{}g;
+		push @rows, sprintf("  %-22s %3d de %3d", $n, @o - @no, scalar @o).(@no ? "   sin correr: ".join(' ', @no) : '');
+	}
+	push @out, "== Cobertura de nuestros eventos: $done de $all opciones corrieron".($fin ? ", con la corrida forzada completa" : $any ? ", corrida forzada SIN TERMINAR (dejar correr hasta el dia 305)" : "; la corrida forzada no empezo (dia 301 del inicio de 2000)"), @rows, '';
+	# Errors inside the forced options: every option is one line of that file.
+	my @lin = split /\n/, slurp('events/mdr_diag_opciones_events.txt'); my %e;
+	for my $l (split /\r?\n/, $err) {
+		next unless $l =~ m{mdr_diag_opciones_events\.txt}; my $ln = $l =~ /line\s*:?\s*(\d+)|\.txt:(\d+)/ ? ($1 // $2) : 0;
+		my ($id) = ($lin[$ln - 1] // '') =~ /MDR OPCION ([^\s"]+)/; (my $m = $l) =~ s/^(?:\[[^\]]*\])+:?\s*//; $e{($id // "linea $ln").": ".substr($m, 0, 200)}++;
+	}
+	push @out, "  -- Errores al forzar opciones (mirar si fallan tambien en su situacion normal)", (map { "    x$e{$_}  $_" } sort keys %e), '' if %e;
+}
 
 # Countries with a tree of our own. Forced run (make_diag_countries.py): what had to run against what ran, and the errors of each one with
 # the focus or event they belong to. Before it, or without it: which roads the AI took by itself, and whether any is an alternative one.
@@ -119,6 +230,7 @@ else { push @out, "== Autodiagnostico: no se corrio en esta sesion (decision Dia
 	my %block;   # file -> [line, id] of every focus and event
 	push @out, "== Paises con arbol propio: ".($forced ? "corrida automatica".($done >= keys %c ? ' completa' : " SIN TERMINAR ($done de ".(keys %c)." paises; dejar correr hasta el dia 235)") : "la corrida automatica no empezo (regla de diagnostico, dia 163)");
 	push @out, "  Ultima prueba antes del cierre: ".substr($lastp, 0, 160) if $crash && $forced && $lastp && -e "$LOGS/game.log" && -M $crash <= -M "$LOGS/game.log";
+	my %path = map { /MDR CAMINO (\w+) (\w+)/ ? ($1 => $2) : () } @tail;   # game rule of herramientas/caminos_ia.py
 	for my $n (sort keys %c) {
 		my @files = ("common/national_focus/mdr_$n.txt", glob("events/mdr_${n}*events.txt"));
 		my $tree = slurp($files[0]); my (@ids, %alt);
@@ -145,7 +257,7 @@ else { push @out, "== Autodiagnostico: no se corrio en esta sesion (decision Dia
 		else { push @out, "$line; ".scalar(keys %e)." errores distintos" }
 		push @out, map { "    ERROR x$e{$_}  ".substr($_, 0, 220) } sort keys %e;
 		my @own = grep { $before{$_} } @ids; my @odd = grep { $alt{$_} } @own;
-		push @out, "    Sin forzar: ".scalar(@own)." enfoques tomados en la partida".(@odd ? "; caminos ALTERNATIVOS (normal si lo juega una persona, raro en la IA): ".join(' ', map { "$_ ($before{$_})" } @odd) : ", ninguno alternativo") if @own;
+		push @out, "    Sin forzar: ".scalar(@own)." enfoques tomados en la partida".(@odd ? "; caminos ALTERNATIVOS (".($path{$c{$n}} ? "la regla de partida eligio $path{$c{$n}}" : "normal si lo juega una persona, raro en la IA")."): ".join(' ', map { "$_ ($before{$_})" } @odd) : ", ninguno alternativo") if @own;
 	}
 	# Errors inside the batches: every option is one line of that file, so the line says which one it was.
 	my @lot = split /\n/, slurp('events/mdr_diag_countries_events.txt'); my %le;

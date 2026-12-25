@@ -54,7 +54,15 @@ mdr_uranium_weekly = {
 		divide_variable = { mdr_uranium_shortfall = mdr_uranium_need }
 		clamp_variable = { var = mdr_uranium_shortfall min = -1 max = 0 }
 	}
+	# The game subtracts what mdr_uranium_modifier registers as consumption from resource_produced: put it back (see mdr_wheat_read).
 	set_variable = { mdr_uranium_produced = resource_produced@uranium }
+	set_variable = { mdr_uranium_used = resource_consumed@uranium }
+	clamp_variable = { var = mdr_uranium_used min = 0 }
+	if = { limit = { has_dynamic_modifier = { modifier = mdr_uranium_modifier } }
+		add_to_variable = { mdr_uranium_produced = mdr_uranium_need }
+		add_to_variable = { mdr_uranium_used = mdr_uranium_need }
+	}
+	clamp_variable = { var = mdr_uranium_produced min = 0 }
 	set_variable = { mdr_uranium_imported = resource_imported@uranium }
 	set_variable = { mdr_uranium_exported = resource_exported@uranium }
 
@@ -80,7 +88,7 @@ mdr_uranium_world_market = {
 	set_temp_variable = { mdr_uranium_demand = 0 }
 	every_country = {
 		add_to_temp_variable = { mdr_uranium_supply = mdr_uranium_produced }
-		add_to_temp_variable = { mdr_uranium_demand = resource_consumed@uranium }
+		add_to_temp_variable = { mdr_uranium_demand = mdr_uranium_used }
 	}
 	set_variable = { global.mdr_uranium_supply = mdr_uranium_supply }
 	set_variable = { global.mdr_uranium_demand = mdr_uranium_demand }

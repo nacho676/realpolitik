@@ -9,7 +9,7 @@ focus_tree = {
 	default = no
 	reset_on_civilwar = no
 	initial_show_position = { focus = mdr_pak_P1 }
-	continuous_focus_position = { x = 50 y = 2300 }
+	continuous_focus_position = { x = 752 y = 0 }
 
 	shortcut = {
 		name = mdr_pak_sc_P
@@ -164,7 +164,12 @@ focus_tree = {
 			add_political_power = 41
 			add_ideas = mdr_pak_chief_executive
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 3700 has_global_flag = mdr_path_pak_paz }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
@@ -181,11 +186,18 @@ focus_tree = {
 			add_stability = 0.05
 			add_political_power = 23
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 3700 has_global_flag = mdr_path_pak_paz }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P3
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_corruption
 		x = 21
 		y = 1
@@ -197,7 +209,10 @@ focus_tree = {
 			decrease_corruption = yes
 			add_ideas = mdr_pak_nab
 		}
-		ai_will_do = { base = 26 }
+		ai_will_do = {
+			base = 26
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -232,7 +247,12 @@ focus_tree = {
 			add_political_power = 31
 			mdr_pak_referendum_2002 = yes
 		}
-		ai_will_do = { base = 34 }
+		ai_will_do = {
+			base = 34
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_paz NOT = { mdr_start_2020 = yes } }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
@@ -252,11 +272,18 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.05 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 28 }
+		ai_will_do = {
+			base = 28
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P7
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Duma_election
 		x = 34
 		y = 4
@@ -277,11 +304,19 @@ focus_tree = {
 			add_stability = 0.03
 			if = { limit = { has_idea = mdr_pak_chief_executive } remove_ideas = mdr_pak_chief_executive }
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { add = 3700 has_global_flag = mdr_path_pak_paz }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P8
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = const_reform_geo
 		x = 22
 		y = 5
@@ -294,11 +329,17 @@ focus_tree = {
 			add_political_power = 29
 			add_stability = -0.02
 		}
-		ai_will_do = { base = 24 }
+		ai_will_do = {
+			base = 24
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P9
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = SOV_putin_dictator
 		x = 24
 		y = 5
@@ -316,6 +357,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P10
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_junta_militar_arm
 		x = 18
 		y = 6
@@ -327,11 +370,17 @@ focus_tree = {
 			add_ideas = mdr_pak_double_hat
 			army_experience = 10
 		}
-		ai_will_do = { base = 22 }
+		ai_will_do = {
+			base = 22
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P11
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = liberal_press
 		x = 16
 		y = 2
@@ -343,11 +392,16 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P11"
 			mdr_pak_media_down = yes
 		}
-		ai_will_do = { base = 22 }
+		ai_will_do = {
+			base = 22
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P12
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = television
 		x = 14
 		y = 6
@@ -359,11 +413,17 @@ focus_tree = {
 			add_ideas = mdr_pak_private_media
 			add_stability = 0.02
 		}
-		ai_will_do = { base = 18 }
+		ai_will_do = {
+			base = 18
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P13
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Basrah_protests
 		x = 15
 		y = 7
@@ -376,11 +436,17 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P13"
 			country_event = { id = mdr_pak.1 }
 		}
-		ai_will_do = { base = 36 }
+		ai_will_do = {
+			base = 36
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P14
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Russian_Emergency_Powers
 		x = 15
 		y = 8
@@ -394,11 +460,17 @@ focus_tree = {
 			if = { limit = { has_idea = mdr_pak_double_hat } remove_ideas = mdr_pak_double_hat }
 			country_event = { id = mdr_pak.2 }
 		}
-		ai_will_do = { base = 34 }
+		ai_will_do = {
+			base = 34
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P15A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_democracy_triumphant
 		x = 18
 		y = 9
@@ -416,11 +488,17 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.05 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P16A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = KHM_democratic_coalition
 		x = 21
 		y = 10
@@ -442,6 +520,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P17A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ARM_constitution
 		x = 19
 		y = 11
@@ -459,6 +540,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P18A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_electoral_reforms
 		x = 17
 		y = 12
@@ -476,6 +560,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P19A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_the_2018_elections
 		x = 16
 		y = 13
@@ -496,6 +583,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P20A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_corruption
 		x = 18
 		y = 14
@@ -583,6 +673,7 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P15B
+		available = { mdr_2020_open_road = yes }
 		icon = geo_militar_junta
 		x = 15
 		y = 9
@@ -595,11 +686,16 @@ focus_tree = {
 			add_political_power = 47
 			add_ideas = mdr_pak_hybrid_regime
 		}
-		ai_will_do = { base = 12 }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P16B
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = secret_police
 		x = 11
 		y = 10
@@ -633,6 +729,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P18B
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_entrenched_patriotism
 		x = 10
 		y = 11
@@ -654,6 +753,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P19B
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_the_2018_elections
 		x = 12
 		y = 12
@@ -674,6 +776,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P20B
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Paternal_Autocrat
 		x = 14
 		y = 13
@@ -745,6 +850,7 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P15C
+		available = { mdr_2020_open_road = yes }
 		icon = militaryjunta_revolut
 		x = 12
 		y = 9
@@ -758,7 +864,10 @@ focus_tree = {
 			add_ideas = mdr_pak_martial_law
 			add_stability = -0.05
 		}
-		ai_will_do = { base = 1.4 }
+		ai_will_do = {
+			base = 1.4
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -774,7 +883,10 @@ focus_tree = {
 			add_political_power = 31
 			mdr_pak_surveillance_up = yes
 		}
-		ai_will_do = { base = 10 }
+		ai_will_do = {
+			base = 10
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -790,7 +902,10 @@ focus_tree = {
 			add_ideas = mdr_pak_nsc_rule
 			add_political_power = 23
 		}
-		ai_will_do = { base = 10 }
+		ai_will_do = {
+			base = 10
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -806,7 +921,10 @@ focus_tree = {
 			mdr_pak_media_up = yes
 			mdr_pak_media_up = yes
 		}
-		ai_will_do = { base = 10 }
+		ai_will_do = {
+			base = 10
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -823,7 +941,10 @@ focus_tree = {
 			add_stability = 0.05
 			add_ideas = mdr_pak_fear
 		}
-		ai_will_do = { base = 10 }
+		ai_will_do = {
+			base = 10
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -839,7 +960,10 @@ focus_tree = {
 			add_timed_idea = { idea = mdr_pak_leader_referendum days = 730 }
 			add_political_power = 41
 		}
-		ai_will_do = { base = 10 }
+		ai_will_do = {
+			base = 10
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -856,11 +980,17 @@ focus_tree = {
 			add_stability = 0.05
 			add_political_power = 29
 		}
-		ai_will_do = { base = 10 }
+		ai_will_do = {
+			base = 10
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P26
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = MEX_Purge_corrupt_judges
 		x = 8
 		y = 8
@@ -879,6 +1009,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P27
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Focus_Parliament_Constitution
 		x = 5
 		y = 9
@@ -895,6 +1027,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P28
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = MEX_Bribe_the_judiciary
 		x = 7
 		y = 10
@@ -913,6 +1048,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P29
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = unite_the_opposition
 		x = 4
 		y = 11
@@ -933,6 +1071,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P30
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Election_graphics
 		x = 17
 		y = 3
@@ -950,6 +1091,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P31
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_election
 		x = 17
 		y = 4
@@ -967,6 +1111,7 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P32
+		available = { mdr_2020_open_road = yes }
 		icon = Generic_Working_Class_Family
 		x = 42
 		y = 5
@@ -981,7 +1126,11 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.05 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 16 }
+		ai_will_do = {
+			base = 16
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
@@ -1003,11 +1152,15 @@ focus_tree = {
 			modify_treasury_effect = yes
 			add_stability = 0.02
 		}
-		ai_will_do = { base = 10 }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P34
+		available = { mdr_2020_open_road = yes }
 		icon = Generic_Corporatism
 		x = 39
 		y = 5
@@ -1022,7 +1175,11 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.05 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 16 }
+		ai_will_do = {
+			base = 16
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_paz NOT = { mdr_start_2020 = yes } }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
@@ -1047,6 +1204,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P36
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Socialist_Volunteers
 		x = 36
 		y = 5
@@ -1062,11 +1221,18 @@ focus_tree = {
 			change_relative_party_popularity = yes
 			add_political_power = 11
 		}
-		ai_will_do = { base = 14 }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_paz NOT = { mdr_start_2020 = yes } }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P37
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_commission
 		x = 36
 		y = 6
@@ -1093,7 +1259,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_P7 }
 		mutually_exclusive = { focus = mdr_pak_P32 focus = mdr_pak_P34 focus = mdr_pak_P36 focus = mdr_pak_P39 focus = mdr_pak_P42 }
-		available = { date > 2002.10.1 }
+		available = { mdr_2020_open_road = yes date > 2002.10.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P38"
@@ -1106,11 +1272,16 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.03 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 14 }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_paz NOT = { mdr_start_2020 = yes } }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_P39
+		available = { mdr_2020_open_road = yes }
 		icon = Generic_Urban_Partisans
 		x = 33
 		y = 5
@@ -1126,7 +1297,11 @@ focus_tree = {
 			change_relative_party_popularity = yes
 			add_stability = -0.02
 		}
-		ai_will_do = { base = 12 }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_paz NOT = { mdr_start_2020 = yes } }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
@@ -1153,7 +1328,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_P7 }
 		mutually_exclusive = { focus = mdr_pak_P32 focus = mdr_pak_P34 focus = mdr_pak_P36 focus = mdr_pak_P38 focus = mdr_pak_P39 }
-		available = { date > 2002.10.1 }
+		available = { mdr_2020_open_road = yes date > 2002.10.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P42"
@@ -1167,6 +1342,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 26
 			modifier = { factor = 0 date > 2008.3.1 }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_paz NOT = { mdr_start_2020 = yes } }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_emirato }
 		}
 	}
 
@@ -1284,7 +1461,10 @@ focus_tree = {
 			change_relative_party_popularity = yes
 			add_stability = 0.02
 		}
-		ai_will_do = { base = 16 }
+		ai_will_do = {
+			base = 16
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
+		}
 	}
 
 	focus = {
@@ -1301,7 +1481,10 @@ focus_tree = {
 			add_political_power = 19
 			add_ideas = mdr_pak_zardari_presidency
 		}
-		ai_will_do = { base = 20 }
+		ai_will_do = {
+			base = 20
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
+		}
 	}
 
 	focus = {
@@ -1340,7 +1523,10 @@ focus_tree = {
 			modify_treasury_effect = yes
 			add_stability = 0.02
 		}
-		ai_will_do = { base = 12 }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -1524,6 +1710,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P60
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Socialist_Volunteers
 		x = 32
 		y = 6
@@ -1545,6 +1734,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P61
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = wheat_field
 		x = 34
 		y = 6
@@ -1564,6 +1756,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P62
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Hammer_Star
 		x = 34
 		y = 7
@@ -1582,6 +1777,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_P63
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_welfare
 		x = 33
 		y = 8
@@ -1599,7 +1797,10 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.03 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 12 }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -1663,7 +1864,10 @@ focus_tree = {
 			add_political_power = 11
 			add_stability = -0.02
 		}
-		ai_will_do = { base = 10 }
+		ai_will_do = {
+			base = 10
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
@@ -1801,11 +2005,18 @@ focus_tree = {
 			add_ideas = mdr_pak_deterrent
 			add_war_support = 0.05
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_N2
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = embargo
 		x = 14
 		y = 21
@@ -1835,7 +2046,10 @@ focus_tree = {
 			add_ideas = mdr_pak_nca
 			add_political_power = 23
 		}
-		ai_will_do = { base = 32 }
+		ai_will_do = {
+			base = 32
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -1856,6 +2070,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N5
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ahmadi_research
 		x = 16
 		y = 21
@@ -1864,7 +2080,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N5"
-			add_tech_bonus = { name = mdr_pak_krl bonus = 0.5 uses = 1 category = CAT_nuclear_weapons }
+			add_tech_bonus = { name = mdr_pak_N5 bonus = 0.5 uses = 1 category = CAT_nuclear_weapons }
 			set_country_flag = mdr_pak_krl
 		}
 		ai_will_do = { base = 28 }
@@ -1872,6 +2088,7 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N6A
+		available = { mdr_2020_open_road = yes }
 		icon = circumvent_npt
 		x = 3
 		y = 22
@@ -1895,6 +2112,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N6B
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = abide_npt
 		x = 8
 		y = 22
@@ -1929,6 +2149,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N8
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = guided_missile
 		x = 30
 		y = 22
@@ -1937,14 +2159,20 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N8"
-			add_tech_bonus = { name = mdr_pak_ghauri bonus = 0.5 uses = 1 category = CAT_missiles }
+			add_tech_bonus = { name = mdr_pak_N8 bonus = 0.5 uses = 1 category = CAT_missiles }
 			426 = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 		}
-		ai_will_do = { base = 28 }
+		ai_will_do = {
+			base = 28
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_N9
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = indian_rocket
 		x = 27
 		y = 24
@@ -1954,7 +2182,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N9"
-			add_tech_bonus = { name = mdr_pak_shaheen2 bonus = 0.5 uses = 1 category = CAT_intercontinental_ballistic_missiles }
+			if = { limit = { has_dlc = "Gotterdammerung" } add_tech_bonus = { name = mdr_pak_N9 bonus = 0.5 uses = 1 category = CAT_intercontinental_ballistic_missiles } }
 			army_experience = 10
 		}
 		ai_will_do = { base = 26 }
@@ -1962,6 +2190,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N10
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = guided_missile2
 		x = 25
 		y = 23
@@ -1971,14 +2202,20 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N10"
-			add_tech_bonus = { name = mdr_pak_babur bonus = 0.5 uses = 1 category = CAT_missiles }
+			add_tech_bonus = { name = mdr_pak_N10 bonus = 0.5 uses = 1 category = CAT_missiles }
 			add_ideas = mdr_pak_cruise_missiles
 		}
-		ai_will_do = { base = 24 }
+		ai_will_do = {
+			base = 24
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_N11
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = SIA_missiles
 		x = 23
 		y = 25
@@ -1988,7 +2225,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N11"
-			add_tech_bonus = { name = mdr_pak_ababeel bonus = 0.5 uses = 2 category = CAT_intercontinental_ballistic_missiles }
+			if = { limit = { has_dlc = "Gotterdammerung" } add_tech_bonus = { name = mdr_pak_N11 bonus = 0.5 uses = 2 category = CAT_intercontinental_ballistic_missiles } }
 		}
 		ai_will_do = { base = 20 }
 	}
@@ -2008,7 +2245,10 @@ focus_tree = {
 			add_ideas = mdr_pak_tactical_nukes
 			add_war_support = 0.03
 		}
-		ai_will_do = { base = 22 }
+		ai_will_do = {
+			base = 22
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -2025,7 +2265,10 @@ focus_tree = {
 			add_ideas = mdr_pak_minimum_deterrence
 			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_15 } } }
 		}
-		ai_will_do = { base = 8 }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -2042,11 +2285,17 @@ focus_tree = {
 			add_ideas = mdr_pak_full_spectrum
 			army_experience = 10
 		}
-		ai_will_do = { base = 20 }
+		ai_will_do = {
+			base = 20
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_N15
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = army_nuclear_boom
 		x = 19
 		y = 26
@@ -2057,7 +2306,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N15"
-			add_tech_bonus = { name = mdr_pak_sub_launch bonus = 0.5 uses = 1 category = CAT_submarines }
+			add_tech_bonus = { name = mdr_pak_N15 bonus = 0.5 uses = 1 category = CAT_submarines }
 			add_ideas = mdr_pak_second_strike
 		}
 		ai_will_do = { base = 18 }
@@ -2065,6 +2314,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N16
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = uranium_processing
 		x = 10
 		y = 22
@@ -2093,11 +2344,16 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.05 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 18 }
+		ai_will_do = {
+			base = 18
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_N18
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = nuclear_rector
 		x = 12
 		y = 22
@@ -2114,6 +2370,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N19
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = nukes_in_production
 		x = 11
 		y = 23
@@ -2131,6 +2390,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N20
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = nuclear_science
 		x = 7
 		y = 23
@@ -2139,7 +2400,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N20"
-			add_tech_bonus = { name = mdr_pak_enrichment bonus = 0.5 uses = 1 category = CAT_nuclear_reactors }
+			add_tech_bonus = { name = mdr_pak_N20 bonus = 0.5 uses = 1 category = CAT_nuclear_reactors }
 			add_political_power = 11
 		}
 		ai_will_do = { base = 18 }
@@ -2147,6 +2408,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N21
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bombs3
 		x = 3
 		y = 24
@@ -2166,6 +2430,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N22
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = nuclear_energy
 		x = 18
 		y = 21
@@ -2182,6 +2448,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N23
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = nuclear_energy
 		x = 16
 		y = 22
@@ -2210,13 +2479,16 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N24"
 			426 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			add_tech_bonus = { name = mdr_pak_hualong bonus = 0.5 uses = 1 category = CAT_nuclear_reactors }
+			add_tech_bonus = { name = mdr_pak_N24 bonus = 0.5 uses = 1 category = CAT_nuclear_reactors }
 		}
 		ai_will_do = { base = 20 }
 	}
 
 	focus = {
 		id = mdr_pak_N25
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = diplomatic_treaty
 		x = 14
 		y = 22
@@ -2259,13 +2531,15 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N27"
 			add_ideas = mdr_pak_nuclear_workforce
-			add_tech_bonus = { name = mdr_pak_reactor_training bonus = 0.5 uses = 1 category = CAT_nuclear_reactors }
+			add_tech_bonus = { name = mdr_pak_N27 bonus = 0.5 uses = 1 category = CAT_nuclear_reactors }
 		}
 		ai_will_do = { base = 14 }
 	}
 
 	focus = {
 		id = mdr_pak_N28
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = refuse_treaty
 		x = 25
 		y = 21
@@ -2278,11 +2552,15 @@ focus_tree = {
 			set_country_flag = mdr_pak_outside_npt
 			if = { limit = { country_exists = RAJ } RAJ = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_15 } } }
 		}
-		ai_will_do = { base = 26 }
+		ai_will_do = {
+			base = 26
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_N29
+		available = { mdr_2020_open_road = yes }
 		icon = accept_treaty
 		x = 20
 		y = 21
@@ -2300,11 +2578,14 @@ focus_tree = {
 		ai_will_do = {
 			base = 0.4
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_paz NOT = { mdr_start_2020 = yes } }
 		}
 	}
 
 	focus = {
 		id = mdr_pak_N30
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = treaty
 		x = 22
 		y = 22
@@ -2318,7 +2599,10 @@ focus_tree = {
 			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_15 } } }
 			add_political_power = 11
 		}
-		ai_will_do = { base = 24 }
+		ai_will_do = {
+			base = 24
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_paz NOT = { mdr_start_2020 = yes } }
+		}
 	}
 
 	focus = {
@@ -2329,7 +2613,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_N28 }
 		mutually_exclusive = { focus = mdr_pak_N30 focus = mdr_pak_N32 }
-		available = { has_country_flag = mdr_pak_outside_npt }
+		available = { mdr_2020_open_road = yes has_country_flag = mdr_pak_outside_npt }
 		search_filters = { FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N31"
@@ -2341,11 +2625,13 @@ focus_tree = {
 		ai_will_do = {
 			base = 1.7
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
 		}
 	}
 
 	focus = {
 		id = mdr_pak_N32
+		available = { mdr_2020_open_road = yes }
 		icon = nuclear_explosion_1
 		x = 28
 		y = 22
@@ -2360,6 +2646,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1.2
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_paz NOT = { mdr_start_2020 = yes } }
 		}
 	}
 
@@ -2381,6 +2668,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N34
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = treaty2
 		x = 32
 		y = 22
@@ -2397,6 +2686,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N35
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = diplomatic_treaty
 		x = 31
 		y = 23
@@ -2414,6 +2706,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N36
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = examine_foreign_science
 		x = 33
 		y = 23
@@ -2430,6 +2724,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_N37
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = radar
 		x = 29
 		y = 23
@@ -2438,7 +2734,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N37"
-			add_tech_bonus = { name = mdr_pak_suparco bonus = 0.5 uses = 1 category = CAT_satellites }
+			add_tech_bonus = { name = mdr_pak_N37 bonus = 0.5 uses = 1 category = CAT_satellites }
 			add_political_power = 13
 		}
 		ai_will_do = { base = 20 }
@@ -2455,7 +2751,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N38"
-			add_tech_bonus = { name = mdr_pak_prss bonus = 0.5 uses = 1 category = CAT_space }
+			add_tech_bonus = { name = mdr_pak_N38 bonus = 0.5 uses = 1 category = CAT_space }
 			add_ideas = mdr_pak_eo_satellites
 		}
 		ai_will_do = { base = 18 }
@@ -2531,6 +2827,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_K1
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_RAJ_the_pakistan_movement
 		x = 53
 		y = 20
@@ -2541,7 +2839,10 @@ focus_tree = {
 			add_ideas = mdr_pak_kashmir_standoff
 			add_war_support = 0.05
 		}
-		ai_will_do = { base = 40 }
+		ai_will_do = {
+			base = 40
+			modifier = { add = 3700 has_global_flag = mdr_path_pak_paz }
+		}
 	}
 
 	focus = {
@@ -2582,6 +2883,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_K3
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = border_war
 		x = 49
 		y = 21
@@ -2593,11 +2897,17 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_K3"
 			country_event = { id = mdr_pak.5 }
 		}
-		ai_will_do = { base = 34 }
+		ai_will_do = {
+			base = 34
+			modifier = { add = 3700 has_global_flag = mdr_path_pak_paz }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_K4
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = treaty
 		x = 49
 		y = 22
@@ -2611,11 +2921,17 @@ focus_tree = {
 			add_stability = 0.04
 			add_timed_idea = { idea = mdr_pak_ceasefire days = 1825 }
 		}
-		ai_will_do = { base = 32 }
+		ai_will_do = {
+			base = 32
+			modifier = { add = 3700 has_global_flag = mdr_path_pak_paz }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_K5
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ISR_peace_for_iran
 		x = 48
 		y = 23
@@ -2628,11 +2944,17 @@ focus_tree = {
 			if = { limit = { country_exists = RAJ } RAJ = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_25 } } }
 			add_political_power = 29
 		}
-		ai_will_do = { base = 28 }
+		ai_will_do = {
+			base = 28
+			modifier = { add = 3700 has_global_flag = mdr_path_pak_paz }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_K6
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Train
 		x = 48
 		y = 24
@@ -2663,11 +2985,17 @@ focus_tree = {
 			add_stability = 0.03
 			add_ideas = mdr_pak_four_point
 		}
-		ai_will_do = { base = 22 }
+		ai_will_do = {
+			base = 22
+			modifier = { add = 3700 has_global_flag = mdr_path_pak_paz }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_K8
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Trade_with_the_east
 		x = 47
 		y = 25
@@ -2686,6 +3014,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_K9
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = counter
 		x = 51
 		y = 24
@@ -2719,6 +3050,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_K11
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Major_City
 		x = 49
 		y = 25
@@ -2736,6 +3070,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_K12
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = border_conflict_bunker
 		x = 48
 		y = 26
@@ -2754,6 +3091,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_K13
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bombingiran
 		x = 47
 		y = 27
@@ -2772,6 +3112,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_K14
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Redraw_Borders
 		x = 43
 		y = 28
@@ -2803,7 +3146,10 @@ focus_tree = {
 			if = { limit = { country_exists = RAJ } RAJ = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_15 } } }
 			add_timed_idea = { idea = mdr_pak_ceasefire days = 1095 }
 		}
-		ai_will_do = { base = 22 }
+		ai_will_do = {
+			base = 22
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
+		}
 	}
 
 	focus = {
@@ -2876,6 +3222,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_K23
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Mountain_Top_Mining
 		x = 60
 		y = 21
@@ -2893,6 +3242,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_K24
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_improve_the_administration
 		x = 61
 		y = 22
@@ -2922,7 +3274,10 @@ focus_tree = {
 			army_experience = 15
 			add_ideas = mdr_pak_siachen
 		}
-		ai_will_do = { base = 20 }
+		ai_will_do = {
+			base = 20
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
+		}
 	}
 
 	focus = {
@@ -2938,7 +3293,10 @@ focus_tree = {
 			army_experience = 10
 			add_timed_idea = { idea = mdr_pak_high_altitude days = 1825 }
 		}
-		ai_will_do = { base = 16 }
+		ai_will_do = {
+			base = 16
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
+		}
 	}
 
 	focus = {
@@ -3008,6 +3366,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 8
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
 		}
 	}
 
@@ -3028,6 +3387,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 6
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
 		}
 	}
 
@@ -3188,6 +3548,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A1
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_afghanistan
 		x = 12
 		y = 37
@@ -3198,11 +3560,16 @@ focus_tree = {
 			add_ideas = mdr_pak_strategic_depth
 			add_political_power = 17
 		}
-		ai_will_do = { base = 38 }
+		ai_will_do = {
+			base = 38
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_A2
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_taliban
 		x = 16
 		y = 38
@@ -3235,6 +3602,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A4A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_america
 		x = 14
 		y = 38
@@ -3249,7 +3619,10 @@ focus_tree = {
 			if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_50 } } }
 			add_political_power = 31
 		}
-		ai_will_do = { base = 34 }
+		ai_will_do = {
+			base = 34
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
@@ -3260,7 +3633,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_A1 }
 		mutually_exclusive = { focus = mdr_pak_A4A }
-		available = { date > 2001.9.12 }
+		available = { mdr_2020_open_road = yes date > 2001.9.12 }
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A4B"
@@ -3271,11 +3644,14 @@ focus_tree = {
 		ai_will_do = {
 			base = 0.7
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
 		}
 	}
 
 	focus = {
 		id = mdr_pak_A5
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = air_industry
 		x = 10
 		y = 39
@@ -3292,6 +3668,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A6
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ExpandTrade
 		x = 16
 		y = 39
@@ -3309,6 +3687,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A8
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = border_patrol_increase
 		x = 14
 		y = 40
@@ -3326,6 +3707,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A9
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = treaty2
 		x = 10
 		y = 41
@@ -3343,6 +3727,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A10
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Urban_Partisans
 		x = 12
 		y = 42
@@ -3359,6 +3746,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A11
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = chechen_jihad
 		x = 12
 		y = 43
@@ -3376,6 +3766,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A12
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = afghan_na_offensive
 		x = 12
 		y = 44
@@ -3393,6 +3786,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A13
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = attack_taliban
 		x = 11
 		y = 45
@@ -3410,6 +3806,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A14A
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = drone
 		x = 5
 		y = 40
@@ -3426,6 +3824,7 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A14B
+		available = { mdr_2020_open_road = yes }
 		icon = army_antiair
 		x = 0
 		y = 40
@@ -3447,6 +3846,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A15
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = counter
 		x = 13
 		y = 46
@@ -3463,6 +3865,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A16
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = refuse_treaty
 		x = 11
 		y = 47
@@ -3481,6 +3886,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A17
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = accept_treaty
 		x = 11
 		y = 48
@@ -3500,6 +3908,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A18
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = border_war
 		x = 7
 		y = 46
@@ -3519,6 +3930,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A19
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = SSNP_Militias_skull
 		x = 9
 		y = 47
@@ -3535,6 +3949,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A20
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bul_special_forces
 		x = 5
 		y = 48
@@ -3552,6 +3969,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A21
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_AFG_border_guards
 		x = 2
 		y = 47
@@ -3570,6 +3990,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A22
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_improve_the_administration
 		x = 3
 		y = 48
@@ -3601,11 +4024,17 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.07 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 24 }
+		ai_will_do = {
+			base = 24
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_A24
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Railroads
 		x = 18
 		y = 40
@@ -3674,6 +4103,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A28
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Mortar
 		x = 7
 		y = 48
@@ -3708,6 +4140,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A30
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Political_Purge
 		x = 8
 		y = 49
@@ -3744,6 +4179,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A32
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = afghan_war_ends
 		x = 6
 		y = 49
@@ -3865,6 +4303,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A40
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Mortar
 		x = 14
 		y = 44
@@ -3881,6 +4321,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_A41
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = border_guard_nss
 		x = 13
 		y = 45
@@ -3989,6 +4432,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C2
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = money
 		x = 45
 		y = 38
@@ -4008,6 +4454,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C3
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = modern_refinery_industry
 		x = 44
 		y = 39
@@ -4026,6 +4475,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C4
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_RAJ_issue_bonds_on_the_stock_market
 		x = 47
 		y = 40
@@ -4046,6 +4498,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C5
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Loadsamoney
 		x = 36
 		y = 40
@@ -4064,6 +4519,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C6
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_currency_reforms
 		x = 45
 		y = 40
@@ -4082,6 +4540,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C7
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_tech
 		x = 37
 		y = 41
@@ -4098,6 +4559,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C9
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = IMF_Bailout_Focus_Icon
 		x = 39
 		y = 42
@@ -4117,6 +4581,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C10
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_stockpile_currency
 		x = 35
 		y = 43
@@ -4135,6 +4602,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C11
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = IMF_Bailout_Focus_Icon
 		x = 30
 		y = 44
@@ -4285,7 +4755,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C27"
 			422 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			add_tech_bonus = { name = mdr_pak_it bonus = 0.5 uses = 1 category = CAT_information_technology }
+			add_tech_bonus = { name = mdr_pak_C27 bonus = 0.5 uses = 1 category = CAT_information_technology }
 		}
 		ai_will_do = { base = 22 }
 	}
@@ -4319,7 +4789,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C29"
-			add_tech_bonus = { name = mdr_pak_startups bonus = 0.5 uses = 1 category = CAT_artificial_intelligence }
+			add_tech_bonus = { name = mdr_pak_C29 bonus = 0.5 uses = 1 category = CAT_artificial_intelligence }
 			add_political_power = 11
 		}
 		ai_will_do = { base = 12 }
@@ -4344,6 +4814,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C31
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Trade_with_the_east
 		x = 32
 		y = 39
@@ -4361,6 +4834,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C32
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_RAJ_tryst_with_destiny_PAK
 		x = 29
 		y = 40
@@ -4501,6 +4977,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C45
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = PB_Generic_Mining_Industry
 		x = 28
 		y = 38
@@ -4518,6 +4997,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_C46
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_expand_gold_mining
 		x = 23
 		y = 39
@@ -4699,11 +5181,16 @@ focus_tree = {
 			add_ideas = mdr_pak_federal_tension
 			add_political_power = 11
 		}
-		ai_will_do = { base = 36 }
+		ai_will_do = {
+			base = 36
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_B2
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Volunteer_Corps
 		x = 15
 		y = 59
@@ -4715,11 +5202,17 @@ focus_tree = {
 			add_ideas = mdr_pak_baloch_grievance
 			add_stability = -0.02
 		}
-		ai_will_do = { base = 32 }
+		ai_will_do = {
+			base = 32
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_B3
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Volunteer_Corps
 		x = 9
 		y = 60
@@ -4732,11 +5225,17 @@ focus_tree = {
 			mdr_pak_baloch_2004 = yes
 			add_stability = -0.04
 		}
-		ai_will_do = { base = 34 }
+		ai_will_do = {
+			base = 34
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_B4A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_welfare
 		x = 12
 		y = 62
@@ -4751,11 +5250,15 @@ focus_tree = {
 			add_ideas = mdr_pak_baloch_reconcile
 			add_political_power = -11
 		}
-		ai_will_do = { base = 22 }
+		ai_will_do = {
+			base = 22
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_B4B
+		available = { mdr_2020_open_road = yes }
 		icon = Generic_Soldiers_Defense
 		x = 7
 		y = 62
@@ -4769,7 +5272,10 @@ focus_tree = {
 			add_ideas = mdr_pak_baloch_crackdown
 			add_political_power = 17
 		}
-		ai_will_do = { base = 14 }
+		ai_will_do = {
+			base = 14
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -4808,6 +5314,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B7
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Liberalism
 		x = 9
 		y = 63
@@ -4838,7 +5347,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.05 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 22 }
+		ai_will_do = {
+			base = 22
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -4876,6 +5388,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B11
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Violent_Coup
 		x = 3
 		y = 62
@@ -4978,6 +5493,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B20
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_africa_factory
 		x = 19
 		y = 59
@@ -4994,6 +5511,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B21
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Partisan
 		x = 17
 		y = 60
@@ -5011,6 +5531,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B22A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Morale_Bonus_Focus
 		x = 13
 		y = 61
@@ -5029,6 +5552,7 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B22B
+		available = { mdr_2020_open_road = yes }
 		icon = Generic_Liberalism
 		x = 18
 		y = 61
@@ -5083,6 +5607,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B27
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Focus_Liberationist
 		x = 21
 		y = 64
@@ -5099,6 +5625,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B28
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_africa_factory
 		x = 18
 		y = 65
@@ -5113,7 +5642,10 @@ focus_tree = {
 			modify_treasury_effect = yes
 			add_stability = 0.03
 		}
-		ai_will_do = { base = 24 }
+		ai_will_do = {
+			base = 24
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -5188,6 +5720,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B33
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Liberalism
 		x = 31
 		y = 59
@@ -5237,6 +5772,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B36
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Veggies
 		x = 36
 		y = 60
@@ -5323,6 +5861,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M2
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Command_Power
 		x = 38
 		y = 70
@@ -5339,6 +5879,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M3
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Refit_Tanks
 		x = 31
 		y = 71
@@ -5349,13 +5892,15 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M3"
 			army_experience = 15
-			add_tech_bonus = { name = mdr_pak_al_khalid bonus = 0.5 uses = 1 category = CAT_main_battle_tanks }
+			add_tech_bonus = { name = mdr_pak_M3 bonus = 0.5 uses = 1 category = CAT_main_battle_tanks }
 		}
 		ai_will_do = { base = 20 }
 	}
 
 	focus = {
 		id = mdr_pak_M4
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Focus_Examine_Foreign_Tanks
 		x = 30
 		y = 72
@@ -5371,6 +5916,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M5
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Tank_through_Wall
 		x = 32
 		y = 72
@@ -5398,7 +5946,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M6"
 			army_experience = 15
-			add_tech_bonus = { name = mdr_pak_vt4 bonus = 0.5 uses = 1 category = CAT_main_battle_tanks }
+			add_tech_bonus = { name = mdr_pak_M6 bonus = 0.5 uses = 1 category = CAT_main_battle_tanks }
 		}
 		ai_will_do = { base = 12 }
 	}
@@ -5415,7 +5963,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M7"
 			army_experience = 11
-			add_tech_bonus = { name = mdr_pak_sh15 bonus = 0.5 uses = 1 category = CAT_artillery }
+			add_tech_bonus = { name = mdr_pak_M7 bonus = 0.5 uses = 1 category = CAT_artillery }
 		}
 		ai_will_do = { base = 14 }
 	}
@@ -5432,7 +5980,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M8"
 			army_experience = 11
-			add_tech_bonus = { name = mdr_pak_fatah bonus = 0.5 uses = 1 category = CAT_artillery }
+			add_tech_bonus = { name = mdr_pak_M8 bonus = 0.5 uses = 1 category = CAT_artillery }
 		}
 		ai_will_do = { base = 12 }
 	}
@@ -5449,13 +5997,16 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M9"
 			army_experience = 11
-			add_tech_bonus = { name = mdr_pak_cobra bonus = 0.5 uses = 1 category = CAT_helicopters }
+			add_tech_bonus = { name = mdr_pak_M9 bonus = 0.5 uses = 1 category = CAT_helicopters }
 		}
 		ai_will_do = { base = 12 }
 	}
 
 	focus = {
 		id = mdr_pak_M10A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Soldier_Aiming
 		x = 44
 		y = 71
@@ -5480,7 +6031,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_M2 }
 		mutually_exclusive = { focus = mdr_pak_M10A }
-		available = { date > 2004.4.1 }
+		available = { mdr_2020_open_road = yes date > 2004.4.1 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_ARMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M10B"
@@ -5492,6 +6043,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M11
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_ENG_SAS
 		x = 35
 		y = 71
@@ -5540,6 +6093,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M21
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Jet_Fighters
 		x = 22
 		y = 71
@@ -5549,7 +6105,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M21"
-			add_tech_bonus = { name = mdr_pak_jf17 bonus = 0.5 uses = 2 category = CAT_light_aircraft }
+			add_tech_bonus = { name = mdr_pak_M21 bonus = 0.5 uses = 2 category = CAT_light_aircraft }
 			air_experience = 15
 		}
 		ai_will_do = { base = 24 }
@@ -5557,6 +6113,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M22
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Pilots
 		x = 15
 		y = 71
@@ -5567,7 +6126,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M22"
-			add_tech_bonus = { name = mdr_pak_f16c bonus = 0.5 uses = 1 category = CAT_medium_aircraft }
+			add_tech_bonus = { name = mdr_pak_M22 bonus = 0.5 uses = 1 category = CAT_medium_aircraft }
 			air_experience = 11
 		}
 		ai_will_do = { base = 18 }
@@ -5575,6 +6134,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M23
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = army_radar
 		x = 20
 		y = 72
@@ -5584,7 +6146,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M23"
-			add_tech_bonus = { name = mdr_pak_awacs bonus = 0.5 uses = 1 category = CAT_air_modules }
+			add_tech_bonus = { name = mdr_pak_M23 bonus = 0.5 uses = 1 category = CAT_air_modules }
 			air_experience = 11
 		}
 		ai_will_do = { base = 14 }
@@ -5592,6 +6154,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M24
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Drones
 		x = 24
 		y = 72
@@ -5601,7 +6166,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M24"
-			add_tech_bonus = { name = mdr_pak_burraq bonus = 0.5 uses = 2 category = CAT_air_drones }
+			add_tech_bonus = { name = mdr_pak_M24 bonus = 0.5 uses = 2 category = CAT_air_drones }
 			air_experience = 11
 		}
 		ai_will_do = { base = 14 }
@@ -5618,7 +6183,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M25"
-			add_tech_bonus = { name = mdr_pak_j10 bonus = 0.5 uses = 2 category = CAT_medium_aircraft }
+			add_tech_bonus = { name = mdr_pak_M25 bonus = 0.5 uses = 2 category = CAT_medium_aircraft }
 			air_experience = 19
 		}
 		ai_will_do = { base = 16 }
@@ -5636,7 +6201,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M26"
-			add_tech_bonus = { name = mdr_pak_j35 bonus = 0.5 uses = 2 category = CAT_medium_aircraft }
+			add_tech_bonus = { name = mdr_pak_M26 bonus = 0.5 uses = 2 category = CAT_medium_aircraft }
 			air_experience = 21
 		}
 		ai_will_do = {
@@ -5663,6 +6228,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M30
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Pakistani_Navy
 		x = 55
 		y = 70
@@ -5679,6 +6246,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M31
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Submarine1
 		x = 57
 		y = 71
@@ -5687,7 +6256,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M31"
-			add_tech_bonus = { name = mdr_pak_agosta bonus = 0.5 uses = 1 category = CAT_submarines }
+			add_tech_bonus = { name = mdr_pak_M31 bonus = 0.5 uses = 1 category = CAT_submarines }
 			navy_experience = 11
 		}
 		ai_will_do = { base = 18 }
@@ -5695,6 +6264,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M32
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_CIWS
 		x = 55
 		y = 71
@@ -5704,7 +6276,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M32"
-			add_tech_bonus = { name = mdr_pak_f22p bonus = 0.5 uses = 1 category = CAT_surface_ships }
+			add_tech_bonus = { name = mdr_pak_M32 bonus = 0.5 uses = 1 category = CAT_surface_ships }
 			navy_experience = 11
 		}
 		ai_will_do = { base = 18 }
@@ -5721,7 +6293,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M33"
-			add_tech_bonus = { name = mdr_pak_hangor bonus = 0.5 uses = 2 category = CAT_submarines }
+			add_tech_bonus = { name = mdr_pak_M33 bonus = 0.5 uses = 2 category = CAT_submarines }
 			navy_experience = 15
 		}
 		ai_will_do = { base = 14 }
@@ -5738,7 +6310,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M34"
-			add_tech_bonus = { name = mdr_pak_type054 bonus = 0.5 uses = 1 category = CAT_surface_ships }
+			add_tech_bonus = { name = mdr_pak_M34 bonus = 0.5 uses = 1 category = CAT_surface_ships }
 			navy_experience = 11
 		}
 		ai_will_do = { base = 14 }
@@ -5755,7 +6327,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M35"
-			add_tech_bonus = { name = mdr_pak_babur_class bonus = 0.5 uses = 1 category = CAT_surface_ships }
+			add_tech_bonus = { name = mdr_pak_M35 bonus = 0.5 uses = 1 category = CAT_surface_ships }
 			navy_experience = 11
 		}
 		ai_will_do = { base = 12 }
@@ -5763,6 +6335,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M36
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Naval_Treaty
 		x = 60
 		y = 72
@@ -5780,6 +6355,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M37
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_naval_invasion
 		x = 59
 		y = 71
@@ -5796,6 +6373,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_M38
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Volunteer_Corps
 		x = 63
 		y = 71
@@ -6078,6 +6658,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I1
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Religious_Unity
 		x = 14
 		y = 76
@@ -6088,7 +6670,10 @@ focus_tree = {
 			add_ideas = mdr_pak_ideology_state
 			add_political_power = 11
 		}
-		ai_will_do = { base = 36 }
+		ai_will_do = {
+			base = 36
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
@@ -6104,7 +6689,10 @@ focus_tree = {
 			add_ideas = mdr_pak_sharia_courts
 			add_political_power = 11
 		}
-		ai_will_do = { base = 18 }
+		ai_will_do = {
+			base = 18
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
@@ -6120,11 +6708,15 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_I3"
 			mdr_pak_riba_decision = yes
 		}
-		ai_will_do = { base = 12 }
+		ai_will_do = {
+			base = 12
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_I10A
+		available = { mdr_2020_open_road = yes }
 		icon = Generic_Piety
 		x = 8
 		y = 77
@@ -6145,11 +6737,15 @@ focus_tree = {
 		ai_will_do = {
 			base = 8
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
 		}
 	}
 
 	focus = {
 		id = mdr_pak_I10B
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Public_Works
 		x = 14
 		y = 77
@@ -6164,11 +6760,15 @@ focus_tree = {
 			add_stability = 0.03
 			add_political_power = 11
 		}
-		ai_will_do = { base = 22 }
+		ai_will_do = {
+			base = 22
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_I10C
+		available = { mdr_2020_open_road = yes }
 		icon = Generic_Liberty_Calling
 		x = 11
 		y = 77
@@ -6193,11 +6793,15 @@ focus_tree = {
 		ai_will_do = {
 			base = 6
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_emirato }
 		}
 	}
 
 	focus = {
 		id = mdr_pak_I11
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Working_Women
 		x = 10
 		y = 78
@@ -6215,6 +6819,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I12
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_childcare
 		x = 13
 		y = 79
@@ -6232,6 +6839,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I13
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_court
 		x = 13
 		y = 80
@@ -6249,6 +6859,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I14
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Woman
 		x = 15
 		y = 80
@@ -6266,6 +6879,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I15
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_university_1
 		x = 15
 		y = 79
@@ -6284,6 +6900,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I20
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Morale_Bonus_Focus
 		x = 8
 		y = 78
@@ -6300,6 +6918,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I21
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = islamic_organization
 		x = 7
 		y = 79
@@ -6352,6 +6973,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I24
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = islamic_college
 		x = 9
 		y = 79
@@ -6369,6 +6992,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I25
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ban_quran
 		x = 5
 		y = 79
@@ -6385,6 +7010,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I26
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Female_Commander
 		x = 5
 		y = 81
@@ -6402,6 +7030,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I27
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_conspiracy
 		x = 9
 		y = 80
@@ -6419,6 +7050,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I28
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Red_Crescent
 		x = 11
 		y = 79
@@ -6436,6 +7070,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I29
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Taj_Mahal
 		x = 11
 		y = 80
@@ -6453,6 +7090,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I30
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_university_2
 		x = 17
 		y = 77
@@ -6469,6 +7108,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I31
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_university_3
 		x = 21
 		y = 78
@@ -6478,12 +7120,15 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_I31"
-			add_tech_bonus = { name = mdr_pak_hec bonus = 0.5 uses = 1 category = CAT_information_technology }
+			add_tech_bonus = { name = mdr_pak_I31 bonus = 0.5 uses = 1 category = CAT_information_technology }
 			set_temp_variable = { treasury_change = -0.05 }
 			modify_treasury_effect = yes
 			add_political_power = 11
 		}
-		ai_will_do = { base = 18 }
+		ai_will_do = {
+			base = 18
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -6497,7 +7142,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_I32"
-			add_tech_bonus = { name = mdr_pak_nust bonus = 0.5 uses = 1 category = CAT_information_technology }
+			add_tech_bonus = { name = mdr_pak_I32 bonus = 0.5 uses = 1 category = CAT_information_technology }
 			add_political_power = 9
 		}
 		ai_will_do = { base = 14 }
@@ -6523,6 +7168,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I34
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Red_Cross
 		x = 23
 		y = 78
@@ -6536,7 +7184,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.04 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 14 }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -6558,11 +7209,15 @@ focus_tree = {
 		ai_will_do = {
 			base = 6
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
 	focus = {
 		id = mdr_pak_I40
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_democratic_asia
 		x = 24
 		y = 77
@@ -6579,6 +7234,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I41
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Female_Commander
 		x = 25
 		y = 78
@@ -6596,6 +7254,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I42
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Crown_Kaiser
 		x = 26
 		y = 79
@@ -6615,6 +7276,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I43
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Focus_Generic_Consumer_Goods
 		x = 27
 		y = 78
@@ -6632,6 +7296,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I45
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_democratic_asia
 		x = 29
 		y = 78
@@ -6650,6 +7317,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I46
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Working_Women
 		x = 23
 		y = 79
@@ -6682,6 +7352,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E2
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Public_Works
 		x = 54
 		y = 77
@@ -6698,6 +7370,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E3
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_focus_generic_build_dam
 		x = 59
 		y = 78
@@ -6731,7 +7406,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.09 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 14 }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -6789,11 +7467,17 @@ focus_tree = {
 			modify_treasury_effect = yes
 			add_stability = 0.02
 		}
-		ai_will_do = { base = 20 }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_E10
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Train
 		x = 55
 		y = 78
@@ -6812,6 +7496,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E11
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Loadsamoney
 		x = 42
 		y = 80
@@ -6825,7 +7512,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.06 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 14 }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -6848,6 +7538,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E13
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Maritime
 		x = 52
 		y = 79
@@ -6861,7 +7554,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.04 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 14 }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -6959,7 +7655,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.05 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 12 }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -6983,6 +7682,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E20
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_central_planning
 		x = 52
 		y = 77
@@ -6999,6 +7700,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E21
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Veggies
 		x = 53
 		y = 78
@@ -7051,6 +7755,8 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E30
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Digital_Agriculture
 		x = 50
 		y = 77
@@ -7081,7 +7787,10 @@ focus_tree = {
 			modify_treasury_effect = yes
 			add_stability = 0.02
 		}
-		ai_will_do = { base = 16 }
+		ai_will_do = {
+			base = 16
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -7113,7 +7822,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_E33"
-			add_tech_bonus = { name = mdr_pak_bt_cotton bonus = 0.5 uses = 1 category = CAT_genetics }
+			add_tech_bonus = { name = mdr_pak_E33 bonus = 0.5 uses = 1 category = CAT_genetics }
 			set_temp_variable = { treasury_change = 0.04 }
 			modify_treasury_effect = yes
 		}
@@ -7132,7 +7841,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_E35"
-			add_tech_bonus = { name = mdr_pak_agtech bonus = 0.5 uses = 1 category = CAT_information_technology }
+			add_tech_bonus = { name = mdr_pak_E35 bonus = 0.5 uses = 1 category = CAT_information_technology }
 			set_temp_variable = { treasury_change = 0.03 }
 			modify_treasury_effect = yes
 		}
@@ -7141,6 +7850,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E36
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = frente_agricultura
 		x = 41
 		y = 78
@@ -7197,11 +7909,14 @@ focus_tree = {
 		ai_will_do = {
 			base = 6
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
 	focus = {
 		id = mdr_pak_E40
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = water_conservation
 		x = 41
 		y = 77
@@ -7218,6 +7933,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_E41
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Red_Crescent
 		x = 38
 		y = 78
@@ -7249,7 +7967,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.07 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 14 }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -7325,7 +8046,10 @@ focus_tree = {
 			set_temp_variable = { treasury_change = -0.08 }
 			modify_treasury_effect = yes
 		}
-		ai_will_do = { base = 14 }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -7340,7 +8064,11 @@ focus_tree = {
 			add_ideas = mdr_pak_isolation_2000
 			add_political_power = 11
 		}
-		ai_will_do = { base = 36 }
+		ai_will_do = {
+			base = 36
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -7362,6 +8090,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D3
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Outside_Aid
 		x = 4
 		y = 85
@@ -7381,6 +8112,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D5
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Outside_Aid
 		x = 8
 		y = 86
@@ -7398,6 +8132,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D7
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_armed_neutrality
 		x = 11
 		y = 87
@@ -7412,7 +8149,10 @@ focus_tree = {
 			modify_treasury_effect = yes
 			add_stability = -0.01
 		}
-		ai_will_do = { base = 10 }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -7457,6 +8197,7 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D10A
+		available = { mdr_2020_open_road = yes }
 		icon = focus_generic_democratic_europe
 		x = 6
 		y = 86
@@ -7474,11 +8215,14 @@ focus_tree = {
 		ai_will_do = {
 			base = 12
 			modifier = { factor = 0 date > 2018.1.1 }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_generales }
 		}
 	}
 
 	focus = {
 		id = mdr_pak_D10B
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = CHI_focus_j10
 		x = 0
 		y = 85
@@ -7494,11 +8238,13 @@ focus_tree = {
 		ai_will_do = {
 			base = 22
 			modifier = { factor = 0 date < 2012.1.1 }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
 		}
 	}
 
 	focus = {
 		id = mdr_pak_D10C
+		available = { mdr_2020_open_road = yes }
 		icon = focus_generic_armed_neutrality
 		x = 3
 		y = 86
@@ -7512,11 +8258,17 @@ focus_tree = {
 			add_stability = 0.01
 			add_political_power = 11
 		}
-		ai_will_do = { base = 10 }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_D11
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = CHI_south_chinese_sea
 		x = 1
 		y = 86
@@ -7530,7 +8282,10 @@ focus_tree = {
 			modify_treasury_effect = yes
 			421 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 		}
-		ai_will_do = { base = 16 }
+		ai_will_do = {
+			base = 16
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -7547,11 +8302,17 @@ focus_tree = {
 			add_political_power = 11
 			add_ideas = mdr_pak_uyghur_silence
 		}
-		ai_will_do = { base = 12 }
+		ai_will_do = {
+			base = 12
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
 		id = mdr_pak_D14
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Naval_Treaty
 		x = 6
 		y = 88
@@ -7568,6 +8329,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D20
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Arabia
 		x = 19
 		y = 85
@@ -7586,6 +8350,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D21
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Colonial_Soldier
 		x = 21
 		y = 86
@@ -7603,6 +8370,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D22A
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_armed_neutrality
 		x = 14
 		y = 86
@@ -7621,6 +8391,7 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D22B
+		available = { mdr_2020_open_road = yes }
 		icon = Generic_Invasion
 		x = 19
 		y = 86
@@ -7816,6 +8587,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D34
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = EU_TUR
 		x = 8
 		y = 85
@@ -7854,6 +8628,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_D36
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_conference
 		x = 6
 		y = 85
@@ -7991,7 +8768,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_D44"
-			add_tech_bonus = { name = mdr_pak_brain_gain bonus = 0.4 uses = 1 category = CAT_information_technology }
+			add_tech_bonus = { name = mdr_pak_D44 bonus = 0.4 uses = 1 category = CAT_information_technology }
 			add_political_power = 7
 		}
 		ai_will_do = { base = 14 }
@@ -8024,11 +8801,17 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 3700 has_global_flag = mdr_path_pak_paz }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_generales }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_emirato }
 		}
 	}
 
 	focus = {
 		id = mdr_pak_P96
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Political_Purge
 		x = 31
 		y = 5
@@ -8048,7 +8831,10 @@ focus_tree = {
 			set_country_flag = mdr_pak_nro
 			country_event = { id = mdr_pakx.1 days = 800 }
 		}
-		ai_will_do = { base = 60 }
+		ai_will_do = {
+			base = 60
+			modifier = { add = 3700 has_global_flag = mdr_path_pak_paz }
+		}
 	}
 
 	focus = {
@@ -8059,7 +8845,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_P7 }
 		mutually_exclusive = { focus = mdr_pak_P96 }
-		available = { date > 2007.9.10 }
+		available = { mdr_2020_open_road = yes date > 2007.9.10 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P97"
@@ -8074,6 +8860,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_paz NOT = { mdr_start_2020 = yes } }
 		}
 	}
 
@@ -8100,6 +8887,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 3700 has_global_flag = mdr_path_pak_paz }
 		}
 	}
 
@@ -8111,7 +8899,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_P13 }
 		mutually_exclusive = { focus = mdr_pak_P14 }
-		available = { date > 2007.9.1 }
+		available = { mdr_2020_open_road = yes date > 2007.9.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P98"
@@ -8122,6 +8910,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_generales }
 		}
 	}
 
@@ -8133,7 +8922,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_P13 }
 		mutually_exclusive = { focus = mdr_pak_P26 }
-		available = { date > 2007.11.3 }
+		available = { mdr_2020_open_road = yes date > 2007.11.3 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P100"
@@ -8155,7 +8944,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_P27 }
 		mutually_exclusive = { focus = mdr_pak_P28 }
-		available = { date > 2010.1.1 }
+		available = { mdr_2020_open_road = yes date > 2010.1.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P101"
@@ -8181,7 +8970,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_P16B }
 		mutually_exclusive = { focus = mdr_pak_P18B }
-		available = { date > 2011.10.1 }
+		available = { mdr_2020_open_road = yes date > 2011.10.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P102"
@@ -8209,7 +8998,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_P19B }
 		mutually_exclusive = { focus = mdr_pak_P20B }
-		available = { date > 2019.8.1 }
+		available = { mdr_2020_open_road = yes date > 2019.8.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_P103"
@@ -8243,6 +9032,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_generales }
 		}
 	}
 
@@ -8381,6 +9171,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_generales }
 		}
 	}
 
@@ -8442,7 +9233,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_N19 }
 		mutually_exclusive = { focus = mdr_pak_N21 }
-		available = { date > 2011.1.1 }
+		available = { mdr_2020_open_road = yes date > 2011.1.1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_N53"
@@ -8494,6 +9285,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 3700 has_global_flag = mdr_path_pak_paz }
 		}
 	}
 
@@ -8513,7 +9305,10 @@ focus_tree = {
 			add_war_support = 0.02
 			if = { limit = { has_idea = mdr_pak_four_point } remove_ideas = mdr_pak_four_point }
 		}
-		ai_will_do = { base = 25 }
+		ai_will_do = {
+			base = 25
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_paz NOT = { mdr_start_2020 = yes } }
+		}
 	}
 
 	focus = {
@@ -8619,7 +9414,10 @@ focus_tree = {
 			if = { limit = { has_idea = mdr_pak_siachen } remove_ideas = mdr_pak_siachen }
 			if = { limit = { country_exists = RAJ } RAJ = { country_event = { id = mdr_pakx.9 days = 5 } } }
 		}
-		ai_will_do = { base = 6 }
+		ai_will_do = {
+			base = 6
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
+		}
 	}
 
 	focus = {
@@ -8664,7 +9462,11 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.07 }
 			change_relative_party_popularity = yes
 		}
-		ai_will_do = { base = 10 }
+		ai_will_do = {
+			base = 10
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -8685,7 +9487,10 @@ focus_tree = {
 			add_threat = 4
 			country_event = { id = mdr_pakx.10 days = 700 }
 		}
-		ai_will_do = { base = 8 }
+		ai_will_do = {
+			base = 8
+			modifier = { add = 700 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
@@ -8704,7 +9509,10 @@ focus_tree = {
 			if = { limit = { country_exists = PAK country_exists = AFG } set_temp_variable = { percent_change = 4.1 } set_temp_variable = { tag_index = PAK.id } set_temp_variable = { influence_target = AFG.id } change_influence_percentage = yes }
 			if = { limit = { has_idea = mdr_pak_defiant } remove_ideas = mdr_pak_defiant }
 		}
-		ai_will_do = { base = 10 }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_emirato }
+		}
 	}
 
 	focus = {
@@ -8715,7 +9523,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_A8 }
 		mutually_exclusive = { focus = mdr_pak_A9 }
-		available = { date > 2006.9.1 }
+		available = { mdr_2020_open_road = yes date > 2006.9.1 }
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A63"
@@ -8728,6 +9536,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -8784,7 +9593,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_A16 }
 		mutually_exclusive = { focus = mdr_pak_A17 }
-		available = { date > 2012.5.1 }
+		available = { mdr_2020_open_road = yes date > 2012.5.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A66"
@@ -8807,7 +9616,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_A18 }
 		mutually_exclusive = { focus = mdr_pak_A21 }
-		available = { date > 2017.3.1 }
+		available = { mdr_2020_open_road = yes date > 2017.3.1 }
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_A67"
@@ -8844,6 +9653,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -8855,7 +9665,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_C1 }
 		mutually_exclusive = { focus = mdr_pak_C2 }
-		available = { date > 2001.6.1 }
+		available = { mdr_2020_open_road = yes date > 2001.6.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C70"
@@ -8879,7 +9689,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_C3 }
 		mutually_exclusive = { focus = mdr_pak_C4 }
-		available = { date > 2005.6.1 }
+		available = { mdr_2020_open_road = yes date > 2005.6.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C71"
@@ -8902,7 +9712,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_C7 }
 		mutually_exclusive = { focus = mdr_pak_C9 }
-		available = { date > 2013.6.1 }
+		available = { mdr_2020_open_road = yes date > 2013.6.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C72"
@@ -8915,6 +9725,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -8926,7 +9737,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_C10 }
 		mutually_exclusive = { focus = mdr_pak_C11 }
-		available = { custom_trigger_tooltip = { tooltip = mdr_pak_tt_crisis OR = { has_idea = recession has_idea = depression has_active_mission = bankruptcy_incoming_collapse check_variable = { treasury < 0 } check_variable = { interest_rate > 13 } } } }
+		available = { mdr_2020_open_road = yes custom_trigger_tooltip = { tooltip = mdr_pak_tt_crisis OR = { has_idea = recession has_idea = depression has_active_mission = bankruptcy_incoming_collapse check_variable = { treasury < 0 } check_variable = { interest_rate > 13 } } } }
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C73"
@@ -8966,7 +9777,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_C31 }
 		mutually_exclusive = { focus = mdr_pak_C32 }
-		available = { date > 2015.4.20 }
+		available = { mdr_2020_open_road = yes date > 2015.4.20 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C75"
@@ -9038,7 +9849,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_C45 }
 		mutually_exclusive = { focus = mdr_pak_C46 }
-		available = { date > 2011.7.1 }
+		available = { mdr_2020_open_road = yes date > 2011.7.1 }
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESOURCE }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_C78"
@@ -9056,6 +9867,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_B40
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Political_Killing
 		x = 6
 		y = 61
@@ -9071,7 +9885,10 @@ focus_tree = {
 			add_war_support = 0.03
 			country_event = { id = mdr_pakx.16 days = 1460 }
 		}
-		ai_will_do = { base = 35 }
+		ai_will_do = {
+			base = 35
+			modifier = { add = 700 has_global_flag = mdr_path_pak_generales }
+		}
 	}
 
 	focus = {
@@ -9082,7 +9899,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_B3 }
 		mutually_exclusive = { focus = mdr_pak_B40 }
-		available = { date > 2005.3.1 }
+		available = { mdr_2020_open_road = yes date > 2005.3.1 }
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_B41"
@@ -9095,6 +9912,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_generales }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -9177,7 +9996,10 @@ focus_tree = {
 			573 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 			add_ideas = mdr_pak_seraiki
 		}
-		ai_will_do = { base = 8 }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
+		}
 	}
 
 	focus = {
@@ -9188,7 +10010,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_M20 }
 		mutually_exclusive = { focus = mdr_pak_M22 }
-		available = { date > 2005.3.1 }
+		available = { mdr_2020_open_road = yes date > 2005.3.1 }
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_M70"
@@ -9253,7 +10075,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_pak_I25 }
 		mutually_exclusive = { focus = mdr_pak_I51 }
-		available = { date > 2010.11.8 }
+		available = { mdr_2020_open_road = yes date > 2010.11.8 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_pak_I50"
@@ -9277,6 +10099,9 @@ focus_tree = {
 
 	focus = {
 		id = mdr_pak_I51
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Espionage04
 		x = 7
 		y = 80
@@ -9381,6 +10206,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -9423,6 +10249,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 has_active_mission = bankruptcy_incoming_collapse }
 		}
 	}
 
@@ -9465,6 +10292,7 @@ focus_tree = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { add = 700 has_global_flag = mdr_path_pak_paz }
 		}
 	}
 
@@ -9483,7 +10311,10 @@ focus_tree = {
 			add_political_power = 11
 			if = { limit = { country_exists = BAN } BAN = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_15 } } }
 		}
-		ai_will_do = { base = 30 }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 0 has_global_flag = mdr_path_pak_paz NOT = { mdr_start_2020 = yes } }
+		}
 	}
 
 	focus = {

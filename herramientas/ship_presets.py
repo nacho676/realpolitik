@@ -4,6 +4,8 @@ Used by make_ship_sale.py. A role is an order of preference among module categor
 category it allows and, in it, the newest module whose technology starts no later than the hull's year.
 Category limits of the hull (module_count_limit) are respected.
 """
+import re
+
 import ship_data
 
 ROLES = [  # key, Spanish, English, code in the design name
@@ -38,7 +40,14 @@ PER_CATEGORY = 2  # at most two modules of one kind: real ships mix their weapon
 MISSILE_CATS = {"module_vls_large_category", "module_vls_small_category", "module_vls_capital_category", "module_turret_missile_category", "module_vls_sub_category"}
 
 
+def launchers():
+    """Modules that really open the ammunition slot. module_turret_missile_category also holds the anti-torpedo mounts, which carry no missiles."""
+    t = re.sub(r"#.*", "", open(ship_data.MD / "common/units/equipment/modules/MD_ship_modules.txt", encoding="utf-8-sig").read())
+    return {m[1] for m in re.finditer(r"(?ms)^\t(\w+) = \{\n(.*?)^\t\}", t) if "fixed_ship_missile_ammo_slot" in m[2]}
+
+
 def build(hulls, modules, unlock):
+    LAUNCH = launchers()
     years = ship_data.tech_years()
     by_cat = {}
     for m, d in modules.items():
@@ -53,6 +62,8 @@ def build(hulls, modules, unlock):
         # Export ships use conventional power, and small hulls carry a 76 mm gun.
         if not nuclear:
             ok = [m for m in ok if "reactor" not in m and "nuclear" not in m] or ok
+        if cat in MISSILE_CATS:
+            ok = [m for m in ok if m in LAUNCH]
         if cat == "module_light_guns_category":
             want = "76mm" if small else "127mm"
             ok = [m for m in ok if want in m] or ok
@@ -98,7 +109,7 @@ def build(hulls, modules, unlock):
                 if pick:
                     design[slot] = pick
             # Missiles need ammunition in the ammo slot, as MD's own designs do.
-            if any(modules[m]["category"] in MISSILE_CATS for m in design.values()) and any(s == "fixed_ship_missile_ammo_slot" for s, _, _ in d["slots"]):
+            if any(m in LAUNCH for m in design.values()) and any(s == "fixed_ship_missile_ammo_slot" for s, _, _ in d["slots"]):
                 ammo = best(SUB_AMMO if sub else AMMO[role], d["year"], small)
                 if ammo:
                     design["fixed_ship_missile_ammo_slot"] = ammo

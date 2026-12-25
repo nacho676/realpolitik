@@ -486,6 +486,7 @@ focus_tree = {
 
 	focus = {
 		id = BOT_buy_pilatus_pc9
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = fighters
 
 		x = -2
@@ -503,7 +504,12 @@ focus_tree = {
 			country_exists = SWI
 		}
 
-		bypass = { NOT = { country_exists = SWI } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { country_exists = SWI }
+				# available of its own
+				NOT = { has_war_with = SWI }
+			country_exists = SWI
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus BOT_buy_pilatus_pc9"
@@ -735,6 +741,7 @@ focus_tree = {
 
 	focus = {
 		id = BOT_zimbabwe_border_fence
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = anti_immigration1
 
 		x = -2
@@ -757,10 +764,16 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			NOT = { has_idea = BOT_zimbabwean_refugees }
 			NOT = { has_idea = BOT_zimbabwean_refugees_encouraged }
-		}
+				# available of its own
+				OR = {
+				has_idea = BOT_zimbabwean_refugees
+				has_idea = BOT_zimbabwean_refugees_encouraged
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus BOT_zimbabwe_border_fence"
@@ -2818,6 +2831,8 @@ focus_tree = {
 
 	focus = {
 		id = BOT_support_deaftronics
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = brain_power
 
 		x = 5
@@ -2847,6 +2862,8 @@ focus_tree = {
 
 	focus = {
 		id = BOT_found_UBSOM
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_healthcare
 
 		x = 5
@@ -3093,6 +3110,8 @@ focus_tree = {
 
 	focus = {
 		id = BOT_assert_independence
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = break_free
 
 		x = -3
@@ -3116,6 +3135,7 @@ focus_tree = {
 
 	focus = {
 		id = BOT_found_indian_embassy
+		available = { mdr_2020_open_road = yes }
 		icon = align_to_india
 
 		x = -5
@@ -3199,6 +3219,8 @@ focus_tree = {
 
 	focus = {
 		id = BOT_us_relations
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_america
 
 		x = -3
@@ -3257,6 +3279,8 @@ focus_tree = {
 
 	focus = {
 		id = BOT_found_ilea
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = secret_police
 
 		x = -3
@@ -3279,6 +3303,7 @@ focus_tree = {
 
 	focus = {
 		id = BOT_saf_relations
+		available = { mdr_2020_open_road = yes }
 		icon = align_to_south_africa
 
 		x = -1
@@ -3360,6 +3385,8 @@ focus_tree = {
 
 	focus = {
 		id = BOT_three_digkosi_nko
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = trade_with_north_korea
 
 		x = -2
@@ -3407,6 +3434,7 @@ focus_tree = {
 
 	focus = {
 		id = BOT_three_digkosi_domestic
+		available = { mdr_2020_open_road = yes }
 		icon = construction
 
 		x = -4
@@ -3460,6 +3488,8 @@ focus_tree = {
 
 	focus = {
 		id = BOT_condemn_north_korea
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = attack_north_korea
 
 		x = -4
@@ -3509,6 +3539,7 @@ focus_tree = {
 
 	focus = {
 		id = BOT_deepen_cooperation_with_nko
+		available = { mdr_2020_open_road = yes }
 		icon = align_to_north_korea
 
 		x = -2

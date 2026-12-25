@@ -18,6 +18,7 @@ focus_tree = {
 
 	focus = {
 		id = LBA_ignore_lifg
+		available = { mdr_2020_open_road = yes }
 		icon = military_bases
 
 		x = 5
@@ -55,6 +56,9 @@ focus_tree = {
 
 	focus = {
 		id = LBA_crush_lifg
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Jungle_Insurgency
 
 		x = 16
@@ -8612,7 +8616,9 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		bypass = { NOT = { has_idea = international_sanctions } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { has_idea = international_sanctions }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus LBA_negotiations_with_un"
@@ -9001,6 +9007,7 @@ focus_tree = {
 
 	focus = {
 		id = LBA_start_building_reactor
+		available = { mdr_2020_open_road = yes }
 		icon = nukes_in_production
 
 		x = -2
@@ -9122,6 +9129,9 @@ focus_tree = {
 
 	focus = {
 		id = LBA_compensation_to_lockerbie_victims
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_mensalao_new
 
 		x = 1
@@ -9169,6 +9179,9 @@ focus_tree = {
 
 	focus = {
 		id = LBA_disarmament_program
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = LIB_prohibit_nuclear
 
 		x = 1
@@ -9223,6 +9236,9 @@ focus_tree = {
 
 	focus = {
 		id = LBA_remove_sanctions
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = GENERIC_austerity_measures
 
 		x = 2
@@ -9384,6 +9400,9 @@ focus_tree = {
 
 	focus = {
 		id = LBA_approach_western_leaders
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = western_alignment
 
 		x = 3
@@ -9497,6 +9516,7 @@ focus_tree = {
 
 	focus = {
 		id = LBA_compensation_from_italy
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = italian_investments
 
 		x = 5
@@ -9515,12 +9535,17 @@ focus_tree = {
 			NOT = { has_war_with = ITA }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = ITA }
 				has_war_with = ITA
 			}
-		}
+				# available of its own
+				has_active_mission = libya_negotiations_with_un
+			country_exists = ITA
+			NOT = { has_war_with = ITA }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus LBA_compensation_from_italy"
@@ -15398,7 +15423,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			OR = {
 				western_liberals_are_in_power = yes
 				neutrality_neutral_libertarians_are_in_power = yes
@@ -15557,6 +15582,9 @@ focus_tree = {
 
 	focus = {
 		id = LBA_libyan_national_army
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_generic_military_dictatorship
 
 		x = 0
@@ -15666,7 +15694,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = { nationalist_military_junta_are_in_power = yes }
+		available = { mdr_2020_open_road = yes nationalist_military_junta_are_in_power = yes }
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus LBA_rely_on_gaddafists"
@@ -15682,6 +15710,9 @@ focus_tree = {
 
 	focus = {
 		id = LBA_call_back_haftar
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = lna_general
 
 		x = 1
@@ -15724,6 +15755,9 @@ focus_tree = {
 
 	focus = {
 		id = LBA_legacy_of_the_free_officers
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = military_mission
 
 		x = 0
@@ -15768,7 +15802,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = { nationalist_military_junta_are_in_power = yes }
+		available = { mdr_2020_open_road = yes nationalist_military_junta_are_in_power = yes }
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus LBA_no_room_for_islamists"
@@ -15784,6 +15818,9 @@ focus_tree = {
 
 	focus = {
 		id = LBA_limited_cooperation
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = t_side
 
 		x = 1
@@ -15799,9 +15836,10 @@ focus_tree = {
 
 		available = { nationalist_military_junta_are_in_power = yes }
 
-		completion_reward = {
+		completion_reward = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: done in history in 2020 (make_scenario_2020.py)
 			log = "[GetDateText]: [Root.GetName]: Focus LBA_limited_cooperation"
 			add_ideas = LBA_islamist_cooperation
+} # end 2020 reward
 		}
 
 		ai_will_do = {
@@ -15813,6 +15851,9 @@ focus_tree = {
 
 	focus = {
 		id = LBA_approach_turkey
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_turkey
 
 		x = 0
@@ -15907,7 +15948,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			OR = {
 				nationalist_military_junta_are_in_power = yes
 				neutrality_neutral_autocracy_are_in_power = yes
@@ -15954,6 +15995,9 @@ focus_tree = {
 
 	focus = {
 		id = LBA_acquire_turkish_drones
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = drone2
 
 		x = 0

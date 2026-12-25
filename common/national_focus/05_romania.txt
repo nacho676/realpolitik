@@ -88,6 +88,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_hand_against_corruption
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = colonial_crackdown
 
 		x = 2
@@ -122,6 +125,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_judicial_transparency
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = judiciary
 
 		x = 1
@@ -158,6 +164,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_investigate_public_contracts
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = civil_service
 
 		x = -1
@@ -268,6 +277,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_form_the_dna
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = national_anti_corruption_directorate
 
 		x = 0
@@ -384,7 +396,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_CORRUPTION }
 
-		available = { has_political_power > 250 }
+		available = { mdr_2020_open_road = yes has_political_power > 250 }
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_utilize_the_deep_state executed"
@@ -678,6 +690,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_social_democratic_party
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ROM_social_democratic_party
 
 		x = 10
@@ -2388,6 +2403,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_pnl_economic_reforms
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_simplify_the_tax_system
 
 		x = 5
@@ -2419,6 +2437,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_continue_privatization
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = goal_JAP_valueup
 
 		x = 0
@@ -2465,7 +2486,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_liberals_are_in_power = yes }
+		available = { mdr_2020_open_road = yes western_liberals_are_in_power = yes }
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_decentralization_of_the_state executed"
@@ -2595,6 +2616,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_maintain_the_role_of_the_state
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_simplify_the_tax_system
 
 		x = -3
@@ -2610,7 +2634,7 @@ focus_tree = {
 
 		available = { western_liberals_are_in_power = yes }
 
-		completion_reward = {
+		completion_reward = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: done in history in 2020 (make_scenario_2020.py)
 			log = "[GetDateText]: [This.GetName]: focus ROM_maintain_the_role_of_the_state executed"
 			increase_centralization = yes
 			block_bureau_change = yes
@@ -2618,6 +2642,7 @@ focus_tree = {
 			newline = yes
 			custom_effect_tooltip = { localization_key = modifies_dynamic_modifier_tt MODIFIER = ROM_romanian_economy_modifier }
 			add_to_variable = { rom_econ_receiving_investment_duration = 0.05 tooltip = return_on_investment_modifier_tt }
+} # end 2020 reward
 		}
 
 		ai_will_do = {
@@ -2728,6 +2753,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_opening_the_romanian_market
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = liberalization
 
 		x = 0
@@ -2759,6 +2787,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_flat_tax_system
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = gen_coins_n
 
 		x = 1
@@ -5748,6 +5779,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_pd
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ROM_democratic_party
 
 		x = 91
@@ -6143,6 +6177,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_conservative_branding
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = conservative
 
 		x = 4
@@ -6174,6 +6211,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_romanian_neoliberalism
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_economic_liberalization
 
 		x = 2
@@ -6204,6 +6244,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_oppose_socialist_dictatorship
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_communism2
 
 		x = 0
@@ -6236,6 +6279,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_fight_bloated_bureaucracy
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Tear_Paper
 
 		x = -1
@@ -6268,6 +6314,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_slash_corporate_taxation
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_deregulation_new
 
 		x = 1
@@ -6302,6 +6351,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_limit_social_spending
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_cutting_the_red_tape
 
 		x = 1
@@ -6334,6 +6386,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_promote_romanian_traditionalism
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Working_Class_Family
 
 		x = 0
@@ -6365,6 +6420,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_speed_up_privatization
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = sing_on_rise
 
 		x = 0
@@ -6404,6 +6462,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_hardline_against_immigration
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_immigration1
 
 		x = 0
@@ -6434,6 +6495,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_condemn_ceausescu
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_communism
 
 		x = 0
@@ -8268,6 +8332,9 @@ focus_tree = {
 
 	focus = {
 		id = ROM_death_of_the_king
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = regency
 
 		x = 0

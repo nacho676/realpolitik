@@ -76,7 +76,7 @@ mdr_post_start_aid = {
 	var:mdr_post_victor = {
 		set_country_flag = mdr_post_financing
 		set_variable = { mdr_post_target = PREV }
-		PREV = { give_military_access = PREV add_opinion_modifier = { target = PREV modifier = mdr_post_rebuilder } }
+		PREV = { if = { limit = { NOT = { tag = PREV } } give_military_access = PREV } add_opinion_modifier = { target = PREV modifier = mdr_post_rebuilder } }
 	}
 }
 
@@ -139,7 +139,7 @@ mdr_post_start_occupation = {
 		set_variable = { mdr_post_risk = 6 }
 		set_variable = { mdr_post_months = 0 }
 		add_ideas = mdr_post_occupation
-		give_military_access = PREV
+		if = { limit = { NOT = { tag = PREV } } give_military_access = PREV }
 		add_opinion_modifier = { target = PREV modifier = mdr_post_occupier }
 		if = { limit = { NOT = { is_in_array = { global.mdr_post_list = THIS } } } add_to_array = { global.mdr_post_list = THIS } }
 		country_event = { id = mdr_post.3 days = 14 }

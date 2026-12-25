@@ -16,6 +16,7 @@ mdr_sec_start = {
 
 # Target scope.
 mdr_sec_stop = {
+	mdr_wn_sec_lifted = yes
 	clr_country_flag = mdr_sec_active
 	set_variable = { mdr_sec_cuts = 0 }
 	mdr_sec_refresh = yes
@@ -42,6 +43,8 @@ mdr_sec_monthly = {
 		limit = { has_dynamic_modifier = { modifier = mdr_sec_pressure } NOT = { has_country_flag = mdr_sec_active } }
 		set_variable = { mdr_sec_cuts = 0 }
 		mdr_sec_refresh = yes
+		# Sanctions that ran out on their own.
+		mdr_wn_sec_lifted = yes
 	}
 }
 
@@ -128,6 +131,7 @@ mdr_te_start = {
 
 # Target scope.
 mdr_te_stop = {
+	mdr_wn_te_lifted = yes
 	clr_country_flag = mdr_te_active
 	clr_country_flag = mdr_te_smuggle
 	mdr_te_refresh = yes

@@ -415,6 +415,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_pzh_2000
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_SPG
 
 		x = -1
@@ -506,6 +508,7 @@ focus_tree = {
 
 	focus = {
 		id = GRE_m270_mlrs
+		available = { mdr_2020_open_road = yes }
 		icon = Generic_MLRS
 
 		x = 1
@@ -978,6 +981,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_f16_modernisation
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = F16
 
 		x = 4
@@ -1073,6 +1078,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_iniochos
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = air_training
 
 		x = -1
@@ -2456,6 +2463,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_submarine_expansion
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Submarine1
 
 		x = 2
@@ -2970,6 +2979,8 @@ focus_tree = {
 	# Economic Tree
 	focus = {
 		id = GRE_hellenic_economy
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = coa
 
 		x = 4
@@ -3000,6 +3011,9 @@ focus_tree = {
 
 	focus = {
 		id = GRE_debt_mounts
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_crisis
 
 		x = -6
@@ -3037,6 +3051,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_greek_bonds
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = cash_grap
 
 		x = -7
@@ -3111,6 +3127,9 @@ focus_tree = {
 
 	focus = {
 		id = GRE_convert_to_euro
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = back_todrachma
 
 		x = -3
@@ -3342,7 +3361,9 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		bypass = { GRE_austerity_ongoing = yes }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { GRE_austerity_ongoing = yes
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_austerity_measures"
@@ -3376,7 +3397,9 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		bypass = { debt_lower_than_1 = yes }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { debt_lower_than_1 = yes
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_debt_refactoring"
@@ -3809,7 +3832,9 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		bypass = { debt_lower_than_1 = yes }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { debt_lower_than_1 = yes
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_debt_swaps"
@@ -4207,6 +4232,9 @@ focus_tree = {
 
 	focus = {
 		id = GRE_resolution_crisis
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_prosperity2
 
 		x = 1
@@ -4728,6 +4756,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_glass_cannon_economics
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = reevaluating_the_drachma
 
 		x = 4
@@ -4763,6 +4793,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_strength
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = industrial_complexes
 
 		x = 1
@@ -4886,6 +4918,7 @@ focus_tree = {
 
 	focus = {
 		id = GRE_piraeus
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = dangerous_deal2
 
 		x = -3
@@ -4900,7 +4933,11 @@ focus_tree = {
 
 		available = { country_exists = CHI }
 
-		bypass = { NOT = { country_exists = CHI } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { country_exists = CHI }
+				# available of its own
+				country_exists = CHI
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_piraeus executed"
@@ -4939,7 +4976,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			141 = {
 				free_building_slots = {
 					building = dockyard
@@ -4948,7 +4986,7 @@ focus_tree = {
 				}
 			}
 			NOT = { country_exists = CHI }
-		}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_chi_investments_piraeus executed"
@@ -4998,6 +5036,7 @@ focus_tree = {
 
 	focus = {
 		id = GRE_piraeus_corruption
+		available = { mdr_2020_open_road = yes }
 		icon = judiciary
 
 		x = -1
@@ -5023,6 +5062,9 @@ focus_tree = {
 
 	focus = {
 		id = GRE_golden_visa_deals
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = classic_liberal_economy
 
 		x = -4
@@ -5492,6 +5534,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_recapitalize_banks
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_PER_national_bank
 
 		x = -11
@@ -5517,6 +5561,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_hercules_scheme
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_CHL_strengthen_the_central_bank
 
 		x = 0
@@ -5667,6 +5713,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_the_hellenic_republic
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Democratic_Greece
 
 		x = 8
@@ -5720,6 +5768,7 @@ focus_tree = {
 
 	focus = {
 		id = GRE_new_greece_old_ways
+		available = { mdr_2020_open_road = yes }
 		icon = anti_democracy
 
 		x = -8
@@ -8683,6 +8732,7 @@ focus_tree = {
 	# Democratic Path
 	focus = {
 		id = GRE_discredit_eu
+		available = { mdr_2020_open_road = yes }
 		icon = generic_euroscepticism
 
 		x = -1
@@ -8737,6 +8787,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_support_eu
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_europe
 
 		x = 1
@@ -8792,6 +8844,9 @@ focus_tree = {
 
 	focus = {
 		id = GRE_dominant_party
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = diplomatic_treaty
 
 		x = -1
@@ -8840,6 +8895,9 @@ focus_tree = {
 
 	focus = {
 		id = GRE_new_democracy
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = new_democracy
 
 		x = -3
@@ -8948,7 +9006,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { emerging_anarchist_communism_are_in_power = yes }
+		available = { mdr_2020_open_road = yes emerging_anarchist_communism_are_in_power = yes }
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_socialist_coalition"
@@ -8973,6 +9031,9 @@ focus_tree = {
 
 	focus = {
 		id = GRE_economic_liberalism
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_banks
 
 		x = -2
@@ -9007,6 +9068,9 @@ focus_tree = {
 
 	focus = {
 		id = GRE_anti_migration_policies
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_immigration2
 
 		x = 0
@@ -9036,6 +9100,9 @@ focus_tree = {
 
 	focus = {
 		id = GRE_counter_radicals
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = gunpoint_diplomacy
 
 		x = 2
@@ -9075,6 +9142,9 @@ focus_tree = {
 
 	focus = {
 		id = GRE_increase_corruption_measures
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dangerous_deal2
 
 		x = 0
@@ -9104,6 +9174,9 @@ focus_tree = {
 
 	focus = {
 		id = GRE_decrease_taxes
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = consumer_goods
 
 		x = 0
@@ -9139,6 +9212,9 @@ focus_tree = {
 
 	focus = {
 		id = GRE_reinforce_justice
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = neutrality
 
 		x = 0
@@ -9168,6 +9244,9 @@ focus_tree = {
 
 	focus = {
 		id = GRE_increase_industrial_privatization
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = industry_democratic
 
 		x = -2
@@ -9422,6 +9501,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_the_greek_crisis
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_crisis
 
 		x = 3
@@ -9462,6 +9543,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_enact_austerity_measures
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = better_money_on_fire
 
 		x = 0
@@ -9489,6 +9572,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_reduce_education
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dangerous_deal2
 
 		x = 3
@@ -9517,6 +9602,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_reduce_health
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_healthcare
 
 		x = 1
@@ -9545,6 +9632,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_reduce_welfare
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = welfare
 
 		x = -1
@@ -9573,6 +9662,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_reduce_army
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = small_arms_west
 
 		x = -3
@@ -9601,6 +9692,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_recovery
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_prosperity
 
 		x = -1
@@ -9683,6 +9776,7 @@ focus_tree = {
 
 	focus = {
 		id = GRE_strategic_autonomy
+		available = { mdr_2020_open_road = yes }
 		icon = autonomy
 
 		x = -6
@@ -9709,6 +9803,7 @@ focus_tree = {
 
 	focus = {
 		id = GRE_eastern_alignment
+		available = { mdr_2020_open_road = yes }
 		icon = eastern_alignment
 
 		x = -10
@@ -10297,6 +10392,8 @@ focus_tree = {
 	# Western Alignment Branch — East-Med Hub & EU Anchor
 	focus = {
 		id = GRE_western_alignment
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = nato_nation
 
 		x = -3
@@ -10387,6 +10484,7 @@ focus_tree = {
 
 	focus = {
 		id = GRE_eastmed_trilateral
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_israel
 
 		x = 2
@@ -10406,10 +10504,16 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			NOT = { country_exists = ISR }
 			NOT = { country_exists = CYP }
-		}
+				# available of its own
+				OR = {
+				country_exists = ISR
+				country_exists = CYP
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_eastmed_trilateral"
@@ -10439,6 +10543,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_eastmed_gas_forum
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_egypt
 
 		x = 2
@@ -10582,6 +10688,7 @@ focus_tree = {
 
 	focus = {
 		id = GRE_3plus1_dialogue
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_america
 
 		x = -1
@@ -10600,12 +10707,16 @@ focus_tree = {
 			USA = { is_subject = no }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = USA }
 				USA = { is_subject = yes }
 			}
-		}
+				# available of its own
+				country_exists = USA
+			USA = { is_subject = no }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_3plus1_dialogue"
@@ -10747,6 +10858,8 @@ focus_tree = {
 
 	focus = {
 		id = GRE_prespa_implementation
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = deal_with_fyr
 
 		x = -1

@@ -11,6 +11,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.1.a executed"
 		name = mdr_pan.1.a
 		add_political_power = -40
 		add_stability = -0.013
@@ -24,6 +25,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.1.b executed"
 		name = mdr_pan.1.b
 		add_political_power = 25
 		custom_effect_tooltip = mdr_pan_sars_hide_tt
@@ -46,6 +48,7 @@ country_event = {
 	trigger = { NOT = { has_idea = pandemic_swine_flu_origin } NOT = { has_idea = pandemic_swine_flu_impact } }
 
 	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.2 executed"
 		hidden_effect = {
 			mdr_pan_shield_ready = yes
 			if = { limit = { has_country_flag = mdr_pan_shielded NOT = { has_country_flag = mdr_pan_delayed_flu } }
@@ -69,6 +72,7 @@ country_event = {
 	trigger = { NOT = { has_idea = pandemic_ebola_outbreak } }
 
 	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.3 executed"
 		hidden_effect = {
 			mdr_pan_shield_ready = yes
 			if = { limit = { has_country_flag = mdr_pan_shielded NOT = { has_country_flag = mdr_pan_delayed_ebola } }
@@ -90,6 +94,7 @@ country_event = {
 	hidden = yes
 	is_triggered_only = yes
 	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.4 executed"
 		hidden_effect = {
 			if = { limit = { has_idea = pandemic_swine_flu_impact } remove_ideas = pandemic_swine_flu_impact }
 			if = { limit = { has_idea = pandemic_swine_flu_origin } remove_ideas = pandemic_swine_flu_origin }
@@ -123,6 +128,7 @@ country_event = {
 	trigger = { NOT = { has_idea = mdr_idea_sars } NOT = { has_game_rule = { rule = mdr_rule_covid option = disabled } } }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.5.a executed"
 		name = mdr_pan.5.a
 		add_political_power = -35
 		custom_effect_tooltip = mdr_pan_sars_isolate_tt
@@ -135,6 +141,7 @@ country_event = {
 		ai_chance = { base = 75 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.5.b executed"
 		name = mdr_pan.5.b
 		add_political_power = 15
 		add_timed_idea = { idea = mdr_idea_sars days = 150 }
@@ -149,9 +156,10 @@ country_event = {
 	id = mdr_pan.6
 	hidden = yes
 	is_triggered_only = yes
-	trigger = { NOT = { has_idea = COVID_pandemic_origin } NOT = { has_idea = COVID_pandemic_impact } }
+	trigger = { NOT = { mdr_pan_has_covid = yes } }
 
 	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.6 executed"
 		hidden_effect = {
 			mdr_pan_shield_ready = yes
 			if = { limit = { has_country_flag = mdr_pan_shielded NOT = { has_country_flag = mdr_pan_delayed_covid } }
@@ -173,6 +181,7 @@ country_event = {
 	hidden = yes
 	is_triggered_only = yes
 	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.7 executed"
 		hidden_effect = {
 			if = { limit = { has_idea = COVID_pandemic_impact } remove_ideas = COVID_pandemic_impact }
 		}
@@ -188,6 +197,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.8.a executed"
 		name = mdr_pan.8.a
 		add_political_power = -60
 		add_stability = -0.019
@@ -195,6 +205,7 @@ country_event = {
 		ai_chance = { base = 80 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.8.b executed"
 		name = mdr_pan.8.b
 		add_stability = -0.043
 		add_political_power = 20
@@ -215,6 +226,7 @@ country_event = {
 	hidden = yes
 	is_triggered_only = yes
 	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.9 executed"
 		hidden_effect = {
 			if = { limit = { has_idea = pandemic_ebola_outbreak } remove_ideas = pandemic_ebola_outbreak }
 		}
@@ -239,6 +251,7 @@ country_event = {
 	trigger = { OR = { has_idea = mdr_quarantine_2 has_idea = mdr_quarantine_3 } }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.10.a executed"
 		name = mdr_pan.10.a
 		custom_effect_tooltip = mdr_pan_relax_tt
 		add_stability = 0.023
@@ -252,6 +265,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.10.b executed"
 		name = mdr_pan.10.b
 		add_political_power = -30
 		add_stability = -0.037
@@ -265,6 +279,7 @@ country_event = {
 		ai_chance = { base = 25 modifier = { factor = 3 original_tag = CHI } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.10.c executed"
 		name = mdr_pan.10.c
 		set_temp_variable = { treasury_change = -1.3 }
 		modify_treasury_effect = yes
@@ -290,6 +305,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.11.a executed"
 		name = mdr_pan.11.a
 		add_political_power = -40
 		set_temp_variable = { treasury_change = -0.8 }
@@ -299,12 +315,14 @@ country_event = {
 		ai_chance = { base = 55 modifier = { factor = 0.3 check_variable = { treasury < 3 } } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.11.b executed"
 		name = mdr_pan.11.b
 		add_political_power = 15
 		add_stability = -0.009
 		ai_chance = { base = 30 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.11.c executed"
 		name = mdr_pan.11.c
 		trigger = { has_country_flag = mdr_pan_prepared }
 		add_political_power = 45
@@ -324,6 +342,7 @@ country_event = {
 	trigger = { has_global_flag = mdr_out_ebola }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.13.a executed"
 		name = mdr_pan.13.a
 		set_temp_variable = { treasury_change = -0.07 }
 		modify_treasury_effect = yes
@@ -344,6 +363,7 @@ country_event = {
 		ai_chance = { base = 80 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.13.b executed"
 		name = mdr_pan.13.b
 		ai_chance = { base = 20 modifier = { factor = 0 has_game_rule = { rule = mdr_rule_covid option = historical } } }
 	}
@@ -358,6 +378,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.14.a executed"
 		name = mdr_pan.14.a
 		add_war_support = 0.011
 		add_political_power = 20
@@ -368,6 +389,7 @@ country_event = {
 		ai_chance = { base = 75 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.14.b executed"
 		name = mdr_pan.14.b
 		add_political_power = -20
 		add_stability = 0.009
@@ -384,6 +406,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.15.a executed"
 		name = mdr_pan.15.a
 		add_political_power = -30
 		set_temp_variable = { treasury_change = -0.9 }
@@ -397,6 +420,7 @@ country_event = {
 		ai_chance = { base = 80 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.15.b executed"
 		name = mdr_pan.15.b
 		add_stability = -0.019
 		add_political_power = 10
@@ -413,6 +437,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.16.a executed"
 		name = mdr_pan.16.a
 		add_political_power = 45
 		add_stability = 0.017
@@ -422,6 +447,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.16.b executed"
 		name = mdr_pan.16.b
 		add_political_power = 10
 		hidden_effect = { capital_scope = { add_manpower = -400 } }
@@ -440,6 +466,7 @@ country_event = {
 	trigger = { has_global_flag = mdr_out_ebola }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.17.a executed"
 		name = mdr_pan.17.a
 		set_temp_variable = { treasury_change = -0.75 }
 		modify_treasury_effect = yes
@@ -460,6 +487,7 @@ country_event = {
 		ai_chance = { base = 85 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.17.b executed"
 		name = mdr_pan.17.b
 		add_political_power = 10
 		add_stability = -0.007
@@ -478,11 +506,13 @@ country_event = {
 	trigger = { OR = { has_idea = mdr_quarantine_2 has_idea = mdr_quarantine_3 } }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.18.a executed"
 		name = mdr_pan.18.a
 		add_stability = 0.019
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.18.b executed"
 		name = mdr_pan.18.b
 		set_temp_variable = { treasury_change = -0.45 }
 		modify_treasury_effect = yes
@@ -501,6 +531,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_pan.19.a executed"
 		name = mdr_pan.19.a
 		add_political_power = 20
 		hidden_effect = {

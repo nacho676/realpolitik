@@ -1123,6 +1123,79 @@ mdr_sp_open_wc2034 = {
 	}
 }
 
+# 17 August 2020 start: games already held or awarded. Tokyo waits for July 2021; the works that were under way go on.
+mdr_sports_mark_2020 = {
+	set_global_flag = mdr_sp_slc2002_open
+	set_global_flag = mdr_sp_wc2002_open
+	set_global_flag = mdr_sp_ath2004_open
+	set_global_flag = mdr_sp_tur2006_open
+	set_global_flag = mdr_sp_wc2006_open
+	set_global_flag = mdr_sp_wc2006_awarded
+	set_global_flag = mdr_sp_bei2008_open
+	set_global_flag = mdr_sp_bei2008_awarded
+	set_global_flag = mdr_sp_van2010_open
+	set_global_flag = mdr_sp_van2010_awarded
+	set_global_flag = mdr_sp_wc2010_open
+	set_global_flag = mdr_sp_wc2010_awarded
+	set_global_flag = mdr_sp_lon2012_open
+	set_global_flag = mdr_sp_lon2012_awarded
+	set_global_flag = mdr_sp_soc2014_open
+	set_global_flag = mdr_sp_soc2014_awarded
+	set_global_flag = mdr_sp_wc2014_open
+	set_global_flag = mdr_sp_wc2014_awarded
+	set_global_flag = mdr_sp_rio2016_open
+	set_global_flag = mdr_sp_rio2016_awarded
+	set_global_flag = mdr_sp_pyc2018_open
+	set_global_flag = mdr_sp_pyc2018_awarded
+	set_global_flag = mdr_sp_wc2018_open
+	set_global_flag = mdr_sp_wc2018_awarded
+	set_global_flag = mdr_sp_tok2020_awarded
+	if = { limit = { country_exists = JAP }
+		set_variable = { global.mdr_sp_tok2020_host = JAP.id }
+		set_global_flag = mdr_sp_tok2020_hist
+		JAP = { save_global_event_target_as = mdr_sp_tok2020_t }
+	}
+	if = { limit = { country_exists = JAP NOT = { JAP = { has_idea = mdr_sp_works } } } JAP = { add_timed_idea = { idea = mdr_sp_works days = 340 } } }
+	set_global_flag = mdr_sp_bei2022_awarded
+	if = { limit = { country_exists = CHI }
+		set_variable = { global.mdr_sp_bei2022_host = CHI.id }
+		set_global_flag = mdr_sp_bei2022_hist
+		CHI = { save_global_event_target_as = mdr_sp_bei2022_t }
+	}
+	if = { limit = { country_exists = CHI NOT = { CHI = { has_idea = mdr_sp_works } } } CHI = { add_timed_idea = { idea = mdr_sp_works days = 536 } } }
+	set_global_flag = mdr_sp_wc2022_awarded
+	if = { limit = { country_exists = QAT }
+		set_variable = { global.mdr_sp_wc2022_host = QAT.id }
+		set_global_flag = mdr_sp_wc2022_hist
+		QAT = { save_global_event_target_as = mdr_sp_wc2022_t }
+	}
+	if = { limit = { country_exists = QAT NOT = { QAT = { has_idea = mdr_sp_works } } } QAT = { add_timed_idea = { idea = mdr_sp_works days = 825 } } }
+	set_global_flag = mdr_sp_par2024_awarded
+	if = { limit = { country_exists = FRA }
+		set_variable = { global.mdr_sp_par2024_host = FRA.id }
+		set_global_flag = mdr_sp_par2024_hist
+		FRA = { save_global_event_target_as = mdr_sp_par2024_t }
+	}
+	set_global_flag = mdr_sp_mil2026_awarded
+	if = { limit = { country_exists = ITA }
+		set_variable = { global.mdr_sp_mil2026_host = ITA.id }
+		set_global_flag = mdr_sp_mil2026_hist
+		ITA = { save_global_event_target_as = mdr_sp_mil2026_t }
+	}
+	set_global_flag = mdr_sp_wc2026_awarded
+	if = { limit = { country_exists = USA }
+		set_variable = { global.mdr_sp_wc2026_host = USA.id }
+		set_global_flag = mdr_sp_wc2026_hist
+		USA = { save_global_event_target_as = mdr_sp_wc2026_t }
+	}
+	set_global_flag = mdr_sp_la2028_awarded
+	if = { limit = { country_exists = USA }
+		set_variable = { global.mdr_sp_la2028_host = USA.id }
+		set_global_flag = mdr_sp_la2028_hist
+		USA = { save_global_event_target_as = mdr_sp_la2028_t }
+	}
+}
+
 # Host scope; temp variable mdr_sp_share (share of GDP it pays). Works and stadiums until the opening.
 mdr_sp_prepare = {
 	if = { limit = { check_variable = { treasury > 0 } }

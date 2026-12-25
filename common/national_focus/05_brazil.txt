@@ -11,7 +11,7 @@ focus_tree = {
 		}
 	}
 
-	continuous_focus_position = { x = 0 y = 1500 }
+	continuous_focus_position = { x = 928 y = 832 }
 
 	shared_focus = BRA_americas_unity
 
@@ -115,6 +115,7 @@ focus_tree = {
 
 	focus = {
 		id = BRA_pay_back_the_imf
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = imf
 
 		x = 2
@@ -142,11 +143,25 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			has_completed_focus = BRA_crippled_currency
 			NOT = { has_idea = BRA_idea_imf_debts }
 			NOT = { has_idea = BRA_idea_foreign_debt_assistance }
-		}
+				# available of its own
+				has_completed_focus = BRA_crippled_currency
+			if = {
+				limit = { has_idea = BRA_idea_crippled_currency_one }
+				has_idea = BRA_idea_crippled_currency_one
+			}
+			else = {
+				has_idea = BRA_idea_crippled_currency_two
+			}
+			OR = {
+				has_idea = BRA_idea_imf_debts
+				has_idea = BRA_idea_foreign_debt_assistance
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus BRA_pay_back_the_imf"
@@ -293,6 +308,9 @@ focus_tree = {
 
 	focus = {
 		id = BRA_the_workers_party_political_path
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = workers_party
 
 		x = 8
@@ -332,7 +350,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { has_country_leader = { name = "Luiz Inácio Lula da Silva" } }
+		available = { mdr_2020_open_road = yes has_country_leader = { name = "Luiz Inácio Lula da Silva" } }
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus BRA_a_promise_to_keep"
@@ -393,6 +411,9 @@ focus_tree = {
 
 	focus = {
 		id = BRA_align_centrao
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = improve_relations
 
 		x = 1
@@ -449,6 +470,9 @@ focus_tree = {
 
 	focus = {
 		id = BRA_media_tatics
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_soc_dem_twitter
 
 		x = 0
@@ -478,6 +502,9 @@ focus_tree = {
 
 	focus = {
 		id = BRA_mensalao
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_mensalao_new
 
 		x = 0
@@ -623,6 +650,7 @@ focus_tree = {
 
 	focus = {
 		id = BRA_align_to_cuba
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_cuba
 
 		x = -1
@@ -641,12 +669,17 @@ focus_tree = {
 			NOT = { has_war_with = CUB }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = CUB }
 				CUB = { is_subject_of = BRA }
 			}
-		}
+				# available of its own
+				has_country_leader = { name = "Luiz Inácio Lula da Silva" }
+			country_exists = CUB
+			NOT = { has_war_with = CUB }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus BRA_align_to_cuba"
@@ -661,6 +694,7 @@ focus_tree = {
 
 	focus = {
 		id = BRA_align_to_venezuela
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_venezuela
 
 		x = 0
@@ -679,12 +713,17 @@ focus_tree = {
 			NOT = { has_war_with = VEN }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = VEN }
 				VEN = { is_subject_of = BRA }
 			}
-		}
+				# available of its own
+				has_country_leader = { name = "Luiz Inácio Lula da Silva" }
+			country_exists = VEN
+			NOT = { has_war_with = VEN }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus BRA_align_to_venezuela"
@@ -699,6 +738,7 @@ focus_tree = {
 
 	focus = {
 		id = BRA_align_to_bolivia
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_bolivia
 
 		x = 0
@@ -717,12 +757,17 @@ focus_tree = {
 			NOT = { has_war_with = BOL }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = BOL }
 				BOL = { is_subject_of = BRA }
 			}
-		}
+				# available of its own
+				has_country_leader = { name = "Luiz Inácio Lula da Silva" }
+			country_exists = BOL
+			NOT = { has_war_with = BOL }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus BRA_align_to_bolivia"
@@ -737,6 +782,7 @@ focus_tree = {
 
 	focus = {
 		id = BRA_chinese_alignment
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_china
 
 		x = 1
@@ -755,12 +801,17 @@ focus_tree = {
 			NOT = { has_war_with = CHI }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = CHI }
 				CHI = { is_subject_of = BRA }
 			}
-		}
+				# available of its own
+				has_country_leader = { name = "Luiz Inácio Lula da Silva" }
+			country_exists = CHI
+			NOT = { has_war_with = CHI }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus BRA_chinese_alignment"
@@ -773,6 +824,7 @@ focus_tree = {
 
 	focus = {
 		id = BRA_chinese_trade
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = trade_with_china
 
 		x = 0
@@ -791,7 +843,13 @@ focus_tree = {
 			NOT = { has_war_with = CHI }
 		}
 
-		bypass = { CHI = { has_trade_agreement_with_PREV_nation = yes } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { CHI = { has_trade_agreement_with_PREV_nation = yes }
+				# available of its own
+				has_country_leader = { name = "Luiz Inácio Lula da Silva" }
+			country_exists = CHI
+			NOT = { has_war_with = CHI }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus BRA_chinese_trade"
@@ -1275,6 +1333,9 @@ focus_tree = {
 
 	focus = {
 		id = BRA_fome_zero
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_fome_zero_focus
 
 		x = -1
@@ -1303,6 +1364,9 @@ focus_tree = {
 
 	focus = {
 		id = BRA_bolsa_familia
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_bolsa_familia
 
 		x = 0
@@ -6663,6 +6727,7 @@ focus_tree = {
 
 	focus = {
 		id = BRA_cardosos_last_years
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = psdb_focus
 
 		x = -3
@@ -6674,7 +6739,11 @@ focus_tree = {
 
 		available = { has_country_leader = { name = "Fernando Henrique Cardoso" } }
 
-		bypass = { NOT = { has_country_leader = { name = "Fernando Henrique Cardoso" } } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { has_country_leader = { name = "Fernando Henrique Cardoso" } }
+				# available of its own
+				has_country_leader = { name = "Fernando Henrique Cardoso" }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus BRA_cardosos_last_years"
@@ -6835,6 +6904,8 @@ focus_tree = {
 
 	focus = {
 		id = BRA_march_of_the_excluded
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = concessions
 
 		x = 0
@@ -7161,6 +7232,9 @@ focus_tree = {
 	# Operation Car-Wash Focus Tree.
 	focus = {
 		id = BRA_op_car_wash
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_car_wash_initial
 
 		x = 70
@@ -7187,6 +7261,8 @@ focus_tree = {
 
 	focus = {
 		id = BRA_odebrecht_corruption
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_establishment
 
 		x = -2
@@ -7209,6 +7285,8 @@ focus_tree = {
 
 	focus = {
 		id = BRA_petrobras_indictment
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_corruption_in_petrobras
 
 		x = 0
@@ -7231,6 +7309,8 @@ focus_tree = {
 
 	focus = {
 		id = BRA_searchandseizure
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = political_arrests2
 
 		x = 2
@@ -7253,6 +7333,7 @@ focus_tree = {
 
 	focus = {
 		id = BRA_anti_corruption_measures
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = BRA_seize_corruption
 
 		x = 0
@@ -7279,13 +7360,24 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_idea = corruption_level_03
 				has_idea = corruption_level_02
 				has_idea = corruption_level_01
 			}
-		}
+				# available of its own
+				OR = {
+				has_idea = corruption_level_10
+				has_idea = corruption_level_09
+				has_idea = corruption_level_08
+				has_idea = corruption_level_07
+				has_idea = corruption_level_06
+				has_idea = corruption_level_05
+				has_idea = corruption_level_04
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus BRA_anti_corruption_measures"
@@ -7337,6 +7429,8 @@ focus_tree = {
 
 	focus = {
 		id = BRA_psl_growth
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_psl_third
 
 		x = 0
@@ -7365,6 +7459,9 @@ focus_tree = {
 
 	focus = {
 		id = BRA_the_new_elections
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_the_2018_elections
 
 		x = 0
@@ -7443,6 +7540,8 @@ focus_tree = {
 
 	focus = {
 		id = BRA_rw_populist
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_brazilian_populist_republic
 
 		x = 4
@@ -7561,6 +7660,9 @@ focus_tree = {
 
 	focus = {
 		id = BRA_rise_electoral_media
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = social_media
 
 		x = 0
@@ -8618,6 +8720,8 @@ focus_tree = {
 	# Rise of Electoral Media
 	focus = {
 		id = BRA_populist_wave
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_democracy_triumphant_empire
 
 		x = -1
@@ -8643,6 +8747,8 @@ focus_tree = {
 
 	focus = {
 		id = BRA_christian_democracy
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = christianity
 
 		x = 1
@@ -8672,6 +8778,8 @@ focus_tree = {
 	# Rise of Bolsonaro
 	focus = {
 		id = BRA_rise_of_bolsonaro
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = bolsonaro_focus_leader_icon
 
 		x = 0
@@ -8747,6 +8855,8 @@ focus_tree = {
 
 	focus = {
 		id = BRA_allow_access_to_guns
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = espionage
 
 		x = 3
@@ -8769,6 +8879,8 @@ focus_tree = {
 
 	focus = {
 		id = BRA_bolsonarismo
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Bolsonarismo
 
 		x = 8
@@ -8971,6 +9083,8 @@ focus_tree = {
 
 	focus = {
 		id = BRA_call_paulo_guedes
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_guedes_recovery_plan
 
 		x = 4
@@ -11219,6 +11333,8 @@ focus_tree = {
 	# Paulo guedes branch#####
 	focus = {
 		id = BRA_socialsecurity_reform
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = coins
 
 		x = 0

@@ -45,7 +45,7 @@ mdr_health_category = {
 			base = 0
 			modifier = {
 				add = 40
-				OR = { has_idea = COVID_pandemic_impact has_idea = COVID_pandemic_origin has_idea = pandemic_ebola_outbreak has_idea = mdr_idea_sars }
+				OR = { mdr_pan_has_covid = yes has_idea = pandemic_ebola_outbreak has_idea = mdr_idea_sars }
 				NOT = { has_idea = mdr_quarantine_3 }
 				NOT = { OR = { original_tag = SWE original_tag = BRA original_tag = BLR original_tag = MEX original_tag = NIC original_tag = TNZ original_tag = CHI } }
 			}
@@ -70,8 +70,15 @@ mdr_health_category = {
 		# History: China held "zero COVID" until December 2022; Italy, Spain and Peru locked down hardest in 2020.
 		ai_will_do = {
 			base = 0
-			modifier = { add = 60 original_tag = CHI has_global_flag = mdr_out_covid NOT = { date > 2022.11.1 } }
-			modifier = { add = 45 OR = { has_idea = COVID_pandemic_impact has_idea = COVID_pandemic_origin } OR = { original_tag = ITA original_tag = SPR original_tag = PRU } NOT = { date > 2020.9.1 } }
+			modifier = {
+				add = 60
+				original_tag = CHI
+				has_global_flag = mdr_out_covid
+				NOT = { date > 2022.11.1 }
+				# 2020 start: by August life inside China was back to normal, until Omicron.
+				NOT = { AND = { mdr_start_2020 = yes date < 2022.1.1 NOT = { mdr_pan_is_sick = yes } } }
+			}
+			modifier = { add = 45 mdr_pan_has_covid = yes OR = { original_tag = ITA original_tag = SPR original_tag = PRU } NOT = { date > 2020.9.1 } }
 		}
 	}
 
@@ -116,7 +123,7 @@ mdr_health_category = {
 		}
 		ai_will_do = {
 			base = 0
-			modifier = { add = 400 has_country_flag = mdr_pan_ai_closer has_global_flag = mdr_out_covid NOT = { original_tag = CHI date > 2022.12.1 } }
+			modifier = { add = 400 has_country_flag = mdr_pan_ai_closer has_global_flag = mdr_out_covid NOT = { OR = { original_tag = CHI date > 2022.12.1 } } }
 		}
 	}
 
@@ -176,7 +183,6 @@ mdr_health_category = {
 		target_trigger = {
 			FROM = { exists = yes NOT = { tag = ROOT } NOT = { has_war_with = ROOT } mdr_pan_vaccines_available = yes NOT = { has_country_flag = mdr_pan_vaccine_ordered } }
 		}
-		visible = { FROM = { mdr_pan_vaccines_available = yes NOT = { has_country_flag = mdr_pan_vaccine_ordered } } }
 		available = { check_variable = { treasury > 0.8 } }
 
 		complete_effect = {
@@ -214,7 +220,6 @@ mdr_health_category = {
 		target_trigger = {
 			FROM = { exists = yes NOT = { tag = ROOT } NOT = { has_war_with = ROOT } mdr_pan_vaccines_available = yes NOT = { has_country_flag = mdr_pan_vaccine_ordered } check_variable = { treasury > 0.4 } }
 		}
-		visible = { FROM = { mdr_pan_vaccines_available = yes NOT = { has_country_flag = mdr_pan_vaccine_ordered } } }
 
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_pan_vaccines_sell to [From.GetName]"
@@ -251,7 +256,6 @@ mdr_health_category = {
 		target_trigger = {
 			FROM = { exists = yes NOT = { tag = ROOT } has_idea = pandemic_ebola_outbreak NOT = { has_country_flag = mdr_pan_brigade } }
 		}
-		visible = { FROM = { has_idea = pandemic_ebola_outbreak } }
 
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_pan_brigade to [From.GetName]"

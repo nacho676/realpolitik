@@ -563,7 +563,10 @@ capital = 275
 
 	complete_special_project = sp:sp_aircraft_project
 	complete_special_project = sp:sp_helicopter_project
-	complete_special_project = sp:sp_medium_naval_nuclear_engines
+	if = { # Realpolitik: not in the 2020 start
+		limit = { NOT = { has_start_date > 2020.1.1 } }
+		complete_special_project = sp:sp_medium_naval_nuclear_engines
+	}
 	complete_special_project = sp:sp_naval_vessel_project
 
 	set_technology = {
@@ -580,7 +583,6 @@ capital = 275
 		attack_submarine_hull_1 = 1
 		attack_submarine_hull_2 = 1
 
-		missile_submarine_hull_1 = 1
 
 		aircraft_carrier_engineering = 1
 		aircraft_heli_engineering_1 = 1
@@ -591,8 +593,6 @@ capital = 275
 		tech_power_systems_1 = 1
 		tech_power_systems_2 = 1
 		tech_power_systems_3 = 1
-		tech_nuclear_power_systems_1 = 1
-		tech_nuclear_power_systems_2 = 1
 
 		tech_combat_support_systems = 1
 		tech_fire_control_1 = 1
@@ -627,6 +627,10 @@ capital = 275
 		tech_torpedoes_2 = 1
 
 		tech_landing_craft_1 = 1
+	}
+	if = { # Realpolitik: not in the 2020 start
+		limit = { NOT = { has_start_date > 2020.1.1 } }
+		set_technology = { missile_submarine_hull_1 = 1 tech_nuclear_power_systems_1 = 1 tech_nuclear_power_systems_2 = 1 }
 	}
 
 	create_equipment_variant = {
@@ -847,4 +851,191 @@ capital = 275
 	add_opinion_modifier = { target = SAF modifier = African_Union_Relations }
 	add_opinion_modifier = { target = LBA modifier = African_Union_Relations }
 	add_opinion_modifier = { target = EGY modifier = African_Union_Relations }
+}
+
+# Realpolitik 2020 start (herramientas/make_scenario_2020.py)
+2020.8.17 = {
+	# BEGIN make_2020_tech.py (do not edit by hand)
+	set_technology = {
+		IMV_3 = 1 IMV_4 = 1 IMV_5 = 1 advanced_renewables = 1 agriculture_1 = 1 agriculture_2 = 1 agriculture_3 = 1 agriculture_4 = 1 agriculture_5 = 1
+		artificial_intelligence_1 = 1 artificial_intelligence_2 = 1 artificial_intelligence_3 = 1 artificial_intelligence_4 = 1 body_armor_2 = 1 camouflage_3 = 1 cnc_equipment_4 = 1 composite_production_1 = 1 computing_2 = 1
+		computing_3 = 1 computing_4 = 1 construction3 = 1 construction4 = 1 construction5 = 1 corvette_hull_3 = 1 crispr_1 = 1 crispr_2 = 1 crispr_3 = 1
+		edge = 1 electrification_2 = 1 electrification_3 = 1 electrification_4 = 1 energy_efficiency3 = 1 energy_efficiency4 = 1 energy_efficiency5 = 1 excavation1 = 1 excavation2 = 1
+		excavation3 = 1 excavation4 = 1 excavation5 = 1 frigate_hull_2 = 1 frigate_hull_3 = 1 fuel_refining3 = 1 fuel_refining4 = 1 genetics_2 = 1 genetics_3 = 1
+		genetics_4 = 1 genetics_5 = 1 genetics_6 = 1 gprs = 1 hsupa = 1 improved_renewables = 1 infantry_weapons_5 = 1 internet_3 = 1 internet_4 = 1
+		internet_5 = 1 internet_access_1 = 1 internet_access_2 = 1 land_drone_equipment_1 = 1 land_drone_equipment_tech_2 = 1 land_fort_building_2 = 1 land_fort_building_3 = 1 lte = 1 mdr_adapt_tech_1 = 1
+		mdr_adapt_tech_2 = 1 mdr_ammo_tech_1 = 1 mdr_ammo_tech_2 = 1 mdr_ammo_tech_3 = 1 mdr_ammo_tech_4 = 1 mdr_ammo_tech_5 = 1 mdr_clean_tech_1 = 1 mdr_clean_tech_2 = 1 mdr_clean_tech_3 = 1
+		microprocessors = 1 modern_renewables = 1 nanofibers_3 = 1 nanofibers_4 = 1 nanofibers_5 = 1 nuclear_technology = 1 printing_3 = 1 printing_4 = 1 printing_5 = 1
+		railway_system_04 = 1 railway_system_05 = 1 railway_system_06 = 1 reactor1 = 1 reactor2 = 1 special_forces_tech_2 = 1 special_forces_tech_3 = 1 special_forces_tech_4 = 1 special_forces_tech_5 = 1
+		support_weapons3 = 1 support_weapons4 = 1 tech_diesel_power_systems_1 = 1 tech_diesel_power_systems_2 = 1 tech_landing_craft_2 = 1 tech_landing_craft_3 = 1 tech_landing_craft_4 = 1 tech_point_defense_system_3 = 1 tech_submarine_engineering_2 = 1
+		tech_submarine_engineering_3 = 1 tech_turret_missiles_aa_3 = 1 tech_turret_missiles_surface_3 = 1 tech_vls_aa_2 = 1 tech_vls_aa_3 = 1 tech_vls_surface_2 = 1 tech_vls_surface_3 = 1 umts = 1 util_vehicle_5 = 1
+		utility_scale_battery_storage = 1 utility_scale_battery_storage2 = 1
+		popup = no
+	}
+	if = { limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			armor_tech_3 = 1 assault_gun_tech = 1 assault_gun_tech_2 = 1 big_autocannon_tech = 1 big_autocannon_tech_2 = 1 defensive_systems_3 = 1 diesel_engine_tech_5 = 1 era_tech_2 = 1 era_tech_3 = 1
+			large_gun_tech = 1 medium_gun_tech_2 = 1 nsb_AA_autocannon_2 = 1 nsb_AA_autocannon_3 = 1 nsb_AA_upgrade_1 = 1 nsb_AA_upgrade_2 = 1 nsb_Anti_Air_1 = 1 nsb_Anti_Air_2 = 1 nsb_SHORAD_missile_2 = 1
+			nsb_SHORAD_missile_3 = 1 nsb_artillery_3 = 1 nsb_artillery_ammo_3 = 1 nsb_arty_upgrade_2 = 1 nsb_attack_helicopter_tech_3 = 1 nsb_barrel_conversions = 1 nsb_defense_tech_2 = 1 nsb_drone_tech_1 = 1 nsb_dual_role_missile_1 = 1
+			nsb_dual_role_missile_2 = 1 nsb_dual_role_missile_3 = 1 nsb_engine_tech_3 = 1 nsb_fire_modes_1 = 1 nsb_fire_modes_2 = 1 nsb_gun_pods_tech_3 = 1 nsb_gun_technology_3 = 1 nsb_light_nose_gun_tech_3 = 1 nsb_rocket_pods_tech_3 = 1
+			nsb_special_ammo_2 = 1 nsb_special_ammo_3 = 1 nsb_transport_helicopter_3 = 1 small_medium_gun_tech_3 = 1 tank_ammo_3 = 1 turbine_engine_tech = 1 turbine_engine_tech_2 = 1 turbine_engine_tech_3 = 1 turbine_engine_tech_4 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "No Step Back" } }
+		set_technology = {
+			AA_upgrade_1 = 1 AA_upgrade_2 = 1 AA_upgrade_3 = 1 APC_5 = 1 Anti_Air_1 = 1 Anti_Air_2 = 1 IFV_5 = 1 MBT_3 = 1 MBT_4 = 1
+			SP_Anti_Air_1 = 1 SP_Anti_Air_2 = 1 SP_R_arty_2 = 1 SP_arty_2 = 1 arty_upgrade_2 = 1 arty_upgrade_3 = 1 attack_helicopter_3 = 1 tech_arty_2 = 1 transport_helicopter_3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { has_dlc = "By Blood Alone" }
+		set_technology = {
+			avionics_2 = 1 awacs_2 = 1 drone_1 = 1 drone_2 = 1 fwdswept_wing_design = 1 gen_3_large = 1 gunship_1 = 1 gunship_2 = 1 naval_weapons_1 = 1
+			naval_weapons_2 = 1 redundant_2 = 1 refueling_2 = 1 special_mad_1 = 1 special_mad_2 = 1 suicide_drone_1 = 1 tgp_recon_2 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "By Blood Alone" } }
+		set_technology = {
+			AS_Fighter1 = 1 AS_Fighter2 = 1 AS_Fighter3 = 1 AS_upgrade_1 = 1 Air_Kamikaze1 = 1 Air_Kamikaze2 = 1 Air_UAV2 = 1 CV_L_Strike_fighter1 = 1 CV_L_Strike_fighter2 = 1
+			CV_MR_Fighter1 = 1 CV_MR_Fighter2 = 1 CV_MR_Fighter3 = 1 MR_Fighter2 = 1 MR_Fighter3 = 1 MR_upgrade_1 = 1 Strike_fighter1 = 1 Strike_fighter2 = 1 awacs_plane1 = 1
+			cas1 = 1 cas2 = 1 cv_awacs_plane1 = 1 early_bomber = 1 naval_plane1 = 1 naval_plane2 = 1 naval_plane3 = 1 strategic_bomber1 = 1 strategic_bomber2 = 1
+			strike_upgrade_1 = 1 transport_plane1 = 1 transport_plane2 = 1 transport_plane3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { has_dlc = "Gotterdammerung" }
+		set_technology = {
+			GLCM1 = 1 GLCM2 = 1 GLCM3 = 1 GLCM4 = 1 GLCM5 = 1 SAM1 = 1 SAM2 = 1 SAM3 = 1 SAM4 = 1
+			cruise_missile = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "Gotterdammerung" } }
+		set_technology = {
+			GLCM1_non_got = 1 GLCM2_non_got = 1 GLCM3_non_got = 1 GLCM4_non_got = 1 GLCM5_non_got = 1 SAM0_non_got = 1 SAM1_non_got = 1 SAM2_non_got = 1 air_defense_non_got = 1
+			cruise_missile_non_got = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_2 = 1 decryption_3 = 1 decryption_4 = 1 encryption_2 = 1 encryption_3 = 1 encryption_4 = 1
+			popup = no
+		}
+	}
+	set_grand_doctrine = defence_in_depth
+	set_sub_doctrine = centralized_command
+	add_mastery = { amount = 130 sub_doctrine = centralized_command }
+	set_sub_doctrine = static_defense
+	add_mastery = { amount = 130 sub_doctrine = static_defense }
+	set_sub_doctrine = dedicated_elastic_defense
+	add_mastery = { amount = 130 sub_doctrine = dedicated_elastic_defense }
+	set_sub_doctrine = survival_school_focus
+	add_mastery = { amount = 130 sub_doctrine = survival_school_focus }
+	set_sub_doctrine = officer_training_focus
+	add_mastery = { amount = 130 sub_doctrine = officer_training_focus }
+	set_sub_doctrine = common_technology_army
+	add_mastery = { amount = 130 sub_doctrine = common_technology_army }
+	set_grand_doctrine = air_battlefield_support
+	set_sub_doctrine = centralized_air_command
+	set_sub_doctrine = multirole_aircraft_designs
+	set_grand_doctrine = green_water
+	set_sub_doctrine = frigate_capitals
+	set_sub_doctrine = coastal_defense
+	if = { limit = { has_dlc = "La Resistance" }
+		# Upgrades of the last twenty years were paid long ago: no charge and no change of opinion.
+		set_country_flag = MD_skip_treasury_cost
+		if = { limit = { has_idea = intelligence_community } set_variable = { mdr_2020_ic = intelligence_community_opinion } }
+		upgrade_intelligence_agency = upgrade_passive_defense
+		upgrade_intelligence_agency = upgrade_counter_terror_operations
+		upgrade_intelligence_agency = upgrade_training_centers
+		if = { limit = { has_idea = intelligence_community } set_variable = { intelligence_community_opinion = mdr_2020_ic } clear_variable = mdr_2020_ic }
+		clr_country_flag = MD_skip_treasury_cost
+	}
+	# END make_2020_tech.py
+	complete_special_project = sp:sp_nuclear_energy
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		set_oob = "MDR20A_SAF_nsb"
+		add_equipment_to_stockpile = { type = medium_tank_chassis_0 amount = -73 producer = SAF variant_name = "Olifant Mark 1A" }
+		add_equipment_to_stockpile = { type = medium_tank_flame_chassis_1 amount = -86 producer = SAF variant_name = "Ratel-20" }
+		add_equipment_to_stockpile = { type = medium_tank_artillery_chassis_1 amount = -12 producer = SAF variant_name = "G6" }
+		else = { set_oob = "MDR20A_SAF_nonnsb" }
+	}
+	set_naval_oob = "MDR20N_SAF"
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "MDR20V_SAF_bba"
+		else = { set_air_oob = "MDR20V_SAF_nonbba" }
+	}
+	create_navy_leader = { name = "Mosiwa Hlongwane" portrait_path = "gfx/leaders/generic_admirals/africa/africa_admiral_2.dds" traits = { } skill = 3 attack_skill = 3 defense_skill = 3 maneuvering_skill = 2 coordination_skill = 3 }
+	set_variable = { mdr_2020_treasury = treasury }
+	complete_national_focus = mdr_saf_P1
+	complete_national_focus = mdr_saf_E1
+	complete_national_focus = mdr_saf_I1
+	complete_national_focus = mdr_saf_M1
+	complete_national_focus = mdr_saf_R1
+	complete_national_focus = mdr_saf_S1
+	complete_national_focus = mdr_saf_X1
+	complete_national_focus = mdr_saf_P2
+	complete_national_focus = mdr_saf_E3
+	complete_national_focus = mdr_saf_I2
+	complete_national_focus = mdr_saf_I4
+	complete_national_focus = mdr_saf_M2
+	complete_national_focus = mdr_saf_R3
+	complete_national_focus = mdr_saf_X4
+	complete_national_focus = mdr_saf_I6
+	complete_national_focus = mdr_saf_M3
+	complete_national_focus = mdr_saf_X8
+	set_variable = { treasury = mdr_2020_treasury }
+	clear_variable = mdr_2020_treasury
+	if = { limit = { has_idea = mdr_saf_world_cup } remove_ideas = mdr_saf_world_cup }
+	if = { limit = { has_idea = mdr_saf_gear } remove_ideas = mdr_saf_gear }
+	if = { limit = { has_idea = mdr_saf_trc } remove_ideas = mdr_saf_trc }
+	if = { limit = { has_idea = mdr_saf_sandf_integration } remove_ideas = mdr_saf_sandf_integration }
+	if = { limit = { has_idea = mdr_saf_nam_chair } remove_ideas = mdr_saf_nam_chair }
+	if = { limit = { has_idea = mdr_saf_renaissance } remove_ideas = mdr_saf_renaissance }
+	if = { limit = { has_idea = mdr_saf_arms_deal } remove_ideas = mdr_saf_arms_deal }
+	if = { limit = { has_idea = rising_level_of_aids } remove_ideas = rising_level_of_aids }
+	if = { limit = { NOT = { has_idea = low_level_of_aids } } add_ideas = low_level_of_aids }
+	if = { limit = { NOT = { has_idea = mdr_saf_arv_program } } add_ideas = mdr_saf_arv_program }
+	if = { limit = { NOT = { has_idea = mdr_saf_load_shedding } } add_ideas = mdr_saf_load_shedding }
+	if = { limit = { NOT = { has_idea = mdr_saf_junk_rating } } add_ideas = mdr_saf_junk_rating }
+	if = { limit = { NOT = { has_idea = mdr_saf_new_dawn } } add_ideas = mdr_saf_new_dawn }
+	if = { limit = { NOT = { has_idea = mdr_saf_covid_lockdown } } add_ideas = mdr_saf_covid_lockdown }
+	if = { limit = { NOT = { has_idea = mdr_saf_brics } } add_ideas = mdr_saf_brics }
+	set_country_flag = SAF_democratic_alliance_founded
+	set_country_flag = SAF_al_jamaah_founded
+	set_country_flag = SAF_economic_freedom_fighters_founded
+	set_country_flag = SAF_freedom_front_plus_founded
+	kill_country_leader = yes
+	set_popularities = { democratic = 24 communism = 55 fascism = 0 neutrality = 17 nationalist = 4 }
+	set_politics = { ruling_party = communism last_election = "2019.5.28" election_frequency = 60 elections_allowed = yes }
+	start_politics_input = yes
+	set_variable = { party_pop_array^1 = 0.03 }
+	set_variable = { party_pop_array^2 = 0.2 }
+	set_variable = { party_pop_array^3 = 0.01 }
+	set_variable = { party_pop_array^5 = 0.55 }
+	set_variable = { party_pop_array^14 = 0.04 }
+	set_variable = { party_pop_array^17 = 0.01 }
+	set_variable = { party_pop_array^18 = 0.01 }
+	set_variable = { party_pop_array^19 = 0.11 }
+	set_variable = { party_pop_array^20 = 0.04 }
+	set_variable = { ruling_party = 5 }
+	startup_politics = yes
+	set_variable = { term_limit = 2 }
+	set_variable = { current_term = 1 }
+	set_variable = { anarchist_communism_leader = 2 }
+	kill_country_leader = yes
+	create_country_leader = {
+		name = "Cyril Ramaphosa"
+		picture = "gfx/leaders/SAF/cyril_ramaphosa.dds"
+		ideology = anarchist_communism
+		traits = { emerging_anarchist_communism businessman lawyer }
+	}
+	if = { limit = { has_idea = OAU_member } remove_ideas = OAU_member }
+	if = { limit = { NOT = { has_idea = AU_member } } add_ideas = AU_member }
+	complete_national_focus = AFRICAN_UNION_shared_focus
 }

@@ -13,6 +13,8 @@ mdr_wot_push = {
 			country_exists = TAL
 			NOT = { has_war_with = TAL }
 			NOT = { has_country_flag = USA_wot_enduring_freedom }
+			# They handed him over (make_ultimatos_historicos.py).
+			NOT = { has_global_flag = mdr_hul_ok_tal }
 		}
 		log = "[GetDateText]: MDR WOT: USA invades Afghanistan"
 		set_country_flag = USA_wot_enduring_freedom
@@ -28,6 +30,7 @@ mdr_wot_push = {
 			country_exists = IRQ
 			NOT = { has_war_with = IRQ }
 			NOT = { has_country_flag = USA_wot_iraqi_freedom }
+			NOT = { has_global_flag = mdr_hul_ok_irq }
 			IRQ = { has_country_leader = { name = "Saddam Hussein" ruling_only = yes } }
 		}
 		log = "[GetDateText]: MDR WOT: USA invades Iraq"

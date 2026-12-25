@@ -1010,6 +1010,8 @@ focus_tree = {
 
 	focus = {
 		id = COM_comorian_politics
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Comoros_coa
 
 		x = 23
@@ -1030,6 +1032,8 @@ focus_tree = {
 
 	focus = {
 		id = COM_introduce_democracy
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = democratic_stability
 
 		x = 0
@@ -1056,6 +1060,9 @@ focus_tree = {
 
 	focus = {
 		id = COM_convention_renewal_party
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = azali_com
 
 		x = -2
@@ -3220,6 +3227,8 @@ focus_tree = {
 
 	focus = {
 		id = COM_the_constitutional_referendum
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = eac_democracy
 
 		x = 40
@@ -3248,6 +3257,9 @@ focus_tree = {
 
 	focus = {
 		id = COM_a_federal_union
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = federal_comoros
 
 		x = -1
@@ -3263,13 +3275,14 @@ focus_tree = {
 
 		available = { has_country_flag = COM_pro_federalist }
 
-		completion_reward = {
+		completion_reward = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: done in history in 2020 (make_scenario_2020.py)
 			log = "[GetDateText]: [Root.GetName]: Focus COM_a_federal_union executed"
 			add_political_power = 100
 			swap_ideas = {
 				remove_idea = COM_anjouan_idea
 				add_idea = COM_anjouan_idea4
 			}
+} # end 2020 reward
 		}
 
 		ai_will_do = { base = 10 }
@@ -3277,6 +3290,8 @@ focus_tree = {
 
 	focus = {
 		id = COM_Loi_des_competences
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = adopt_the_peoples_constitution
 
 		x = -1
@@ -3318,6 +3333,8 @@ focus_tree = {
 
 	focus = {
 		id = COM_operation_democracy_in_comoros
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = demand_territory3
 
 		x = -1
@@ -3400,7 +3417,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { has_country_flag = COM_anti_federalist }
+		available = { mdr_2020_open_road = yes has_country_flag = COM_anti_federalist }
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus COM_centralize_power executed"

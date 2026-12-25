@@ -7,7 +7,7 @@ country_event = {
 	title = mdr_argx.1.t
 	desc = mdr_argx.1.d
 	picture = GFX_politics_negotiations
-	option = { name = mdr_argx.1.a add_stability = 0.05 add_political_power = 37 ai_chance = { base = 100 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_argx.1.a executed" name = mdr_argx.1.a add_stability = 0.05 add_political_power = 37 ai_chance = { base = 100 } }
 }
 
 country_event = {
@@ -17,14 +17,16 @@ country_event = {
 	desc = mdr_argx.3.d
 	picture = GFX_politics_protest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.3.a executed"
 		name = mdr_argx.3.a
 		add_stability = -0.05
 		set_temp_variable = { treasury_change = 2.1 }
 		modify_treasury_effect = yes
 		add_timed_idea = { idea = mdr_arg_ajuste days = 540 }
-		ai_chance = { base = 50 }
+		ai_chance = { base = 50 modifier = { add = 900 has_global_flag = mdr_path_arg_menem } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.3.b executed"
 		name = mdr_argx.3.b
 		custom_effect_tooltip = mdr_argx_3_b_tt
 		remove_ideas = mdr_arg_dolar_pleno
@@ -33,9 +35,10 @@ country_event = {
 		add_political_power = 23
 		set_temp_variable = { treasury_change = -2.9 }
 		modify_treasury_effect = yes
-		ai_chance = { base = 30 }
+		ai_chance = { base = 30 modifier = { factor = 0 has_global_flag = mdr_path_arg_menem } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.3.c executed"
 		name = mdr_argx.3.c
 		custom_effect_tooltip = mdr_argx_3_c_tt
 		set_temp_variable = { treasury_change = 1.7 }
@@ -49,7 +52,7 @@ country_event = {
 			change_influence_percentage = yes
 		}
 		hidden_effect = { set_temp_variable = { mdr_mer_add = 9 } mdr_mer_integ_add = yes }
-		ai_chance = { base = 20 }
+		ai_chance = { base = 20 modifier = { factor = 0 has_global_flag = mdr_path_arg_menem } }
 	}
 }
 
@@ -60,6 +63,7 @@ country_event = {
 	desc = mdr_argx.4.d
 	picture = GFX_report_event_Tavolo_Trattative_1
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.4.a executed"
 		name = mdr_argx.4.a
 		add_political_power = 17
 		add_timed_idea = { idea = mdr_argx_litio days = 1825 }
@@ -76,6 +80,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.4.b executed"
 		name = mdr_argx.4.b
 		set_temp_variable = { treasury_change = 0.7 }
 		modify_treasury_effect = yes
@@ -93,7 +98,7 @@ country_event = {
 	title = mdr_argx.5.t
 	desc = mdr_argx.5.d
 	picture = GFX_report_event_Tavolo_Trattative_1
-	option = { name = mdr_argx.5.a add_political_power = 13 ai_chance = { base = 100 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_argx.5.a executed" name = mdr_argx.5.a add_political_power = 13 ai_chance = { base = 100 } }
 }
 
 country_event = {
@@ -103,6 +108,7 @@ country_event = {
 	desc = mdr_argx.6.d
 	picture = GFX_report_event_Tavolo_Trattative_2
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.6.a executed"
 		name = mdr_argx.6.a
 		add_political_power = 11
 		army_experience = 5
@@ -116,6 +122,7 @@ country_event = {
 		ai_chance = { base = 60 modifier = { factor = 0.4 has_opinion = { target = ARG value < 0 } } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.6.b executed"
 		name = mdr_argx.6.b
 		add_political_power = 7
 		if = {
@@ -132,7 +139,7 @@ country_event = {
 	title = mdr_argx.7.t
 	desc = mdr_argx.7.d
 	picture = GFX_report_event_Tavolo_Trattative_2
-	option = { name = mdr_argx.7.a add_political_power = 17 navy_experience = 7 ai_chance = { base = 100 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_argx.7.a executed" name = mdr_argx.7.a add_political_power = 17 navy_experience = 7 ai_chance = { base = 100 } }
 }
 
 # Real: Argentina has run the Orcadas base without a break since 22 February 1904.
@@ -142,8 +149,8 @@ country_event = {
 	title = mdr_argx.8.t
 	desc = mdr_argx.8.d
 	picture = GFX_letter_event
-	option = { name = mdr_argx.8.a add_political_power = 23 add_war_support = 0.007 ai_chance = { base = 60 } }
-	option = { name = mdr_argx.8.b add_stability = 0.013 ai_chance = { base = 40 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_argx.8.a executed" name = mdr_argx.8.a add_political_power = 23 add_war_support = 0.007 ai_chance = { base = 60 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_argx.8.b executed" name = mdr_argx.8.b add_stability = 0.013 ai_chance = { base = 40 } }
 }
 
 country_event = {
@@ -153,6 +160,7 @@ country_event = {
 	desc = mdr_argx.10.d
 	picture = GFX_hol_asw_fregat_ship_event_picture
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.10.a executed"
 		name = mdr_argx.10.a
 		set_temp_variable = { treasury_change = -1.9 }
 		modify_treasury_effect = yes
@@ -161,6 +169,7 @@ country_event = {
 		ai_chance = { base = 70 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.10.b executed"
 		name = mdr_argx.10.b
 		add_war_support = 0.037
 		add_political_power = 11
@@ -173,6 +182,7 @@ country_event = {
 		ai_chance = { base = 25 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.10.c executed"
 		name = mdr_argx.10.c
 		set_temp_variable = { treasury_change = -0.7 }
 		modify_treasury_effect = yes
@@ -196,6 +206,7 @@ country_event = {
 	desc = mdr_argx.11.d
 	picture = GFX_hol_vlissingen_ship_event_picture
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.11.a executed"
 		name = mdr_argx.11.a
 		custom_effect_tooltip = mdr_argx_11_a_tt
 		set_temp_variable = { treasury_change = 1.1 }
@@ -212,6 +223,7 @@ country_event = {
 		ai_chance = { base = 35 modifier = { factor = 2 mdr_mer_right = yes } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.11.b executed"
 		name = mdr_argx.11.b
 		add_political_power = 17
 		if = {
@@ -229,6 +241,7 @@ country_event = {
 	desc = mdr_argx.12.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.12.a executed"
 		name = mdr_argx.12.a
 		add_political_power = 19
 		add_stability = 0.02
@@ -240,6 +253,7 @@ country_event = {
 		ai_chance = { base = 70 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.12.b executed"
 		name = mdr_argx.12.b
 		custom_effect_tooltip = mdr_argx_12_b_tt
 		add_war_support = 0.031
@@ -257,6 +271,7 @@ country_event = {
 	desc = mdr_argx.13.d
 	picture = GFX_report_event_Tavolo_Trattative_2
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.13.a executed"
 		name = mdr_argx.13.a
 		add_political_power = 13
 		add_stability = 0.013
@@ -264,6 +279,7 @@ country_event = {
 		ai_chance = { base = 75 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.13.b executed"
 		name = mdr_argx.13.b
 		add_stability = -0.05
 		add_political_power = -61
@@ -290,6 +306,7 @@ country_event = {
 	desc = mdr_argx.14.d
 	picture = GFX_argentinian_flag
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.14.a executed"
 		name = mdr_argx.14.a
 		add_ideas = mdr_argx_condominio
 		add_stability = 0.071
@@ -308,8 +325,9 @@ country_event = {
 	title = mdr_argx.15.t
 	desc = mdr_argx.15.d
 	picture = GFX_letter_event
-	option = { name = mdr_argx.15.a add_political_power = -17 ai_chance = { base = 70 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_argx.15.a executed" name = mdr_argx.15.a add_political_power = -17 ai_chance = { base = 70 } }
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_argx.15.b executed"
 		name = mdr_argx.15.b
 		if = { limit = { has_idea = mdr_arg_bloqueo_regional } remove_ideas = mdr_arg_bloqueo_regional }
 		clr_country_flag = mdr_arg_bloqueo_dia

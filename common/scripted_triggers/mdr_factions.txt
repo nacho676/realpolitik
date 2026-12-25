@@ -61,10 +61,13 @@ mdr_nato_date_passed = {
 		AND = {
 			date > 2023.4.4
 			original_tag = FIN
+			# 2020 start: only if it asked to join after the invasion of Ukraine (mdr_2020_after.txt)
+			OR = { NOT = { mdr_start_2020 = yes } has_global_flag = mdr_aft_ok_nat_fin }
 		}
 		AND = {
 			date > 2024.3.7
 			original_tag = SWE
+			OR = { NOT = { mdr_start_2020 = yes } has_global_flag = mdr_aft_ok_nat_swe }
 		}
 	}
 }
@@ -104,6 +107,8 @@ mdr_nato_leader_human = {
 
 # Used by can_join_NATO: a human country, or a human-led NATO, admits anyone.
 mdr_nato_ai_gate = {
+	# Ukraine signed its neutrality to avoid the invasion of 2022 (make_2020_after.py).
+	NOT = { has_idea = mdr_aft_ukr_neutral }
 	OR = {
 		is_ai = no
 		mdr_nato_leader_human = yes
@@ -231,7 +236,7 @@ mdr_fictional_faction = {
 	}
 }
 
-# Real organisations that did not exist yet (SCO June 2001, UNASUR May 2008, BRICS June 2009) or that ended: UNASUR is dead from 2019 (its members left in 2018-19 and Prosur replaced it in March 2019).
+# Real organisations that did not exist yet (SCO June 2001, UNASUR May 2008) or that ended: UNASUR is dead from 2019 (its members left in 2018-19 and Prosur replaced it in March 2019).
 mdr_faction_too_early = {
 	OR = {
 		AND = {
@@ -246,12 +251,13 @@ mdr_faction_too_early = {
 			date > 2019.3.22
 			has_faction_template = faction_template_unasul
 		}
-		AND = {
-			date < 2009.6.16
-			has_faction_template = faction_template_brics
-		}
+		# BRICS is an economic forum, never a military alliance.
+		has_faction_template = faction_template_brics
 	}
 }
+
+# AI only: BRICS and the SCO stay organisations. As factions they pulled Russia out of the CSTO, which then fell apart (2 February 2022, seen in the game).
+mdr_ai_bloc_blocked = { is_ai = yes }
 
 mdr_faction_banned_now = {
 	OR = {
@@ -265,6 +271,8 @@ mdr_csto_join_due = {
 	is_ai = yes
 	is_subject = no
 	mdr_csto_ai_ok = yes
+	# The game itself throws a nationalist AI out of the faction every Sunday: putting it back each week only made news (Kyrgyzstan, 2020).
+	NOT = { has_government = nationalist }
 	NOT = { has_idea = CSTO_member }
 	NOT = { has_country_flag = collapsed_nation }
 	NOT = { original_tag = SOV }

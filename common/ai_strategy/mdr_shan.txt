@@ -1,0 +1,23 @@
+# Written by hand. The Wa and Shan armies kept their truce in both starts: left alone, the AI of Wa attacked the south a few weeks after each beginning.
+
+mdr_shan_truce_WAA = {
+	allowed = { original_tag = WAA }
+	enable = { is_ai = yes date < 2030.1.1 SHN = { exists = yes is_ai = yes } }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = declare_war id = "SHN" value = -1000 }
+	ai_strategy = { type = conquer id = "SHN" value = -1000 }
+	ai_strategy = { type = antagonize id = "SHN" value = -200 }
+	ai_strategy = { type = prepare_for_war id = "SHN" value = -1000 }
+}
+
+mdr_shan_truce_SHN = {
+	allowed = { original_tag = SHN }
+	enable = { is_ai = yes date < 2030.1.1 WAA = { exists = yes is_ai = yes } }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = declare_war id = "WAA" value = -1000 }
+	ai_strategy = { type = conquer id = "WAA" value = -1000 }
+	ai_strategy = { type = antagonize id = "WAA" value = -200 }
+	ai_strategy = { type = prepare_for_war id = "WAA" value = -1000 }
+}

@@ -3312,6 +3312,9 @@ focus_tree = {
 	# Fremskrisspartiset
 	focus = {
 		id = NRY_party_of_progress
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = NRY_progressive_party
 
 		x = 52
@@ -3339,6 +3342,7 @@ focus_tree = {
 
 	focus = {
 		id = NRY_shortened_wait_times # For hospitals
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = medicine2
 
 		x = -2
@@ -3358,7 +3362,14 @@ focus_tree = {
 			}
 		}
 
-		bypass = { NOT = { 31 = { is_owned_and_controlled_by = NRY } } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { 31 = { is_owned_and_controlled_by = NRY } }
+				# available of its own
+				nationalist_right_wing_populists_are_in_power = yes
+			31 = {
+				is_owned_and_controlled_by = NRY
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus NRY_shortened_wait_times"
@@ -3427,6 +3438,9 @@ focus_tree = {
 
 	focus = {
 		id = NRY_removal_of_inheritence_tax
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = MEX_Rewrite_the_constitution
 
 		x = -1

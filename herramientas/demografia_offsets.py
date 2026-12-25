@@ -16,6 +16,7 @@ def tokens(t):
     out = re.findall(r'"[^"\n]*"|#[^\n]*|\{|\}|=|[^\s{}=#"]+', t)
     return [x for x in out if not x.startswith('#')]
 
+POINTS = {}   # tree id -> {focus id: (x, y)}, filled by scan (used by panel_continuo.py)
 SHARED = {}   # id -> {'x','y','rel'} of every top-level shared_focus = { } block
 
 def scan_shared(text):
@@ -76,6 +77,7 @@ def scan(text):
                     bx += foc[n_]['x']; by += foc[n_]['y']; memo[n_] = (bx, by)
                 return memo[i_]
             pts = [ab(k) for k in foc]
+            named = dict(zip(foc, pts))
             def root(i_, n=0):
                 while SHARED.get(i_, {}).get('rel') in SHARED and n < 60: i_ = SHARED[i_]['rel']; n += 1
                 return i_
@@ -86,7 +88,8 @@ def scan(text):
                 return x, y
             live = {r for r in refs if r != 'mdr_demo_root'}
             pts += [sab(k) for k in SHARED if k != 'mdr_demo_root' and root(k) in live and not k.startswith('mdr_demo')]
-            if tid and pts: res[tid] = (max(p[0] for p in pts), max(p[1] for p in pts))
+            named.update({k: sab(k) for k in SHARED if k != 'mdr_demo_root' and root(k) in live and not k.startswith('mdr_demo')})
+            if tid and pts: POINTS[tid] = named; res[tid] = (max(p[0] for p in pts), max(p[1] for p in pts))
             i = j
         i += 1
     return res

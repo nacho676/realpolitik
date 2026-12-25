@@ -4,9 +4,12 @@ Source: UNDP Human Development Report 2002 (HDI of the year 2000), typed in belo
 3 decimals and some are approximate. Countries without a figure get an estimate from their 2000 GDP per capita
 (World Bank PPP, herramientas/datos_economia/wb_pc.json), flagged in the comment of each line.
 
-Writes common/scripted_effects/mdr_hdi_gen.txt (mdr_hdi_targets, global scope, called once at start). Run:
+The 17 August 2020 start uses the HDI of 2019 (targets_2020, datos_economia/datos_2020.json).
+
+Writes common/scripted_effects/mdr_hdi_gen.txt (mdr_hdi_targets and mdr_hdi_targets_2020, global scope, one of them called once at start). Run:
     python herramientas/make_hdi.py
 """
+import json
 import math
 import sys
 from pathlib import Path
@@ -18,6 +21,7 @@ import make_real_economy as R  # noqa: E402  (ISO table, tag list, World Bank re
 OUT = R.MOD / "common" / "scripted_effects" / "mdr_hdi_gen.txt"
 
 HDI = {
+    "GNB": .349, "STP": .632, "KNA": .814, "LCA": .772, "VCT": .733,
     "NOR": .942, "SWE": .941, "AUS": .939, "CAN": .937, "NLD": .938, "BEL": .937, "ISL": .936, "USA": .934,
     "JPN": .932, "IRL": .930, "CHE": .928, "GBR": .928, "FIN": .930, "AUT": .929, "LUX": .930, "FRA": .928,
     "DNK": .926, "NZL": .917, "DEU": .921, "ESP": .918, "ITA": .916, "ISR": .905, "HKG": .889, "GRC": .892,
@@ -49,6 +53,37 @@ def income_index(gdpc_k):
     return max(0.0, min(1.0, math.log(10 * gdpc_k) / math.log(750)))
 
 
+# 2020 start: tags split from a country, with the points they stand below or above it (all estimates).
+SPLIT_2020 = {"HOU": ("YEM", -.012), "HOR": ("LBY", -.013), "ROJ": ("SYR", -.021), "NUS": ("SYR", -.057), "FSA": ("SYR", -.043), "DPR": ("UKR", -.049), "LPR": ("UKR", -.058),
+              "KUR": ("IRQ", .031), "NKR": ("ARM", -.037), "ABK": ("GEO", -.061), "SOO": ("GEO", -.083), "PMR": ("MDA", -.017), "NCY": ("CYP", -.071), "HAM": ("PSE", -.013),
+              "HEZ": ("LBN", -.019), "SML": ("SOM", .043), "PUN": ("SOM", .021), "AIA": ("SOM", -.037), "TAL": ("AFG", -.041), "SHA": ("MAR", -.107), "KAC": ("MMR", -.013),
+              "KAR": ("MMR", -.049), "SHN": ("MMR", -.021), "WAA": ("MMR", -.053)}
+FIXED_2020 = {"TAI": .916, "NKO": .583, "KOS": .742, "MNC": .938, "SMA": .853, "HLS": .902, "MAC": .922, "FAO": .927, "GRN": .823, "SOM": .381}
+ISO_2020 = {"BFA": "BFA", "GUB": "GNB", "LUX": "LUX", "SAO": "STP", "STK": "KNA", "STL": "LCA", "STV": "VCT", "VIE": "VNM", "SSU": "SSD"}
+
+
+def targets_2020(countries):
+    """HDI of 2019 (UNDP, Our World in Data) for the 17 August 2020 start."""
+    data = json.loads((R.DATA / "datos_2020.json").read_text(encoding="utf-8"))["paises"]
+    _, by_name = R.wb_values("wb_gdp.json")
+    out = ["", "# HDI of 2019 (UNDP) for the 17 August 2020 start. 'est' = estimated.", "mdr_hdi_targets_2020 = {"]
+    n = 0
+    for tag in sorted(countries):
+        name = countries[tag][0]
+        iso, note = ISO_2020.get(tag) or (None if tag in R.SKIP else R.ISO.get(tag) or by_name.get(name.lower())), ""
+        if tag in SPLIT_2020:
+            v, note = data[SPLIT_2020[tag][0]].get("hdi2019", .5) + SPLIT_2020[tag][1], " est"
+        elif tag in FIXED_2020:
+            v, note = FIXED_2020[tag], " est"
+        else:
+            v = data.get(iso or "", {}).get("hdi2019")
+        if v:
+            n += 1
+            out.append(f"\tif = {{ limit = {{ country_exists = {tag} }} {tag} = {{ set_variable = {{ mdr_hdi_target = {v:.3f} }} }} }} # {name}{note}")
+    print(f"HDI 2020 start: {n} countries")
+    return out + ["}"]
+
+
 def main():
     gdp, by_name = R.wb_values("wb_gdp.json")
     pc, _ = R.wb_values("wb_pc.json")
@@ -62,7 +97,7 @@ def main():
     for tag in sorted(countries):
         if tag in R.SKIP:
             continue
-        iso = R.ISO.get(tag) or by_name.get(countries[tag][0].lower())
+        iso = ISO_2020.get(tag) or R.ISO.get(tag) or by_name.get(countries[tag][0].lower())
         if not iso:
             continue
         if iso in HDI:
@@ -76,6 +111,7 @@ def main():
         lines.append(f"\tif = {{ limit = {{ country_exists = {tag} }} {tag} = {{ set_variable = {{ mdr_hdi_target = {v:.3f} }} }} }}"
                      f" # {countries[tag][0]} ({iso}){note}")
     lines.append("}")
+    lines += targets_2020(countries)
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"HDI table: {real} real, {est} estimated")
 

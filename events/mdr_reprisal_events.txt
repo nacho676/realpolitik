@@ -14,6 +14,7 @@ country_event = {
 	}
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_rep.1.a executed"
 		name = mdr_rep.1.a
 		ai_chance = {
 			base = 20
@@ -22,6 +23,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_rep.1.b executed"
 		name = mdr_rep.1.b
 		add_political_power = -10
 		event_target:mdr_rep_exp = { mdr_reprisal_react_protest = yes }
@@ -31,6 +33,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_rep.1.c executed"
 		name = mdr_rep.1.c
 		custom_effect_tooltip = mdr_rep_tariffs_tt
 		add_political_power = -25
@@ -45,6 +48,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_rep.1.d_freeze executed"
 		name = mdr_rep.1.d_freeze
 		trigger = { OR = { is_major = yes has_government = democratic } }
 		custom_effect_tooltip = mdr_rep_freeze_tt
@@ -74,6 +78,7 @@ country_event = {
 	}
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_rep.2.a executed"
 		name = mdr_rep.2.a
 		trigger = { check_variable = { treasury > mdr_rep_cost } }
 		custom_effect_tooltip = mdr_rep_settle_tt
@@ -92,6 +97,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_rep.2.b executed"
 		name = mdr_rep.2.b
 		add_political_power = 15
 		ai_chance = { base = 70 }
@@ -105,5 +111,5 @@ country_event = {
 	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes
 
-	option = { name = mdr_rep.3.a ai_chance = { base = 100 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_rep.3.a executed" name = mdr_rep.3.a ai_chance = { base = 100 } }
 }

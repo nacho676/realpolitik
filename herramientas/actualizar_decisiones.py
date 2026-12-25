@@ -11,6 +11,7 @@ Files and the decisions they touch:
   common/decisions/EU_voting_decisions.txt         EU_apply_for_membership  mdr_eu_ai_blocked         (mdr_eu.txt)
                                                    EU_join_the_euro_decision mdr_euro_ai_blocked
   common/decisions/NATO.txt                        leave_NATO               mdr_nato_stay_ai          (mdr_factions.txt)
+  common/decisions/05_SWI_decisions.txt            SWI_populists_take_the_country, SWI_rally_the_populists
   common/decisions/Bosnia.txt                      BOS_srpska_declares_independence, BOS_croats_declare_independence:
                                                    missions (no ai_will_do), so `NOT = { mdr_formable_ai_blocked = yes }` goes into their `activation`
 The copy keeps Millennium Dawn's line endings (CRLF). The script refuses to write if a decision it expects is missing.
@@ -35,6 +36,10 @@ PLAN = {
         ("EU_apply_for_membership", "mdr_eu_ai_blocked", "Realpolitik: the AI joins the EU on its real date only (mdr_eu.txt)"),
         ("EU_join_the_euro_decision", "mdr_euro_ai_blocked", "Realpolitik: the AI adopts the euro on its real date only (mdr_eu.txt)"),
     ],
+    "common/decisions/05_SWI_decisions.txt": [
+        ("SWI_populists_take_the_country", "mdr_formable_ai_blocked", "Realpolitik: the AI does not hand the Federal Council to one party by decree before 2030"),
+        ("SWI_rally_the_populists", "mdr_formable_ai_blocked", "Realpolitik: same reason"),
+    ],
     "common/decisions/NATO.txt": [
         ("leave_NATO", "mdr_nato_stay_ai", "Realpolitik: a real AI member never leaves NATO before 2030 (mdr_factions.txt)"),
     ],
@@ -44,6 +49,79 @@ PLAN = {
 # missions fire by themselves, so the AI is stopped in `activation` (file -> decision names)
 ACTIVATION = {
     "common/decisions/Bosnia.txt": ["BOS_srpska_declares_independence", "BOS_croats_declare_independence"],
+}
+
+
+# Exact text changes (file -> list of (old, new, times)). LF text; the file keeps its own line endings.
+TEXT = {
+    # Iraq wrote its constitution in 2005: in the 2020 start the focus is already done and the four drafts would open at once.
+    "common/decisions/Iraq.txt": [
+        ("activation = { has_completed_focus = IRQ_the_constitution", "activation = { NOT = { mdr_start_2020 = yes } has_completed_focus = IRQ_the_constitution", None),
+    ],
+    # The first European election of the 2020 start is that of 9 June 2024.
+    "common/scripted_effects/99_eu_scripted_effects.txt": [
+        ("\t\t\t\tcountry_event = { id = EUelection.1 days = 1625 }\n",
+         "\t\t\t\tif = { limit = { mdr_start_2020 = yes } country_event = { id = EUelection.1 days = 1392 } } # Realpolitik: 9 June 2024\n"
+         "\t\t\t\telse = { country_event = { id = EUelection.1 days = 1625 } }\n", 1),
+    ],
+    # Article 5: each member decides, and only a war that reaches the treaty area counts (herramientas/make_nato_call.py).
+    "common/on_actions/MD_NATO_on_actions.txt": [
+        ("""\t\t\t\t\tfor_each_scope_loop = {
+\t\t\t\t\t\tarray = global.nato_members
+\t\t\t\t\t\tif = {
+\t\t\t\t\t\t\tlimit = {
+\t\t\t\t\t\t\t\thas_idea = NATO_member
+\t\t\t\t\t\t\t\tis_subject = no
+\t\t\t\t\t\t\t\tNOT = { has_country_flag = collapsed_nation }
+\t\t\t\t\t\t\t\tNOT = { has_war_with = ROOT }
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\tadd_to_war = {
+\t\t\t\t\t\t\t\ttargeted_alliance = FROM
+\t\t\t\t\t\t\t\tenemy = ROOT
+\t\t\t\t\t\t\t\thostility_reason = NATO_collective_defense_agreement
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t}
+\t\t\t\t\t}
+""", "\t\t\t\t\tmdr_art5_call = yes # Realpolitik\n", 1),
+    ],
+    # Votes on the crises of the mod (make_un_votes.py): our types (41 to 46, 31 to 34) go first in the queue and to our own chain of events.
+    "common/scripted_effects/01_international_systems_effects.txt": [
+        ("\t\tadd_to_array = { global.sc_vote_type_tracker = sc_new_vote_type }\n\t\tadd_to_array = { global.sc_vote_nation_tracker = sc_new_vote_nation }\n",
+         "\t\t# Realpolitik: ours go first\n\t\tif = {\n\t\t\tlimit = { mdr_un_sc_new = yes }\n"
+         "\t\t\tadd_to_array = { array = global.sc_vote_type_tracker value = sc_new_vote_type index = 0 }\n\t\t\tadd_to_array = { array = global.sc_vote_nation_tracker value = sc_new_vote_nation index = 0 }\n"
+         "\t\t} else = {\n\t\t\tadd_to_array = { global.sc_vote_type_tracker = sc_new_vote_type }\n\t\t\tadd_to_array = { global.sc_vote_nation_tracker = sc_new_vote_nation }\n\t\t}\n", 1),
+        ("\t\t\t\t\tcheck_variable = { ga_new_vote_type = 22 }\n", "\t\t\t\t\tcheck_variable = { ga_new_vote_type = 22 }\n\t\t\t\t\tmdr_un_ga_new = yes # Realpolitik\n", 1),
+        ("\t\t} else = {\n\t\t\tvar:global.current_sc_vote_nation = {\n\t\t\t\thidden_effect = {\n\t\t\t\t\tcountry_event = UNSC.100\n",
+         "\t\t} else_if = {\n\t\t\tlimit = { mdr_un_sc_ours = yes }\n\t\t\thidden_effect = { mdr_un_sc_start = yes } # Realpolitik\n"
+         "\t\t} else = {\n\t\t\tvar:global.current_sc_vote_nation = {\n\t\t\t\thidden_effect = {\n\t\t\t\t\tcountry_event = UNSC.100\n", 1),
+        ("\t\t} else = {\n\t\t\tvar:global.current_ga_vote_nation = {\n\t\t\t\thidden_effect = {\n\t\t\t\t\tcountry_event = UN.100\n",
+         "\t\t} else_if = {\n\t\t\tlimit = { mdr_un_ga_ours = yes }\n\t\t\thidden_effect = { mdr_un_ga_start = yes } # Realpolitik\n"
+         "\t\t} else = {\n\t\t\tvar:global.current_ga_vote_nation = {\n\t\t\t\thidden_effect = {\n\t\t\t\t\tcountry_event = UN.100\n", 1),
+        ("\t\t} else = {\n\t\t\tvar:global.current_sc_vote_nation = {\n\t\t\t\tcountry_event = UNSC.100\n",
+         "\t\t} else_if = {\n\t\t\tlimit = { mdr_un_sc_ours = yes }\n\t\t\tmdr_un_sc_start = yes # Realpolitik\n"
+         "\t\t} else = {\n\t\t\tvar:global.current_sc_vote_nation = {\n\t\t\t\tcountry_event = UNSC.100\n", 1),
+        ("\t\t} else = {\n\t\t\tvar:global.current_ga_vote_nation = {\n\t\t\t\tcountry_event = UN.100\n",
+         "\t\t} else_if = {\n\t\t\tlimit = { mdr_un_ga_ours = yes }\n\t\t\tmdr_un_ga_start = yes # Realpolitik\n"
+         "\t\t} else = {\n\t\t\tvar:global.current_ga_vote_nation = {\n\t\t\t\tcountry_event = UN.100\n", 1),
+        ("un_check_for_next_queued_vote = {\n",
+         "un_check_for_next_queued_vote = {\n\t# Realpolitik: closes a vote of ours that got stuck; one that waits does not sit out the cooldown.\n\tmdr_un_guard = yes\n"
+         "\tif = {\n\t\tlimit = { mdr_un_sc_waiting = yes }\n\t\tclr_global_flag = un_sc_vote_cooldown\n\t}\n", 1),
+        ("\t\t\t\tis_in_array = { global.ga_vote_type_tracker = 22 }\n", "\t\t\t\tis_in_array = { global.ga_vote_type_tracker = 22 }\n\t\t\t\tmdr_un_ga_waiting = yes # Realpolitik\n", 1),
+        ("security_council_vote_finished = {\n", "security_council_vote_finished = {\n\tmdr_un_sc_result = yes # Realpolitik\n", 1),
+        ("general_assembly_vote_finished = {\n", "general_assembly_vote_finished = {\n\tmdr_un_ga_result = yes # Realpolitik\n", 1),
+        ("\t\t\t\tNOT = { check_variable = { global.current_sc_vote_type = 5 } }\n", "\t\t\t\tNOT = { check_variable = { global.current_sc_vote_type = 5 } }\n\t\t\t\tNOT = { mdr_un_sc_ours = yes } # Realpolitik: own news\n", 1),
+        ("\t\telse = {\n\t\t\tvar:global.current_sc_vote_nation = {\n\t\t\t\tnews_event = UNSC.12\n",
+         "\t\telse_if = {\n\t\t\tlimit = { NOT = { mdr_un_sc_ours = yes } } # Realpolitik: own news\n\t\t\tvar:global.current_sc_vote_nation = {\n\t\t\t\tnews_event = UNSC.12\n", 1),
+        ("un_abort_ga_vote = {\n", "un_abort_ga_vote = {\n\tmdr_un_ga_aborted = yes # Realpolitik\n", 1),
+        ("un_abort_sc_vote = {\n", "un_abort_sc_vote = {\n\tmdr_un_sc_aborted = yes # Realpolitik\n", 1),
+    ],
+    # AI countries sold each lot of old weapons for a flat 30 billion, whatever their size (North Korea made 580 billion in four months).
+    "common/scripted_effects/99_weapon_dump_effects.txt": [
+        ("set_temp_variable = { treasury_change = 30 }", "mdr_weapon_dump_price = yes # Realpolitik", None),
+        ("# Author(s): Crocomoth\n", "# Author(s): Crocomoth\n# Realpolitik: 0.43 % of GDP per lot, between 0.01 and 30 billion.\n"
+         "mdr_weapon_dump_price = {\n\tset_temp_variable = { treasury_change = gdp_total }\n\tmultiply_temp_variable = { treasury_change = 4.3 }\n"
+         "\tdivide_temp_variable = { treasury_change = 1000 }\n\tclamp_temp_variable = { var = treasury_change min = 0.01 max = 30 }\n}\n\n", 1),
+    ],
 }
 
 
@@ -133,6 +211,18 @@ def patch_activation(text, names):
 
 
 def main():
+    for rel, changes in TEXT.items():
+        data = (MD / rel).read_bytes()
+        text = data.decode("utf-8-sig")
+        crlf = "\r\n" in text
+        text = text.replace("\r\n", "\n")
+        for old, new, times in changes:
+            n = text.count(old)
+            if n == 0 or (times and n != times):
+                sys.exit(f"{rel}: '{old[:50]}' found {n} times")
+            text = text.replace(old, new)
+        (ROOT / rel).write_bytes((text.replace("\n", "\r\n") if crlf else text).encode("utf-8"))
+        print(f"{rel}: text changed, MD5 of MD's file {hashlib.md5(data).hexdigest()}")
     for rel, names in ACTIVATION.items():
         data = (MD / rel).read_bytes()
         new = patch_activation(data.decode("utf-8"), names)

@@ -1021,3 +1021,193 @@ capital = 150
 	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists_Trade }
 	reverse_add_opinion_modifier = { target = SOV modifier = RUS_OIL }
 }
+
+# Realpolitik 2020 start (herramientas/make_scenario_2020.py)
+2020.8.17 = {
+	# BEGIN make_2020_tech.py (do not edit by hand)
+	set_technology = {
+		Anti_tank_2 = 1 IMV_3 = 1 IMV_4 = 1 IMV_5 = 1 advanced_renewables = 1 agriculture_1 = 1 agriculture_2 = 1 agriculture_3 = 1 agriculture_4 = 1
+		agriculture_5 = 1 artificial_intelligence_1 = 1 artificial_intelligence_2 = 1 artificial_intelligence_3 = 1 artificial_intelligence_4 = 1 body_armor_2 = 1 camouflage_3 = 1 cnc_equipment_3 = 1 cnc_equipment_4 = 1
+		computing_2 = 1 computing_3 = 1 computing_4 = 1 construction2 = 1 construction3 = 1 construction4 = 1 construction5 = 1 crispr_1 = 1 crispr_2 = 1
+		edge = 1 electrification_2 = 1 electrification_3 = 1 electrification_4 = 1 energy_efficiency3 = 1 energy_efficiency4 = 1 energy_efficiency5 = 1 excavation1 = 1 excavation2 = 1
+		excavation3 = 1 excavation4 = 1 excavation5 = 1 fuel_refining3 = 1 fuel_refining4 = 1 genetics_2 = 1 genetics_3 = 1 genetics_4 = 1 genetics_5 = 1
+		hsupa = 1 improved_renewables = 1 infantry_weapons_4 = 1 infantry_weapons_5 = 1 internet_3 = 1 internet_4 = 1 internet_5 = 1 internet_access_1 = 1 internet_access_2 = 1
+		land_drone_equipment_1 = 1 land_drone_equipment_type = 1 land_fort_building_1 = 1 land_fort_building_2 = 1 land_fort_building_3 = 1 lte = 1 mdr_adapt_tech_1 = 1 mdr_adapt_tech_2 = 1 mdr_ammo_tech_1 = 1
+		mdr_ammo_tech_2 = 1 mdr_ammo_tech_3 = 1 mdr_ammo_tech_4 = 1 mdr_ammo_tech_5 = 1 mdr_clean_tech_1 = 1 mdr_clean_tech_2 = 1 mdr_clean_tech_3 = 1 microprocessors = 1 modern_renewables = 1
+		nanofibers_3 = 1 nanofibers_4 = 1 nanofibers_5 = 1 night_vision_3 = 1 nuclear_technology = 1 printing_3 = 1 printing_4 = 1 printing_5 = 1 railway_system_04 = 1
+		railway_system_05 = 1 railway_system_06 = 1 reactor1 = 1 reactor2 = 1 reactor3 = 1 special_forces_tech_2 = 1 special_forces_tech_3 = 1 special_forces_tech_4 = 1 special_forces_tech_5 = 1
+		stronghold_building_1 = 1 support_weapons3 = 1 support_weapons4 = 1 tech_combat_radar_3 = 1 tech_combat_sonar_2 = 1 tech_combat_sonar_3 = 1 tech_diesel_power_systems_2 = 1 tech_fire_control_2 = 1 tech_landing_craft_2 = 1
+		tech_landing_craft_3 = 1 tech_landing_craft_4 = 1 tech_light_guns_2 = 1 tech_point_defense_system_2 = 1 tech_point_defense_system_3 = 1 tech_power_systems_2 = 1 tech_submarine_engineering_2 = 1 tech_submarine_engineering_3 = 1 tech_turret_missiles_aa_2 = 1
+		tech_turret_missiles_aa_3 = 1 tech_turret_missiles_surface_2 = 1 tech_turret_missiles_surface_3 = 1 tech_vls_aa_2 = 1 tech_vls_aa_3 = 1 tech_vls_surface_2 = 1 tech_vls_surface_3 = 1 umts = 1 util_vehicle_3 = 1
+		util_vehicle_4 = 1 util_vehicle_5 = 1 utility_scale_battery_storage = 1 utility_scale_battery_storage2 = 1
+		popup = no
+	}
+	if = { limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			armor_tech_3 = 1 assault_gun_tech_2 = 1 big_autocannon_tech = 1 big_autocannon_tech_2 = 1 defensive_systems_3 = 1 diesel_engine_tech_4 = 1 diesel_engine_tech_5 = 1 era_tech_3 = 1 large_gun_tech = 1
+			nsb_AA_autocannon_3 = 1 nsb_AA_upgrade_2 = 1 nsb_Anti_Air_2 = 1 nsb_SHORAD_missile_3 = 1 nsb_artillery_3 = 1 nsb_artillery_ammo_3 = 1 nsb_arty_upgrade_2 = 1 nsb_attack_helicopter_tech_3 = 1 nsb_barrel_conversions = 1
+			nsb_defense_tech_2 = 1 nsb_dual_role_missile_1 = 1 nsb_dual_role_missile_2 = 1 nsb_dual_role_missile_3 = 1 nsb_engine_tech_3 = 1 nsb_fire_modes_1 = 1 nsb_fire_modes_2 = 1 nsb_gun_pods_tech_3 = 1 nsb_gun_technology_3 = 1
+			nsb_light_nose_gun_tech_3 = 1 nsb_rocket_pods_tech_3 = 1 nsb_special_ammo_3 = 1 nsb_transport_helicopter_3 = 1 small_medium_gun_tech_3 = 1 tank_ammo_3 = 1 turbine_engine_tech_3 = 1 turbine_engine_tech_4 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "No Step Back" } }
+		set_technology = {
+			AA_upgrade_2 = 1 AA_upgrade_3 = 1 APC_5 = 1 Anti_Air_2 = 1 IFV_4 = 1 IFV_5 = 1 MBT_4 = 1 Rec_tank_0 = 1 Rec_tank_1 = 1
+			Rec_tank_2 = 1 SP_Anti_Air_1 = 1 SP_Anti_Air_2 = 1 SP_R_arty_2 = 1 SP_arty_2 = 1 arty_upgrade_2 = 1 arty_upgrade_3 = 1 attack_helicopter_3 = 1 tech_arty_2 = 1
+			transport_helicopter_3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { has_dlc = "By Blood Alone" }
+		set_technology = {
+			awacs_2 = 1 drone_1 = 1 fwdswept_wing_design = 1 gen_3_large = 1 gunship_1 = 1 gunship_2 = 1 naval_weapons_1 = 1 naval_weapons_2 = 1 redundant_2 = 1
+			refueling_2 = 1 special_mad_1 = 1 special_mad_2 = 1 suicide_drone_1 = 1 tgp_recon_2 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "By Blood Alone" } }
+		set_technology = {
+			AS_Fighter1 = 1 AS_Fighter2 = 1 AS_Fighter3 = 1 AS_upgrade_1 = 1 Air_Kamikaze1 = 1 Air_UAV1 = 1 CV_L_Strike_fighter1 = 1 CV_L_Strike_fighter2 = 1 CV_MR_Fighter1 = 1
+			CV_MR_Fighter2 = 1 CV_MR_Fighter3 = 1 MR_Fighter1 = 1 MR_Fighter2 = 1 MR_Fighter3 = 1 MR_upgrade_1 = 1 awacs_plane1 = 1 cas1 = 1 cas2 = 1
+			cv_awacs_plane1 = 1 naval_plane1 = 1 naval_plane2 = 1 naval_plane3 = 1 strategic_bomber1 = 1 strategic_bomber2 = 1 strike_upgrade_1 = 1 transport_plane2 = 1 transport_plane3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { has_dlc = "Gotterdammerung" }
+		set_technology = {
+			SAM1 = 1 SAM2 = 1 SAM3 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "Gotterdammerung" } }
+		set_technology = {
+			SAM0_non_got = 1 SAM1_non_got = 1 SAM2_non_got = 1 air_defense_non_got = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_2 = 1 decryption_3 = 1 decryption_4 = 1 encryption_2 = 1 encryption_3 = 1 encryption_4 = 1
+			popup = no
+		}
+	}
+	set_grand_doctrine = mission_command
+	set_sub_doctrine = battalion_combat_teams
+	add_mastery = { amount = 180 sub_doctrine = battalion_combat_teams }
+	set_sub_doctrine = mobile_defense
+	add_mastery = { amount = 180 sub_doctrine = mobile_defense }
+	set_sub_doctrine = skill_school_focus
+	add_mastery = { amount = 180 sub_doctrine = skill_school_focus }
+	set_sub_doctrine = nco_training_focus
+	add_mastery = { amount = 180 sub_doctrine = nco_training_focus }
+	set_sub_doctrine = officer_training_focus
+	add_mastery = { amount = 180 sub_doctrine = officer_training_focus }
+	set_sub_doctrine = high_technology_army
+	add_mastery = { amount = 180 sub_doctrine = high_technology_army }
+	set_grand_doctrine = air_battlefield_support
+	set_sub_doctrine = centralized_air_command
+	set_sub_doctrine = multirole_aircraft_designs
+	set_grand_doctrine = green_water
+	set_sub_doctrine = frigate_capitals
+	set_sub_doctrine = coastal_defense
+	if = { limit = { has_dlc = "La Resistance" }
+		create_intelligence_agency = { name = "Serviciul Român de Informații (SRI)" icon = GFX_intelligence_agency_logo_rom }
+		# Upgrades of the last twenty years were paid long ago: no charge and no change of opinion.
+		set_country_flag = MD_skip_treasury_cost
+		if = { limit = { has_idea = intelligence_community } set_variable = { mdr_2020_ic = intelligence_community_opinion } }
+		upgrade_intelligence_agency = upgrade_passive_defense
+		upgrade_intelligence_agency = upgrade_counter_terror_operations
+		upgrade_intelligence_agency = upgrade_training_centers
+		upgrade_intelligence_agency = upgrade_form_department
+		upgrade_intelligence_agency = upgrade_establish_cyber_operations_division
+		upgrade_intelligence_agency = upgrade_defensive_cyber_operations
+		if = { limit = { has_idea = intelligence_community } set_variable = { intelligence_community_opinion = mdr_2020_ic } clear_variable = mdr_2020_ic }
+		clr_country_flag = MD_skip_treasury_cost
+	}
+	# END make_2020_tech.py
+	complete_special_project = sp:sp_nuclear_energy
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		set_oob = "MDR20A_ROM_nsb"
+		add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = -13 producer = ROM variant_name = "TR-85M1 'Bizonul'" }
+		add_equipment_to_stockpile = { type = medium_tank_amphibious_chassis_0 amount = -100 producer = ROM variant_name = "TAB-71" }
+		add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis_0 amount = -4 producer = ROM variant_name = "TABC-79" }
+		add_equipment_to_stockpile = { type = medium_tank_aa_chassis_0 amount = -12 producer = ROM variant_name = "CA-95M" }
+		else = { set_oob = "MDR20A_ROM_nonnsb" }
+	}
+	set_naval_oob = "MDR20N_ROM"
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "MDR20V_ROM_bba"
+		else = { set_air_oob = "MDR20V_ROM_nonbba" }
+	}
+	set_variable = { mdr_2020_treasury = treasury }
+	complete_national_focus = ROM_political_scene
+	complete_national_focus = ROM_economy
+	complete_national_focus = ROM_armed_forces
+	complete_national_focus = ROM_political_parties
+	complete_national_focus = ROM_foundation_of_the_romanian_it_sector
+	complete_national_focus = ROM_army
+	complete_national_focus = ROM_air_force
+	complete_national_focus = ROM_navy
+	complete_national_focus = ROM_natural_resources
+	complete_national_focus = ROM_issue_of_corruption
+	complete_national_focus = ROM_national_liberal_party
+	set_variable = { treasury = mdr_2020_treasury }
+	clear_variable = mdr_2020_treasury
+	if = { limit = { has_idea = ROM_mineriad_legacy } remove_ideas = ROM_mineriad_legacy }
+	if = { limit = { has_idea = ROM_corruption_modifier } remove_ideas = ROM_corruption_modifier }
+	if = { limit = { NOT = { has_idea = ROM_anti_corruption_fight } } add_ideas = ROM_anti_corruption_fight }
+	kill_country_leader = yes
+	set_popularities = { democratic = 73 communism = 0 fascism = 0 neutrality = 20 nationalist = 7 }
+	set_politics = { ruling_party = democratic last_election = "2019.11.24" election_frequency = 60 elections_allowed = yes }
+	start_politics_input = yes
+	set_variable = { party_pop_array^0 = 0.12 }
+	set_variable = { party_pop_array^1 = 0.03 }
+	set_variable = { party_pop_array^2 = 0.33 }
+	set_variable = { party_pop_array^3 = 0.25 }
+	set_variable = { party_pop_array^14 = 0.08 }
+	set_variable = { party_pop_array^16 = 0.05 }
+	set_variable = { party_pop_array^18 = 0.07 }
+	set_variable = { party_pop_array^20 = 0.06 }
+	set_variable = { party_pop_array^21 = 0.01 }
+	set_variable = { ruling_party = 2 }
+	startup_politics = yes
+	set_variable = { term_limit = 2 }
+	set_variable = { current_term = 2 }
+	set_variable = { liberalism_leader = 4 }
+	set_variable = { conservatism_leader = 3 }
+	set_variable = { socialism_leader = 5 }
+	set_variable = { Neutral_conservatism_leader = 3 }
+	set_variable = { Nat_Populism_leader = 1 }
+	kill_country_leader = yes
+	create_country_leader = {
+		name = "Klaus Iohannis"
+		picture = "Klaus_Iohannis.dds"
+		ideology = liberalism
+		traits = { western_liberalism sly greedy backroom_backstabber }
+	}
+	if = { limit = { country_exists = USA } give_military_access = USA USA = { give_military_access = ROM } }
+	if = { limit = { country_exists = BEL } give_military_access = BEL BEL = { give_military_access = ROM } }
+	if = { limit = { country_exists = CAN } give_military_access = CAN CAN = { give_military_access = ROM } }
+	if = { limit = { country_exists = DEN } give_military_access = DEN DEN = { give_military_access = ROM } }
+	if = { limit = { country_exists = FRA } give_military_access = FRA FRA = { give_military_access = ROM } }
+	if = { limit = { country_exists = ICE } give_military_access = ICE ICE = { give_military_access = ROM } }
+	if = { limit = { country_exists = ITA } give_military_access = ITA ITA = { give_military_access = ROM } }
+	if = { limit = { country_exists = LUX } give_military_access = LUX LUX = { give_military_access = ROM } }
+	if = { limit = { country_exists = HOL } give_military_access = HOL HOL = { give_military_access = ROM } }
+	if = { limit = { country_exists = NRY } give_military_access = NRY NRY = { give_military_access = ROM } }
+	if = { limit = { country_exists = POR } give_military_access = POR POR = { give_military_access = ROM } }
+	if = { limit = { country_exists = ENG } give_military_access = ENG ENG = { give_military_access = ROM } }
+	if = { limit = { country_exists = GRE } give_military_access = GRE GRE = { give_military_access = ROM } }
+	if = { limit = { country_exists = TUR } give_military_access = TUR TUR = { give_military_access = ROM } }
+	if = { limit = { country_exists = GER } give_military_access = GER GER = { give_military_access = ROM } }
+	if = { limit = { country_exists = SPR } give_military_access = SPR SPR = { give_military_access = ROM } }
+	if = { limit = { country_exists = CZE } give_military_access = CZE CZE = { give_military_access = ROM } }
+	if = { limit = { country_exists = HUN } give_military_access = HUN HUN = { give_military_access = ROM } }
+	if = { limit = { country_exists = POL } give_military_access = POL POL = { give_military_access = ROM } }
+	if = { limit = { country_exists = SLO } give_military_access = SLO SLO = { give_military_access = ROM } }
+	if = { limit = { country_exists = SLV } give_military_access = SLV SLV = { give_military_access = ROM } }
+	complete_national_focus = ROM_maintain_the_role_of_the_state
+}

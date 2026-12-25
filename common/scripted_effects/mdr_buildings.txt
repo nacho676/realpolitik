@@ -329,7 +329,7 @@ mdr_buildings_monthly = {
 		}
 		if = { limit = { check_variable = { building_level@mdr_desalination_plant > 0 } }
 			if = { limit = { has_state_flag = mdr_soil_poor NOT = { has_state_flag = mdr_soil_irrigated } }
-				remove_dynamic_modifier = { modifier = mdr_soil_poor }
+				if = { limit = { has_dynamic_modifier = { modifier = mdr_soil_poor } } remove_dynamic_modifier = { modifier = mdr_soil_poor } }
 				set_state_flag = mdr_soil_irrigated
 			}
 			if = { limit = { NOT = { has_state_flag = mdr_arable_land } }

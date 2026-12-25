@@ -11,7 +11,7 @@ focus_tree = {
 			original_tag = MNT
 		}
 	}
-	continuous_focus_position = { x = 400 y = 700 }
+	continuous_focus_position = { x = 2208 y = 976 }
 
 
 	focus = {
@@ -1224,6 +1224,7 @@ focus_tree = {
 
 	focus = {
 		id = MNT_american_inv
+		available = { mdr_2020_open_road = yes }
 		icon = align_to_america
 
 		x = -3
@@ -1271,18 +1272,20 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_INVESTMENTS }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_war_with = GER
 				NOT = { country_exists = GER }
 			}
-		}
+		} } } # end 2020
 
-		completion_reward = {
+		completion_reward = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: done in history in 2020 (make_scenario_2020.py)
 			log = "[GetDateText]: [Root.GetName]: Focus MNT_german_inv"
 			GER = { country_event = Montenegro.1 }
 			custom_effect_tooltip = TT_IF_THEY_ACCEPT
 			custom_effect_tooltip = MNT_investment_accept_tt
+} # end 2020 reward
 		}
 
 		ai_will_do = {
@@ -1304,7 +1307,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_TRADE }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_war_with = ITA
 				NOT = { country_exists = ITA }
@@ -1313,7 +1317,7 @@ focus_tree = {
 				has_war_with = FRA
 				NOT = { country_exists = FRA }
 			}
-		}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus MNT_european_trade"
@@ -1364,7 +1368,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_war_with = CHI
 				NOT = { country_exists = CHI }
@@ -1373,7 +1378,7 @@ focus_tree = {
 				has_war_with = SOV
 				NOT = { country_exists = SOV }
 			}
-		}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus MNT_eyes_on_east"
@@ -1406,6 +1411,7 @@ focus_tree = {
 
 	focus = {
 		id = MNT_seek_serb_trade
+		available = { mdr_2020_open_road = yes }
 		icon = align_to_serbia
 
 		x = 1
@@ -1464,14 +1470,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_TRADE }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_war_with = SOV
 				NOT = { country_exists = SOV }
 			}
-		}
+		} } } # end 2020
 
-		completion_reward = {
+		completion_reward = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: done in history in 2020 (make_scenario_2020.py)
 			log = "[GetDateText]: [Root.GetName]: Focus MNT_seek_rus_trade"
 			add_opinion_modifier = {
 				target = SOV
@@ -1487,6 +1494,7 @@ focus_tree = {
 					modifier = improve_trade
 				}
 			}
+} # end 2020 reward
 		}
 
 		ai_will_do = {
@@ -1508,12 +1516,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_INVESTMENTS FOCUS_FILTER_INFRASTRUCTURE }
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				has_war_with = CHI
 				NOT = { country_exists = CHI }
 			}
-		}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus MNT_chinese_infra"
@@ -1527,6 +1536,8 @@ focus_tree = {
 
 	focus = {
 		id = MNT_questio_of_direction
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = molotov_ribbentrop_pact
 
 		x = 0
@@ -1565,7 +1576,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { mdr_2020_open_road = yes
 			OR = {
 				SER = {
 					MNT = { influence_higher_15 = yes }
@@ -1712,6 +1723,7 @@ focus_tree = {
 
 	focus = {
 		id = MNT_free_harbour
+		available = { mdr_2020_open_road = yes }
 		icon = goal_JAP_information_freedom
 
 		x = 0
@@ -1811,6 +1823,9 @@ focus_tree = {
 
 	focus = {
 		id = MNT_european_intragrate
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_the_european_social_democrat_model
 
 		x = -3
@@ -1879,6 +1894,8 @@ focus_tree = {
 
 	focus = {
 		id = MNT_nato_affairs
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = nato_nation
 
 		x = -4
@@ -1913,6 +1930,8 @@ focus_tree = {
 
 	focus = {
 		id = MNT_eu_model
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = European_Society
 
 		x = -2
@@ -1952,6 +1971,8 @@ focus_tree = {
 
 	focus = {
 		id = MNT_nato_aspiration
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = nato_protect_geo
 
 		x = -3
@@ -1984,6 +2005,8 @@ focus_tree = {
 
 	focus = {
 		id = MNT_independent_politics
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = MNT_montenegro_coat
 
 		x = -4
@@ -2898,6 +2921,9 @@ focus_tree = {
 
 	focus = {
 		id = MNT_dukanovic_rule
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = MNT_dukanovic
 
 		x = 0

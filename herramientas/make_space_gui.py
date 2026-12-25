@@ -47,7 +47,7 @@ REAL_NAMES = {
     "SAF": "SANSA", "MAY": "MYSA", "VEN": "ABAE", "BOL": "ABE", "NZL": "NZSA", "LUX": "LSA", "POL": "POLSA",
     "GRE": "Hellenic Space Center", "KAZ": "Kazcosmos", "AZE": "Azercosmos", "NKO": "NADA", "VIE": "VNSC", "TAI": "NSPO",
 }
-OPEN = "NOT = { " + " ".join(f"has_country_flag = mdr_{c[0]}_open" for c in space_program.COLONY_KEYS) + " } has_country_flag = mdr_space_open check_variable = { var_open_MD_space_gui = 2 } has_country_flag = open_MD_countrymissilesview"
+OPEN = "NOT = { OR = { " + " ".join(f"has_country_flag = mdr_{c[0]}_open" for c in space_program.COLONY_KEYS) + " } } has_country_flag = mdr_space_open check_variable = { var_open_MD_space_gui = 2 } has_country_flag = open_MD_countrymissilesview"
 
 
 def text(name, x, y, w, h, font, key, fmt="left", tip=None):
@@ -358,7 +358,7 @@ PAGE_EFFECTS = {
     "none": "\t\t\tmdr_space_found_click = {\n\t\t\t\tset_country_flag = mdr_space_naming\n\t\t\t\tadd_to_variable = { global.international_systems_updated = 1 }\n\t\t\t}\n",
 }
 PAGE_TRIGGERS = {
-    "summary": "\t\t\tmdr_space_lease_visible = { check_variable = { mdr_space_leased_levels > 0 } }\n\t\t\tmdr_space_picture_usa_visible = { original_tag = USA }\n\t\t\tmdr_space_picture_chi_visible = { original_tag = CHI }\n\t\t\tmdr_space_picture_sov_visible = { original_tag = SOV }\n\t\t\tmdr_space_picture_any_visible = { NOT = { original_tag = USA original_tag = CHI original_tag = SOV } }\n" + LOGO_TRIGGERS,
+    "summary": "\t\t\tmdr_space_lease_visible = { check_variable = { mdr_space_leased_levels > 0 } }\n\t\t\tmdr_space_picture_usa_visible = { original_tag = USA }\n\t\t\tmdr_space_picture_chi_visible = { original_tag = CHI }\n\t\t\tmdr_space_picture_sov_visible = { original_tag = SOV }\n\t\t\tmdr_space_picture_any_visible = { NOT = { OR = { original_tag = USA original_tag = CHI original_tag = SOV } } }\n" + LOGO_TRIGGERS,
     "finance": "".join(f"\t\t\tmdr_space_budget_minus{s}_click_enabled = {{ check_variable = {{ mdr_space_budget > 0 }} }}\n\t\t\tmdr_space_budget_plus{s}_click_enabled = {{ check_variable = {{ mdr_space_budget < 500 }} }}\n" for s in ("", "_shift", "_control")),
     "none": "\t\t\tmdr_space_found_click_enabled = { mdr_space_can_create = yes }\n",
 }

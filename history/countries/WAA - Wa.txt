@@ -1,0 +1,264 @@
+capital = 497
+2000.1.1 = {
+	set_variable = { currency_strength = 0.65 }
+	set_cosmetic_tag = WAA_AUTH_S
+	set_variable = { dynamic_flag_variant = 3 }
+	set_country_flag = dynamic_flag
+	oob = "WAA_2000"
+
+	set_variable = { gdp_per_capita = 0.8 }
+
+	add_ideas = {
+		partially_nationalized_healthcare
+		balanced_protections
+		standard_maintenance
+		us_dollar
+		light_regulations
+
+		corruption_level_07
+		Ethnic_Insurgencies
+		child_soldiers
+		Chinese_Involvement
+		non_state_actor
+		WAA_Narcotics_Producer
+		export_economy
+		stable_growth
+		defence_06
+		edu_03
+		health_03
+		social_03
+		bureau_02
+		police_02
+		draft_army
+		volunteer_women
+		farmers
+		the_military
+		landowners
+		officer_basic_training
+		pluralist
+		no_currency_backing
+	}
+
+	add_opinion_modifier = { target = SHN modifier = historic_enemies }
+	reverse_add_opinion_modifier = { target = SHN modifier = historic_enemies }
+	add_opinion_modifier = { target = CHI modifier = historic_friends }
+	reverse_add_opinion_modifier = { target = CHI modifier = historic_friends }
+	add_opinion_modifier = { target = CHI modifier = cultural_bond }
+	reverse_add_opinion_modifier = { target = CHI modifier = cultural_bond }
+	add_opinion_modifier = { target = CHI modifier = large_commercial_relations }
+	reverse_add_opinion_modifier = { target = CHI modifier = opium_trade_china }
+	reverse_add_opinion_modifier = { target = USA modifier = opium_trade_usa }
+	reverse_add_opinion_modifier = { target = SIA modifier = meth_trade_thailand }
+
+	diplomatic_relation = {
+		country = BRM
+		relation = military_access
+		active = yes
+	}
+	# Starting tech
+	set_technology = {
+
+		railway_system_01 = 1
+		infantry_mass_assault = 1
+		early_guerilla_warfare = 1
+
+		infantry_weapons_1 = 1
+		Anti_tank_1 = 1
+		util_vehicle_1 = 1
+
+		basic_computing = 1
+		integrated_circuit = 1
+		computing_1 = 1
+		radar = 1
+		internet_1 = 1 	#1G
+		fuel_silos = 1
+	}
+
+	if = {
+		limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_1 = 1
+			encryption_1 = 1
+		}
+	}
+	if = {
+		limit = { has_dlc = "No Step Back" }
+
+		set_technology = {
+			nsb_Anti_Air_0 = 1
+		}
+		else = {
+			set_technology = {
+				Anti_Air_0 = 1
+			}
+		}
+	}
+
+	#Influence system
+	init_influence = yes
+	set_variable = { domestic_influence_amount = 146 }
+	add_to_array = { influence_array = CHI.id }
+	add_to_array = { influence_array_val = 120 }
+	add_to_array = { influence_array = BRM.id }
+	add_to_array = { influence_array_val = 34 }
+
+	sort_influence = yes
+
+	#Child Soldiers
+	set_country_flag = Conscripting_Child_Soldiers
+	set_variable = { var = child_soldiers value = 2000 }
+	set_variable = { var = child_soldiers_recruitment value = 10 }
+
+	set_country_flag = ceasefire
+
+	set_rule = {
+		can_create_factions = no
+		can_join_factions = no
+	}
+
+	### Economy
+	set_variable = { var = debt value = 0 }
+	set_variable = { var = treasury value = 5 }
+	set_variable = { var = corporate_tax_rate value = 5 }
+	set_variable = { var = population_tax_rate value = 14 }
+	set_variable = { var = int_investments value = 0 }
+	set_variable = { overall_productivity = 363 }
+
+	set_popularities = {
+		democratic = 0.0
+		communism = 100
+		fascism = 0.0
+		neutrality = 0.0
+		nationalist = 0.0
+	}
+	set_politics = {
+		ruling_party = communism
+		last_election = "1999.1.10"
+		election_frequency = 48
+		elections_allowed = no
+	}
+
+	start_politics_input = yes
+
+	### Party Popularities
+	set_variable = { party_pop_array^4 = 1 } #communist_state
+
+	### Ruling Party
+	set_variable = { ruling_party = 4 }
+
+	startup_politics = yes
+
+	### Banned Parties & Balance
+	set_partyall_banned = yes
+	add_political_power = 300
+
+	create_country_leader = {
+		name = "Bao Youxiang"
+		picture = "Bao_Youxiang.dds"
+		ideology = communist_state
+		traits = {
+			emerging_communist_state
+			legendary_guerrilla_leader
+			pro_china
+		}
+	}
+
+	recruit_character = WAA_wei_hsuehkang
+	recruit_character = WAA_yang_guojong
+	recruit_character = WAA_air_chief
+
+	# Relation Starting Configuration (moved from on_startup)
+	add_opinion_modifier = { target = CUB modifier = sanctions }
+	add_relation_modifier = { target = USA modifier = USA_World_Economical_Relations }
+	add_relation_modifier = { target = SOV modifier = SOV_World_Economical_Relations }
+	add_relation_modifier = { target = CHI modifier = CHI_World_Economical_Relations }
+	add_relation_modifier = { target = FRA modifier = FRA_World_Economical_Relations }
+	add_relation_modifier = { target = GER modifier = GER_World_Economical_Relations }
+	add_relation_modifier = { target = ENG modifier = ENG_World_Economical_Relations }
+	add_relation_modifier = { target = SPR modifier = SPR_World_Economical_Relations }
+	add_relation_modifier = { target = ITA modifier = ITA_World_Economical_Relations }
+	add_relation_modifier = { target = UKR modifier = UKR_world_economical_relations }
+	add_relation_modifier = { target = ISR modifier = ISR_World_Economical_Relations }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists }
+	add_opinion_modifier = { target = TTP modifier = AlQaida_Are_Terrorists_Trade }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists }
+	add_opinion_modifier = { target = TAL modifier = Taliban_Are_Terrorists_Trade }
+	set_variable = { cb_policy_rate = 3 }
+}
+
+# Realpolitik 2020 start (herramientas/make_scenario_2020.py)
+2020.8.17 = {
+	# BEGIN make_2020_tech.py (do not edit by hand)
+	set_technology = {
+		AT_upgrade_1 = 1 Anti_tank_2 = 1 Heavy_Anti_tank_1 = 1 Heavy_Anti_tank_2 = 1 IMV_3 = 1 IMV_4 = 1 agriculture_1 = 1 agriculture_2 = 1 body_armor_1 = 1
+		camouflage_1 = 1 camouflage_2 = 1 cnc_equipment_1 = 1 cnc_equipment_2 = 1 cnc_equipment_3 = 1 combat_eng_equipment = 1 computing_2 = 1 computing_3 = 1 construction1 = 1
+		construction2 = 1 early_renewables = 1 edge = 1 electrification_1 = 1 energy_efficiency = 1 energy_efficiency2 = 1 excavation1 = 1 excavation2 = 1 fuel_efficiency = 1
+		fuel_refining = 1 fuel_refining2 = 1 genetics_1 = 1 genetics_2 = 1 gprs = 1 infantry_weapons_2 = 1 infantry_weapons_3 = 1 infantry_weapons_4 = 1 internet_2 = 1
+		internet_3 = 1 internet_access_1 = 1 land_fort_building_1 = 1 mdr_adapt_tech_1 = 1 mdr_ammo_tech_1 = 1 mdr_ammo_tech_2 = 1 mdr_ammo_tech_3 = 1 mdr_ammo_tech_4 = 1 mdr_clean_tech_1 = 1
+		microprocessors = 1 night_vision_1 = 1 night_vision_2 = 1 night_vision_3 = 1 railway_system_02 = 1 railway_system_03 = 1 renewables = 1 special_forces_tech_1 = 1 special_forces_tech_2 = 1
+		special_forces_tech_3 = 1 special_forces_tech_4 = 1 squad_automatic_weapon = 1 stronghold_building_1 = 1 support_weapons = 1 support_weapons2 = 1 support_weapons3 = 1 tandem_charge_warheads = 1 umts = 1
+		util_vehicle_2 = 1 util_vehicle_3 = 1 util_vehicle_4 = 1
+		popup = no
+	}
+	if = { limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			nsb_AA_autocannon_1 = 1 nsb_AA_autocannon_2 = 1 nsb_AA_upgrade_1 = 1 nsb_Anti_Air_1 = 1 nsb_SHORAD_missile_1 = 1 nsb_SHORAD_missile_2 = 1 nsb_artillery_1 = 1 nsb_artillery_2 = 1 nsb_artillery_ammo_1 = 1
+			nsb_artillery_ammo_2 = 1 nsb_arty_upgrade_1 = 1 nsb_barrel_conversions = 1 nsb_dual_role_missile_1 = 1 nsb_dual_role_missile_2 = 1 nsb_fire_modes_1 = 1 nsb_gun_technology_1 = 1 nsb_gun_technology_2 = 1 nsb_special_ammo_1 = 1
+			nsb_special_ammo_2 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "No Step Back" } }
+		set_technology = {
+			AA_upgrade_1 = 1 Anti_Air_1 = 1 SP_Anti_Air_0 = 1 SP_Anti_Air_1 = 1 SP_R_arty_0 = 1 SP_R_arty_1 = 1 SP_arty_0 = 1 SP_arty_1 = 1 arty_upgrade_1 = 1
+			tech_arty_0 = 1 tech_arty_1 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_2 = 1 decryption_3 = 1 encryption_2 = 1 encryption_3 = 1
+			popup = no
+		}
+	}
+	set_grand_doctrine = guerrilla_warfare
+	set_sub_doctrine = decentralized_command
+	add_mastery = { amount = 130 sub_doctrine = decentralized_command }
+	set_sub_doctrine = dedicated_guerrilla_fighters
+	add_mastery = { amount = 130 sub_doctrine = dedicated_guerrilla_fighters }
+	set_sub_doctrine = insurgent_operations
+	add_mastery = { amount = 130 sub_doctrine = insurgent_operations }
+	set_sub_doctrine = scavenging_supply_theory
+	add_mastery = { amount = 130 sub_doctrine = scavenging_supply_theory }
+	set_sub_doctrine = reduced_leadership_standards
+	add_mastery = { amount = 130 sub_doctrine = reduced_leadership_standards }
+	set_sub_doctrine = low_technology_army
+	add_mastery = { amount = 130 sub_doctrine = low_technology_army }
+	# END make_2020_tech.py
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		set_oob = "MDR20A_WAA_nsb"
+		else = { set_oob = "MDR20A_WAA_nonnsb" }
+	}
+	if = { limit = { NOT = { has_idea = child_soldiers } } add_ideas = child_soldiers }
+	kill_country_leader = yes
+	set_popularities = { democratic = 0 communism = 100 fascism = 0 neutrality = 0 nationalist = 0 }
+	set_politics = { ruling_party = communism last_election = "2017.8.17" election_frequency = 48 elections_allowed = no }
+	start_politics_input = yes
+	set_variable = { party_pop_array^4 = 1 }
+	set_variable = { ruling_party = 4 }
+	set_country_flag = free_allow_parties
+	set_partyall_allowed = yes
+	set_country_flag = free_ban_parties
+	set_partyall_banned = yes
+	startup_politics = yes
+	set_variable = { term_limit = 0 }
+	set_variable = { current_term = 1 }
+	kill_country_leader = yes
+	create_country_leader = {
+		name = "Bao Youxiang"
+		picture = "Bao_Youxiang.dds"
+		ideology = communist_state
+		traits = { emerging_communist_state legendary_guerrilla_leader pro_china }
+	}
+}

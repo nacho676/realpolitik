@@ -55,7 +55,7 @@ scripted_gui = {
 			mdr_mn_pg_6_click = { set_variable = { mdr_mnc_page = 6 } international_systems_update = yes }
 			mdr_mn_nat_exxonmobil_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize exxonmobil"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_exxonmobil }
 				multiply_temp_variable = { mdr_rep_loss = 12.157 }
 				add_to_variable = { mdr_mnc_exxonmobil_nat = mdr_mnc_exxonmobil }
@@ -68,11 +68,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 1 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_exxonmobil_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite exxonmobil"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -87,7 +88,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_shell_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize shell"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_shell }
 				multiply_temp_variable = { mdr_rep_loss = 7.878 }
 				add_to_variable = { mdr_mnc_shell_nat = mdr_mnc_shell }
@@ -100,11 +101,12 @@ scripted_gui = {
 				if = { limit = { country_exists = HOL }
 					HOL = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 2 } set_temp_variable = { mdr_wn_in_other = HOL.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_shell_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite shell"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = HOL.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -119,7 +121,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_bp_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize bp"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_bp }
 				multiply_temp_variable = { mdr_rep_loss = 7.628 }
 				add_to_variable = { mdr_mnc_bp_nat = mdr_mnc_bp }
@@ -132,11 +134,12 @@ scripted_gui = {
 				if = { limit = { country_exists = ENG }
 					ENG = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 3 } set_temp_variable = { mdr_wn_in_other = ENG.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_bp_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite bp"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = ENG.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -151,7 +154,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_total_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize total"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_total }
 				multiply_temp_variable = { mdr_rep_loss = 4.487 }
 				add_to_variable = { mdr_mnc_total_nat = mdr_mnc_total }
@@ -164,11 +167,12 @@ scripted_gui = {
 				if = { limit = { country_exists = FRA }
 					FRA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 4 } set_temp_variable = { mdr_wn_in_other = FRA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_total_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite total"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = FRA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -183,7 +187,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_chevron_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize chevron"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_chevron }
 				multiply_temp_variable = { mdr_rep_loss = 4.762 }
 				add_to_variable = { mdr_mnc_chevron_nat = mdr_mnc_chevron }
@@ -196,11 +200,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 5 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_chevron_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite chevron"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -215,7 +220,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_eni_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize eni"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_eni }
 				multiply_temp_variable = { mdr_rep_loss = 4.647 }
 				add_to_variable = { mdr_mnc_eni_nat = mdr_mnc_eni }
@@ -228,11 +233,12 @@ scripted_gui = {
 				if = { limit = { country_exists = ITA }
 					ITA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 6 } set_temp_variable = { mdr_wn_in_other = ITA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_eni_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite eni"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = ITA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -247,7 +253,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_repsol_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize repsol"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_repsol }
 				multiply_temp_variable = { mdr_rep_loss = 2.244 }
 				add_to_variable = { mdr_mnc_repsol_nat = mdr_mnc_repsol }
@@ -260,11 +266,12 @@ scripted_gui = {
 				if = { limit = { country_exists = SPR }
 					SPR = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 7 } set_temp_variable = { mdr_wn_in_other = SPR.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_repsol_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite repsol"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = SPR.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -279,7 +286,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_lukoil_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize lukoil"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_lukoil }
 				multiply_temp_variable = { mdr_rep_loss = 9.615 }
 				add_to_variable = { mdr_mnc_lukoil_nat = mdr_mnc_lukoil }
@@ -292,11 +299,12 @@ scripted_gui = {
 				if = { limit = { country_exists = SOV }
 					SOV = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 8 } set_temp_variable = { mdr_wn_in_other = SOV.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_lukoil_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite lukoil"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = SOV.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -311,7 +319,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_bhp_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize bhp"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_bhp }
 				multiply_temp_variable = { mdr_rep_loss = 2.219 }
 				add_to_variable = { mdr_mnc_bhp_nat = mdr_mnc_bhp }
@@ -324,11 +332,12 @@ scripted_gui = {
 				if = { limit = { country_exists = AST }
 					AST = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 9 } set_temp_variable = { mdr_wn_in_other = AST.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_bhp_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite bhp"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = AST.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -343,7 +352,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_riotinto_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize riotinto"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_riotinto }
 				multiply_temp_variable = { mdr_rep_loss = 1.635 }
 				add_to_variable = { mdr_mnc_riotinto_nat = mdr_mnc_riotinto }
@@ -356,11 +365,12 @@ scripted_gui = {
 				if = { limit = { country_exists = ENG }
 					ENG = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 10 } set_temp_variable = { mdr_wn_in_other = ENG.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_riotinto_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite riotinto"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = ENG.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -375,7 +385,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_angloamerican_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize angloamerican"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_angloamerican }
 				multiply_temp_variable = { mdr_rep_loss = 2.244 }
 				add_to_variable = { mdr_mnc_angloamerican_nat = mdr_mnc_angloamerican }
@@ -388,11 +398,12 @@ scripted_gui = {
 				if = { limit = { country_exists = ENG }
 					ENG = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 11 } set_temp_variable = { mdr_wn_in_other = ENG.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_angloamerican_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite angloamerican"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = ENG.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -407,7 +418,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_glencore_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize glencore"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_glencore }
 				multiply_temp_variable = { mdr_rep_loss = 0.962 }
 				add_to_variable = { mdr_mnc_glencore_nat = mdr_mnc_glencore }
@@ -420,11 +431,12 @@ scripted_gui = {
 				if = { limit = { country_exists = SWI }
 					SWI = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 12 } set_temp_variable = { mdr_wn_in_other = SWI.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_glencore_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite glencore"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = SWI.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -439,7 +451,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_freeport_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize freeport"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_freeport }
 				multiply_temp_variable = { mdr_rep_loss = 0.412 }
 				add_to_variable = { mdr_mnc_freeport_nat = mdr_mnc_freeport }
@@ -452,11 +464,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 13 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_freeport_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite freeport"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -471,7 +484,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_cogema_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize cogema"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_cogema }
 				multiply_temp_variable = { mdr_rep_loss = 1.731 }
 				add_to_variable = { mdr_mnc_cogema_nat = mdr_mnc_cogema }
@@ -484,11 +497,12 @@ scripted_gui = {
 				if = { limit = { country_exists = FRA }
 					FRA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 14 } set_temp_variable = { mdr_wn_in_other = FRA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_cogema_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite cogema"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = FRA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -503,7 +517,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_cameco_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize cameco"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_cameco }
 				multiply_temp_variable = { mdr_rep_loss = 0.481 }
 				add_to_variable = { mdr_mnc_cameco_nat = mdr_mnc_cameco }
@@ -516,11 +530,12 @@ scripted_gui = {
 				if = { limit = { country_exists = CAN }
 					CAN = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 15 } set_temp_variable = { mdr_wn_in_other = CAN.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_cameco_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite cameco"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = CAN.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -548,11 +563,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 16 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_cargill_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite cargill"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -580,11 +596,12 @@ scripted_gui = {
 				if = { limit = { country_exists = SWI }
 					SWI = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 17 } set_temp_variable = { mdr_wn_in_other = SWI.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_nestle_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite nestle"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = SWI.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -612,11 +629,12 @@ scripted_gui = {
 				if = { limit = { country_exists = HOL }
 					HOL = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 18 } set_temp_variable = { mdr_wn_in_other = HOL.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_unilever_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite unilever"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = HOL.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -644,11 +662,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 19 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_cocacola_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite cocacola"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -676,11 +695,12 @@ scripted_gui = {
 				if = { limit = { country_exists = JAP }
 					JAP = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 20 } set_temp_variable = { mdr_wn_in_other = JAP.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_toyota_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite toyota"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = JAP.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -708,11 +728,12 @@ scripted_gui = {
 				if = { limit = { country_exists = GER }
 					GER = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 21 } set_temp_variable = { mdr_wn_in_other = GER.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_volkswagen_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite volkswagen"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = GER.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -740,11 +761,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 22 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_gm_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite gm"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -772,11 +794,12 @@ scripted_gui = {
 				if = { limit = { country_exists = GER }
 					GER = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 23 } set_temp_variable = { mdr_wn_in_other = GER.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_siemens_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite siemens"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = GER.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -804,11 +827,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 24 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_walmart_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite walmart"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -836,11 +860,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 25 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_intel_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite intel"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -868,11 +893,12 @@ scripted_gui = {
 				if = { limit = { country_exists = KOR }
 					KOR = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 26 } set_temp_variable = { mdr_wn_in_other = KOR.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_samsung_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite samsung"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = KOR.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -900,11 +926,12 @@ scripted_gui = {
 				if = { limit = { country_exists = TAI }
 					TAI = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 27 } set_temp_variable = { mdr_wn_in_other = TAI.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_foxconn_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite foxconn"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = TAI.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -932,11 +959,12 @@ scripted_gui = {
 				if = { limit = { country_exists = FIN }
 					FIN = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 28 } set_temp_variable = { mdr_wn_in_other = FIN.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_nokia_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite nokia"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = FIN.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -951,7 +979,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_petrochina_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize petrochina"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_petrochina }
 				multiply_temp_variable = { mdr_rep_loss = 16.758 }
 				add_to_variable = { mdr_mnc_petrochina_nat = mdr_mnc_petrochina }
@@ -964,11 +992,12 @@ scripted_gui = {
 				if = { limit = { country_exists = CHI }
 					CHI = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 29 } set_temp_variable = { mdr_wn_in_other = CHI.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_petrochina_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite petrochina"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = CHI.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -983,7 +1012,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_gazprom_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize gazprom"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_gazprom }
 				multiply_temp_variable = { mdr_rep_loss = 4.882 }
 				add_to_variable = { mdr_mnc_gazprom_nat = mdr_mnc_gazprom }
@@ -996,11 +1025,12 @@ scripted_gui = {
 				if = { limit = { country_exists = SOV }
 					SOV = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 30 } set_temp_variable = { mdr_wn_in_other = SOV.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_gazprom_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite gazprom"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = SOV.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1015,7 +1045,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_aramco_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize aramco"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_aramco }
 				multiply_temp_variable = { mdr_rep_loss = 13.811 }
 				add_to_variable = { mdr_mnc_aramco_nat = mdr_mnc_aramco }
@@ -1028,11 +1058,12 @@ scripted_gui = {
 				if = { limit = { country_exists = SAU }
 					SAU = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 31 } set_temp_variable = { mdr_wn_in_other = SAU.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_aramco_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite aramco"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = SAU.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1047,7 +1078,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_petrobras_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize petrobras"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_petrobras }
 				multiply_temp_variable = { mdr_rep_loss = 12.981 }
 				add_to_variable = { mdr_mnc_petrobras_nat = mdr_mnc_petrobras }
@@ -1060,11 +1091,12 @@ scripted_gui = {
 				if = { limit = { country_exists = BRA }
 					BRA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 32 } set_temp_variable = { mdr_wn_in_other = BRA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_petrobras_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite petrobras"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = BRA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1079,7 +1111,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_equinor_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize equinor"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_equinor }
 				multiply_temp_variable = { mdr_rep_loss = 6.154 }
 				add_to_variable = { mdr_mnc_equinor_nat = mdr_mnc_equinor }
@@ -1092,11 +1124,12 @@ scripted_gui = {
 				if = { limit = { country_exists = NRY }
 					NRY = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 33 } set_temp_variable = { mdr_wn_in_other = NRY.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_equinor_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite equinor"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = NRY.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1111,7 +1144,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_rosatom_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize rosatom"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_rosatom }
 				multiply_temp_variable = { mdr_rep_loss = 1.573 }
 				add_to_variable = { mdr_mnc_rosatom_nat = mdr_mnc_rosatom }
@@ -1124,11 +1157,12 @@ scripted_gui = {
 				if = { limit = { country_exists = SOV }
 					SOV = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 34 } set_temp_variable = { mdr_wn_in_other = SOV.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_rosatom_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite rosatom"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = SOV.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1143,7 +1177,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_kazatomprom_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize kazatomprom"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_kazatomprom }
 				multiply_temp_variable = { mdr_rep_loss = 1.923 }
 				add_to_variable = { mdr_mnc_kazatomprom_nat = mdr_mnc_kazatomprom }
@@ -1156,11 +1190,12 @@ scripted_gui = {
 				if = { limit = { country_exists = KAZ }
 					KAZ = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 35 } set_temp_variable = { mdr_wn_in_other = KAZ.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_kazatomprom_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite kazatomprom"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = KAZ.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1175,7 +1210,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_northern_re_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize northern_re"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_northern_re }
 				multiply_temp_variable = { mdr_rep_loss = 0.481 }
 				add_to_variable = { mdr_mnc_northern_re_nat = mdr_mnc_northern_re }
@@ -1188,11 +1223,12 @@ scripted_gui = {
 				if = { limit = { country_exists = CHI }
 					CHI = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 36 } set_temp_variable = { mdr_wn_in_other = CHI.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_northern_re_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite northern_re"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = CHI.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1207,7 +1243,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_lynas_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize lynas"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_lynas }
 				multiply_temp_variable = { mdr_rep_loss = 0.481 }
 				add_to_variable = { mdr_mnc_lynas_nat = mdr_mnc_lynas }
@@ -1220,11 +1256,12 @@ scripted_gui = {
 				if = { limit = { country_exists = AST }
 					AST = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 37 } set_temp_variable = { mdr_wn_in_other = AST.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_lynas_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite lynas"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = AST.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1239,7 +1276,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_albemarle_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize albemarle"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_albemarle }
 				multiply_temp_variable = { mdr_rep_loss = 0.481 }
 				add_to_variable = { mdr_mnc_albemarle_nat = mdr_mnc_albemarle }
@@ -1252,11 +1289,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 38 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_albemarle_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite albemarle"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1271,7 +1309,7 @@ scripted_gui = {
 			}
 			mdr_mn_nat_sqm_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab nationalize sqm"
-				add_political_power = -50
+				mdr_mnc_pay_nat_ext = yes
 				set_temp_variable = { mdr_rep_loss = mdr_mnc_sqm }
 				multiply_temp_variable = { mdr_rep_loss = 0.641 }
 				add_to_variable = { mdr_mnc_sqm_nat = mdr_mnc_sqm }
@@ -1284,11 +1322,12 @@ scripted_gui = {
 				if = { limit = { country_exists = CHL }
 					CHL = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 39 } set_temp_variable = { mdr_wn_in_other = CHL.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_sqm_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite sqm"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = CHL.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1316,11 +1355,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 40 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_adm_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite adm"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1348,11 +1388,12 @@ scripted_gui = {
 				if = { limit = { country_exists = SWI }
 					SWI = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 41 } set_temp_variable = { mdr_wn_in_other = SWI.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_syngenta_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite syngenta"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = SWI.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1380,11 +1421,12 @@ scripted_gui = {
 				if = { limit = { country_exists = RAJ }
 					RAJ = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 42 } set_temp_variable = { mdr_wn_in_other = RAJ.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_tata_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite tata"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = RAJ.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1412,11 +1454,12 @@ scripted_gui = {
 				if = { limit = { country_exists = CHI }
 					CHI = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 43 } set_temp_variable = { mdr_wn_in_other = CHI.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_byd_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite byd"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = CHI.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1444,11 +1487,12 @@ scripted_gui = {
 				if = { limit = { country_exists = CHI }
 					CHI = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 44 } set_temp_variable = { mdr_wn_in_other = CHI.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_catl_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite catl"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = CHI.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1476,11 +1520,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 45 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_tesla_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite tesla"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1508,11 +1553,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 46 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_boeing_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite boeing"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1540,11 +1586,12 @@ scripted_gui = {
 				if = { limit = { country_exists = FRA }
 					FRA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 47 } set_temp_variable = { mdr_wn_in_other = FRA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_airbus_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite airbus"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = FRA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1572,11 +1619,12 @@ scripted_gui = {
 				if = { limit = { country_exists = CHI }
 					CHI = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 48 } set_temp_variable = { mdr_wn_in_other = CHI.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_huawei_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite huawei"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = CHI.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1604,11 +1652,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 49 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_microsoft_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite microsoft"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1636,11 +1685,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 50 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_apple_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite apple"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1668,11 +1718,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 51 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_google_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite google"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1700,11 +1751,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 52 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_meta_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite meta"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1732,11 +1784,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 53 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_amazon_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite amazon"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1764,11 +1817,12 @@ scripted_gui = {
 				if = { limit = { country_exists = TAI }
 					TAI = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 54 } set_temp_variable = { mdr_wn_in_other = TAI.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_tsmc_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite tsmc"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = TAI.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1796,11 +1850,12 @@ scripted_gui = {
 				if = { limit = { country_exists = HOL }
 					HOL = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 55 } set_temp_variable = { mdr_wn_in_other = HOL.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_asml_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite asml"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = HOL.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1828,11 +1883,12 @@ scripted_gui = {
 				if = { limit = { country_exists = DEN }
 					DEN = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 56 } set_temp_variable = { mdr_wn_in_other = DEN.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_maersk_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite maersk"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = DEN.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1860,11 +1916,12 @@ scripted_gui = {
 				if = { limit = { country_exists = CHI }
 					CHI = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 57 } set_temp_variable = { mdr_wn_in_other = CHI.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_cosco_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite cosco"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = CHI.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1892,11 +1949,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 58 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_pfizer_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite pfizer"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1924,11 +1982,12 @@ scripted_gui = {
 				if = { limit = { country_exists = ENG }
 					ENG = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 59 } set_temp_variable = { mdr_wn_in_other = ENG.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_astrazeneca_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite astrazeneca"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = ENG.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1956,11 +2015,12 @@ scripted_gui = {
 				if = { limit = { country_exists = USA }
 					USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 60 } set_temp_variable = { mdr_wn_in_other = USA.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_moderna_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite moderna"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = USA.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -1988,11 +2048,12 @@ scripted_gui = {
 				if = { limit = { country_exists = CHI }
 					CHI = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 				}
+				set_temp_variable = { mdr_wn_in_co = 61 } set_temp_variable = { mdr_wn_in_other = CHI.id } mdr_wn_nationalized = yes
 				international_systems_update = yes
 			}
 			mdr_mn_inv_sinovac_click = {
 				log = "[GetDateText]: [Root.GetName]: MNC tab invite sinovac"
-				add_political_power = -25
+				mdr_mnc_pay_invite = yes
 				set_temp_variable = { percent_change = 2.7 }
 				set_temp_variable = { tag_index = CHI.id }
 				set_temp_variable = { influence_target = THIS.id }
@@ -2029,7 +2090,7 @@ scripted_gui = {
 			mdr_mn_out_exxonmobil_visible = { check_variable = { mdr_mnc_page = 1 } NOT = { check_variable = { mdr_mnc_exxonmobil > 0 } } NOT = { check_variable = { mdr_mnc_exxonmobil_nat > 0 } } }
 			mdr_mn_nat_exxonmobil_visible = { check_variable = { mdr_mnc_page = 1 } check_variable = { mdr_mnc_exxonmobil > 0 } }
 			mdr_mn_nat_exxonmobil_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2044,13 +2105,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = oil amount > 2 } }
 			}
 			mdr_mn_inv_exxonmobil_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = USA }
 				NOT = { is_embargoed_by = USA }
 				USA = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_shell_visible = { check_variable = { mdr_mnc_page = 1 } }
@@ -2062,7 +2124,7 @@ scripted_gui = {
 			mdr_mn_out_shell_visible = { check_variable = { mdr_mnc_page = 1 } NOT = { check_variable = { mdr_mnc_shell > 0 } } NOT = { check_variable = { mdr_mnc_shell_nat > 0 } } }
 			mdr_mn_nat_shell_visible = { check_variable = { mdr_mnc_page = 1 } check_variable = { mdr_mnc_shell > 0 } }
 			mdr_mn_nat_shell_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2077,13 +2139,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = oil amount > 2 } }
 			}
 			mdr_mn_inv_shell_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = HOL }
 				NOT = { is_embargoed_by = HOL }
 				HOL = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_bp_visible = { check_variable = { mdr_mnc_page = 1 } }
@@ -2095,7 +2158,7 @@ scripted_gui = {
 			mdr_mn_out_bp_visible = { check_variable = { mdr_mnc_page = 1 } NOT = { check_variable = { mdr_mnc_bp > 0 } } NOT = { check_variable = { mdr_mnc_bp_nat > 0 } } }
 			mdr_mn_nat_bp_visible = { check_variable = { mdr_mnc_page = 1 } check_variable = { mdr_mnc_bp > 0 } }
 			mdr_mn_nat_bp_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2110,13 +2173,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = oil amount > 2 } }
 			}
 			mdr_mn_inv_bp_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = ENG }
 				NOT = { is_embargoed_by = ENG }
 				ENG = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_total_visible = { check_variable = { mdr_mnc_page = 1 } }
@@ -2128,7 +2192,7 @@ scripted_gui = {
 			mdr_mn_out_total_visible = { check_variable = { mdr_mnc_page = 1 } NOT = { check_variable = { mdr_mnc_total > 0 } } NOT = { check_variable = { mdr_mnc_total_nat > 0 } } }
 			mdr_mn_nat_total_visible = { check_variable = { mdr_mnc_page = 1 } check_variable = { mdr_mnc_total > 0 } }
 			mdr_mn_nat_total_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2143,13 +2207,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = oil amount > 2 } }
 			}
 			mdr_mn_inv_total_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = FRA }
 				NOT = { is_embargoed_by = FRA }
 				FRA = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_chevron_visible = { check_variable = { mdr_mnc_page = 1 } }
@@ -2161,7 +2226,7 @@ scripted_gui = {
 			mdr_mn_out_chevron_visible = { check_variable = { mdr_mnc_page = 1 } NOT = { check_variable = { mdr_mnc_chevron > 0 } } NOT = { check_variable = { mdr_mnc_chevron_nat > 0 } } }
 			mdr_mn_nat_chevron_visible = { check_variable = { mdr_mnc_page = 1 } check_variable = { mdr_mnc_chevron > 0 } }
 			mdr_mn_nat_chevron_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2176,13 +2241,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = oil amount > 2 } }
 			}
 			mdr_mn_inv_chevron_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = USA }
 				NOT = { is_embargoed_by = USA }
 				USA = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_eni_visible = { check_variable = { mdr_mnc_page = 1 } }
@@ -2194,7 +2260,7 @@ scripted_gui = {
 			mdr_mn_out_eni_visible = { check_variable = { mdr_mnc_page = 1 } NOT = { check_variable = { mdr_mnc_eni > 0 } } NOT = { check_variable = { mdr_mnc_eni_nat > 0 } } }
 			mdr_mn_nat_eni_visible = { check_variable = { mdr_mnc_page = 1 } check_variable = { mdr_mnc_eni > 0 } }
 			mdr_mn_nat_eni_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2209,13 +2275,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = oil amount > 2 } }
 			}
 			mdr_mn_inv_eni_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = ITA }
 				NOT = { is_embargoed_by = ITA }
 				ITA = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_repsol_visible = { check_variable = { mdr_mnc_page = 1 } }
@@ -2227,7 +2294,7 @@ scripted_gui = {
 			mdr_mn_out_repsol_visible = { check_variable = { mdr_mnc_page = 1 } NOT = { check_variable = { mdr_mnc_repsol > 0 } } NOT = { check_variable = { mdr_mnc_repsol_nat > 0 } } }
 			mdr_mn_nat_repsol_visible = { check_variable = { mdr_mnc_page = 1 } check_variable = { mdr_mnc_repsol > 0 } }
 			mdr_mn_nat_repsol_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2242,13 +2309,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = oil amount > 2 } }
 			}
 			mdr_mn_inv_repsol_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = SPR }
 				NOT = { is_embargoed_by = SPR }
 				SPR = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_lukoil_visible = { check_variable = { mdr_mnc_page = 1 } }
@@ -2260,7 +2328,7 @@ scripted_gui = {
 			mdr_mn_out_lukoil_visible = { check_variable = { mdr_mnc_page = 1 } NOT = { check_variable = { mdr_mnc_lukoil > 0 } } NOT = { check_variable = { mdr_mnc_lukoil_nat > 0 } } }
 			mdr_mn_nat_lukoil_visible = { check_variable = { mdr_mnc_page = 1 } check_variable = { mdr_mnc_lukoil > 0 } }
 			mdr_mn_nat_lukoil_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2275,13 +2343,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = oil amount > 2 } }
 			}
 			mdr_mn_inv_lukoil_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = SOV }
 				NOT = { is_embargoed_by = SOV }
 				SOV = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 			}
 			mdr_mn_icon_bhp_visible = { check_variable = { mdr_mnc_page = 2 } }
 			mdr_mn_div_bhp_visible = { check_variable = { mdr_mnc_page = 2 } }
@@ -2292,7 +2361,7 @@ scripted_gui = {
 			mdr_mn_out_bhp_visible = { check_variable = { mdr_mnc_page = 2 } NOT = { check_variable = { mdr_mnc_bhp > 0 } } NOT = { check_variable = { mdr_mnc_bhp_nat > 0 } } }
 			mdr_mn_nat_bhp_visible = { check_variable = { mdr_mnc_page = 2 } check_variable = { mdr_mnc_bhp > 0 } }
 			mdr_mn_nat_bhp_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2307,13 +2376,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = steel amount > 2 } }
 			}
 			mdr_mn_inv_bhp_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = AST }
 				NOT = { is_embargoed_by = AST }
 				AST = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_riotinto_visible = { check_variable = { mdr_mnc_page = 2 } }
@@ -2325,7 +2395,7 @@ scripted_gui = {
 			mdr_mn_out_riotinto_visible = { check_variable = { mdr_mnc_page = 2 } NOT = { check_variable = { mdr_mnc_riotinto > 0 } } NOT = { check_variable = { mdr_mnc_riotinto_nat > 0 } } }
 			mdr_mn_nat_riotinto_visible = { check_variable = { mdr_mnc_page = 2 } check_variable = { mdr_mnc_riotinto > 0 } }
 			mdr_mn_nat_riotinto_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2340,13 +2410,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = steel amount > 2 } }
 			}
 			mdr_mn_inv_riotinto_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = ENG }
 				NOT = { is_embargoed_by = ENG }
 				ENG = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_angloamerican_visible = { check_variable = { mdr_mnc_page = 2 } }
@@ -2358,7 +2429,7 @@ scripted_gui = {
 			mdr_mn_out_angloamerican_visible = { check_variable = { mdr_mnc_page = 2 } NOT = { check_variable = { mdr_mnc_angloamerican > 0 } } NOT = { check_variable = { mdr_mnc_angloamerican_nat > 0 } } }
 			mdr_mn_nat_angloamerican_visible = { check_variable = { mdr_mnc_page = 2 } check_variable = { mdr_mnc_angloamerican > 0 } }
 			mdr_mn_nat_angloamerican_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2373,13 +2444,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = steel amount > 2 } }
 			}
 			mdr_mn_inv_angloamerican_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = ENG }
 				NOT = { is_embargoed_by = ENG }
 				ENG = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_glencore_visible = { check_variable = { mdr_mnc_page = 2 } }
@@ -2391,7 +2463,7 @@ scripted_gui = {
 			mdr_mn_out_glencore_visible = { check_variable = { mdr_mnc_page = 2 } NOT = { check_variable = { mdr_mnc_glencore > 0 } } NOT = { check_variable = { mdr_mnc_glencore_nat > 0 } } }
 			mdr_mn_nat_glencore_visible = { check_variable = { mdr_mnc_page = 2 } check_variable = { mdr_mnc_glencore > 0 } }
 			mdr_mn_nat_glencore_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2406,13 +2478,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = steel amount > 2 } }
 			}
 			mdr_mn_inv_glencore_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = SWI }
 				NOT = { is_embargoed_by = SWI }
 				SWI = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_freeport_visible = { check_variable = { mdr_mnc_page = 2 } }
@@ -2424,7 +2497,7 @@ scripted_gui = {
 			mdr_mn_out_freeport_visible = { check_variable = { mdr_mnc_page = 2 } NOT = { check_variable = { mdr_mnc_freeport > 0 } } NOT = { check_variable = { mdr_mnc_freeport_nat > 0 } } }
 			mdr_mn_nat_freeport_visible = { check_variable = { mdr_mnc_page = 2 } check_variable = { mdr_mnc_freeport > 0 } }
 			mdr_mn_nat_freeport_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2439,13 +2512,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = steel amount > 2 } }
 			}
 			mdr_mn_inv_freeport_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = USA }
 				NOT = { is_embargoed_by = USA }
 				USA = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_cogema_visible = { check_variable = { mdr_mnc_page = 2 } }
@@ -2457,7 +2531,7 @@ scripted_gui = {
 			mdr_mn_out_cogema_visible = { check_variable = { mdr_mnc_page = 2 } NOT = { check_variable = { mdr_mnc_cogema > 0 } } NOT = { check_variable = { mdr_mnc_cogema_nat > 0 } } }
 			mdr_mn_nat_cogema_visible = { check_variable = { mdr_mnc_page = 2 } check_variable = { mdr_mnc_cogema > 0 } }
 			mdr_mn_nat_cogema_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2472,13 +2546,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = uranium amount > 2 } }
 			}
 			mdr_mn_inv_cogema_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = FRA }
 				NOT = { is_embargoed_by = FRA }
 				FRA = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_cameco_visible = { check_variable = { mdr_mnc_page = 2 } }
@@ -2490,7 +2565,7 @@ scripted_gui = {
 			mdr_mn_out_cameco_visible = { check_variable = { mdr_mnc_page = 2 } NOT = { check_variable = { mdr_mnc_cameco > 0 } } NOT = { check_variable = { mdr_mnc_cameco_nat > 0 } } }
 			mdr_mn_nat_cameco_visible = { check_variable = { mdr_mnc_page = 2 } check_variable = { mdr_mnc_cameco > 0 } }
 			mdr_mn_nat_cameco_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -2505,13 +2580,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = uranium amount > 2 } }
 			}
 			mdr_mn_inv_cameco_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = CAN }
 				NOT = { is_embargoed_by = CAN }
 				CAN = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_cargill_visible = { check_variable = { mdr_mnc_page = 3 } }
@@ -2546,7 +2622,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_cargill_out }
 			}
 			mdr_mn_inv_cargill_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -2587,7 +2663,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_nestle_out }
 			}
 			mdr_mn_inv_nestle_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -2628,7 +2704,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_unilever_out }
 			}
 			mdr_mn_inv_unilever_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -2669,7 +2745,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_cocacola_out }
 			}
 			mdr_mn_inv_cocacola_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -2710,7 +2786,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_toyota_out }
 			}
 			mdr_mn_inv_toyota_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -2751,7 +2827,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_volkswagen_out }
 			}
 			mdr_mn_inv_volkswagen_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -2792,7 +2868,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_gm_out }
 			}
 			mdr_mn_inv_gm_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -2833,7 +2909,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_siemens_out }
 			}
 			mdr_mn_inv_siemens_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -2874,7 +2950,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_walmart_out }
 			}
 			mdr_mn_inv_walmart_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -2915,7 +2991,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_intel_out }
 			}
 			mdr_mn_inv_intel_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -2956,7 +3032,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_samsung_out }
 			}
 			mdr_mn_inv_samsung_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -2996,7 +3072,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_foxconn_out }
 			}
 			mdr_mn_inv_foxconn_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3036,7 +3112,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_nokia_out }
 			}
 			mdr_mn_inv_nokia_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3054,7 +3130,7 @@ scripted_gui = {
 			mdr_mn_out_petrochina_visible = { check_variable = { mdr_mnc_page = 1 } NOT = { check_variable = { mdr_mnc_petrochina > 0 } } NOT = { check_variable = { mdr_mnc_petrochina_nat > 0 } } }
 			mdr_mn_nat_petrochina_visible = { check_variable = { mdr_mnc_page = 1 } check_variable = { mdr_mnc_petrochina > 0 } }
 			mdr_mn_nat_petrochina_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -3069,13 +3145,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = oil amount > 2 } }
 			}
 			mdr_mn_inv_petrochina_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = CHI }
 				NOT = { is_embargoed_by = CHI }
 				CHI = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 			}
 			mdr_mn_icon_gazprom_visible = { check_variable = { mdr_mnc_page = 1 } }
 			mdr_mn_div_gazprom_visible = { check_variable = { mdr_mnc_page = 1 } }
@@ -3086,7 +3163,7 @@ scripted_gui = {
 			mdr_mn_out_gazprom_visible = { check_variable = { mdr_mnc_page = 1 } NOT = { check_variable = { mdr_mnc_gazprom > 0 } } NOT = { check_variable = { mdr_mnc_gazprom_nat > 0 } } }
 			mdr_mn_nat_gazprom_visible = { check_variable = { mdr_mnc_page = 1 } check_variable = { mdr_mnc_gazprom > 0 } }
 			mdr_mn_nat_gazprom_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -3101,13 +3178,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = oil amount > 2 } }
 			}
 			mdr_mn_inv_gazprom_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = SOV }
 				NOT = { is_embargoed_by = SOV }
 				SOV = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 			}
 			mdr_mn_icon_aramco_visible = { check_variable = { mdr_mnc_page = 1 } }
 			mdr_mn_div_aramco_visible = { check_variable = { mdr_mnc_page = 1 } }
@@ -3118,7 +3196,7 @@ scripted_gui = {
 			mdr_mn_out_aramco_visible = { check_variable = { mdr_mnc_page = 1 } NOT = { check_variable = { mdr_mnc_aramco > 0 } } NOT = { check_variable = { mdr_mnc_aramco_nat > 0 } } }
 			mdr_mn_nat_aramco_visible = { check_variable = { mdr_mnc_page = 1 } check_variable = { mdr_mnc_aramco > 0 } }
 			mdr_mn_nat_aramco_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -3133,13 +3211,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = oil amount > 2 } }
 			}
 			mdr_mn_inv_aramco_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = SAU }
 				NOT = { is_embargoed_by = SAU }
 				SAU = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 			}
 			mdr_mn_icon_petrobras_visible = { check_variable = { mdr_mnc_page = 1 } }
 			mdr_mn_div_petrobras_visible = { check_variable = { mdr_mnc_page = 1 } }
@@ -3150,7 +3229,7 @@ scripted_gui = {
 			mdr_mn_out_petrobras_visible = { check_variable = { mdr_mnc_page = 1 } NOT = { check_variable = { mdr_mnc_petrobras > 0 } } NOT = { check_variable = { mdr_mnc_petrobras_nat > 0 } } }
 			mdr_mn_nat_petrobras_visible = { check_variable = { mdr_mnc_page = 1 } check_variable = { mdr_mnc_petrobras > 0 } }
 			mdr_mn_nat_petrobras_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -3165,13 +3244,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = oil amount > 2 } }
 			}
 			mdr_mn_inv_petrobras_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = BRA }
 				NOT = { is_embargoed_by = BRA }
 				BRA = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 			}
 			mdr_mn_icon_equinor_visible = { check_variable = { mdr_mnc_page = 1 } }
 			mdr_mn_div_equinor_visible = { check_variable = { mdr_mnc_page = 1 } }
@@ -3182,7 +3262,7 @@ scripted_gui = {
 			mdr_mn_out_equinor_visible = { check_variable = { mdr_mnc_page = 1 } NOT = { check_variable = { mdr_mnc_equinor > 0 } } NOT = { check_variable = { mdr_mnc_equinor_nat > 0 } } }
 			mdr_mn_nat_equinor_visible = { check_variable = { mdr_mnc_page = 1 } check_variable = { mdr_mnc_equinor > 0 } }
 			mdr_mn_nat_equinor_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -3197,13 +3277,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = oil amount > 2 } }
 			}
 			mdr_mn_inv_equinor_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = NRY }
 				NOT = { is_embargoed_by = NRY }
 				NRY = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_rosatom_visible = { check_variable = { mdr_mnc_page = 2 } }
@@ -3215,7 +3296,7 @@ scripted_gui = {
 			mdr_mn_out_rosatom_visible = { check_variable = { mdr_mnc_page = 2 } NOT = { check_variable = { mdr_mnc_rosatom > 0 } } NOT = { check_variable = { mdr_mnc_rosatom_nat > 0 } } }
 			mdr_mn_nat_rosatom_visible = { check_variable = { mdr_mnc_page = 2 } check_variable = { mdr_mnc_rosatom > 0 } }
 			mdr_mn_nat_rosatom_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -3231,13 +3312,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = uranium amount > 2 } }
 			}
 			mdr_mn_inv_rosatom_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = SOV }
 				NOT = { is_embargoed_by = SOV }
 				SOV = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 			}
 			mdr_mn_icon_kazatomprom_visible = { check_variable = { mdr_mnc_page = 2 } }
 			mdr_mn_div_kazatomprom_visible = { check_variable = { mdr_mnc_page = 2 } }
@@ -3248,7 +3330,7 @@ scripted_gui = {
 			mdr_mn_out_kazatomprom_visible = { check_variable = { mdr_mnc_page = 2 } NOT = { check_variable = { mdr_mnc_kazatomprom > 0 } } NOT = { check_variable = { mdr_mnc_kazatomprom_nat > 0 } } }
 			mdr_mn_nat_kazatomprom_visible = { check_variable = { mdr_mnc_page = 2 } check_variable = { mdr_mnc_kazatomprom > 0 } }
 			mdr_mn_nat_kazatomprom_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -3264,13 +3346,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = uranium amount > 2 } }
 			}
 			mdr_mn_inv_kazatomprom_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = KAZ }
 				NOT = { is_embargoed_by = KAZ }
 				KAZ = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 			}
 			mdr_mn_icon_northern_re_visible = { check_variable = { mdr_mnc_page = 2 } }
 			mdr_mn_div_northern_re_visible = { check_variable = { mdr_mnc_page = 2 } }
@@ -3281,7 +3364,7 @@ scripted_gui = {
 			mdr_mn_out_northern_re_visible = { check_variable = { mdr_mnc_page = 2 } NOT = { check_variable = { mdr_mnc_northern_re > 0 } } NOT = { check_variable = { mdr_mnc_northern_re_nat > 0 } } }
 			mdr_mn_nat_northern_re_visible = { check_variable = { mdr_mnc_page = 2 } check_variable = { mdr_mnc_northern_re > 0 } }
 			mdr_mn_nat_northern_re_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -3296,13 +3379,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = rare_earths amount > 2 } }
 			}
 			mdr_mn_inv_northern_re_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = CHI }
 				NOT = { is_embargoed_by = CHI }
 				CHI = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 			}
 			mdr_mn_icon_lynas_visible = { check_variable = { mdr_mnc_page = 2 } }
 			mdr_mn_div_lynas_visible = { check_variable = { mdr_mnc_page = 2 } }
@@ -3313,7 +3397,7 @@ scripted_gui = {
 			mdr_mn_out_lynas_visible = { check_variable = { mdr_mnc_page = 2 } NOT = { check_variable = { mdr_mnc_lynas > 0 } } NOT = { check_variable = { mdr_mnc_lynas_nat > 0 } } }
 			mdr_mn_nat_lynas_visible = { check_variable = { mdr_mnc_page = 2 } check_variable = { mdr_mnc_lynas > 0 } }
 			mdr_mn_nat_lynas_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -3329,13 +3413,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = rare_earths amount > 2 } }
 			}
 			mdr_mn_inv_lynas_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = AST }
 				NOT = { is_embargoed_by = AST }
 				AST = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_albemarle_visible = { check_variable = { mdr_mnc_page = 2 } }
@@ -3347,7 +3432,7 @@ scripted_gui = {
 			mdr_mn_out_albemarle_visible = { check_variable = { mdr_mnc_page = 2 } NOT = { check_variable = { mdr_mnc_albemarle > 0 } } NOT = { check_variable = { mdr_mnc_albemarle_nat > 0 } } }
 			mdr_mn_nat_albemarle_visible = { check_variable = { mdr_mnc_page = 2 } check_variable = { mdr_mnc_albemarle > 0 } }
 			mdr_mn_nat_albemarle_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -3362,13 +3447,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = steel amount > 2 } }
 			}
 			mdr_mn_inv_albemarle_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = USA }
 				NOT = { is_embargoed_by = USA }
 				USA = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 				mdr_is_under_western_sanctions = no
 			}
 			mdr_mn_icon_sqm_visible = { check_variable = { mdr_mnc_page = 2 } }
@@ -3380,7 +3466,7 @@ scripted_gui = {
 			mdr_mn_out_sqm_visible = { check_variable = { mdr_mnc_page = 2 } NOT = { check_variable = { mdr_mnc_sqm > 0 } } NOT = { check_variable = { mdr_mnc_sqm_nat > 0 } } }
 			mdr_mn_nat_sqm_visible = { check_variable = { mdr_mnc_page = 2 } check_variable = { mdr_mnc_sqm > 0 } }
 			mdr_mn_nat_sqm_click_enabled = {
-				has_political_power > 49
+				custom_trigger_tooltip = { tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }
 				custom_trigger_tooltip = {
 					tooltip = mdr_mnc_nat_cooldown_tt
 					NOT = { has_country_flag = mdr_mnc_nat_cooldown }
@@ -3395,13 +3481,14 @@ scripted_gui = {
 				any_owned_state = { has_resources_amount = { resource = steel amount > 2 } }
 			}
 			mdr_mn_inv_sqm_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
 				NOT = { has_war_with = CHL }
 				NOT = { is_embargoed_by = CHL }
 				CHL = { NOT = { is_embargoed_by = ROOT } has_opinion = { target = ROOT value > -10 } }
+				custom_trigger_tooltip = { tooltip = mdr_mnc_res_state_tt NOT = { has_idea = mdr_res_state } }
 			}
 			mdr_mn_icon_adm_visible = { check_variable = { mdr_mnc_page = 3 } }
 			mdr_mn_div_adm_visible = { check_variable = { mdr_mnc_page = 3 } }
@@ -3435,7 +3522,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_adm_out }
 			}
 			mdr_mn_inv_adm_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3477,7 +3564,7 @@ scripted_gui = {
 				has_global_flag = mdr_mnc_syngenta_born
 			}
 			mdr_mn_inv_syngenta_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3518,7 +3605,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_tata_out }
 			}
 			mdr_mn_inv_tata_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3559,7 +3646,7 @@ scripted_gui = {
 				has_global_flag = mdr_mnc_byd_born
 			}
 			mdr_mn_inv_byd_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3600,7 +3687,7 @@ scripted_gui = {
 				has_global_flag = mdr_mnc_catl_born
 			}
 			mdr_mn_inv_catl_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3641,7 +3728,7 @@ scripted_gui = {
 				has_global_flag = mdr_mnc_tesla_born
 			}
 			mdr_mn_inv_tesla_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3682,7 +3769,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_boeing_out }
 			}
 			mdr_mn_inv_boeing_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3723,7 +3810,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_airbus_out }
 			}
 			mdr_mn_inv_airbus_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3764,7 +3851,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_huawei_out }
 			}
 			mdr_mn_inv_huawei_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3804,7 +3891,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_microsoft_out }
 			}
 			mdr_mn_inv_microsoft_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3845,7 +3932,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_apple_out }
 			}
 			mdr_mn_inv_apple_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3887,7 +3974,7 @@ scripted_gui = {
 				has_global_flag = mdr_mnc_google_born
 			}
 			mdr_mn_inv_google_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3929,7 +4016,7 @@ scripted_gui = {
 				has_global_flag = mdr_mnc_meta_born
 			}
 			mdr_mn_inv_meta_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -3971,7 +4058,7 @@ scripted_gui = {
 				has_global_flag = mdr_mnc_amazon_born
 			}
 			mdr_mn_inv_amazon_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -4012,7 +4099,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_tsmc_out }
 			}
 			mdr_mn_inv_tsmc_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -4052,7 +4139,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_asml_out }
 			}
 			mdr_mn_inv_asml_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -4093,7 +4180,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_maersk_out }
 			}
 			mdr_mn_inv_maersk_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -4134,7 +4221,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_cosco_out }
 			}
 			mdr_mn_inv_cosco_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -4174,7 +4261,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_pfizer_out }
 			}
 			mdr_mn_inv_pfizer_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -4215,7 +4302,7 @@ scripted_gui = {
 				NOT = { has_country_flag = mdr_mnc_astrazeneca_out }
 			}
 			mdr_mn_inv_astrazeneca_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -4257,7 +4344,7 @@ scripted_gui = {
 				has_global_flag = mdr_mnc_moderna_born
 			}
 			mdr_mn_inv_moderna_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }
@@ -4299,7 +4386,7 @@ scripted_gui = {
 				has_global_flag = mdr_mnc_sinovac_born
 			}
 			mdr_mn_inv_sinovac_click_enabled = {
-				has_political_power > 24
+				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }
 				has_stability > 0.41
 				custom_trigger_tooltip = { tooltip = mdr_inv_banned_tt NOT = { has_idea = mdr_inv_banned } }
 				custom_trigger_tooltip = { tooltip = mdr_mnc_inv_wex_tt check_variable = { mdr_wex < 13 } }

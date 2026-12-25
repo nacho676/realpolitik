@@ -20,7 +20,7 @@ idea_def("mdr_twn_hung_parliament", "generic_political_pressure", {"political_po
          "Parlamento dividido", "Hung Parliament", "Un presidente de un partido y un legislativo opositor: todo se negocia.", "A president of one party and an opposition legislature: everything is negotiated.")
 idea_def("mdr_twn_parliamentary", "democracy", {"political_power_gain": 0.05, "stability_factor": 0.04, "political_power_factor": -0.04},
          "Sistema parlamentario", "Parliamentary System", "El primer ministro responde ante la legislatura y no ante el presidente.", "The premier answers to the legislature, not to the president.")
-idea_def("mdr_twn_strong_presidency", "CHI_constitution", {"political_power_gain": 0.08, "stability_factor": -0.02},
+idea_def("mdr_twn_strong_presidency", "cubanconstitutionidea", {"political_power_gain": 0.08, "stability_factor": -0.02},
          "Presidencia fuerte", "Strong Presidency", "El presidente nombra al premier sin consultar a la legislatura.", "The president names the premier without consulting the legislature.")
 idea_def("mdr_twn_agency_against_corruption", "freedom", {"stability_factor": 0.02, "political_power_gain": 0.02},
          "Agencia contra la corrupción", "Agency Against Corruption", "Una agencia propia para investigar a funcionarios (2011).", "An agency of its own to investigate officials (2011).")

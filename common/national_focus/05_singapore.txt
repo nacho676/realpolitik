@@ -17,7 +17,7 @@ focus_tree = {
 		modifier = { add = 25 tag = SIN }
 	}
 
-	continuous_focus_position = { x = 1780 y = 1100 }
+	continuous_focus_position = { x = 544 y = 960 }
 	#shared_focus = ASEAN_shared_focus
 
 	# Focus Shortcuts
@@ -6446,6 +6446,9 @@ focus_tree = {
 
 	focus = {
 		id = SIN_asean_commentary
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = align_to_asean
 
 		x = -3
@@ -6543,6 +6546,9 @@ focus_tree = {
 
 	focus = {
 		id = SIN_south_asian_countries
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = liberalization
 
 		x = 3
@@ -6597,6 +6603,9 @@ focus_tree = {
 
 	focus = {
 		id = SIN_influence_the_members
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = trade_with_asean
 
 		x = -4
@@ -6656,6 +6665,7 @@ focus_tree = {
 
 	focus = {
 		id = SIN_trade_with_sri_lanka
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = trade_with_sri_lanka
 
 		x = -2
@@ -6684,13 +6694,28 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = SRI }
 				SRI = { is_subject = yes }
 				SRI = { is_subject_of = SIN }
 			}
-		}
+				# available of its own
+				is_subject = no
+			NOT = { has_idea = intervention_isolation }
+			NOT = { has_idea = intervention_neo_imperialism }
+			NOT = {
+				OR = {
+					has_war_with = SRI
+					any_allied_country = { has_war_with = SRI }
+				}
+			}
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				NOT = { is_embargoed_by = SRI }
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus SIN_trade_with_sri_lanka"
@@ -6733,6 +6758,7 @@ focus_tree = {
 
 	focus = {
 		id = SIN_madagascan_trade_routes
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = trade_with_madagascar
 
 		x = 2
@@ -6761,13 +6787,28 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = MAD }
 				MAD = { is_subject = yes }
 				MAD = { is_subject_of = SIN }
 			}
-		}
+				# available of its own
+				is_subject = no
+			NOT = { has_idea = intervention_isolation }
+			NOT = { has_idea = intervention_neo_imperialism }
+			NOT = {
+				OR = {
+					has_war_with = MAD
+					any_allied_country = { has_war_with = MAD }
+				}
+			}
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				NOT = { is_embargoed_by = MAD }
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus SIN_madagascan_trade_routes"
@@ -6782,6 +6823,7 @@ focus_tree = {
 
 	focus = {
 		id = SIN_the_philippines
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = trade_with_philippines
 
 		x = 4
@@ -6810,13 +6852,28 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = PHI }
 				PHI = { is_subject = yes }
 				PHI = { is_subject_of = SIN }
 			}
-		}
+				# available of its own
+				is_subject = no
+			NOT = { has_idea = intervention_isolation }
+			NOT = { has_idea = intervention_neo_imperialism }
+			NOT = {
+				OR = {
+					has_war_with = PHI
+					any_allied_country = { has_war_with = PHI }
+				}
+			}
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				NOT = { is_embargoed_by = PHI }
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus SIN_the_philippines"
@@ -6906,6 +6963,9 @@ focus_tree = {
 
 	focus = {
 		id = SIN_global_free_trade
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = global_community
 
 		x = 0
@@ -7095,6 +7155,7 @@ focus_tree = {
 
 	focus = {
 		id = SIN_japanese_free_trade_agreement
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = trade_with_japan
 
 		x = -2
@@ -7123,13 +7184,28 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = JAP }
 				JAP = { is_subject = yes }
 				JAP = { is_subject_of = SIN }
 			}
-		}
+				# available of its own
+				is_subject = no
+			NOT = { has_idea = intervention_isolation }
+			NOT = { has_idea = intervention_neo_imperialism }
+			NOT = {
+				OR = {
+					has_war_with = JAP
+					any_allied_country = { has_war_with = JAP }
+				}
+			}
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				NOT = { is_embargoed_by = JAP }
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus SIN_japanese_free_trade_agreement"
@@ -7144,6 +7220,7 @@ focus_tree = {
 
 	focus = {
 		id = SIN_usa_singaporean_agreements
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = trade_with_america
 
 		x = 0
@@ -7172,13 +7249,28 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = USA }
 				USA = { is_subject = yes }
 				USA = { is_subject_of = SIN }
 			}
-		}
+				# available of its own
+				is_subject = no
+			NOT = { has_idea = intervention_isolation }
+			NOT = { has_idea = intervention_neo_imperialism }
+			NOT = {
+				OR = {
+					has_war_with = USA
+					any_allied_country = { has_war_with = USA }
+				}
+			}
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				NOT = { is_embargoed_by = USA }
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [THIS.GetName]: Focus SIN_usa_singaporean_agreements"

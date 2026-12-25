@@ -367,6 +367,9 @@ focus_tree = {
 
 	focus = {
 		id = ETH_request_international_loans
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_ETH_the_state_bank_of_ethiopia
 
 		x = 0
@@ -418,6 +421,9 @@ focus_tree = {
 
 	focus = {
 		id = ETH_homegrown_companies
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = central_planned_economy
 
 		x = 0
@@ -501,6 +507,8 @@ focus_tree = {
 
 	focus = {
 		id = ETH_fund_ethio_agri_ceft
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = agriculture
 
 		x = -2
@@ -525,6 +533,8 @@ focus_tree = {
 
 	focus = {
 		id = ETH_fund_ethiopian_airlines
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ethiopia_airline
 
 		x = 0
@@ -561,6 +571,8 @@ focus_tree = {
 
 	focus = {
 		id = ETH_fund_marathon_motors_engineering
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ethiopia_maraton_motors
 
 		x = 2
@@ -594,6 +606,8 @@ focus_tree = {
 
 	focus = {
 		id = ETH_industrial_buildup_1
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = centralization_question
 
 		x = 0
@@ -978,6 +992,9 @@ focus_tree = {
 
 	focus = {
 		id = ETH_request_chinese_investments
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = chinese_rmb
 
 		x = -3
@@ -1016,6 +1033,8 @@ focus_tree = {
 
 	focus = {
 		id = ETH_african_union_commitment
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_ETH_african_union
 
 		x = -1
@@ -1117,6 +1136,9 @@ focus_tree = {
 
 	focus = {
 		id = ETH_establish_connections_with_tongji
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = asian_investment
 
 		x = -3
@@ -1144,6 +1166,9 @@ focus_tree = {
 
 	focus = {
 		id = ETH_expand_the_diplomatic_corps
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = african_investment
 
 		x = -1
@@ -1213,6 +1238,9 @@ focus_tree = {
 
 	focus = {
 		id = ETH_the_new_african_union_headquarters
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_ETH_organization_of_african_unity
 
 		x = -2
@@ -3056,6 +3084,8 @@ focus_tree = {
 	### VICTORY OVER ERITREA ###
 	focus = {
 		id = ETH_eritrea_start
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = war_is_over
 
 		x = 38
@@ -3293,7 +3323,9 @@ focus_tree = {
 			custom_effect_tooltip = ETH_locked_federalisation_TT
 		}
 
-		ai_will_do = { base = 1 }
+		ai_will_do = { base = 1 
+			modifier = { factor = 0 mdr_start_2020 = yes date < 2030.1.1 } # Realpolitik: 2020 start (make_scenario_2020.py)
+		}
 	}
 
 	focus = {

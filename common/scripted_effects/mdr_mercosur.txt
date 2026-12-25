@@ -75,7 +75,10 @@ mdr_mer_sync = {
 }
 
 mdr_mer_drop_perks = {
-	remove_dynamic_modifier = { modifier = mdr_mercosur_modifier }
+	if = {
+		limit = { has_dynamic_modifier = { modifier = mdr_mercosur_modifier } }
+		remove_dynamic_modifier = { modifier = mdr_mercosur_modifier }
+	}
 	if = { limit = { check_variable = { global.mdr_mer_off_2 = THIS.id } } mdr_mer_vacate_2 = yes }
 	if = { limit = { check_variable = { global.mdr_mer_off_3 = THIS.id } } mdr_mer_vacate_3 = yes }
 	if = { limit = { check_variable = { global.mdr_mer_off_4 = THIS.id } } mdr_mer_vacate_4 = yes }
@@ -3021,6 +3024,20 @@ mdr_mer_ai_monthly = {
 			}
 		}
 	}
+}
+
+# Player scope: opens the window (mdr_org_show in mdr_orgs.txt, page of the shared button). Outsiders only look.
+mdr_mer_show = {
+	set_country_flag = mdr_mer_open
+	if = { limit = { mdr_mer_latam = yes } mdr_mer_init_country = yes }
+	if = {
+		limit = { NOT = { check_variable = { mdr_mer_tab > 0 } } }
+		set_variable = { mdr_mer_tab = 1 }
+	}
+	mdr_mer_shares = yes
+	mdr_mer_odds_calc = yes
+	clr_country_flag = mdr_mer_leave_ask
+	mdr_mer_touch = yes
 }
 
 mdr_mer_adopt_currency = {

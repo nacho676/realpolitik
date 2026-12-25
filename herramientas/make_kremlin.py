@@ -152,7 +152,7 @@ def dec(k, icon, cost, cd, es, en, des, den, body, ai, vis="", avail="", moves=N
     m.loc("mdr_kr_" + k + "_desc", des, den)
     v = f"visible = {{ {vis} }}" if vis else ""
     a = f"available = {{ {avail} }}" if avail else ""
-    DEC.append(f"mdr_kr_{k} = {{ icon = {icon} allowed = {{ original_tag = SOV }} cost = {cost} fire_only_once = no days_re_enable = {cd} {v} {a} "
+    DEC.append(f"mdr_kr_{k} = {{ icon = {icon} allowed = {{ original_tag = SOV }} cost = {cost} fire_only_once = no fixed_random_seed = no days_re_enable = {cd} {v} {a} "
                f'complete_effect = {{ log = "[GetDateText]: [Root.GetName]: Decision mdr_kr_{k}" {M(**moves) if moves else ""} {body} }} ai_will_do = {{ {ai} }} }}')
 
 

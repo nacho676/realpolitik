@@ -12,6 +12,9 @@ focus_tree = {
 	continuous_focus_position = { x = 3500 y = 1100 }
 	focus = {
 		id = DPR_start
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = sov_novorossia_bunt
 
 		x = 20
@@ -59,6 +62,9 @@ focus_tree = {
 
 	focus = {
 		id = DPR_vstavai_dombass
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dpr_vstavai
 
 		x = 0
@@ -95,6 +101,7 @@ focus_tree = {
 
 	focus = {
 		id = DPR_create_nov
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_novorossiya
 
 		x = 7
@@ -116,7 +123,16 @@ focus_tree = {
 			}
 		}
 
-		bypass = { has_idea = NOV_novorossia }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { has_idea = NOV_novorossia
+				# available of its own
+				country_exists = LPR
+			LPR = { is_subject = no }
+			OR = {
+				emerging_autocracy_are_in_power = yes
+				emerging_reactionaries_are_in_power = yes
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus DPR_create_nov"
@@ -136,6 +152,7 @@ focus_tree = {
 
 	focus = {
 		id = DPR_nov_army
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = NOV_army
 
 		x = 7
@@ -157,7 +174,16 @@ focus_tree = {
 			}
 		}
 
-		bypass = { has_idea = NOV_novorossia1 }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { has_idea = NOV_novorossia1
+				# available of its own
+				country_exists = LPR
+			LPR = { is_subject = no }
+			OR = {
+				emerging_autocracy_are_in_power = yes
+				emerging_reactionaries_are_in_power = yes
+			}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus DPR_nov_army"
@@ -422,6 +448,8 @@ focus_tree = {
 
 	focus = {
 		id = DPR_reform_army
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dpr_vs
 
 		x = -8
@@ -464,6 +492,9 @@ focus_tree = {
 
 	focus = {
 		id = DPR_bank
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dpr_bank
 
 		x = 0
@@ -507,6 +538,9 @@ focus_tree = {
 
 	focus = {
 		id = DPR_government
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dpr_gover
 
 		x = -2
@@ -540,6 +574,9 @@ focus_tree = {
 
 	focus = {
 		id = DPR_donetsk_build
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = army_defence1
 
 		x = 2
@@ -578,6 +615,9 @@ focus_tree = {
 
 	focus = {
 		id = DPR_propaganda
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = propaganda
 
 		x = 1
@@ -615,6 +655,9 @@ focus_tree = {
 
 	focus = {
 		id = DPR_pasports
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dpr_pasport
 
 		x = -1
@@ -649,6 +692,9 @@ focus_tree = {
 
 	focus = {
 		id = DPR_gaz_contracts_russia
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Rosneft
 
 		x = -3
@@ -682,6 +728,8 @@ focus_tree = {
 
 	focus = {
 		id = DPR_warehouse
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = army_more_ak47
 
 		x = -10
@@ -911,6 +959,9 @@ focus_tree = {
 
 	focus = {
 		id = DPR_rebuild_ruins
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_civil_industry
 
 		x = 3
@@ -982,6 +1033,8 @@ focus_tree = {
 
 	focus = {
 		id = DPR_interbrigade
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = sov_nazbol_military
 
 		x = -8
@@ -1062,6 +1115,9 @@ focus_tree = {
 
 	focus = {
 		id = DPR_bivaluta
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = hpr_grivna_ban
 
 		x = -2
@@ -1238,6 +1294,9 @@ focus_tree = {
 
 	focus = {
 		id = DPR_internet
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_internet
 
 		x = 0
@@ -1314,6 +1373,8 @@ focus_tree = {
 
 	focus = {
 		id = DPR_somali
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dpr_somali
 
 		x = -8
@@ -1344,6 +1405,8 @@ focus_tree = {
 
 	focus = {
 		id = DPR_sparta
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dpr_sparta
 
 		x = -9
@@ -1375,6 +1438,8 @@ focus_tree = {
 
 	focus = {
 		id = DPR_oplot
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dpr_oplot
 
 		x = -11
@@ -1405,6 +1470,8 @@ focus_tree = {
 
 	focus = {
 		id = DPR_territorial_defence
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = DPR_ter_defence
 
 		x = -12
@@ -1448,6 +1515,8 @@ focus_tree = {
 
 	focus = {
 		id = DPR_dizel
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dpr_disel
 
 		x = -10
@@ -1479,6 +1548,8 @@ focus_tree = {
 
 	focus = {
 		id = DPR_khan
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = DPR_khan
 
 		x = -10
@@ -1515,6 +1586,8 @@ focus_tree = {
 
 	focus = {
 		id = DPR_guard
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = dpr_guard
 
 		x = -11
@@ -1600,6 +1673,9 @@ focus_tree = {
 
 	focus = {
 		id = DPR_nationalise
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = economic_nationalisation
 
 		x = 4

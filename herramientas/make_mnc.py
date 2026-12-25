@@ -296,6 +296,7 @@ def gen_effects():
                 pw_line,
                 f"\t\tset_temp_variable = {{ mdr_mnc_take = {SECTORS[sec]['take']} }}",
                 f"\t\tset_temp_variable = {{ mdr_mnc_west = {1 if hq in WEST else 0} }}",
+                f"\t\tset_temp_variable = {{ mdr_mnc_ext = {1 if sec in EXTRACTIVE else 0} }}",
                 "\t\tset_temp_variable = { mdr_mnc_hol = 0 }",
                 f"\t\tif = {{ limit = {{ has_country_flag = mdr_mnc_{cid}_new }} set_temp_variable = {{ mdr_mnc_hol = 1 }} }}",
                 "\t\tmdr_mnc_host_step = yes",
@@ -322,7 +323,12 @@ def icon_for(cid, stock):
 
 def nat_avail(hq, sec, ind):
     """Conditions to nationalize (same for the decision and the tab)."""
-    out = [f"{ind}custom_trigger_tooltip = {{", f"{ind}\ttooltip = mdr_mnc_nat_cooldown_tt",
+    # Political power: with royalties, mixed firm or state monopoly an extractive company is cheaper to take.
+    if sec in EXTRACTIVE:
+        out = [f"{ind}custom_trigger_tooltip = {{ tooltip = mdr_mnc_nat_pp_tt mdr_mnc_can_pay_nat_ext = yes }}"]
+    else:
+        out = [f"{ind}has_political_power > 49"]
+    out += [f"{ind}custom_trigger_tooltip = {{", f"{ind}\ttooltip = mdr_mnc_nat_cooldown_tt",
            f"{ind}\tNOT = {{ has_country_flag = mdr_mnc_nat_cooldown }}", f"{ind}}}"]
     if sec not in EXTRACTIVE:
         # Factories and brands: only in a war or embargo with the home country, or under a communist or nationalist government.
@@ -336,7 +342,9 @@ def nat_avail(hq, sec, ind):
 def nat_effect(cid, hq, ind):
     c = next(c for c in COMPANIES if c[0] == cid)
     pw = per_level(c[4], c[5])
-    return [f"{ind}set_temp_variable = {{ mdr_rep_loss = mdr_mnc_{cid} }}",
+    pay = f"{ind}mdr_mnc_pay_nat_ext = yes" if c[3] in EXTRACTIVE else f"{ind}add_political_power = -50"
+    return [pay,
+            f"{ind}set_temp_variable = {{ mdr_rep_loss = mdr_mnc_{cid} }}",
             f"{ind}multiply_temp_variable = {{ mdr_rep_loss = {pw} }}",
             f"{ind}add_to_variable = {{ mdr_mnc_{cid}_nat = mdr_mnc_{cid} }}",
             f"{ind}set_variable = {{ mdr_mnc_{cid} = 0 }}",
@@ -348,7 +356,8 @@ def nat_effect(cid, hq, ind):
             f"{ind}if = {{ limit = {{ country_exists = {hq} }}",
             # PREV, not ROOT: the monthly AI pass runs inside every_country. The headquarters then answers (mdr_reprisals.txt).
             f"{ind}\t{hq} = {{ add_opinion_modifier = {{ target = PREV modifier = mdr_mnc_expropriated }} mdr_reprisal_open = yes }}",
-            f"{ind}}}"]
+            f"{ind}}}",
+            f"{ind}set_temp_variable = {{ mdr_wn_in_co = {COMPANIES.index(c) + 1} }} set_temp_variable = {{ mdr_wn_in_other = {hq}.id }} mdr_wn_nationalized = yes"]
 
 
 def inv_conds(cid, hq, sec, ind):
@@ -361,12 +370,15 @@ def inv_conds(cid, hq, sec, ind):
         vis += [f"{ind}has_global_flag = mdr_mnc_{cid}_born"]
     if res:
         vis += [f"{ind}any_owned_state = {{ has_resources_amount = {{ resource = {res} amount > 2 }} }}"]
-    avail = [f"{ind}has_stability > 0.41",
+    avail = [f"{ind}custom_trigger_tooltip = {{ tooltip = mdr_mnc_inv_pp_tt mdr_mnc_can_pay_invite = yes }}",
+             f"{ind}has_stability > 0.41",
              f"{ind}custom_trigger_tooltip = {{ tooltip = mdr_inv_banned_tt NOT = {{ has_idea = mdr_inv_banned }} }}",
              f"{ind}custom_trigger_tooltip = {{ tooltip = mdr_mnc_inv_wex_tt check_variable = {{ mdr_wex < 13 }} }}",
              f"{ind}NOT = {{ has_war_with = {hq} }}",
              f"{ind}NOT = {{ is_embargoed_by = {hq} }}",
              f"{ind}{hq} = {{ NOT = {{ is_embargoed_by = ROOT }} has_opinion = {{ target = ROOT value > -10 }} }}"]
+    if sec in EXTRACTIVE:
+        avail += [f"{ind}custom_trigger_tooltip = {{ tooltip = mdr_mnc_res_state_tt NOT = {{ has_idea = mdr_res_state }} }}"]
     if hq in WEST:
         avail += [f"{ind}mdr_is_under_western_sanctions = no"]
     return vis, avail
@@ -374,7 +386,8 @@ def inv_conds(cid, hq, sec, ind):
 
 def inv_effect(cid, ind):
     hq = next(c[2] for c in COMPANIES if c[0] == cid)
-    return [f"{ind}set_temp_variable = {{ percent_change = 2.7 }}",
+    return [f"{ind}mdr_mnc_pay_invite = yes",
+            f"{ind}set_temp_variable = {{ percent_change = 2.7 }}",
             f"{ind}set_temp_variable = {{ tag_index = {hq}.id }}",
             f"{ind}set_temp_variable = {{ influence_target = THIS.id }}",
             f"{ind}change_influence_percentage = yes",
@@ -405,18 +418,19 @@ def gen_ai():
            "mdr_mnc_ai_monthly = {"]
     for cid, _name, hq, sec, _profit, _hosts in COMPANIES:
         t = "\t\t\t\t"
-        nat = [f"{t}check_variable = {{ mdr_mnc_{cid} > 0 }}", f"{t}has_political_power > 49"]
+        nat = [f"{t}check_variable = {{ mdr_mnc_{cid} > 0 }}"]
         if sec in EXTRACTIVE:
             nat += [f"{t}OR = {{ has_government = communism has_government = nationalist }}"]
         nat += nat_avail(hq, sec, t)
+        # 2020 start: the wave of the 2000s is over. Two quiet years, and afterwards only against a headquarters the country dislikes.
+        nat += [f"{t}OR = {{ NOT = {{ mdr_start_2020 = yes }} AND = {{ NOT = {{ has_global_flag = mdr_mnc_ai_quiet }} country_exists = {hq} has_opinion = {{ target = {hq} value < -19 }} }} }}"]
         vis, avail = inv_conds(cid, hq, sec, t)
-        inv = [f"{t}has_political_power > 24",
-               f"{t}OR = {{ has_government = democratic check_variable = {{ gdp_per_capita < 7 }} }}",
+        inv = [f"{t}OR = {{ has_government = democratic check_variable = {{ gdp_per_capita < 7 }} }}",
                f"{t}NOT = {{ OR = {{ has_government = communism has_government = nationalist }} }}"] + vis + avail
         out += ["\tif = {", "\t\tlimit = {"] + nat + ["\t\t}", "\t\trandom_list = {", "\t\t\t20 = {"]
-        out += nat_effect(cid, hq, "\t\t\t\t") + ["\t\t\t\tadd_political_power = -50", "\t\t\t}", "\t\t\t80 = { }", "\t\t}", "\t}"]
+        out += nat_effect(cid, hq, "\t\t\t\t") + ["\t\t\t}", "\t\t\t80 = { }", "\t\t}", "\t}"]
         out += ["\tif = {", "\t\tlimit = {"] + inv + ["\t\t}", "\t\trandom_list = {", "\t\t\t15 = {"]
-        out += inv_effect(cid, "\t\t\t\t") + ["\t\t\t\tadd_political_power = -25", "\t\t\t}", "\t\t\t85 = { }", "\t\t}", "\t}"]
+        out += inv_effect(cid, "\t\t\t\t") + ["\t\t\t}", "\t\t\t85 = { }", "\t\t}", "\t}"]
     out += ["}", ""]
     return "\n".join(out)
 
@@ -427,16 +441,25 @@ def gen_loc(lang):
     for cid, name, hq, sec, profit, _hosts in COMPANIES:
         hqn = TAG_NAMES[hq][0 if es else 1]
         secn = SECTORS[sec]["es" if es else "en"]
+        ext = sec in EXTRACTIVE
+        if es:
+            nat_law = " Cuesta 50 de poder político (39 con regalías altas, 33 con empresa mixta o monopolio estatal)." if ext else " Cuesta 50 de poder político."
+            inv_law = " Cuesta 25 de poder político (33 con inversión con aprobación, 41 con socio local obligatorio)."
+            inv_law += " Con monopolio estatal de los recursos no se puede." if ext else ""
+        else:
+            nat_law = " It costs 50 political power (39 with high royalties, 33 with a mixed company or state monopoly)." if ext else " It costs 50 political power."
+            inv_law = " It costs 25 political power (33 with investment approval, 41 with a required local partner)."
+            inv_law += " Not possible with a state monopoly on resources." if ext else ""
         if es:
             out += [f' mdr_mnc_nat_{cid}: "Nacionalizar {name}"',
-                    f' mdr_mnc_nat_{cid}_desc: "§Y{name}§! ({secn}, sede en {hqn}) opera aquí con nivel §Y[?ROOT.mdr_mnc_{cid}]§! de 5. Si la nacionalizamos, la empresa estatal se queda con el 61% de su ganancia, pero el país sede se enoja y los inversores van a pedir más por venir durante cinco años."',
+                    f' mdr_mnc_nat_{cid}_desc: "§Y{name}§! ({secn}, sede en {hqn}) opera aquí con nivel §Y[?ROOT.mdr_mnc_{cid}]§! de 5. Si la nacionalizamos, la empresa estatal se queda con el 61% de su ganancia, pero el país sede se enoja y los inversores van a pedir más por venir durante cinco años.{nat_law}"',
                     f' mdr_mnc_inv_{cid}: "Invitar a {name}"',
-                    f' mdr_mnc_inv_{cid}_desc: "§Y{name}§! ({secn}, sede en {hqn}) puede abrir operaciones aquí. Entra con nivel 1 y crece si el país está estable y en paz. Los primeros tres años paga menos impuestos."']
+                    f' mdr_mnc_inv_{cid}_desc: "§Y{name}§! ({secn}, sede en {hqn}) puede abrir operaciones aquí. Entra con nivel 1 y crece si el país está estable y en paz. Los primeros tres años paga menos impuestos.{inv_law}"']
         else:
             out += [f' mdr_mnc_nat_{cid}: "Nationalize {name}"',
-                    f' mdr_mnc_nat_{cid}_desc: "§Y{name}§! ({secn}, headquartered in {hqn}) operates here at level §Y[?ROOT.mdr_mnc_{cid}]§! of 5. If we nationalize it, the state company keeps 61% of its profit, but its home country takes offence and investors will charge more for five years."',
+                    f' mdr_mnc_nat_{cid}_desc: "§Y{name}§! ({secn}, headquartered in {hqn}) operates here at level §Y[?ROOT.mdr_mnc_{cid}]§! of 5. If we nationalize it, the state company keeps 61% of its profit, but its home country takes offence and investors will charge more for five years.{nat_law}"',
                     f' mdr_mnc_inv_{cid}: "Invite {name}"',
-                    f' mdr_mnc_inv_{cid}_desc: "§Y{name}§! ({secn}, headquartered in {hqn}) can open operations here. It starts at level 1 and grows while the country is stable and at peace. It pays lower taxes for the first three years."']
+                    f' mdr_mnc_inv_{cid}_desc: "§Y{name}§! ({secn}, headquartered in {hqn}) can open operations here. It starts at level 1 and grows while the country is stable and at peace. It pays lower taxes for the first three years.{inv_law}"']
     return "\n".join(out) + "\n"
 
 

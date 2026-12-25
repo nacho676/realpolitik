@@ -9,6 +9,7 @@ country_event = {
 	desc = mdr_safx.1.d
 	picture = GFX_court
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.1.a executed"
 		name = mdr_safx.1.a
 		decrease_corruption = yes
 		add_stability = -0.02
@@ -20,6 +21,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.1.b executed"
 		name = mdr_safx.1.b
 		set_temp_variable = { treasury_change = -0.05 }
 		modify_treasury_effect = yes
@@ -40,6 +42,7 @@ country_event = {
 	desc = mdr_safx.2.d
 	picture = GFX_court
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.2.a executed"
 		name = mdr_safx.2.a
 		decrease_corruption = yes
 		set_temp_variable = { party_index = 5 }
@@ -50,7 +53,7 @@ country_event = {
 		add_stability = 0.03
 		ai_chance = { base = 60 }
 	}
-	option = { name = mdr_safx.2.b add_political_power = 17 add_stability = -0.02 ai_chance = { base = 40 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_safx.2.b executed" name = mdr_safx.2.b add_political_power = 17 add_stability = -0.02 ai_chance = { base = 40 } }
 }
 
 country_event = {
@@ -60,13 +63,15 @@ country_event = {
 	desc = mdr_safx.3.d
 	picture = GFX_PNL_elections
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.3.a executed"
 		name = mdr_safx.3.a
 		if = { limit = { has_idea = mdr_saf_third_term } remove_ideas = mdr_saf_third_term }
 		add_stability = 0.07
 		add_political_power = -31
-		ai_chance = { base = 65 }
+		ai_chance = { base = 65 modifier = { factor = 0 has_global_flag = mdr_path_saf_mbeki } }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.3.b executed"
 		name = mdr_safx.3.b
 		add_stability = -0.09
 		increase_corruption = yes
@@ -79,7 +84,7 @@ country_event = {
 		set_temp_variable = { temp_outlook_increase = 0.04 }
 		change_relative_party_popularity = yes
 		add_political_power = 37
-		ai_chance = { base = 35 }
+		ai_chance = { base = 35 modifier = { add = 900 has_global_flag = mdr_path_saf_mbeki } }
 	}
 }
 
@@ -91,6 +96,7 @@ country_event = {
 	desc = mdr_safx.4.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.4.a executed"
 		name = mdr_safx.4.a
 		decrease_corruption = yes
 		set_temp_variable = { party_index = 5 }
@@ -101,6 +107,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.4.b executed"
 		name = mdr_safx.4.b
 		increase_corruption = yes
 		add_stability = -0.04
@@ -120,6 +127,7 @@ country_event = {
 	desc = mdr_safx.5.d
 	picture = GFX_banking_crisis
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.5.a executed"
 		name = mdr_safx.5.a
 		if = { limit = { has_idea = mdr_saf_captured_treasury } remove_ideas = mdr_saf_captured_treasury }
 		set_temp_variable = { treasury_change = -0.37 }
@@ -133,6 +141,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.5.b executed"
 		name = mdr_safx.5.b
 		set_temp_variable = { treasury_change = 0.13 }
 		modify_treasury_effect = yes
@@ -151,6 +160,7 @@ country_event = {
 	desc = mdr_safx.6.d
 	picture = GFX_report_event_Arrest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.6.a executed"
 		name = mdr_safx.6.a
 		add_stability = 0.03
 		increase_corruption = yes
@@ -161,6 +171,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.6.b executed"
 		name = mdr_safx.6.b
 		add_stability = -0.05
 		decrease_corruption = yes
@@ -183,6 +194,7 @@ country_event = {
 	desc = mdr_safx.7.d
 	picture = GFX_politics_negotiations
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.7.a executed"
 		name = mdr_safx.7.a
 		set_temp_variable = { treasury_change = -0.31 }
 		modify_treasury_effect = yes
@@ -194,6 +206,7 @@ country_event = {
 		ai_chance = { base = 55 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.7.b executed"
 		name = mdr_safx.7.b
 		increase_economic_growth = yes
 		add_stability = -0.05
@@ -212,6 +225,7 @@ country_event = {
 	desc = mdr_safx.8.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.8.a executed"
 		name = mdr_safx.8.a
 		trigger = { country_exists = SAF }
 		mdr_sec_start = yes
@@ -222,6 +236,7 @@ country_event = {
 		ai_chance = { base = 30 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.8.b executed"
 		name = mdr_safx.8.b
 		if = { limit = { country_exists = SAF } SAF = { add_timed_idea = { idea = mdr_safx_lawsuits days = 1460 } } }
 		if = {
@@ -231,6 +246,7 @@ country_event = {
 		ai_chance = { base = 55 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.8.c executed"
 		name = mdr_safx.8.c
 		if = {
 			limit = { country_exists = SAF }
@@ -248,6 +264,7 @@ country_event = {
 	desc = mdr_safx.9.d
 	picture = GFX_generic_factory
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.9.a executed"
 		name = mdr_safx.9.a
 		set_temp_variable = { treasury_change = 0.31 }
 		modify_treasury_effect = yes
@@ -263,6 +280,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.9.b executed"
 		name = mdr_safx.9.b
 		decrease_corruption = yes
 		add_political_power = -23
@@ -283,6 +301,7 @@ country_event = {
 	desc = mdr_safx.10.d
 	picture = GFX_PNL_elections
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.10.a executed"
 		name = mdr_safx.10.a
 		add_timed_idea = { idea = mdr_saf_cape_devolution days = 3650 }
 		add_stability = 0.05
@@ -294,6 +313,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.10.b executed"
 		name = mdr_safx.10.b
 		add_stability = -0.07
 		set_temp_variable = { party_index = 20 }
@@ -316,6 +336,7 @@ country_event = {
 	desc = mdr_safx.11.d
 	picture = GFX_banking_crisis
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.11.a executed"
 		name = mdr_safx.11.a
 		add_timed_idea = { idea = mdr_saf_inflation_targeting days = 3650 }
 		add_stability = -0.03
@@ -326,6 +347,7 @@ country_event = {
 		ai_chance = { base = 65 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.11.b executed"
 		name = mdr_safx.11.b
 		add_timed_idea = { idea = mdr_saf_rand_crash days = 540 }
 		add_stability = 0.03
@@ -346,6 +368,7 @@ country_event = {
 	desc = mdr_safx.12.d
 	picture = GFX_politics_negotiations
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.12.a executed"
 		name = mdr_safx.12.a
 		add_stability = 0.03
 		add_political_power = -17
@@ -353,6 +376,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.12.b executed"
 		name = mdr_safx.12.b
 		add_political_power = 13
 		set_temp_variable = { party_index = 19 }
@@ -371,6 +395,7 @@ country_event = {
 	desc = mdr_safx.13.d
 	picture = GFX_court
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.13.a executed"
 		name = mdr_safx.13.a
 		set_temp_variable = { treasury_change = -0.67 }
 		modify_treasury_effect = yes
@@ -379,6 +404,7 @@ country_event = {
 		ai_chance = { base = 70 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.13.b executed"
 		name = mdr_safx.13.b
 		add_stability = -0.06
 		set_temp_variable = { party_index = 19 }
@@ -401,6 +427,7 @@ country_event = {
 	desc = mdr_safx.14.d
 	picture = GFX_ETH_railway
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.14.a executed"
 		name = mdr_safx.14.a
 		set_temp_variable = { treasury_change = -0.23 }
 		modify_treasury_effect = yes
@@ -412,6 +439,7 @@ country_event = {
 		ai_chance = { base = 55 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.14.b executed"
 		name = mdr_safx.14.b
 		set_temp_variable = { treasury_change = 0.19 }
 		modify_treasury_effect = yes
@@ -433,6 +461,7 @@ country_event = {
 	desc = mdr_safx.15.d
 	picture = GFX_ETH_railway
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.15.a executed"
 		name = mdr_safx.15.a
 		decrease_corruption = yes
 		set_temp_variable = { treasury_change = 0.07 }
@@ -441,6 +470,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.15.b executed"
 		name = mdr_safx.15.b
 		set_temp_variable = { treasury_change = -0.29 }
 		modify_treasury_effect = yes
@@ -458,6 +488,7 @@ country_event = {
 	desc = mdr_safx.16.d
 	picture = GFX_banking_crisis
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.16.a executed"
 		name = mdr_safx.16.a
 		set_temp_variable = { treasury_change = -0.17 }
 		modify_treasury_effect = yes
@@ -466,6 +497,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.16.b executed"
 		name = mdr_safx.16.b
 		add_stability = -0.06
 		set_temp_variable = { party_index = 19 }
@@ -488,6 +520,7 @@ country_event = {
 	desc = mdr_safx.17.d
 	picture = GFX_powerplant
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.17.a executed"
 		name = mdr_safx.17.a
 		increase_corruption = yes
 		set_temp_variable = { party_index = 5 }
@@ -498,6 +531,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.17.b executed"
 		name = mdr_safx.17.b
 		decrease_corruption = yes
 		set_temp_variable = { party_index = 5 }
@@ -517,6 +551,7 @@ country_event = {
 	desc = mdr_safx.18.d
 	picture = GFX_powerplant
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.18.a executed"
 		name = mdr_safx.18.a
 		army_experience = 3
 		add_stability = 0.02
@@ -524,6 +559,7 @@ country_event = {
 		ai_chance = { base = 65 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.18.b executed"
 		name = mdr_safx.18.b
 		decrease_corruption = yes
 		set_temp_variable = { party_index = 5 }
@@ -542,6 +578,7 @@ country_event = {
 	desc = mdr_safx.19.d
 	picture = GFX_powerplant
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.19.a executed"
 		name = mdr_safx.19.a
 		set_temp_variable = { treasury_change = -1.13 }
 		modify_treasury_effect = yes
@@ -553,6 +590,7 @@ country_event = {
 		ai_chance = { base = 40 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.19.b executed"
 		name = mdr_safx.19.b
 		trigger = { country_exists = SOV }
 		if = { limit = { country_exists = SOV } give_military_access = SOV }
@@ -572,6 +610,7 @@ country_event = {
 		ai_chance = { base = 20 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.19.c executed"
 		name = mdr_safx.19.c
 		set_temp_variable = { treasury_change = -0.47 }
 		modify_treasury_effect = yes
@@ -591,6 +630,7 @@ country_event = {
 	desc = mdr_safx.20.d
 	picture = GFX_powerplant
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.20.a executed"
 		name = mdr_safx.20.a
 		if = { limit = { has_idea = mdr_saf_turkish_ships } remove_ideas = mdr_saf_turkish_ships }
 		set_temp_variable = { treasury_change = -0.29 }
@@ -603,6 +643,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.20.b executed"
 		name = mdr_safx.20.b
 		set_temp_variable = { treasury_change = -0.11 }
 		modify_treasury_effect = yes
@@ -623,6 +664,7 @@ country_event = {
 	desc = mdr_safx.21.d
 	picture = GFX_politics_protest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.21.a executed"
 		name = mdr_safx.21.a
 		add_stability = 0.03
 		set_temp_variable = { party_index = 5 }
@@ -633,6 +675,7 @@ country_event = {
 		ai_chance = { base = 70 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.21.b executed"
 		name = mdr_safx.21.b
 		add_stability = -0.04
 		set_temp_variable = { party_index = 5 }
@@ -652,6 +695,7 @@ country_event = {
 	desc = mdr_safx.22.d
 	picture = GFX_court
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.22.a executed"
 		name = mdr_safx.22.a
 		set_temp_variable = { treasury_change = -0.07 }
 		modify_treasury_effect = yes
@@ -660,6 +704,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.22.b executed"
 		name = mdr_safx.22.b
 		add_stability = -0.06
 		set_temp_variable = { party_index = 5 }
@@ -677,6 +722,7 @@ country_event = {
 	desc = mdr_safx.23.d
 	picture = GFX_politics_protest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.23.a executed"
 		name = mdr_safx.23.a
 		add_stability = 0.04
 		set_temp_variable = { treasury_change = -0.13 }
@@ -688,6 +734,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.23.b executed"
 		name = mdr_safx.23.b
 		add_stability = -0.05
 		set_temp_variable = { party_index = 19 }
@@ -708,6 +755,7 @@ country_event = {
 	desc = mdr_safx.24.d
 	picture = GFX_court
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.24.a executed"
 		name = mdr_safx.24.a
 		decrease_corruption = yes
 		set_temp_variable = { party_index = 5 }
@@ -718,6 +766,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.24.b executed"
 		name = mdr_safx.24.b
 		increase_corruption = yes
 		add_stability = -0.03
@@ -733,6 +782,7 @@ country_event = {
 	desc = mdr_safx.25.d
 	picture = GFX_politics_protest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.25.a executed"
 		name = mdr_safx.25.a
 		set_temp_variable = { treasury_change = -0.43 }
 		modify_treasury_effect = yes
@@ -744,6 +794,7 @@ country_event = {
 		ai_chance = { base = 55 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.25.b executed"
 		name = mdr_safx.25.b
 		set_temp_variable = { treasury_change = 0.13 }
 		modify_treasury_effect = yes
@@ -763,6 +814,7 @@ country_event = {
 	desc = mdr_safx.26.d
 	picture = GFX_court
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.26.a executed"
 		name = mdr_safx.26.a
 		set_temp_variable = { treasury_change = -0.27 }
 		modify_treasury_effect = yes
@@ -771,6 +823,7 @@ country_event = {
 		ai_chance = { base = 45 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.26.b executed"
 		name = mdr_safx.26.b
 		add_stability = -0.04
 		add_political_power = 7
@@ -790,6 +843,7 @@ country_event = {
 	desc = mdr_safx.27.d
 	picture = GFX_report_event_Arrest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.27.a executed"
 		name = mdr_safx.27.a
 		decrease_corruption = yes
 		add_stability = 0.02
@@ -801,6 +855,7 @@ country_event = {
 		ai_chance = { base = 45 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.27.b executed"
 		name = mdr_safx.27.b
 		add_stability = -0.03
 		if = {
@@ -826,6 +881,7 @@ country_event = {
 	desc = mdr_safx.28.d
 	picture = GFX_politics_protest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.28.a executed"
 		name = mdr_safx.28.a
 		if = { limit = { has_idea = mdr_saf_land_seizures } remove_ideas = mdr_saf_land_seizures }
 		set_temp_variable = { treasury_change = -0.41 }
@@ -835,6 +891,7 @@ country_event = {
 		ai_chance = { base = 65 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.28.b executed"
 		name = mdr_safx.28.b
 		add_stability = -0.05
 		set_temp_variable = { party_index = 19 }
@@ -858,6 +915,7 @@ country_event = {
 	desc = mdr_safx.29.d
 	picture = GFX_migrant_protest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.29.a executed"
 		name = mdr_safx.29.a
 		if = {
 			limit = { country_exists = ZIM }
@@ -868,6 +926,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.29.b executed"
 		name = mdr_safx.29.b
 		mdr_border_tighten = yes
 		if = {
@@ -892,6 +951,7 @@ country_event = {
 	desc = mdr_safx.30.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.30.a executed"
 		name = mdr_safx.30.a
 		add_stability = -0.05
 		add_political_power = -29
@@ -901,6 +961,7 @@ country_event = {
 		ai_chance = { base = 45 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.30.b executed"
 		name = mdr_safx.30.b
 		add_war_support = 0.05
 		add_timed_idea = { idea = mdr_safx_beitbridge days = 540 }
@@ -922,6 +983,7 @@ country_event = {
 	desc = mdr_safx.31.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.31.a executed"
 		name = mdr_safx.31.a
 		add_political_power = -19
 		if = {
@@ -932,6 +994,7 @@ country_event = {
 		ai_chance = { base = 65 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.31.b executed"
 		name = mdr_safx.31.b
 		add_stability = -0.05
 		if = {
@@ -954,6 +1017,7 @@ country_event = {
 	desc = mdr_safx.32.d
 	picture = GFX_generic_soldiers
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.32.a executed"
 		name = mdr_safx.32.a
 		army_experience = 5
 		add_war_support = -0.03
@@ -965,6 +1029,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.32.b executed"
 		name = mdr_safx.32.b
 		set_temp_variable = { treasury_change = -0.27 }
 		modify_treasury_effect = yes
@@ -991,6 +1056,7 @@ country_event = {
 	desc = mdr_safx.33.d
 	picture = GFX_court
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.33.a executed"
 		name = mdr_safx.33.a
 		add_political_power = -17
 		if = {
@@ -1001,6 +1067,7 @@ country_event = {
 		ai_chance = { base = 75 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.33.b executed"
 		name = mdr_safx.33.b
 		if = {
 			limit = { country_exists = SOV }
@@ -1030,6 +1097,7 @@ country_event = {
 	desc = mdr_safx.34.d
 	picture = GFX_report_event_Arrest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.34.a executed"
 		name = mdr_safx.34.a
 		add_stability = -0.13
 		add_political_power = -41
@@ -1040,6 +1108,7 @@ country_event = {
 		ai_chance = { base = 55 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.34.b executed"
 		name = mdr_safx.34.b
 		if = {
 			limit = { country_exists = SAF }
@@ -1058,6 +1127,7 @@ country_event = {
 	desc = mdr_safx.35.d
 	picture = GFX_generic_soldiers
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.35.a executed"
 		name = mdr_safx.35.a
 		custom_effect_tooltip = mdr_safx_35_a_tt
 		random_list = {
@@ -1090,6 +1160,7 @@ country_event = {
 	desc = mdr_safx.36.d
 	picture = GFX_report_event_Arrest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.36.a executed"
 		name = mdr_safx.36.a
 		decrease_corruption = yes
 		if = {
@@ -1102,6 +1173,7 @@ country_event = {
 		ai_chance = { base = 70 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.36.b executed"
 		name = mdr_safx.36.b
 		increase_corruption = yes
 		if = {
@@ -1124,6 +1196,7 @@ country_event = {
 	desc = mdr_safx.37.d
 	picture = GFX_court
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.37.a executed"
 		name = mdr_safx.37.a
 		decrease_corruption = yes
 		set_temp_variable = { party_index = 5 }
@@ -1134,6 +1207,7 @@ country_event = {
 		ai_chance = { base = 75 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.37.b executed"
 		name = mdr_safx.37.b
 		set_temp_variable = { treasury_change = -0.05 }
 		modify_treasury_effect = yes
@@ -1150,6 +1224,7 @@ country_event = {
 	desc = mdr_safx.38.d
 	picture = GFX_generic_factory
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.38.a executed"
 		name = mdr_safx.38.a
 		set_temp_variable = { treasury_change = 0.23 }
 		modify_treasury_effect = yes
@@ -1161,6 +1236,7 @@ country_event = {
 		ai_chance = { base = 55 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.38.b executed"
 		name = mdr_safx.38.b
 		set_temp_variable = { treasury_change = -0.47 }
 		modify_treasury_effect = yes
@@ -1180,6 +1256,7 @@ country_event = {
 	desc = mdr_safx.39.d
 	picture = GFX_UN_emergency_meeting
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.39.a executed"
 		name = mdr_safx.39.a
 		set_temp_variable = { treasury_change = -0.29 }
 		modify_treasury_effect = yes
@@ -1192,6 +1269,7 @@ country_event = {
 		ai_chance = { base = 55 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.39.b executed"
 		name = mdr_safx.39.b
 		increase_corruption = yes
 		if = {
@@ -1216,6 +1294,7 @@ country_event = {
 	desc = mdr_safx.40.d
 	picture = GFX_generic_soldiers
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.40.a executed"
 		name = mdr_safx.40.a
 		add_political_power = 7
 		add_stability = -0.02
@@ -1226,6 +1305,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.40.b executed"
 		name = mdr_safx.40.b
 		decrease_corruption = yes
 		set_temp_variable = { treasury_change = -0.07 }
@@ -1245,6 +1325,7 @@ country_event = {
 	desc = mdr_safx.41.d
 	picture = GFX_UN_emergency_meeting
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.41.a executed"
 		name = mdr_safx.41.a
 		trigger = { country_exists = SAF }
 		mdr_sec_start = yes
@@ -1255,6 +1336,7 @@ country_event = {
 		ai_chance = { base = 55 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.41.b executed"
 		name = mdr_safx.41.b
 		if = {
 			limit = { country_exists = SAF }
@@ -1275,6 +1357,7 @@ country_event = {
 	desc = mdr_safx.42.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.42.a executed"
 		name = mdr_safx.42.a
 		if = { limit = { has_idea = mdr_saf_seventh } remove_ideas = mdr_saf_seventh }
 		add_stability = 0.05
@@ -1293,6 +1376,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.42.b executed"
 		name = mdr_safx.42.b
 		add_war_support = 0.05
 		if = {
@@ -1315,6 +1399,7 @@ country_event = {
 	desc = mdr_safx.43.d
 	picture = GFX_court
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.43.a executed"
 		name = mdr_safx.43.a
 		decrease_corruption = yes
 		set_temp_variable = { party_index = 5 }
@@ -1326,6 +1411,7 @@ country_event = {
 		ai_chance = { base = 50 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.43.b executed"
 		name = mdr_safx.43.b
 		add_stability = -0.05
 		set_temp_variable = { party_index = 20 }
@@ -1348,6 +1434,7 @@ country_event = {
 	desc = mdr_safx.44.d
 	picture = GFX_court
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.44.a executed"
 		name = mdr_safx.44.a
 		decrease_corruption = yes
 		set_temp_variable = { party_index = 5 }
@@ -1357,7 +1444,7 @@ country_event = {
 		add_stability = 0.03
 		ai_chance = { base = 70 }
 	}
-	option = { name = mdr_safx.44.b add_stability = -0.04 add_political_power = 11 ai_chance = { base = 30 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_safx.44.b executed" name = mdr_safx.44.b add_stability = -0.04 add_political_power = 11 ai_chance = { base = 30 } }
 }
 
 # Real: certificate handed over on 29 October 2022.
@@ -1368,6 +1455,7 @@ country_event = {
 	desc = mdr_safx.45.d
 	picture = GFX_politics_negotiations
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.45.a executed"
 		name = mdr_safx.45.a
 		set_temp_variable = { party_index = 14 }
 		set_temp_variable = { party_popularity_increase = 0.03 }
@@ -1378,6 +1466,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.45.b executed"
 		name = mdr_safx.45.b
 		add_stability = -0.04
 		set_temp_variable = { party_index = 14 }
@@ -1397,6 +1486,7 @@ country_event = {
 	desc = mdr_safx.46.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.46.a executed"
 		name = mdr_safx.46.a
 		increase_corruption = yes
 		add_stability = -0.02
@@ -1404,6 +1494,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.46.b executed"
 		name = mdr_safx.46.b
 		decrease_corruption = yes
 		set_temp_variable = { party_index = 5 }
@@ -1426,6 +1517,7 @@ country_event = {
 	desc = mdr_safx.47.d
 	picture = GFX_report_event_Arrest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.47.a executed"
 		name = mdr_safx.47.a
 		set_temp_variable = { treasury_change = -0.05 }
 		modify_treasury_effect = yes
@@ -1437,6 +1529,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.47.b executed"
 		name = mdr_safx.47.b
 		mdr_saf_surveillance_up = yes
 		add_stability = -0.03
@@ -1456,6 +1549,7 @@ country_event = {
 	desc = mdr_safx.48.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.48.a executed"
 		name = mdr_safx.48.a
 		if = { limit = { country_exists = SAF } SAF = { add_timed_idea = { idea = mdr_safx_cold_beijing days = 365 } } }
 		if = {
@@ -1465,6 +1559,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.48.b executed"
 		name = mdr_safx.48.b
 		if = {
 			limit = { country_exists = SAF }
@@ -1482,6 +1577,7 @@ country_event = {
 	desc = mdr_safx.49.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.49.a executed"
 		name = mdr_safx.49.a
 		if = { limit = { country_exists = SAF } SAF = { add_timed_idea = { idea = mdr_safx_no_agoa days = 1460 } } }
 		if = {
@@ -1491,6 +1587,7 @@ country_event = {
 		ai_chance = { base = 60 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.49.b executed"
 		name = mdr_safx.49.b
 		trigger = { country_exists = SAF }
 		mdr_sec_start = yes
@@ -1501,6 +1598,7 @@ country_event = {
 		ai_chance = { base = 15 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.49.c executed"
 		name = mdr_safx.49.c
 		if = {
 			limit = { country_exists = SAF }
@@ -1518,6 +1616,7 @@ country_event = {
 	desc = mdr_safx.50.d
 	picture = GFX_migrant_protest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.50.a executed"
 		name = mdr_safx.50.a
 		if = {
 			limit = { country_exists = USA }
@@ -1528,6 +1627,7 @@ country_event = {
 		ai_chance = { base = 90 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.50.b executed"
 		name = mdr_safx.50.b
 		if = {
 			limit = { country_exists = USA }
@@ -1553,6 +1653,7 @@ country_event = {
 	desc = mdr_safx.51.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.51.a executed"
 		name = mdr_safx.51.a
 		add_political_power = -19
 		if = {
@@ -1563,6 +1664,7 @@ country_event = {
 		ai_chance = { base = 65 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.51.b executed"
 		name = mdr_safx.51.b
 		add_stability = -0.05
 		add_timed_idea = { idea = mdr_safx_scientists_leave days = 1460 }
@@ -1582,6 +1684,7 @@ country_event = {
 	desc = mdr_safx.52.d
 	picture = GFX_letter_event
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.52.a executed"
 		name = mdr_safx.52.a
 		add_stability = 0.03
 		set_temp_variable = { treasury_change = -0.11 }
@@ -1594,6 +1697,7 @@ country_event = {
 		ai_chance = { base = 80 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.52.b executed"
 		name = mdr_safx.52.b
 		add_political_power = 17
 		set_temp_variable = { treasury_change = -0.07 }
@@ -1613,6 +1717,7 @@ country_event = {
 	desc = mdr_safx.53.d
 	picture = GFX_PNL_elections
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.53.a executed"
 		name = mdr_safx.53.a
 		add_political_power = 23
 		if = {
@@ -1635,6 +1740,7 @@ country_event = {
 	desc = mdr_safx.54.d
 	picture = GFX_migrant_protest
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.54.a executed"
 		name = mdr_safx.54.a
 		add_political_power = -23
 		if = {
@@ -1645,6 +1751,7 @@ country_event = {
 		ai_chance = { base = 65 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_safx.54.b executed"
 		name = mdr_safx.54.b
 		add_timed_idea = { idea = mdr_saf_zim_refugees days = 1095 }
 		add_stability = -0.05

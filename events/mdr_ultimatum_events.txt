@@ -6,7 +6,7 @@ country_event = {
 	hidden = yes
 	is_triggered_only = yes
 
-	immediate = { mdr_ult_call_powers = yes }
+	immediate = { log = "[GetDateText]: [This.GetName]: mdr_ult.1 executed" mdr_ult_call_powers = yes }
 }
 
 # A power answers an offensive war. The AI sends an ultimatum only when its own ally is attacked and it is far stronger,
@@ -28,6 +28,7 @@ country_event = {
 	trigger = { FROM = { has_war_with = var:mdr_ult_def } }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_ult.2.a executed"
 		name = mdr_ult.2.a
 		trigger = { NOT = { has_country_flag = mdr_ult_cd } }
 		custom_effect_tooltip = mdr_ult_send_tt
@@ -51,11 +52,12 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_ult.2.b executed"
 		name = mdr_ult.2.b
 		trigger = { is_on_un_sec_council = yes }
 		custom_effect_tooltip = mdr_ult_council_tt
 		add_political_power = -40
-		hidden_effect = { event_target:mdr_ult_a = { ROOT = { set_variable = { mdr_ult_agg = PREV } } } mdr_ult_to_council = yes }
+		hidden_effect = { event_target:mdr_ult_a = { ROOT = { set_variable = { mdr_ult_agg = PREV } } } set_temp_variable = { mdr_un_s = event_target:mdr_ult_d.id } mdr_ult_to_council = yes }
 		ai_chance = {
 			base = 20
 			modifier = { factor = 2 event_target:mdr_ult_d = { has_government = democratic } }
@@ -64,6 +66,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_ult.2.c executed"
 		name = mdr_ult.2.c
 		add_political_power = -15
 		event_target:mdr_ult_a = { add_opinion_modifier = { target = ROOT modifier = mdr_ult_condemned } }
@@ -75,6 +78,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_ult.2.d_nothing executed"
 		name = mdr_ult.2.d_nothing
 		ai_chance = {
 			base = 30
@@ -107,6 +111,7 @@ country_event = {
 	}
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_ult.3.a executed"
 		name = mdr_ult.3.a
 		custom_effect_tooltip = mdr_ult_accept_tt
 		add_stability = -0.07
@@ -136,6 +141,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_ult.3.b executed"
 		name = mdr_ult.3.b
 		custom_effect_tooltip = mdr_ult_reject_tt
 		add_war_support = 0.05
@@ -163,11 +169,13 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_ult.5 executed"
 		if = {
 			limit = { has_country_flag = mdr_ult_wg_pending NOT = { has_war_with = var:mdr_ult_target } }
 			add_political_power = -90
 			add_stability = -0.02
 			add_war_support = -0.04
+			mdr_uld_add_bluff = yes
 			save_event_target_as = mdr_ult_news_sender
 			var:mdr_ult_target = { save_event_target_as = mdr_ult_news_agg }
 			news_event = { id = mdr_ult.27 }
@@ -186,7 +194,7 @@ country_event = {
 
 	immediate = { hidden_effect = { var:mdr_ult_target = { save_event_target_as = mdr_ult_a } } }
 
-	option = { name = mdr_ult.6.a ai_chance = { base = 100 } }
+	option = { log = "[GetDateText]: [This.GetName]: mdr_ult.6.a executed" name = mdr_ult.6.a ai_chance = { base = 100 } }
 }
 
 # A new military nuclear program.
@@ -200,6 +208,7 @@ country_event = {
 	immediate = { hidden_effect = { var:mdr_ult_nuc = { save_event_target_as = mdr_ult_a } } }
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_ult.10.a executed"
 		name = mdr_ult.2.a
 		trigger = { NOT = { has_country_flag = mdr_ult_cd } }
 		custom_effect_tooltip = mdr_ult_send_nuke_tt
@@ -223,23 +232,26 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_ult.10.b executed"
 		name = mdr_ult.2.b
 		trigger = { is_on_un_sec_council = yes }
 		custom_effect_tooltip = mdr_ult_council_tt
 		add_political_power = -40
-		hidden_effect = { event_target:mdr_ult_a = { ROOT = { set_variable = { mdr_ult_agg = PREV } } } mdr_ult_to_council = yes }
+		hidden_effect = { event_target:mdr_ult_a = { ROOT = { set_variable = { mdr_ult_agg = PREV } } } set_temp_variable = { mdr_un_s = event_target:mdr_ult_a.id } mdr_ult_to_council = yes }
 		ai_chance = {
 			base = 40
 			modifier = { factor = 0 has_opinion = { target = event_target:mdr_ult_a value > 25 } }
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_ult.10.c executed"
 		name = mdr_ult.2.c
 		add_political_power = -15
 		add_opinion_modifier = { target = event_target:mdr_ult_a modifier = mdr_ult_condemned }
 		ai_chance = { base = 30 }
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_ult.10.d executed"
 		name = mdr_ult.2.d_nothing
 		ai_chance = {
 			base = 20
@@ -271,24 +283,6 @@ news_event = {
 	id = mdr_ult.23
 	title = mdr_ult.23.t
 	desc = mdr_ult.23.d
-	picture = GFX_news_event_generic_sign_treaty1
-	is_triggered_only = yes
-	major = yes
-	option = { name = mdr_ult.news.a ai_chance = { base = 100 } }
-}
-news_event = {
-	id = mdr_ult.24
-	title = mdr_ult.24.t
-	desc = mdr_ult.24.d
-	picture = GFX_news_event_generic_sign_treaty1
-	is_triggered_only = yes
-	major = yes
-	option = { name = mdr_ult.news.a ai_chance = { base = 100 } }
-}
-news_event = {
-	id = mdr_ult.25
-	title = mdr_ult.25.t
-	desc = mdr_ult.25.d
 	picture = GFX_news_event_generic_sign_treaty1
 	is_triggered_only = yes
 	major = yes

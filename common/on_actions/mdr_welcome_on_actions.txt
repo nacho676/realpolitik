@@ -1,0 +1,12 @@
+# Welcome window on the first day of both starts, only for human players. on_startup does not run again when a save is loaded,
+# so it shows once and does not come back if the player switches country.
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { is_ai = no }
+				country_event = { id = mdr_welcome.1 }
+			}
+		}
+	}
+}

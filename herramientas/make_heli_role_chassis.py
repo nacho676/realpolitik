@@ -33,7 +33,7 @@ GENS = range(8)
 # which can not be told apart per hull). The chassis modules lose their layout list, each hull lists its own.
 ATTACK_LAYOUTS = ["light_gunship_layout", "gunship_layout"]
 TRANSPORT_LAYOUTS = ["transport_layout", "gunship_transport_layout", "heavy_transport_layout"]
-LAYOUT_SLOT = re.compile(r"(helicopter_body_layout = \{\n\t+required = yes\n\t+allowed_module_categories = \{\n)(.*?)(\n\t+\}\n\t+\})", re.S)
+# [^{}]*: never past this slot's own list (an empty list used to swallow the next slot, chassis_type_slot, on hulls 4 to 7)
 
 
 # Transport hulls also list the core slots themselves (the same lists as the medium chassis module), so engine, armor, nose gun
@@ -56,8 +56,7 @@ def set_slot(text, slot, cats):
 
 
 def set_layouts(text, cats):
-    body = "\n".join("\t\t\t\t\t" + c for c in cats)
-    return LAYOUT_SLOT.sub(lambda m: m.group(1) + body + m.group(3), text)
+    return set_slot(text, "helicopter_body_layout", cats)
 
 
 def block(text, name):

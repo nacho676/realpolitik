@@ -1,0 +1,307 @@
+capital = 415
+2000.1.1 = {
+	set_variable = { currency_strength = 0.65 }
+	complete_special_project = sp:sp_armoured_vehicle_project
+	if = {
+		limit = { has_dlc = "No Step Back" }
+
+		set_oob = "TAL_2000_nsb"
+		set_technology = {
+			mbt_tech_ops = 1
+			mbt_tech = 1
+			nsb_artillery_1 = 1
+			nsb_Anti_Air_0 = 1
+		}
+		else = {
+			set_oob = "TAL_2000_nonnsb"
+			set_technology = {
+				Early_APC = 1
+				APC_1 = 1
+				MBT_1 = 1
+				IFV_1 = 1
+				tech_arty_0 = 1
+				SP_arty_0 = 1
+				SP_R_arty_0 = 1
+				Anti_Air_0 = 1
+			}
+		}
+	}
+
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+
+		set_air_oob = "TAL_2000_bba"
+		send_embargo = ISR
+		else = {
+			set_air_oob = "TAL_2000_nonbba"
+		}
+	}
+
+
+	set_country_flag = is_civil_war_faction
+	set_variable = { civil_war_original_tag = AFG.id }
+	set_variable = { gdp_per_capita = 0.664 }
+
+	declare_war_on = {
+		target = AFG
+		type = annex_everything
+	}
+
+	diplomatic_relation = {
+		country = TTP
+		relation = military_access
+		active = yes
+	}
+	add_ideas = {
+		partially_privatized_healthcare
+		balanced_protections
+		standard_maintenance
+		no_foreign_reserve
+		minimal_regulations
+
+		corruption_level_06
+		intervention_isolation
+		sunni
+		youth_radicalization
+		AFG_idea_opium_economy
+		SAL_closed_nation
+		anti_taliban_guerrillas
+		child_soldiers
+		defence_07
+		edu_01
+		health_01
+		social_01
+		bureau_02
+		police_02
+		partial_draft_army
+		no_women_in_military
+		the_ulema
+		foreign_jihadis
+		farmers
+		officer_basic_training
+		full_isr_boycotte
+		non_state_actor
+		lacks_international_recognition
+		TAL_money
+		no_currency_backing
+	}
+
+	add_opinion_modifier = {
+		target = ISR
+		modifier = full_blockades_isr
+	}
+
+	set_technology = {
+
+		infantry_mass_assault = 1
+		early_guerilla_warfare = 1
+
+		infantry_weapons_1 = 1
+		combat_eng_equipment = 1
+		cnc_equipment_1 = 1
+		util_vehicle_1 = 1
+		util_vehicle_2 = 1
+		Anti_tank_1 = 1
+		Heavy_Anti_tank_1 = 1
+
+		basic_computing = 1
+		integrated_circuit = 1
+		computing_1 = 1
+		radar = 1
+		fuel_silos = 1
+	}
+
+	if = {
+		limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_1 = 1
+			encryption_1 = 1
+		}
+	}
+
+	set_variable = { var = int_investments value = 0 }
+	set_variable = { var = treasury value = 3 }
+	set_variable = { var = corporate_tax_rate value = 20 }
+	set_variable = { var = population_tax_rate value = 20 }
+
+	#Influence system
+	init_influence = yes
+	set_variable = { domestic_influence_amount = 143 }
+	add_to_array = { influence_array = PAK.id }
+	add_to_array = { influence_array_val = 120 }
+	add_to_array = { influence_array = UAE.id }
+	add_to_array = { influence_array_val = 17 }
+	add_to_array = { influence_array = QAT.id }
+	add_to_array = { influence_array_val = 22 }
+	sort_influence = yes
+
+	PAK = { add_to_array = { recognised_countries = FROM } }
+	SAU = { add_to_array = { recognised_countries = FROM } }
+	UAE = { add_to_array = { recognised_countries = FROM } }
+
+	add_to_variable = {
+		var = TAL.Granted_Recognition
+		value = 3
+	}
+
+	#Child Soldiers
+	set_country_flag = Conscripting_Child_Soldiers
+	set_variable = { var = child_soldiers value = 5000 }
+	set_variable = { var = child_soldiers_recruitment value = 10 }
+
+	set_popularities = {
+		democratic = 0.0
+		communism = 0.0
+		fascism = 79.0
+		neutrality = 0.0
+		nationalist = 21.0
+	}
+	set_politics = {
+		ruling_party = fascism
+		last_election = "1996.3.25"
+		election_frequency = 60
+		elections_allowed = no
+	}
+
+	start_politics_input = yes
+
+	### Party Popularities
+	set_variable = { party_pop_array^10 = 0.18 } #Kingdom
+	set_variable = { party_pop_array^11 = 0.63 } #Caliphate
+	set_variable = { party_pop_array^21 = 0.06 } #Nat_Fascism
+	set_variable = { party_pop_array^22 = 0.15 } #Nat_Autocracy
+
+	### Ruling Party
+	set_variable = { ruling_party = 11 }
+
+	startup_politics = yes
+
+	create_country_leader = {
+		name = "Mohammed Omar"
+		picture = "Muhammed_Omar.dds"
+		ideology = Caliphate
+		traits = {
+			cleric
+			salafist_Caliphate
+			stubborn
+			ruthless
+		}
+	}
+
+	recruit_character = TAL_Jalaluddin_Haqqani
+	recruit_character = TAL_Abdul_Ghani_Baradar
+	recruit_character = TAL_Mullah_Dadullah
+	recruit_character = TAL_Anis_Haqqani
+	recruit_character = TAL_Hafiz_Rashid
+	recruit_character = TAL_Obaidullah_Akhund
+
+	set_variable = { overall_productivity = 337 }
+
+
+	# Relation Starting Configuration (moved from on_startup)
+	add_opinion_modifier = { target = CUB modifier = sanctions }
+	add_relation_modifier = { target = USA modifier = USA_World_Economical_Relations }
+	add_relation_modifier = { target = SOV modifier = SOV_World_Economical_Relations }
+	add_relation_modifier = { target = CHI modifier = CHI_World_Economical_Relations }
+	add_relation_modifier = { target = FRA modifier = FRA_World_Economical_Relations }
+	add_relation_modifier = { target = GER modifier = GER_World_Economical_Relations }
+	add_relation_modifier = { target = ENG modifier = ENG_World_Economical_Relations }
+	add_relation_modifier = { target = SPR modifier = SPR_World_Economical_Relations }
+	add_relation_modifier = { target = ITA modifier = ITA_World_Economical_Relations }
+	add_relation_modifier = { target = UKR modifier = UKR_world_economical_relations }
+	add_relation_modifier = { target = ISR modifier = ISR_World_Economical_Relations }
+
+	set_variable = { cb_policy_rate = 3 }
+}
+
+# Realpolitik 2020 start (herramientas/make_scenario_2020.py)
+2020.8.17 = {
+	# BEGIN make_2020_tech.py (do not edit by hand)
+	set_technology = {
+		AT_upgrade_1 = 1 Anti_tank_2 = 1 Heavy_Anti_tank_2 = 1 IMV_3 = 1 agriculture_1 = 1 body_armor_1 = 1 camouflage_1 = 1 camouflage_2 = 1 cnc_equipment_2 = 1
+		computing_2 = 1 construction1 = 1 early_renewables = 1 energy_efficiency = 1 excavation1 = 1 fuel_efficiency = 1 fuel_refining = 1 genetics_1 = 1 gprs = 1
+		infantry_weapons_2 = 1 infantry_weapons_3 = 1 internet_1 = 1 internet_2 = 1 internet_3 = 1 internet_access_1 = 1 land_fort_building_1 = 1 mdr_adapt_tech_1 = 1 mdr_ammo_tech_1 = 1
+		mdr_ammo_tech_2 = 1 mdr_ammo_tech_3 = 1 mdr_clean_tech_1 = 1 microprocessors = 1 night_vision_1 = 1 night_vision_2 = 1 night_vision_3 = 1 railway_system_01 = 1 railway_system_02 = 1
+		special_forces_tech_1 = 1 special_forces_tech_2 = 1 special_forces_tech_3 = 1 squad_automatic_weapon = 1 stronghold_building_1 = 1 support_weapons = 1 support_weapons2 = 1 tandem_charge_warheads = 1 util_vehicle_3 = 1
+		popup = no
+	}
+	if = { limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			armor_tech = 1 assault_gun_tech = 1 big_autocannon_tech = 1 defensive_systems = 1 defensive_systems_2 = 1 diesel_engine_tech = 1 diesel_engine_tech_2 = 1 era_tech = 1 mbt_tech_1 = 1
+			medium_gun_tech = 1 nsb_AA_autocannon_1 = 1 nsb_AA_upgrade_1 = 1 nsb_SHORAD_missile_1 = 1 nsb_artillery_ammo_1 = 1 nsb_arty_upgrade_1 = 1 nsb_barrel_conversions = 1 nsb_dual_role_missile_1 = 1 nsb_gun_technology_1 = 1
+			nsb_special_ammo_1 = 1 small_autocannon_tech = 1 small_autocannon_tech_2 = 1 small_medium_gun_tech = 1 tank_ammo_1 = 1 tank_components_tech = 1 tank_components_tech_2 = 1 turbine_engine_tech = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "No Step Back" } }
+		set_technology = {
+			APC_2 = 1 IFV_2 = 1 MBT_2 = 1 Rec_tank_0 = 1 SP_Anti_Air_0 = 1
+			popup = no
+		}
+	}
+	if = { limit = { NOT = { has_dlc = "La Resistance" } }
+		set_technology = {
+			decryption_2 = 1 encryption_2 = 1
+			popup = no
+		}
+	}
+	set_grand_doctrine = guerrilla_warfare
+	set_sub_doctrine = decentralized_command
+	add_mastery = { amount = 130 sub_doctrine = decentralized_command }
+	set_sub_doctrine = dedicated_guerrilla_fighters
+	add_mastery = { amount = 130 sub_doctrine = dedicated_guerrilla_fighters }
+	set_sub_doctrine = insurgent_operations
+	add_mastery = { amount = 130 sub_doctrine = insurgent_operations }
+	set_sub_doctrine = scavenging_supply_theory
+	add_mastery = { amount = 130 sub_doctrine = scavenging_supply_theory }
+	set_sub_doctrine = reduced_leadership_standards
+	add_mastery = { amount = 130 sub_doctrine = reduced_leadership_standards }
+	set_sub_doctrine = low_technology_army
+	add_mastery = { amount = 130 sub_doctrine = low_technology_army }
+	# END make_2020_tech.py
+	set_capital = { state = 1152 }
+	set_cosmetic_tag = MDR_TALIBAN
+	clr_country_flag = dynamic_flag
+	clr_country_flag = dynamic_rebel_flag
+	clear_variable = dynamic_flag_variant
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		set_oob = "MDR20A_TAL_nsb"
+		else = { set_oob = "MDR20A_TAL_nonnsb" }
+	}
+	add_manpower = 12419
+	retire_character = TAL_Jalaluddin_Haqqani
+	retire_character = TAL_Mullah_Dadullah
+	recruit_character = TAL_Sirajuddin_Haqqani
+	recruit_character = TAL_Yahya_Haqqani
+	recruit_character = TAL_Abdul_Aziz_Haqqani
+	recruit_character = TAL_Mohammad_Yaqoob
+	recruit_character = TAL_Qari_Fasihuddin
+	recruit_character = TAL_Hamdullah_Mukhlis
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "MDR20V_TAL_bba"
+		else = { set_air_oob = "MDR20V_TAL_nonbba" }
+	}
+	if = { limit = { NOT = { has_idea = child_soldiers } } add_ideas = child_soldiers }
+	if = { limit = { has_idea = anti_taliban_guerrillas } remove_ideas = anti_taliban_guerrillas }
+	kill_country_leader = yes
+	set_popularities = { democratic = 0 communism = 0 fascism = 89 neutrality = 0 nationalist = 11 }
+	set_politics = { ruling_party = fascism last_election = "2016.8.17" election_frequency = 60 elections_allowed = no }
+	start_politics_input = yes
+	set_variable = { party_pop_array^10 = 0.08 }
+	set_variable = { party_pop_array^11 = 0.81 }
+	set_variable = { party_pop_array^21 = 0.11 }
+	set_variable = { ruling_party = 11 }
+	add_to_array = { gov_coalition_array = 21 }
+	startup_politics = yes
+	set_variable = { term_limit = 0 }
+	set_variable = { current_term = 1 }
+	kill_country_leader = yes
+	create_country_leader = {
+		name = "Hibatullah Akhundzada"
+		picture = "gfx/leaders/TAL/Hibatullah_Akhundzada.dds"
+		ideology = Caliphate
+		traits = { salafist_Caliphate cleric }
+	}
+}

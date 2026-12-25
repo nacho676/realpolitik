@@ -28,6 +28,8 @@ focus_tree = {
 
 	focus = {
 		id = EGY_egyptian_politics
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = egypt_thingy
 
 		x = 0
@@ -47,6 +49,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_Hosni_mubarak
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = mubarakg
 
 		x = 0
@@ -75,6 +80,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_reform_legisl
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = egyptian_republic
 
 		x = 0
@@ -109,6 +117,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_state_security_service
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = state_security
 
 		x = -2
@@ -422,6 +433,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_peoples_assembly
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = conservative_par
 
 		x = 0
@@ -454,6 +468,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_secur_the_throne
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_throne
 
 		x = 1
@@ -530,7 +547,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_autocrats_are_in_power = yes }
+		available = { mdr_2020_open_road = yes western_autocrats_are_in_power = yes }
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_allow_musl_brotherhood"
@@ -564,6 +581,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_ban_musl_brotherhood
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = end_sharia_law
 
 		x = 5
@@ -650,6 +670,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_domestic_econ_reform
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Controlled_Economics_Black
 
 		x = 4
@@ -688,6 +711,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_prepare_alaa
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = alaa_mubarak
 
 		x = 3
@@ -734,7 +760,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNAL_FACTION FOCUS_FILTER_INFLUENCE }
 
-		available = { western_autocrats_are_in_power = yes }
+		available = { mdr_2020_open_road = yes western_autocrats_are_in_power = yes }
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_fair_priv_mub"
@@ -762,6 +788,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_gamal_gamble
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = gamal_gamble
 
 		x = 4
@@ -792,6 +821,7 @@ focus_tree = {
 
 	focus = {
 		id = EGY_affirm_friend_us
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = Talk_with_US
 
 		x = 8
@@ -810,7 +840,13 @@ focus_tree = {
 			NOT = { has_war_with = USA }
 		}
 
-		bypass = { NOT = { country_exists = USA } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { country_exists = USA }
+				# available of its own
+				western_autocrats_are_in_power = yes
+			country_exists = USA
+			NOT = { has_war_with = USA }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_affirm_friend_us"
@@ -928,6 +964,7 @@ focus_tree = {
 
 	focus = {
 		id = EGY_ask_us_supp
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = usa_investments
 
 		x = 11
@@ -946,7 +983,13 @@ focus_tree = {
 			NOT = { has_war_with = USA }
 		}
 
-		bypass = { NOT = { country_exists = USA } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { country_exists = USA }
+				# available of its own
+				western_autocrats_are_in_power = yes
+			country_exists = USA
+			NOT = { has_war_with = USA }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_ask_us_supp"
@@ -960,6 +1003,7 @@ focus_tree = {
 
 	focus = {
 		id = EGY_isr_peace_support
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = egypt_israel_deal
 
 		x = 11
@@ -978,12 +1022,17 @@ focus_tree = {
 			NOT = { has_war_with = ISR }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			OR = {
 				NOT = { country_exists = ISR }
 				ISR = { has_completed_focus = ISR_deal_with_egypt }
 			}
-		}
+				# available of its own
+				western_autocrats_are_in_power = yes
+			country_exists = ISR
+			NOT = { has_war_with = ISR }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_isr_peace_support"
@@ -1190,6 +1239,9 @@ focus_tree = {
 ######Morsi
 	focus = {
 		id = EGY_morsi
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = mohammed_morsi
 
 		x = 21
@@ -1222,6 +1274,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_primacy_brother
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = muslim_brotherhood_egy
 
 		x = 0
@@ -1254,6 +1309,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_gain_internat_supp
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = muslim_arab_world
 
 		x = 0
@@ -1296,6 +1354,7 @@ focus_tree = {
 
 	focus = {
 		id = EGY_ties_with_qatar
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = quatar_allied
 
 		x = 0
@@ -1314,7 +1373,13 @@ focus_tree = {
 			NOT = { has_war_with = QAT }
 		}
 
-		bypass = { NOT = { country_exists = QAT } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { country_exists = QAT }
+				# available of its own
+				neutrality_neutral_muslim_brotherhood_are_in_power = yes
+			country_exists = QAT
+			NOT = { has_war_with = QAT }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_ties_with_qatar"
@@ -1402,6 +1467,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_islam_dom_parl
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = islamist_gov2
 
 		x = 2
@@ -1439,6 +1507,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_revok_mub_laws
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_appease_the_congress
 
 		x = 2
@@ -1486,7 +1557,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_INTERNAL_FACTION FOCUS_FILTER_INFLUENCE }
 
-		available = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+		available = { mdr_2020_open_road = yes neutrality_neutral_muslim_brotherhood_are_in_power = yes }
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_app_chris_wom"
@@ -1560,6 +1631,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_loyalist_dom
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = islamist_gov
 
 		x = 4
@@ -1595,6 +1669,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_tantawi_hafez
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Outside_Aid
 
 		x = 4
@@ -1630,6 +1707,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_unrestricted_pres
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = SOV_semi_presidential_republic
 
 		x = 4
@@ -1706,6 +1786,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_alsisi_proposal
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = egy_ground_forces
 
 		x = 3
@@ -1734,6 +1817,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_brotherhood_diplo
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = diplo_egy
 
 		x = 4
@@ -1799,6 +1885,7 @@ focus_tree = {
 
 	focus = {
 		id = EGY_support_fsa
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = intervene_tur_in_syr
 
 		x = 4
@@ -1817,7 +1904,13 @@ focus_tree = {
 			NOT = { has_war_with = SYR }
 		}
 
-		bypass = { NOT = { country_exists = SYR } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { country_exists = SYR }
+				# available of its own
+				neutrality_neutral_muslim_brotherhood_are_in_power = yes
+			country_exists = SYR
+			NOT = { has_war_with = SYR }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_support_fsa"
@@ -1881,6 +1974,7 @@ focus_tree = {
 
 	focus = {
 		id = EGY_cond_eth_bro
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = attack_ethiopia
 
 		x = 6
@@ -1900,7 +1994,13 @@ focus_tree = {
 			NOT = { has_war_with = ETH }
 		}
 
-		bypass = { NOT = { country_exists = ETH } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { country_exists = ETH }
+				# available of its own
+				neutrality_neutral_muslim_brotherhood_are_in_power = yes
+			country_exists = ETH
+			NOT = { has_war_with = ETH }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_cond_eth_bro"
@@ -2120,6 +2220,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_sahwat_hegazi
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = revolutionize_ulema
 
 		x = -3
@@ -2268,6 +2371,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_prop_new_const
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_SWE_defense_act
 
 		x = -4
@@ -4357,6 +4463,9 @@ focus_tree = {
 ####SISI
 	focus = {
 		id = EGY_junta_coup
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Cairo_Coup
 
 		x = 10
@@ -4394,6 +4503,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_susp_const
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = egypt_flag
 
 		x = -1
@@ -4442,6 +4554,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_promote_adly
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = adly_mansour
 
 		x = 1
@@ -4489,6 +4604,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_dissolv_shura
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = egypt_junta
 
 		x = -1
@@ -4521,6 +4639,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_repress_brotherhood_sisi
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = ahmadi_capture
 
 		x = 1
@@ -4553,6 +4674,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_operation_sinai
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = attack_isis
 
 		x = 3
@@ -4589,6 +4713,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_al_sisi_rise
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = al_sisi
 
 		x = 0
@@ -4650,6 +4777,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_prowest_approach
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = egypt_democracy
 
 		x = -1
@@ -4686,6 +4816,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_ally_mubarak
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = mubarakg
 
 		x = 1
@@ -4722,6 +4855,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_keep_secularization
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_secular
 
 		x = 3
@@ -4760,6 +4896,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_energy_subsidies
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = generic_solar
 
 		x = -3
@@ -4814,6 +4953,7 @@ focus_tree = {
 
 	focus = {
 		id = EGY_new_suez
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = suez_canal_project
 
 		x = -5
@@ -4831,7 +4971,12 @@ focus_tree = {
 			western_autocrats_are_in_power = yes
 		}
 
-		bypass = { has_completed_focus = EGY_suez_deal }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { has_completed_focus = EGY_suez_deal
+				# available of its own
+				has_country_leader = { name = "Abdel Fattah el-Sisi" }
+			western_autocrats_are_in_power = yes
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_new_suez"
@@ -4864,6 +5009,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_admin_capital
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = egypt_NAC
 
 		x = -7
@@ -5021,6 +5169,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_cont_us_egy_partn
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = western_investments
 
 		x = 7
@@ -5069,6 +5220,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_suez_canal
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = BRA_mensalao_new
 
 		x = -6
@@ -5109,6 +5263,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_national_roads
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Payment_on_roads
 
 		x = -6
@@ -5144,6 +5301,7 @@ focus_tree = {
 
 	focus = {
 		id = EGY_egy_econ_forum
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = egypt_econ_conf
 
 		x = -3
@@ -5167,14 +5325,24 @@ focus_tree = {
 			NOT = { has_war_with = OMA }
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			NOT = { country_exists = COM }
 			NOT = { country_exists = ITA }
 			NOT = { country_exists = CHI }
 			NOT = { country_exists = MLW }
 			NOT = { country_exists = CYP }
 			NOT = { country_exists = OMA }
-		}
+				# available of its own
+				has_country_leader = { name = "Abdel Fattah el-Sisi" }
+			western_autocrats_are_in_power = yes
+			NOT = { has_war_with = COM }
+			NOT = { has_war_with = ITA }
+			NOT = { has_war_with = CHI }
+			NOT = { has_war_with = MLW }
+			NOT = { has_war_with = CYP }
+			NOT = { has_war_with = OMA }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_egy_econ_forum"
@@ -5198,6 +5366,7 @@ focus_tree = {
 
 	focus = {
 		id = EGY_egypt_greece_deal
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = focus_generic_befriend_greece
 
 		x = -2
@@ -5217,7 +5386,14 @@ focus_tree = {
 			NOT = { has_war_with = GRE }
 		}
 
-		bypass = { NOT = { country_exists = GRE } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { country_exists = GRE }
+				# available of its own
+				has_country_leader = { name = "Abdel Fattah el-Sisi" }
+			western_autocrats_are_in_power = yes
+			country_exists = GRE
+			NOT = { has_war_with = GRE }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_egypt_greece_deal"
@@ -5249,6 +5425,7 @@ focus_tree = {
 
 	focus = {
 		id = EGY_contract_with_siemens
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = trade_with_germany
 
 		x = -4
@@ -5268,7 +5445,14 @@ focus_tree = {
 			NOT = { has_war_with = GER }
 		}
 
-		bypass = { NOT = { country_exists = GER } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { country_exists = GER }
+				# available of its own
+				has_country_leader = { name = "Abdel Fattah el-Sisi" }
+			western_autocrats_are_in_power = yes
+			country_exists = GER
+			NOT = { has_war_with = GER }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_contract_with_siemens"
@@ -5294,6 +5478,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_revolut_hero
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = sisitv
 
 		x = 0
@@ -5326,6 +5513,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_heliopolis_speech
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = heliopolis_speech
 
 		x = 0
@@ -5357,6 +5547,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_meet_christ
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = land_of_harmony
 
 		x = 2
@@ -5429,6 +5622,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_african_union_aff
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = african_investment
 
 		x = 3
@@ -5476,6 +5672,9 @@ focus_tree = {
 
 	focus = {
 		id = EGY_condemn_turk_and_qatar
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = anti_brotherhood_dip
 
 		x = 6
@@ -8896,6 +9095,8 @@ focus_tree = {
 
 	focus = {
 		id = EGY_industrial_section
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_DEN_civilian_preparations
 
 		x = 18
@@ -9665,6 +9866,8 @@ focus_tree = {
 
 	focus = {
 		id = EGY_energetics
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = circular_electron_positron_collider
 
 		x = 25
@@ -9749,6 +9952,7 @@ focus_tree = {
 
 	focus = {
 		id = EGY_rosatom_deal
+		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = rosatom
 
 		x = 27
@@ -9763,7 +9967,11 @@ focus_tree = {
 
 		available = { SOV = { has_opinion = { target = EGY value > 24 } } }
 
-		bypass = { NOT = { country_exists = SOV } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { country_exists = SOV }
+				# available of its own
+				SOV = { has_opinion = { target = EGY value > 24 } }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus EGY_rosatom_deal"
@@ -10235,6 +10443,8 @@ focus_tree = {
 
 	focus = {
 		id = EGY_joining_wto
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = wto
 
 		x = 1
@@ -10294,6 +10504,8 @@ focus_tree = {
 
 	focus = {
 		id = EGY_vodafone
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = vodafone
 
 		x = -12
@@ -10372,6 +10584,8 @@ focus_tree = {
 
 	focus = {
 		id = EGY_mobinil
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = mobinil
 
 		x = -10
@@ -10461,6 +10675,8 @@ focus_tree = {
 
 	focus = {
 		id = EGY_natrega
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = irish_radio
 
 		x = -10
@@ -13479,6 +13695,6 @@ focus_tree = {
 			}
 		}
 	}
-	continuous_focus_position = { x = 6560 y = 750 }
+	continuous_focus_position = { x = 0 y = 2384 }
 	shared_focus = GCC_the_gcc
 }

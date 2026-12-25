@@ -9,6 +9,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_scandal.1.a executed"
 		name = mdr_scandal.investigate
 		custom_effect_tooltip = mdr_sc_investigate_tt
 		add_political_power = -60
@@ -27,6 +28,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_scandal.1.b executed"
 		name = mdr_scandal.cover
 		custom_effect_tooltip = mdr_sc_cover_tt
 		hidden_effect = { mdr_scandal_cover_up = yes }
@@ -37,6 +39,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_scandal.1.c executed"
 		name = mdr_scandal.sacrifice
 		custom_effect_tooltip = mdr_sc_sacrifice_tt
 		add_political_power = -30
@@ -50,7 +53,7 @@ country_event = {
 	id = mdr_scandal.2
 	hidden = yes
 	is_triggered_only = yes
-	immediate = { mdr_scandal_leak_roll = yes }
+	immediate = { log = "[GetDateText]: [This.GetName]: mdr_scandal.2 executed" mdr_scandal_leak_roll = yes }
 }
 
 # The cover-up leaks.
@@ -62,6 +65,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_scandal.3.a executed"
 		name = mdr_scandal.3.a
 		add_stability = -0.07
 		add_political_power = -75
@@ -94,6 +98,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_scandal.11.a executed"
 		name = mdr_scandal.investigate
 		custom_effect_tooltip = mdr_sc_investigate_tt
 		add_political_power = -60
@@ -110,6 +115,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_scandal.11.b executed"
 		name = mdr_scandal.deny
 		custom_effect_tooltip = mdr_sc_deny_tt
 		if = { limit = { OR = { has_idea = mdr_media_free has_idea = mdr_media_regulated } } add_stability = -0.047 }
@@ -121,6 +127,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_scandal.11.c executed"
 		name = mdr_scandal.sacrifice
 		custom_effect_tooltip = mdr_sc_sacrifice_tt
 		add_political_power = -50

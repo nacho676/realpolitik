@@ -1,0 +1,10 @@
+# Second start: 17 August 2020 (common/bookmarks/mdr_2020.txt, common/scripted_effects/mdr_scenario_2020.txt).
+mdr_start_2020 = { has_start_date > 2020.1.1 }
+
+# Goes in `available` of the focuses that exclude one already past in the 2020 start (make_scenario_2020.py): the other road was taken. The game does not
+# skip an old focus while its alternative can still be chosen (China kept 86 of 177). Nothing is shown in the 2000 start.
+mdr_2020_open_road = {
+	if = { limit = { mdr_start_2020 = yes }
+		custom_trigger_tooltip = { tooltip = MDR_2020_ROAD_TT always = no }
+	}
+}

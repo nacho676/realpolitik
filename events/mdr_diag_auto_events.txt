@@ -26,7 +26,7 @@ country_event = {
 		log = "MDR DIAG PRUEBA reprisal en [Root.GetName]: empieza [GetDateText]"
 		log = "[GetDateText]: [Root.GetName]: MDR diagnostics forced an expropriation reprisal"
 			set_temp_variable = { mdr_rep_loss = 37 }
-			clr_country_flag = mdr_rep_open@USA
+			clr_country_flag = mdr_rep_openUSA
 			USA = { add_opinion_modifier = { target = PREV modifier = mdr_mnc_expropriated } mdr_reprisal_open = yes }
 	}
 }
@@ -111,7 +111,7 @@ country_event = {
 	is_triggered_only = yes
 	immediate = {
 		log = "MDR DIAG PRUEBA ultimatum_received en [Root.GetName]: empieza [GetDateText]"
-		log = "[GetDateText]: [Root.GetName]: MDR diagnostics sent an ultimatum"
+		USA = { set_truce = { target = NKO days = 330 } } log = "[GetDateText]: [Root.GetName]: MDR diagnostics sent an ultimatum"
 			set_temp_variable = { mdr_ult_q_nuke = 1 }
 			add_to_array = { mdr_ult_q_s = USA.id }
 			add_to_array = { mdr_ult_q_d = 0 }
@@ -863,6 +863,60 @@ country_event = {
 			add_to_array = { mdr_ult_q_d = 0 }
 			add_to_array = { mdr_ult_q_n = 1 }
 			if = { limit = { NOT = { has_country_flag = mdr_ult_busy } } mdr_ult_next = yes }
+	}
+}
+country_event = {
+	id = mdr_dauto.80
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "MDR DIAG PRUEBA uld_yes en [Root.GetName]: empieza [GetDateText]"
+		set_country_flag = mdr_uld_test add_political_power = 200 BOL = { set_country_flag = mdr_uld_force_yes random_owned_state = { limit = { is_capital = no is_controlled_by = PREV NOT = { is_core_of = ROOT } NOT = { has_state_flag = mdr_uld_test_state } } add_claim_by = ROOT set_state_flag = mdr_uld_test_state ROOT = { set_variable = { mdr_uld_test_s = PREV.id } } } } set_variable = { mdr_uld_to = BOL.id } set_variable = { mdr_uld_i = 0 } mdr_uld_build = yes set_variable = { mdr_uld_state = mdr_uld_test_s } set_variable = { mdr_uld_type = 2 } set_variable = { mdr_uld_prob = mdr_uld_p2 } var:mdr_uld_state = { save_event_target_as = mdr_uld_ns } log = "MDR DIAG DETALLE Ultimatum: [ROOT.GetName] exige [mdr_uld_ns.GetName] con [?mdr_uld_prob|0]% de probabilidad ([?mdr_uld_n|0] posibles)" add_political_power = -67 mdr_uld_send = yes
+	}
+}
+country_event = {
+	id = mdr_dauto.81
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "MDR DIAG PRUEBA uld_no en [Root.GetName]: empieza [GetDateText]"
+		set_country_flag = mdr_uld_test add_political_power = 200 PRU = { set_country_flag = mdr_uld_force_no random_owned_state = { limit = { is_capital = no is_controlled_by = PREV NOT = { is_core_of = ROOT } NOT = { has_state_flag = mdr_uld_test_state } } add_claim_by = ROOT set_state_flag = mdr_uld_test_state ROOT = { set_variable = { mdr_uld_test_s = PREV.id } } } } set_variable = { mdr_uld_to = PRU.id } set_variable = { mdr_uld_i = 0 } mdr_uld_build = yes set_variable = { mdr_uld_state = mdr_uld_test_s } set_variable = { mdr_uld_type = 2 } set_variable = { mdr_uld_prob = mdr_uld_p2 } var:mdr_uld_state = { save_event_target_as = mdr_uld_ns } log = "MDR DIAG DETALLE Ultimatum: [ROOT.GetName] exige [mdr_uld_ns.GetName] con [?mdr_uld_prob|0]% de probabilidad ([?mdr_uld_n|0] posibles)" add_political_power = -67 mdr_uld_send = yes
+	}
+}
+country_event = {
+	id = mdr_dauto.82
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "MDR DIAG PRUEBA uld_no_2 en [Root.GetName]: empieza [GetDateText]"
+		set_country_flag = mdr_uld_test add_political_power = 200 PRU = { set_country_flag = mdr_uld_force_no random_owned_state = { limit = { is_capital = no is_controlled_by = PREV NOT = { is_core_of = ROOT } NOT = { has_state_flag = mdr_uld_test_state } } add_claim_by = ROOT set_state_flag = mdr_uld_test_state ROOT = { set_variable = { mdr_uld_test_s = PREV.id } } } } set_variable = { mdr_uld_to = PRU.id } set_variable = { mdr_uld_i = 0 } mdr_uld_build = yes set_variable = { mdr_uld_state = mdr_uld_test_s } set_variable = { mdr_uld_type = 2 } set_variable = { mdr_uld_prob = mdr_uld_p2 } var:mdr_uld_state = { save_event_target_as = mdr_uld_ns } log = "MDR DIAG DETALLE Ultimatum: [ROOT.GetName] exige [mdr_uld_ns.GetName] con [?mdr_uld_prob|0]% de probabilidad ([?mdr_uld_n|0] posibles)" add_political_power = -67 mdr_uld_send = yes
+	}
+}
+country_event = {
+	id = mdr_dauto.83
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "MDR DIAG PRUEBA uld_yes_undo en [Root.GetName]: empieza [GetDateText]"
+		if = { limit = { var:mdr_uld_test_s = { is_owned_by = ROOT } } BOL = { transfer_state = var:ROOT.mdr_uld_test_s } } var:mdr_uld_test_s = { remove_claim_by = ROOT clr_state_flag = mdr_uld_test_state } clr_country_flag = mdr_uld_test clr_country_flag = mdr_uld_cd clr_country_flag = mdr_uld_cdBOL clr_country_flag = mdr_uld_wg clr_country_flag = mdr_uld_pending BOL = { clr_country_flag = mdr_uld_force_yes clr_country_flag = mdr_uld_force_no }
+	}
+}
+country_event = {
+	id = mdr_dauto.84
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "MDR DIAG PRUEBA uld_no_undo en [Root.GetName]: empieza [GetDateText]"
+		if = { limit = { has_wargoal_against = { target = PRU type = take_state_focus } } remove_wargoal = { type = take_state_focus target = PRU } } var:mdr_uld_test_s = { remove_claim_by = ROOT clr_state_flag = mdr_uld_test_state } clr_country_flag = mdr_uld_test clr_country_flag = mdr_uld_cd clr_country_flag = mdr_uld_cdPRU clr_country_flag = mdr_uld_wg clr_country_flag = mdr_uld_pending PRU = { clr_country_flag = mdr_uld_force_yes clr_country_flag = mdr_uld_force_no }
+	}
+}
+country_event = {
+	id = mdr_dauto.85
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "MDR DIAG PRUEBA uld_no_2_undo en [Root.GetName]: empieza [GetDateText]"
+		if = { limit = { has_wargoal_against = { target = PRU type = take_state_focus } } remove_wargoal = { type = take_state_focus target = PRU } } var:mdr_uld_test_s = { remove_claim_by = ROOT clr_state_flag = mdr_uld_test_state } clr_country_flag = mdr_uld_test clr_country_flag = mdr_uld_cd clr_country_flag = mdr_uld_cdPRU clr_country_flag = mdr_uld_wg clr_country_flag = mdr_uld_pending PRU = { clr_country_flag = mdr_uld_force_yes clr_country_flag = mdr_uld_force_no }
 	}
 }
 country_event = {

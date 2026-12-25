@@ -38,7 +38,9 @@ $focusPatches = @(
 	@{ file = '05_kosovo.txt'; mod = 'mdr_formable_ai_blocked'; ids = @('KOS_restore_yugoslavia') },
 	@{ file = '05_kosovo.txt'; mod = 'mdr_bal_ai_referendum_blocked'; ids = @('KOS_Referendum') },
 	@{ file = '05_montenegro.txt'; mod = 'mdr_formable_ai_blocked'; ids = @('MNT_restore_yugoslavia') },
-	@{ file = '05_algeria.txt'; mod = 'mdr_formable_ai_blocked'; ids = @('ALG_maghreb_joint_defense_pact') }
+	@{ file = '05_algeria.txt'; mod = 'mdr_formable_ai_blocked'; ids = @('ALG_maghreb_joint_defense_pact') },
+	@{ file = '05_india.txt'; mod = 'mdr_ai_bloc_blocked'; ids = @('RAJ_BRICS_as_polit_alliance','RAJ_sino_indian_alliance') },
+	@{ file = '05_china.txt'; mod = 'mdr_ai_bloc_blocked'; ids = @('CHI_A_New_Alliance','CHI_Split_CSTO','CHI_Merge_with_CSTO') }
 )
 
 Add-Type -TypeDefinition @"
@@ -189,3 +191,4 @@ $text = [regex]::Replace($text, '(?s)(\t\t# BEGIN offsets\n).*?(\t\t# END offset
 
 # Keep the scroll area of every tree tight: the branch goes right of narrow trees and below wide ones.
 python "$PSScriptRoot\demografia_offsets.py"
+python "$PSScriptRoot\panel_continuo.py"

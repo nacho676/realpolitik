@@ -9,10 +9,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		OR = {
-			has_idea = COVID_pandemic_impact
-			has_idea = COVID_pandemic_origin
-		}
+		mdr_pan_has_covid = yes
 	}
 
 	option = {
@@ -21,11 +18,56 @@ country_event = {
 		remove_ideas = {
 			COVID_pandemic_impact
 			COVID_pandemic_origin
+			mdr_covid_wave
 		}
 		add_stability = 0.03
 
 		ai_chance = {
 			base = 1
+		}
+	}
+}
+
+# 2020 start: the first real wave of a country that was still clean (table WAVES of herramientas/make_2020_past.py), with Millennium Dawn's text.
+country_event = {
+	id = mdr_covid.2
+	title = COVID_events.4.t
+	desc = COVID_events.4.d
+	picture = GFX_covid_lockdown
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = mdr_out_covid
+		NOT = { mdr_pan_has_covid = yes }
+	}
+
+	option = {
+		name = COVID_events.4.a
+		log = "[GetDateText]: [This.GetName]: mdr_covid.2.a executed"
+		if = {
+			limit = { has_global_flag = mdr_covid_vaccines_started check_variable = { gdp_per_capita > 6.999 } }
+			add_timed_idea = { idea = mdr_covid_wave days = 190 }
+		}
+		else = { add_timed_idea = { idea = mdr_covid_wave days = 330 } }
+
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# 2020 start: the day the border really reopened. Does nothing if the government changed the law before.
+country_event = {
+	id = mdr_covid.3
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		log = "[GetDateText]: [This.GetName]: mdr_covid.3 executed"
+		hidden_effect = {
+			# Without this the AI of the countries that closed early would shut it again the same week.
+			clr_country_flag = mdr_pan_ai_closer
+			mdr_border_reopen = yes
 		}
 	}
 }
