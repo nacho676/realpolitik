@@ -8,6 +8,7 @@ Pieces: Closed Economy at 0% (MD's law), the big Arctic/Antarctic map and its lo
 coloured icons, society and information laws, treaties tab, GDP graph fix, automatic import, three buildings
 (recycling plant, regional university, electric arc furnace) and the equipment designer fixes.
 """
+import os
 import re
 import shutil
 import sys
@@ -136,8 +137,8 @@ for line in (SRC / "herramientas/artico/instalado.txt").read_text(encoding="utf-
         cp(line)
 cp("interface/mdr_arctic.gfx")
 # Shaders: the base game's, with only the country colours, the border width by zoom, lakes and rivers (no globe).
-BASE = next(Path(x) for x in ("C:/Users/nacho/Downloads/Hearts-of-Iron-IV-AnkerGames/Hearts of Iron IV",
-                              "C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV") if (Path(x) / "gfx/FX/pdxmap.shader").is_file())
+BASE = next(Path(x) for x in (os.environ.get("HOI4_DIR", ""),
+                              "C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV") if x and (Path(x) / "gfx/FX/pdxmap.shader").is_file())
 def fxrd(rel):
     return (BASE / "gfx/FX" / rel).read_text(encoding="utf-8-sig")
 def fxwr(rel, s):
