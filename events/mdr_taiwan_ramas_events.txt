@@ -83,6 +83,7 @@ country_event = {
 	option = {
 		log = "[GetDateText]: [This.GetName]: mdr_twnx.3.a executed"
 		name = mdr_twnx.3.a
+		mdr_gov_tai_lu = yes
 		decrease_corruption = yes
 		add_stability = 0.05
 		set_temp_variable = { party_index = 2 }
@@ -94,6 +95,7 @@ country_event = {
 	option = {
 		log = "[GetDateText]: [This.GetName]: mdr_twnx.3.b executed"
 		name = mdr_twnx.3.b
+		mdr_gov_tai_lu = yes
 		if = {
 			limit = { country_exists = CHI }
 			CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_twn_rel_15 } }
@@ -494,7 +496,7 @@ country_event = {
 	is_triggered_only = yes
 	title = mdr_twnx.16.t
 	desc = mdr_twnx.16.d
-	picture = GFX_UN_emergency_meeting
+	picture = GFX_UN_gen_assembly
 	option = {
 		log = "[GetDateText]: [This.GetName]: mdr_twnx.16.a executed"
 		name = mdr_twnx.16.a
@@ -791,7 +793,7 @@ country_event = {
 	is_triggered_only = yes
 	title = mdr_twnx.24.t
 	desc = mdr_twnx.24.d
-	picture = GFX_UN_emergency_meeting
+	picture = GFX_UN_gen_assembly
 	option = {
 		log = "[GetDateText]: [This.GetName]: mdr_twnx.24.a executed"
 		name = mdr_twnx.24.a
@@ -863,7 +865,7 @@ country_event = {
 	is_triggered_only = yes
 	title = mdr_twnx.26.t
 	desc = mdr_twnx.26.d
-	picture = GFX_UN_emergency_meeting
+	picture = GFX_UN_gen_assembly
 	option = {
 		log = "[GetDateText]: [This.GetName]: mdr_twnx.26.a executed"
 		name = mdr_twnx.26.a
@@ -1607,6 +1609,202 @@ country_event = {
 		set_temp_variable = { treasury_change = 0.03 }
 		modify_treasury_effect = yes
 		add_timed_idea = { idea = mdr_twnx_temple_money days = 1825 }
+		ai_chance = { base = 55 }
+	}
+}
+
+country_event = {
+	id = mdr_twnx.60
+	is_triggered_only = yes
+	title = mdr_twnx.60.t
+	desc = mdr_twnx.60.d
+	picture = GFX_politics_negotiations
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_twnx.60.a executed"
+		name = mdr_twnx.60.a
+		if = {
+			limit = { country_exists = TAI }
+			TAI = {
+				add_equipment_to_stockpile = { type = infantry_weapons_type amount = 5300 producer = USA }
+				set_temp_variable = { treasury_change = 13.7 }
+				modify_treasury_effect = yes
+			}
+		}
+		if = {
+			limit = { country_exists = TAI }
+			TAI = { add_opinion_modifier = { target = ROOT modifier = mdr_twn_rel_25 } }
+		}
+		if = {
+			limit = { country_exists = CHI }
+			CHI = { add_opinion_modifier = { target = ROOT modifier = mdr_twn_rel_neg_50 } }
+		}
+		ai_chance = { base = 55 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_twnx.60.b executed"
+		name = mdr_twnx.60.b
+		trigger = { NOT = { has_war_with = CHI } country_exists = TAI }
+		hidden_effect = { set_country_flag = { flag = mdr_ult_hit days = 365 value = 1 } }
+		declare_war_on = { target = CHI type = annex_everything }
+		add_war_support = 0.05
+		if = {
+			limit = { country_exists = TAI }
+			TAI = { add_opinion_modifier = { target = ROOT modifier = mdr_twn_rel_50 } }
+		}
+		ai_chance = { base = 4 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_twnx.60.c executed"
+		name = mdr_twnx.60.c
+		if = {
+			limit = { country_exists = TAI }
+			TAI = { add_opinion_modifier = { target = ROOT modifier = mdr_twn_rel_neg_50 } }
+		}
+		add_political_power = -23
+		ai_chance = { base = 41 }
+	}
+}
+
+country_event = {
+	id = mdr_twnx.61
+	is_triggered_only = yes
+	title = mdr_twnx.61.t
+	desc = mdr_twnx.61.d
+	picture = GFX_generic_soldiers
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_twnx.61.a executed"
+		name = mdr_twnx.61.a
+		add_war_support = 0.09
+		add_manpower = 190000
+		add_political_power = -37
+		ai_chance = { base = 70 }
+	}
+	option = { log = "[GetDateText]: [This.GetName]: mdr_twnx.61.b executed" name = mdr_twnx.61.b add_political_power = 31 add_stability = -0.05 ai_chance = { base = 30 } }
+}
+
+country_event = {
+	id = mdr_twnx.62
+	is_triggered_only = yes
+	title = mdr_twnx.62.t
+	desc = mdr_twnx.62.d
+	picture = GFX_generic_soldiers
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_twnx.62.a executed"
+		name = mdr_twnx.62.a
+		add_war_support = 0.07
+		add_stability = 0.05
+		add_political_power = 75
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = mdr_twnx.63
+	is_triggered_only = yes
+	title = mdr_twnx.63.t
+	desc = mdr_twnx.63.d
+	picture = GFX_politics_protest
+	option = { log = "[GetDateText]: [This.GetName]: mdr_twnx.63.a executed" name = mdr_twnx.63.a add_political_power = -41 add_stability = -0.02 ai_chance = { base = 100 } }
+}
+
+country_event = {
+	id = mdr_twnx.64
+	is_triggered_only = yes
+	title = mdr_twnx.64.t
+	desc = mdr_twnx.64.d
+	picture = GFX_politics_protest
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_twnx.64.a executed"
+		name = mdr_twnx.64.a
+		trigger = { has_country_flag = mdr_twn_martial }
+		add_stability = -0.09
+		add_war_support = -0.05
+		if = { limit = { country_exists = TAI } TAI = { add_timed_idea = { idea = mdr_twnx_crackdown days = 730 } } }
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = ROOT modifier = mdr_twn_rel_neg_15 } }
+		}
+		ai_chance = { base = 60 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_twnx.64.b executed"
+		name = mdr_twnx.64.b
+		trigger = { has_country_flag = mdr_twn_martial NOT = { has_country_flag = mdr_twn_one_party } }
+		add_stability = 0.07
+		add_political_power = -97
+		clr_country_flag = mdr_twn_martial
+		remove_ideas = mdr_twn_martial_law
+		set_temp_variable = { mdr_media_target = 1 }
+		mdr_media_set_level = yes
+		set_temp_variable = { mdr_civil_target = 1 }
+		mdr_assembly_set = yes
+		set_temp_variable = { mdr_civil_target = 2 }
+		mdr_surveillance_set = yes
+		ai_chance = { base = 40 }
+	}
+	option = { log = "[GetDateText]: [This.GetName]: mdr_twnx.64.c executed" name = mdr_twnx.64.c add_stability = -0.05 add_political_power = -29 ai_chance = { base = 20 } }
+}
+
+country_event = {
+	id = mdr_twnx.65
+	is_triggered_only = yes
+	title = mdr_twnx.65.t
+	desc = mdr_twnx.65.d
+	picture = GFX_letter_event
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_twnx.65.a executed"
+		name = mdr_twnx.65.a
+		trigger = { country_exists = TAI }
+		diplomatic_relation = { country = TAI relation = guarantee active = no }
+		if = { limit = { country_exists = TAI } TAI = { add_timed_idea = { idea = mdr_twnx_arms_cutoff days = 1825 } } }
+		if = {
+			limit = { country_exists = TAI }
+			TAI = { add_opinion_modifier = { target = ROOT modifier = mdr_twn_rel_neg_50 } }
+		}
+		ai_chance = { base = 75 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_twnx.65.b executed"
+		name = mdr_twnx.65.b
+		if = {
+			limit = { country_exists = TAI }
+			TAI = { add_opinion_modifier = { target = ROOT modifier = mdr_twn_rel_neg_25 } }
+		}
+		add_political_power = -19
+		ai_chance = { base = 25 }
+	}
+}
+
+country_event = {
+	id = mdr_twnx.66
+	is_triggered_only = yes
+	title = mdr_twnx.66.t
+	desc = mdr_twnx.66.d
+	picture = GFX_politics_protest
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_twnx.66.a executed"
+		name = mdr_twnx.66.a
+		add_stability = -0.13
+		add_political_power = 97
+		add_manpower = -1300
+		if = { limit = { country_exists = TAI } TAI = { add_timed_idea = { idea = mdr_twnx_crackdown days = 1095 } } }
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = ROOT modifier = mdr_twn_rel_neg_50 } }
+		}
+		if = {
+			limit = { country_exists = JAP }
+			JAP = { add_opinion_modifier = { target = ROOT modifier = mdr_twn_rel_neg_25 } }
+		}
+		ai_chance = { base = 45 }
+	}
+	option = {
+		log = "[GetDateText]: [This.GetName]: mdr_twnx.66.b executed"
+		name = mdr_twnx.66.b
+		add_stability = -0.05
+		add_political_power = -73
+		set_temp_variable = { treasury_change = -0.07 }
+		modify_treasury_effect = yes
 		ai_chance = { base = 55 }
 	}
 }

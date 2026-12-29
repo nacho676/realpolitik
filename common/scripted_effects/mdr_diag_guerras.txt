@@ -10105,6 +10105,18 @@ mdr_diag_forced_wars = {
 				add_to_variable = { global.mdr_dg_bad = 1 }
 				log = "MDR DIAG FALLA Guerras: Ucrania: no llego viva al desgaste [GetDateText]"
 			}
+			693 = {
+				if = {
+					limit = { CONTROLLER = { OR = { tag = SOV is_subject_of = SOV } } }
+					set_state_flag = mdr_dg_rus
+				}
+			}
+			1075 = {
+				if = {
+					limit = { CONTROLLER = { OR = { tag = SOV is_subject_of = SOV } } }
+					set_state_flag = mdr_dg_rus
+				}
+			}
 			mdr_aft_ukr_peace = yes
 		}
 	}
@@ -10122,16 +10134,18 @@ mdr_diag_forced_wars = {
 			}
 			if = {
 				limit = {
-					693 = { is_owned_by = SOV }
-					1075 = { is_owned_by = SOV }
+					693 = { OR = { is_owned_by = SOV NOT = { has_state_flag = mdr_dg_rus } } }
+					1075 = { OR = { is_owned_by = SOV NOT = { has_state_flag = mdr_dg_rus } } }
 					NOT = { any_state = { has_state_flag = mdr_aft_ukr_held } }
 				}
-				log = "MDR DIAG OK Guerras: Ucrania: las dos republicas son rusas y cada uno se queda con lo que controla [GetDateText]"
+				log = "MDR DIAG OK Guerras: Ucrania: cada uno se queda con lo que controla (Donetsk y Lugansk pasan a Rusia si las tenia) [GetDateText]"
 			}
 			else = {
 				add_to_variable = { global.mdr_dg_bad = 1 }
 				log = "MDR DIAG FALLA Guerras: Ucrania: el reparto del alto el fuego fallo [GetDateText]"
 			}
+			693 = { clr_state_flag = mdr_dg_rus }
+			1075 = { clr_state_flag = mdr_dg_rus }
 			if = {
 				limit = {
 					698 = { is_owned_by = UKR is_controlled_by = UKR }

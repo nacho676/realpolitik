@@ -91,6 +91,20 @@ FIX = {1: ("ARG", None), 2: ("ARG", None), 3: ("ARG", None), 4: ("VEN", "USA"), 
        6: ("VEN", "USA"), 7: ("PER", "USA"), 8: ("PER", "USA"), 9: ("SOV", "USA")}
 
 
+# What is at stake, added to every wording of the type.
+STAKES = {
+    1: ("Si nadie presta, quedan dos caminos: un recorte brutal o dejar de pagar.", "If nobody lends, two roads remain: brutal cuts or default."),
+    2: ("El país queda fuera del crédito por años, y sus bancos y sus socios cargan con las pérdidas.", "The country is shut out of credit for years, and its banks and partners bear the losses."),
+    3: ("Vuelve a haber margen para gastar, pero los acreedores no olvidan rápido.", "There is room to spend again, but creditors do not forget quickly."),
+    4: ("La sede puede callar, protestar, poner aranceles o congelar fondos, y otras empresas miran antes de invertir.", "The home country may stay silent, protest, impose tariffs or freeze funds, and other firms will think twice before investing."),
+    5: ("La salida sigue abierta: una indemnización cerraría la disputa.", "There is still a way out: compensation would close the dispute."),
+    6: ("Sin esa plata el Gobierno tiene menos margen; una indemnización destrabaría las cuentas.", "Without that money the government has less room; compensation would unlock the accounts."),
+    7: ("Vuelven las exportaciones y la inversión que el corte había frenado.", "Exports and investment that the cut had stalled can return."),
+    8: ("Los socios que se habían ido pueden volver a comprar y vender sin castigo.", "Partners who left can buy and sell again without punishment."),
+    9: ("La industria y los laboratorios pueden volver a comprar lo que habían tenido que reemplazar o contrabandear.", "Industry and laboratories can buy again what they had to replace or smuggle."),
+}
+
+
 def cid_index(cid):
     return next(i for i, c in enumerate(COMPANIES, 1) if c[0] == cid)
 
@@ -318,7 +332,7 @@ def main():
         m.used.add(pic)
         m.loc(eid + ".t", *title)
         for i, (es, en) in enumerate(texts):
-            m.loc(f"{eid}.d{i}", es, en)
+            m.loc(f"{eid}.d{i}", f"{es}\\n\\n{STAKES[t][0]}", f"{en}\\n\\n{STAKES[t][1]}")
         m.loc(eid + ".a", *closers[t])
     m.write_loc("mdr_worldnews")
     m.check_sprites(["GFX_production_licenses"])

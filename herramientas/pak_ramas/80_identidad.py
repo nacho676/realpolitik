@@ -1,11 +1,11 @@
 # Branch I: identity, religion, minorities, women, education, culture and sport.
 
-event(11, "GFX_generic_labor_crowd", "Karsaz: el regreso de Benazir", "Karsaz: Benazir's Return",
+event(11, "GFX_election_rally", "Karsaz: el regreso de Benazir", "Karsaz: Benazir's Return",
       "El 18 de octubre de 2007 Benazir Bhutto vuelve a Karachi tras ocho años de exilio. Dos bombas en el convoy de Karsaz matan a más de 140 personas, ella sale ilesa. Pide ayuda internacional para investigar.",
       "On 18 October 2007 Benazir Bhutto returns to Karachi after eight years in exile. Two bombs on the Karsaz convoy kill over 140 people; she is unhurt. She asks for an international investigation.",
       [dict(es="Garantizar su seguridad.", en="Guarantee her security.", eff=["add_stability = 0.01", "add_political_power = -7"], ai=6),
        dict(es="Limitarse a la policía local.", en="Leave it to the local police.", eff=["add_stability = -0.03", "add_political_power = 7"], ai=3)])
-event(12, "GFX_generic_labor_crowd", "Malala Yousafzai", "Malala Yousafzai",
+event(12, "GFX_politics_protest", "Malala Yousafzai", "Malala Yousafzai",
       "El 9 de octubre de 2012 un pistolero del TTP dispara a una colegiala de 15 años en un autobús de Mingora, Swat, por pedir educación para las niñas. El país se divide entre el repudio y las teorías de conspiración.",
       "On 9 October 2012 a TTP gunman shoots a 15-year-old schoolgirl on a bus in Mingora, Swat, for demanding education for girls. The country splits between outrage and conspiracy theories.",
       [dict(es="Condenar el ataque y reforzar escuelas.", en="Condemn the attack and reinforce schools.", eff=["add_stability = 0.02", "add_political_power = -9", "add_war_support = 0.02"], ai=7),
@@ -25,7 +25,7 @@ event(15, "GFX_CAN_terror_in_capital", "Quetta: la comunidad hazara", "Quetta: t
       "In January and February of 2013 two bomb attacks kill nearly 200 Shia Hazaras in Quetta. Families refuse to bury their dead until the army takes over security.",
       [dict(es="Entregar la seguridad al ejército.", en="Hand security to the army.", eff=["add_stability = 0.02", "add_political_power = -9", "army_experience = 7"], ai=6),
        dict(es="Mantener a la policía provincial.", en="Keep the provincial police.", eff=["add_stability = -0.03"], ai=3)])
-event(16, "GFX_generic_labor_crowd", "El corredor de Kartarpur", "The Kartarpur Corridor",
+event(16, "GFX_religious_meeting", "El corredor de Kartarpur", "The Kartarpur Corridor",
       "El 9 de noviembre de 2019 se abre el corredor de Kartarpur: los sijes indios cruzan sin visa los cuatro kilómetros hasta el santuario de Guru Nanak.",
       "On 9 November 2019 the Kartarpur Corridor opens: Indian Sikhs cross the four kilometres to Guru Nanak's shrine without a visa.",
       [dict(es="Abrirlo sin condiciones.", en="Open it unconditionally.", eff=["add_stability = 0.02", "add_political_power = 11", "if = { limit = { country_exists = RAJ } RAJ = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_15 } } }"], ai=6),

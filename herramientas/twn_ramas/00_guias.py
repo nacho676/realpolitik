@@ -1,6 +1,7 @@
 # Guide buttons (bottom left of the focus tree). Each one scrolls the tree to a focus.
 shortcut("P", "P0", "Política y democracia", "Politics and Democracy")
 shortcut("PK", "P102A", "Gobierno del Kuomintang", "Kuomintang Government")
+shortcut("K", "K1", "Volver al viejo régimen", "Back to the Old Regime")
 shortcut("X", "X1", "El Estrecho", "The Strait")
 shortcut("XQ", "X31A", "Camino del statu quo", "The Status Quo Path")
 shortcut("XB", "X31B", "Camino de la independencia", "The Independence Path")

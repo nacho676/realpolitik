@@ -370,8 +370,12 @@ mdr_diag_auto_extra = {
 		else = { log = "MDR DIAG FALLA Prueba: el ultimatum aceptado entrega el territorio y deja tregua [GetDateText]" }
 	}
 	if = { limit = { check_variable = { global.mdr_diag_days = 157 } }
-		if = { limit = { ECU = { has_wargoal_against = { target = PRU type = take_state_focus } has_country_flag = mdr_uld_wg } } log = "MDR DIAG OK Prueba: el ultimatum rechazado da un objetivo de guerra sobre el territorio" }
-		else = { log = "MDR DIAG FALLA Prueba: el ultimatum rechazado da un objetivo de guerra sobre el territorio [GetDateText]" }
+		if = { limit = { PAR = { has_country_flag = mdr_uld_wins check_variable = { mdr_uld_wins_n = 1 } } } log = "MDR DIAG OK Prueba: el ultimatum aceptado a un jugador hace que el siguiente asuste menos" }
+		else = { log = "MDR DIAG FALLA Prueba: el ultimatum aceptado a un jugador hace que el siguiente asuste menos [GetDateText]" }
+	}
+	if = { limit = { check_variable = { global.mdr_diag_days = 157 } }
+		if = { limit = { ECU = { has_country_flag = mdr_uld_nowg NOT = { has_country_flag = mdr_uld_wg } NOT = { has_wargoal_against = PRU } NOT = { has_country_flag = mdr_uld_pending } } } log = "MDR DIAG OK Prueba: el rechazo a un jugador debil no da objetivo de guerra" }
+		else = { log = "MDR DIAG FALLA Prueba: el rechazo a un jugador debil no da objetivo de guerra [GetDateText]" }
 	}
 	if = { limit = { check_variable = { global.mdr_diag_days = 157 } }
 		if = { limit = { CHL = { has_wargoal_against = { target = PRU type = take_state_focus } has_country_flag = mdr_uld_wg } } log = "MDR DIAG OK Prueba: el segundo ultimatum al mismo pais no se mezcla" }

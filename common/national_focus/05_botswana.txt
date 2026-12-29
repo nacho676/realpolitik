@@ -486,7 +486,6 @@ focus_tree = {
 
 	focus = {
 		id = BOT_buy_pilatus_pc9
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = fighters
 
 		x = -2
@@ -499,16 +498,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_AIRCRAFT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = { has_war_with = SWI }
 			country_exists = SWI
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { country_exists = SWI }
-				# available of its own
-				NOT = { has_war_with = SWI }
-			country_exists = SWI
 		} } } # end 2020
 
 		completion_reward = {
@@ -741,7 +740,6 @@ focus_tree = {
 
 	focus = {
 		id = BOT_zimbabwe_border_fence
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = anti_immigration1
 
 		x = -2
@@ -757,22 +755,20 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MIGRANT_CRISIS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_idea = BOT_zimbabwean_refugees
 				has_idea = BOT_zimbabwean_refugees_encouraged
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = {
 			NOT = { has_idea = BOT_zimbabwean_refugees }
 			NOT = { has_idea = BOT_zimbabwean_refugees_encouraged }
-				# available of its own
-				OR = {
-				has_idea = BOT_zimbabwean_refugees
-				has_idea = BOT_zimbabwean_refugees_encouraged
-			}
 		} } } # end 2020
 
 		completion_reward = {

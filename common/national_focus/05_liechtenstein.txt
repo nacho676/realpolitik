@@ -253,7 +253,6 @@ focus_tree = {
 
 	focus = {
 		id = LIC_Prince_Alois
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = god_save_the_king
@@ -268,7 +267,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { has_government = nationalist }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_government = nationalist 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus LIC_Prince_Alois"

@@ -6584,7 +6584,6 @@ focus_tree = {
 	# Iraqi National Accord
 	focus = {
 		id = IRQ_the_national_accord
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = IRQ_national_Accord
@@ -6596,9 +6595,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			western_liberals_are_in_power = yes
 			has_completed_focus = IRQ_order_one_hundred
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8239,7 +8241,6 @@ focus_tree = {
 	# Al-Dawa
 	focus = {
 		id = IRQ_al_dawa
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = IRQ_dawa_party
@@ -8251,7 +8252,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus IRQ_al_dawa"
@@ -8267,7 +8271,6 @@ focus_tree = {
 
 	focus = {
 		id = IRQ_status_quo_in_najaf
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = UKR_Give_Up_Some_Political_power
@@ -8282,7 +8285,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus IRQ_status_quo_in_najaf"
@@ -8392,7 +8398,6 @@ focus_tree = {
 
 	focus = {
 		id = IRQ_the_partys_coffers
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = gold_standard
@@ -8409,7 +8414,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus IRQ_the_partys_coffers"
@@ -8863,7 +8871,6 @@ focus_tree = {
 
 	focus = {
 		id = IRQ_the_partys_ambition
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = respectthedawamartyrs
@@ -8878,7 +8885,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus IRQ_the_partys_ambition"
@@ -8897,7 +8907,6 @@ focus_tree = {
 
 	focus = {
 		id = IRQ_ghost_soldiers
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = soldier
@@ -8912,7 +8921,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus IRQ_ghost_soldiers"
@@ -8937,7 +8949,6 @@ focus_tree = {
 
 	focus = {
 		id = IRQ_energy_bidding_rounds
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = oil_production2
@@ -8952,7 +8963,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus IRQ_energy_bidding_rounds"
@@ -11061,7 +11075,6 @@ focus_tree = {
 
 	focus = {
 		id = IRQ_order_one_hundred
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Iraq_republic
@@ -11076,11 +11089,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				has_country_flag = IRQ_war_with_shias
 			}
 			western_autocrats_are_in_power = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -11138,7 +11154,6 @@ focus_tree = {
 
 	focus = {
 		id = IRQ_dealing_with_the_occupation
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_ARG_the_american_push
@@ -11153,7 +11168,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			if = {
 				limit = {
 					NOT = {
@@ -11177,6 +11193,8 @@ focus_tree = {
 					emerging_reactionaries_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -11788,7 +11806,6 @@ focus_tree = {
 
 	focus = {
 		id = IRQ_the_fatwa_from_najaf
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = qadire_khom
@@ -11803,7 +11820,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			if = {
 				limit = {
 					NOT = {
@@ -11827,6 +11845,8 @@ focus_tree = {
 					emerging_reactionaries_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -12406,7 +12426,6 @@ focus_tree = {
 
 	focus = {
 		id = IRQ_al_malikis_strings
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = nourimaliki
@@ -12421,7 +12440,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			if = {
 				limit = {
 					NOT = {
@@ -12445,6 +12465,8 @@ focus_tree = {
 					emerging_reactionaries_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -13879,7 +13901,6 @@ focus_tree = {
 
 	focus = {
 		id = IRQ_form_the_pmf
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = pmf_icon
@@ -13894,7 +13915,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			if = {
 				limit = {
 					NOT = {
@@ -13918,6 +13940,8 @@ focus_tree = {
 					emerging_reactionaries_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -14420,7 +14444,6 @@ focus_tree = {
 
 	focus = {
 		id = IRQ_integration_into_the_armed_forces
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = badr200
@@ -14435,7 +14458,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			if = {
 				limit = {
 					NOT = {
@@ -14459,6 +14483,8 @@ focus_tree = {
 					emerging_reactionaries_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

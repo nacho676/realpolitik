@@ -263,7 +263,7 @@ mdr_ai_puppet_pair = {
 	}
 }
 
-# An AI country may not merge Belarus and Russia before 2035 (a human may, any time).
+# An AI country may not merge Belarus and Russia before 2035, nor annex a subject of Russia (South Ossetia); a human may, any time.
 mdr_ai_blr_sov_blocked = {
 	is_ai = yes
 	date < 2035.1.1
@@ -273,6 +273,8 @@ mdr_ai_blr_sov_blocked = {
 mdr_ai_eu_union_blocked = {
 	is_ai = yes
 	date < 2045.1.1
+	# Europe has doubted the United States for a year and a half (mdr_ea.txt).
+	NOT = { has_global_flag = mdr_ea_federal }
 }
 
 # An AI Iran does not start wars, annexations or civil wars in neighbours from its focus tree before 2030 (a human may).

@@ -11,9 +11,13 @@ t = open(src, encoding="utf-8").read()
 name = re.sub(r".*/(mdr_\w+)\.txt$", r"\1", src.replace("\\", "/"))
 loc = dict(re.findall(r'^ (\S+?):\d* "(.*)"$', open(f"localisation/{lang}/{name}_focus_l_{lang}.yml", encoding="utf-8-sig").read(), re.M))
 foc = {}
+if "\nshared_focus = {" in t:      # branches of the generic tree (mdr_generico.txt): same blocks, one tab less, measured from their root
+    t = re.sub(r"(?m)^", "\t", t).replace("\tshared_focus = {", "\tfocus = {")
 for b in re.findall(r"^\tfocus = \{\n(.*?)^\t\}", t, re.S | re.M):
     g = lambda k: re.search(rf"^\t\t{k} = (\S+)", b, re.M).group(1)
-    foc[g("id")] = dict(x=int(g("x")), y=int(g("y")), pre=[re.findall(r"focus = (\S+)", p) for p in re.findall(r"^\t\tprerequisite = \{(.*?)\}", b, re.M)],
+    rel = re.search(r"^\t\trelative_position_id = (\S+)", b, re.M)
+    rx, ry = (foc[rel[1]]["x"], foc[rel[1]]["y"]) if rel else (0, 0)
+    foc[g("id")] = dict(x=int(g("x")) + rx, y=int(g("y")) + ry, pre=[re.findall(r"focus = (\S+)", p) for p in re.findall(r"^\t\tprerequisite = \{(.*?)\}", b, re.M)],
                         mx=re.findall(r"focus = (\S+)", (re.search(r"^\t\tmutually_exclusive = \{(.*?)\}", b, re.M) or [0, ""])[1]))
 if only:
     foc = {k: v for k, v in foc.items() if re.search(rf"_{only}\d", k)}

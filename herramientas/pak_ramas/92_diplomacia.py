@@ -5,7 +5,7 @@ event(20, "GFX_generic_soldiers", "Salala: veinticuatro soldados", "Salala: Twen
       "On the night of 26 November 2011 NATO aircraft kill 24 Pakistani soldiers at the Salala post on the Afghan border. The country breaks with Washington.",
       [dict(es="Cerrar las rutas de abastecimiento de la OTAN.", en="Close NATO's supply routes.", eff=["add_war_support = 0.04", "add_stability = 0.01", "add_political_power = 9", "if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_15 } } }"], ai=7),
        dict(es="Aceptar disculpas y reabrir.", en="Accept an apology and reopen.", eff=["add_political_power = -9", "add_stability = -0.01", "if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_15 } } }"], ai=3)])
-event(21, "GFX_generic_labor_crowd", "Yemen: el voto del Parlamento", "Yemen: the Parliament Vote",
+event(21, "GFX_report_event_camera", "Yemen: el voto del Parlamento", "Yemen: the Parliament Vote",
       "En marzo de 2015 Arabia Saudí pide tropas, aviones y barcos para la campaña de Yemen. La sesión conjunta del Parlamento decide el 10 de abril.",
       "In March 2015 Saudi Arabia asks for troops, aircraft and ships for the Yemen campaign. Parliament's joint session decides on 10 April.",
       [dict(es="Votar por la neutralidad.", en="Vote for neutrality.", eff=["add_stability = 0.02", "add_political_power = -7", "if = { limit = { country_exists = SAU } SAU = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_15 } } }"], ai=7),
@@ -20,7 +20,7 @@ event(23, "GFX_generic_soldiers", "Operación Marg Bar Sarmachar", "Operation Ma
       "On 16 January 2024 Iran strikes Jaish al-Adl positions in Panjgur, Balochistan, killing two children. Two days later Pakistan answers in Saravan, Sistan-Baluchestan.",
       [dict(es="Responder y cerrar la frontera un tiempo.", en="Answer and close the border for a while.", eff=["add_war_support = 0.04", "add_political_power = 9", "if = { limit = { country_exists = PER } PER = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_15 } } }"], ai=5),
        dict(es="Solo protesta diplomática.", en="A diplomatic protest only.", eff=["add_political_power = -5", "add_stability = 0.01"], ai=3)])
-event(24, "GFX_generic_labor_crowd", "El pacto de defensa con Arabia Saudí", "The Saudi Defence Pact",
+event(24, "GFX_message_signing", "El pacto de defensa con Arabia Saudí", "The Saudi Defence Pact",
       "El 17 de septiembre de 2025 Riad e Islamabad firman un Acuerdo Estratégico de Defensa Mutua: una agresión contra uno se considera agresión contra ambos.",
       "On 17 September 2025 Riyadh and Islamabad sign a Strategic Mutual Defence Agreement: aggression against one is treated as aggression against both.",
       [dict(es="Firmarlo.", en="Sign it.", eff=["add_stability = 0.02", "add_political_power = 11", "if = { limit = { country_exists = SAU } SAU = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_50 } } }"], ai=7),

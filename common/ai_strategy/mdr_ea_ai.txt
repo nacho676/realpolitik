@@ -1,0 +1,62 @@
+# Russia and China lean harder on their neighbours while the United States is out of NATO (idea mdr_ea_window, mdr_ea.txt).
+# Pressure on NATO borders, claims only outside it.
+mdr_ea_sov_nato = {
+	allowed = { original_tag = SOV }
+	enable = { has_idea = mdr_ea_window }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = antagonize id = EST value = 57 }
+	ai_strategy = { type = antagonize id = LAT value = 57 }
+	ai_strategy = { type = antagonize id = LIT value = 57 }
+	ai_strategy = { type = antagonize id = POL value = 43 }
+}
+
+mdr_ea_sov_georgia = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_idea = mdr_ea_window
+		country_exists = GEO
+		NOT = { is_in_faction_with = GEO }
+		GEO = { has_government = democratic }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = antagonize id = GEO value = 70 }
+	ai_strategy = { type = conquer id = GEO value = 37 }
+}
+
+mdr_ea_sov_ukraine = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_idea = mdr_ea_window
+		country_exists = UKR
+		NOT = { is_in_faction_with = UKR }
+		UKR = { has_government = democratic NOT = { has_idea = NATO_member } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = antagonize id = UKR value = 70 }
+	ai_strategy = { type = conquer id = UKR value = 37 }
+}
+
+mdr_ea_chi_neighbors = {
+	allowed = { original_tag = CHI }
+	enable = { has_idea = mdr_ea_window }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = antagonize id = JAP value = 43 }
+	ai_strategy = { type = antagonize id = PHI value = 57 }
+}
+
+mdr_ea_chi_taiwan = {
+	allowed = { original_tag = CHI }
+	enable = {
+		has_idea = mdr_ea_window
+		country_exists = TAI
+		NOT = { is_in_faction_with = TAI }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = antagonize id = TAI value = 70 }
+	ai_strategy = { type = conquer id = TAI value = 37 }
+}

@@ -928,7 +928,6 @@ shared_focus = {
 
 shared_focus = {
 	id = AST_the_second_white_paper
-	bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 	bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 	}
 	search_filters = { FOCUS_FILTER_ARMY }
@@ -943,10 +942,13 @@ shared_focus = {
 	prerequisite = { focus = AST_the_special_forces }
 	prerequisite = { focus = AST_grow_our_command }
 
-	available = {
+	available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 		NOT = {
 			has_country_flag = ast_white_paper_ongoing
 		}
+	
+		} # end 2020 available
 	}
 
 	completion_reward = {
@@ -5489,6 +5491,7 @@ focus_tree = {
 
 		ai_will_do = { base = 1 }
 	}
+	continuous_focus_position = { x = 864 y = 1872 } # Realpolitik
 }
 
 focus_tree = {
@@ -8239,6 +8242,7 @@ focus_tree = {
 
 		ai_will_do = { base = 1 }
 	}
+	continuous_focus_position = { x = 0 y = 1616 } # Realpolitik
 }
 
 focus_tree = {
@@ -9951,6 +9955,7 @@ focus_tree = {
 
 		ai_will_do = { base = 1 }
 	}
+	continuous_focus_position = { x = 1056 y = 1216 } # Realpolitik
 }
 
 focus_tree = {
@@ -12319,6 +12324,7 @@ focus_tree = {
 		ai_will_do = { base = 1 }
 	}
 
+	continuous_focus_position = { x = 0 y = 1344 } # Realpolitik
 }
 
 focus_tree = {
@@ -14396,6 +14402,7 @@ focus_tree = {
 	}
 
 
+	continuous_focus_position = { x = 480 y = 960 } # Realpolitik
 }
 
 focus_tree = {
@@ -14575,6 +14582,7 @@ focus_tree = {
 		ai_will_do = { base = 1 }
 	}
 
+	continuous_focus_position = { x = 0 y = 960 } # Realpolitik
 }
 
 focus_tree = {
@@ -14615,6 +14623,7 @@ focus_tree = {
 
 
 
+	continuous_focus_position = { x = 480 y = 224 } # Realpolitik
 }
 
 focus_tree = {
@@ -14629,4 +14638,5 @@ focus_tree = {
 	shared_focus = AST_stop_panicking
 	shared_focus = AST_the_royal_australian_navy
 	shared_focus = AST_the_raaf
+	continuous_focus_position = { x = 640 y = 0 } # Realpolitik
 }

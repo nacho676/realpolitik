@@ -349,7 +349,6 @@ focus_tree = {
 	# Begin the Economic Recovery Plan
 	focus = {
 		id = TUR_economic_crisis_over
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = goal_JAP_valuedown
@@ -365,7 +364,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_EXPENDITURE }
 
-		available = { has_idea = TUR_no_economic_plan }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_idea = TUR_no_economic_plan 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus TUR_economic_crisis_over"
@@ -4965,7 +4967,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_migration_problems
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = migranti_geo
@@ -4980,7 +4981,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_MIGRANT_CRISIS }
 
-		available = { always = no }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ always = no 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus TUR_migration_problems"
@@ -5428,7 +5432,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_back_fsa
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = syrian_free_army_sheep
@@ -5444,7 +5447,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_idea = intervention_regional_interventionism
 				has_idea = intervention_global_interventionism
@@ -5469,6 +5473,8 @@ focus_tree = {
 					has_war_with = FSA
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6753,7 +6759,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_abolition_of_death_penalty
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = peace
@@ -6768,7 +6773,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_STABILITY }
 
-		available = { western_social_democrats_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_social_democrats_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus TUR_abolition_of_death_penalty"
@@ -13165,7 +13173,6 @@ focus_tree = {
 	### AKP & GULENIST
 	focus = {
 		id = TUR_conservative_victory
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = conservative
@@ -13180,11 +13187,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_autocrats_are_in_power = yes
 				neutrality_neutral_muslim_brotherhood_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -13246,7 +13256,6 @@ focus_tree = {
 	#Gulenist Branch
 	focus = {
 		id = TUR_operation_sledgehammer
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = turkish_authoritarianism
@@ -13261,12 +13270,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			neutrality_neutral_muslim_brotherhood_are_in_power = yes
 			custom_trigger_tooltip = {
 				tooltip = TUR_we_need_61
 				check_variable = { from.akp_power > 0.59 }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -13293,7 +13305,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_purge_army
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = bloody_purge
@@ -13308,7 +13319,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_muslim_brotherhood_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus TUR_purge_army"
@@ -13332,7 +13346,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_reorganize_army
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = armoured_fist
@@ -13347,7 +13360,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_muslim_brotherhood_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus TUR_reorganize_army"
@@ -13380,7 +13396,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_purge_judges
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = MEX_Bribe_the_judiciary
@@ -13395,7 +13410,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_muslim_brotherhood_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus TUR_purge_judges"
@@ -13422,7 +13440,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_judges_become_criminals
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = gunpoint_diplomacy
@@ -13437,7 +13454,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_muslim_brotherhood_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus TUR_judges_become_criminals"
@@ -13462,7 +13482,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_party_of_development_and_justice
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = akpicon
@@ -13478,11 +13497,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			neutrality_neutral_muslim_brotherhood_are_in_power = yes
 			NOT = {
 				has_civil_war = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -13509,7 +13531,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_neo_ottomanism
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = nationalist_administration
@@ -13526,7 +13547,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_idea = intervention_regional_interventionism
 				has_idea = intervention_global_interventionism
@@ -13540,6 +13562,8 @@ focus_tree = {
 					has_country_flag = TUR_rise_of_osman
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -13673,7 +13697,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_a_new_barrier #War against Syria
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = greater_turkey
 
 		x = 0
@@ -13687,7 +13710,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				neutrality_neutral_muslim_brotherhood_are_in_power = yes
 				nationalist_right_wing_populists_are_in_power = yes
@@ -13695,18 +13719,12 @@ focus_tree = {
 					has_country_flag = TUR_rise_of_osman
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { country_exists = SYR }
-				# available of its own
-				OR = {
-				neutrality_neutral_muslim_brotherhood_are_in_power = yes
-				nationalist_right_wing_populists_are_in_power = yes
-				hidden_trigger = {
-					has_country_flag = TUR_rise_of_osman
-				}
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -13743,7 +13761,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_zero_problems_policy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = reconfigure_turkish_foreign_policy
@@ -13758,13 +13775,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_idea = intervention_isolation
 				has_idea = intervention_local_security
 				has_idea = intervention_limited_interventionism
 			}
 			neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -13789,7 +13809,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_economic_cooperation_iran
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = iran_tovarooborot
 
 		x = -1
@@ -13802,12 +13821,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_muslim_brotherhood_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { country_exists = PER }
-				# available of its own
-				neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		} } } # end 2020
 
 		completion_reward = {
@@ -13876,7 +13896,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_mediate_nagarno_karabakh
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_artsakh
 
 		x = 1
@@ -13889,7 +13908,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_muslim_brotherhood_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = {
@@ -13899,8 +13921,6 @@ focus_tree = {
 					country_exists = AZE
 				}
 			}
-				# available of its own
-				neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		} } } # end 2020
 
 		completion_reward = {
@@ -13936,7 +13956,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_promote_turkish_interests_syria
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = SNA
 
 		x = 0
@@ -13950,12 +13969,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
-		available = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_muslim_brotherhood_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { country_exists = SYR }
-				# available of its own
-				neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		} } } # end 2020
 
 		completion_reward = {
@@ -14027,7 +14047,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_legalize_kurdish_language
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = align_to_kurdistan
@@ -14045,7 +14064,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				neutrality_neutral_muslim_brotherhood_are_in_power = yes
 				nationalist_right_wing_populists_are_in_power = yes
@@ -14053,6 +14073,8 @@ focus_tree = {
 					has_country_flag = TUR_rise_of_osman
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -14151,7 +14173,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_erdonomics
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = radical_tax_reform
@@ -14166,7 +14187,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_muslim_brotherhood_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus TUR_erdonomics"
@@ -14190,7 +14214,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_cheaper_credit
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = BRA_simplify_the_tax_system
@@ -14206,7 +14229,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_muslim_brotherhood_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus TUR_cheaper_credit"
@@ -14279,7 +14305,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_digitalization_of_turkey
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = goal_JAP_k_computer
@@ -14296,7 +14321,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				neutrality_neutral_muslim_brotherhood_are_in_power = yes
 				custom_trigger_tooltip = {
@@ -14307,6 +14333,8 @@ focus_tree = {
 					}
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -14391,7 +14419,6 @@ focus_tree = {
 
 	focus = {
 		id = TUR_reduce_freedom_of_press
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = goal_JAP_immoral_television
@@ -14407,7 +14434,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				neutrality_neutral_muslim_brotherhood_are_in_power = yes
 				custom_trigger_tooltip = {
@@ -14418,6 +14446,8 @@ focus_tree = {
 					}
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

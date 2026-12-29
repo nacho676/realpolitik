@@ -1,16 +1,16 @@
 # Branch E: energy, water and agriculture (the Indus, the dams, the grid, the harvest).
 
-event(17, "GFX_generic_labor_crowd", "El apagón de 2012", "The 2012 Blackout",
+event(17, "GFX_generic_factory", "El apagón de 2012", "The 2012 Blackout",
       "Entre 2008 y 2015 Pakistán sufre cortes de luz de 12 a 18 horas por día en verano; el 'circular debt' de las distribuidoras llega a más de 400.000 millones de rupias. Las fábricas de Faisalabad cierran y hay disturbios en Lahore.",
       "Between 2008 and 2015 Pakistan suffers 12 to 18 hours of daily power cuts in summer; the distributors' circular debt tops 400 billion rupees. Faisalabad's mills close and riots hit Lahore.",
       [dict(es="Pagar la deuda circular con un préstamo.", en="Clear the circular debt with a loan.", eff=["add_stability = 0.02", "add_political_power = -9", "set_temp_variable = { treasury_change = -0.16 }\n\t\tmodify_treasury_effect = yes"], ai=6),
        dict(es="Racionar y subir las tarifas.", en="Ration and raise tariffs.", eff=["add_stability = -0.04", "add_political_power = 9", "set_temp_variable = { treasury_change = 0.08 }\n\t\tmodify_treasury_effect = yes"], ai=4)])
-event(18, "GFX_generic_labor_crowd", "La plaga de langostas", "The Locust Plague",
+event(18, "GFX_report_event_Sicily_Farms", "La plaga de langostas", "The Locust Plague",
       "Entre 2019 y 2020 enjambres de langosta del desierto devoran algodón, trigo y maíz en Punjab, Sindh y Baluchistán; el gobierno declara emergencia nacional en enero de 2020.",
       "Between 2019 and 2020 desert locust swarms devour cotton, wheat and maize in Punjab, Sindh and Balochistan; the government declares a national emergency in January 2020.",
       [dict(es="Fumigar con avionetas y drones.", en="Spray with light planes and drones.", eff=["add_stability = 0.01", "add_political_power = -7", "set_temp_variable = { treasury_change = -0.07 }\n\t\tmodify_treasury_effect = yes"], ai=7),
        dict(es="Dejar el control a las provincias.", en="Leave control to the provinces.", eff=["add_stability = -0.02"], ai=3)])
-event(19, "GFX_generic_labor_crowd", "Indo en suspensión", "Indus in Abeyance",
+event(19, "GFX_report_event_Infrastructure_1", "Indo en suspensión", "Indus in Abeyance",
       "El 23 de abril de 2025 India declara en suspensión el Tratado de las Aguas del Indo de 1960 tras el atentado de Pahalgam. Islamabad responde que un desvío del agua será 'un acto de guerra'.",
       "On 23 April 2025 India declares the 1960 Indus Waters Treaty in abeyance after the Pahalgam attack. Islamabad says any diversion of water would be 'an act of war'.",
       [dict(es="Llevar el caso a la Corte de Arbitraje.", en="Take the case to the Court of Arbitration.", eff=["add_stability = 0.01", "add_political_power = -9"], ai=6),

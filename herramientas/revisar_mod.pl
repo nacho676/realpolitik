@@ -84,6 +84,7 @@ for my $f (@txt, @gui) { my $t = $body{$f};
 	while ($t =~ /\b(mdr_\w+)\s*=\s*(yes|no)\b/g) { my $n = $1; $called{$n} = 1;
 		add('ERROR','Efectos o condiciones sin definir',"$n, llamado en ".short($f)) unless $eff{$n} || $trig{$n}; }
 }
+{ my $x = slurp('./common/national_focus/00_generic.txt'); $called{$1}++ while $x =~ /\b(mdr_gen_\w+) = yes/g; }   # the AI roads that make_generico.py puts in our copy
 for my $n (sort keys %my_eff) { next unless $n =~ /^mdr_/; add('AVISO','Efectos que nadie usa',$n) unless $called{$n}; }
 for my $n (sort keys %my_trig) { next unless $n =~ /^mdr_/; add('AVISO','Condiciones que nadie usa',$n) unless $called{$n}; }
 
@@ -138,6 +139,7 @@ for my $f (files('./history/states', qr/\.txt$/)) { my $x = slurp($f); $fset{$1}
 while ($code =~ /set_(?:country|global|state)_flag\s*=\s*(?:\{\s*flag\s*=\s*)?(mdr_\w+)/g) { $fset{$1}++ }
 while ($code =~ /has_(?:country|global|state)_flag\s*=\s*(?:\{\s*flag\s*=\s*)?(mdr_\w+)/g) { $fget{$1}++ }
 while ($code =~ /(?:clr_country_flag|clr_global_flag|clr_state_flag)\s*=\s*(mdr_\w+)/g) { $fget{$1} //= 0 }
+for my $f (files('./history/countries', qr/\.txt$/)) { my $x = slurp($f); $fset{$1}++ while $x =~ /set_country_flag\s*=\s*(mdr_\w+)/g; }
 for my $v (sort keys %fget) { next unless $fget{$v}; add('ERROR','Marcas que se miran y nunca se ponen',$v) unless $fset{$v}; }
 for my $v (sort keys %fset) { add('AVISO','Marcas que se ponen y nadie mira',$v) unless $fget{$v}; }
 
@@ -156,6 +158,28 @@ while ($code =~ /(?:building_level\@|\bbuilding\s*=\s*)(mdr_\w+)/g) { add('ERROR
 while ($code =~ /add_building_construction\s*=\s*\{\s*type\s*=\s*(mdr_\w+)/g) { add('ERROR','Edificios sin definir',$1) unless $bld{$1}; }
 while ($code =~ /has_tech\s*=\s*(mdr_\w+)/g) { add('ERROR','Tecnologias sin definir',$1) unless $tech{$1}; }
 while ($code =~ /rule\s*=\s*(mdr_\w+)/g) { add('ERROR','Reglas sin definir',$1) unless $rule{$1}; }
+
+# 6b. What closes the game or breaks a whole file while it loads (28 December 2026).
+# Country tags. An unknown tag used as a scope (INS = { }) stops the reading and every math expression after it in the file is read as 0.
+my %tag; for my $f (files("$MD/common/country_tags", qr/\.txt$/), files('./common/country_tags', qr/\.txt$/)) { my $t = strip(slurp($f)); $tag{$1} = 1 while $t =~ /^\s*([A-Z][A-Z0-9]{2})\s*=\s*"/mg; }
+my %word = map { $_ => 1 } qw(NOT AND);
+add('ERROR','Etiquetas de pais',"no se pudo leer $MD/common/country_tags") unless %tag;
+if (%tag) { for my $f (grep { m{/mdr_} && m{^\./(?:common|events)/} } @txt) { my $n = 0;
+	for my $l (split /\n/, $body{$f}) { $n++; $l =~ s/"[^"]*"//g;
+		while ($l =~ /(?<![\w.:\@\^])([A-Z][A-Z0-9]{2})\s*=\s*\{|\b(?!(?:icon|picture|name)\s*=)[a-z]\w*\s*=\s*([A-Z][A-Z0-9]{2})(?![\w.:\@\^])/g) { my $t = $1 // $2; next if $tag{$t} || $word{$t}; add('ERROR','Etiquetas de pais',"$t no existe en Millennium Dawn, ".short($f).":$n"); } } } }
+# Blocks with their path: returns [line, path, inner text] for each block called $want.
+sub inner { my ($t,$want) = @_; my @r; while ($t =~ /\b$want\s*=\s*\{/g) { my $s = pos $t; my ($i,$d) = ($s,1); while ($d && $i < length $t) { my $c = substr($t,$i++,1); $d++ if $c eq '{'; $d-- if $c eq '}'; } push @r, [1 + (substr($t,0,$s) =~ tr/\n//), substr($t,$s,$i-$s-1)]; } @r }
+# "allowed" of a decision or its category is read while the countries are created, when the game rules do not exist yet: has_game_rule closes the game
+# (null pointer, nothing in error.log). It is safe only after "is_ai = no", which is false then and stops the reading. Triggers that read a rule count too.
+my %tbody; for my $f (files("$MD/common/scripted_triggers", qr/\.txt$/), files('./common/scripted_triggers', qr/\.txt$/)) { my $t = strip(slurp($f)); while ($t =~ /^(\w+)\s*=\s*\{(.*?)^\}/msg) { $tbody{$1} = $2; } }
+my %reads = (has_game_rule => 1);
+for (my $more = 1; $more;) { $more = 0; for my $k (keys %tbody) { next if $reads{$k}; while ($tbody{$k} =~ /\b(\w+)\s*=/g) { if ($reads{$1}) { $reads{$k} = 1; $more = 1; last } } } }
+for my $f (grep { m{^\./common/decisions/} } @txt) { next unless $body{$f} =~ /\ballowed\b/;
+	for my $b (inner($body{$f}, 'allowed')) { (my $x = $b->[1]) =~ s/\A\s*is_ai\s*=\s*no\b.*//s;
+		while ($x =~ /\b(\w+)\s*=/g) { my $k = $1; add('ERROR','Cierran el juego al cargar',"$k dentro de allowed, ".short($f).":$b->[0] (va en visible)") if $reads{$k}; } } }
+# free_building_slots: include_locked only means something for buildings that use shared slots.
+my %own_slot; for my $f (files('./common/buildings', qr/mdr_/)) { my $t = strip(slurp($f)); while ($t =~ /^\t(mdr_\w+)\s*=\s*\{(.*?)^\t\}/msg) { my ($k,$b) = ($1,$2); $own_slot{$k} = 1 unless $b =~ /shares_slots\s*=\s*yes/; } }
+for my $f (@own) { for my $b (inner($body{$f}, 'free_building_slots')) { next unless $b->[1] =~ /include_locked/ && $b->[1] =~ /building\s*=\s*(\w+)/ && $own_slot{$1}; add('ERROR','Espacios de edificios',"include_locked sobra con $1, ".short($f).":$b->[0]"); } }
 
 # 7. Texts of what we define.
 for my $f (grep { m{common/decisions/} && m{/mdr_} } @txt) { next if $f =~ /categories/; my $t = $body{$f};
@@ -221,6 +245,8 @@ my @out; my %n = (ERROR => 0, AVISO => 0);
 for my $sev (qw(ERROR AVISO)) { for my $sec (sort keys %{$rep{$sev} // {}}) { my @m = sort @{$rep{$sev}{$sec}}; $n{$sev} += @m;
 	push @out, "== $sev: $sec (".scalar(@m).")", (map { "  $_" } @m), ''; } }
 my $head = "Revision de MD_Realismo\nErrores: $n{ERROR}   Avisos: $n{AVISO}\nJuego base: ".($GAME || 'no encontrado (algunas cosas pueden salir como faltantes)')."\n\n";
+# Event pictures wider than their window (needs python; says nothing when all fit).
+add('ERROR', 'Imagen de evento con medida incorrecta', $_) for grep { /\S/ } map { s/\s+$//r } `python herramientas/imagenes_eventos.py --revisar`;
 open my $o, '>:raw', 'herramientas/informe_revision.txt' or die; print $o $head, join("\n",@out), "\n"; close $o;
 print $head;
 for my $sev (qw(ERROR AVISO)) { for my $sec (sort keys %{$rep{$sev} // {}}) { printf "%-6s %-46s %d\n", $sev, $sec, scalar @{$rep{$sev}{$sec}}; } }

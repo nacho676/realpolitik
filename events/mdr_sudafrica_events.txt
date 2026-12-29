@@ -29,7 +29,7 @@ country_event = {
 	id = mdr_saf.2
 	title = mdr_saf.2.t
 	desc = mdr_saf.2.d
-	picture = GFX_eth_famine_strikes
+	picture = GFX_stock_market
 	is_triggered_only = yes
 
 	option = {
@@ -92,7 +92,7 @@ country_event = {
 	id = mdr_saf.5
 	title = mdr_saf.5.t
 	desc = mdr_saf.5.d
-	picture = GFX_senegal_elections
+	picture = GFX_election_rally
 	is_triggered_only = yes
 
 	option = {
@@ -112,7 +112,7 @@ country_event = {
 	id = mdr_saf.6
 	title = mdr_saf.6.t
 	desc = mdr_saf.6.d
-	picture = GFX_eth_famine_strikes
+	picture = GFX_african_meeting
 	is_triggered_only = yes
 
 	option = {
@@ -139,7 +139,7 @@ country_event = {
 	id = mdr_saf.7
 	title = mdr_saf.7.t
 	desc = mdr_saf.7.d
-	picture = GFX_eth_famine_strikes
+	picture = GFX_court
 	is_triggered_only = yes
 
 	option = {
@@ -168,7 +168,7 @@ country_event = {
 	id = mdr_saf.8
 	title = mdr_saf.8.t
 	desc = mdr_saf.8.d
-	picture = GFX_senegal_elections
+	picture = GFX_election_rally
 	is_triggered_only = yes
 
 	option = {
@@ -276,7 +276,7 @@ country_event = {
 	id = mdr_saf.12
 	title = mdr_saf.12.t
 	desc = mdr_saf.12.d
-	picture = GFX_senegal_elections
+	picture = GFX_election_rally
 	is_triggered_only = yes
 
 	option = {
@@ -305,12 +305,13 @@ country_event = {
 	id = mdr_saf.13
 	title = mdr_saf.13.t
 	desc = mdr_saf.13.d
-	picture = GFX_senegal_elections
+	picture = GFX_report_event_camera
 	is_triggered_only = yes
 
 	option = {
 		name = mdr_saf.13.a
 		log = "[GetDateText]: [This.GetName]: mdr_saf.13.a executed"
+		if = { limit = { has_country_leader = { name = "Jacob Zuma" ruling_only = yes } } mdr_gov_saf_ramaphosa = yes }
 		add_stability = 0.04
 		add_political_power = 25
 		set_temp_variable = { party_index = 5 }
@@ -323,6 +324,7 @@ country_event = {
 	option = {
 		name = mdr_saf.13.b
 		log = "[GetDateText]: [This.GetName]: mdr_saf.13.b executed"
+		if = { limit = { has_country_leader = { name = "Jacob Zuma" ruling_only = yes } } mdr_gov_saf_ramaphosa = yes }
 		add_stability = 0.01
 		add_political_power = -11
 		ai_chance = { base = 2 }

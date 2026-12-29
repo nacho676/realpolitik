@@ -15,6 +15,9 @@ mdr_wot_push = {
 			NOT = { has_country_flag = USA_wot_enduring_freedom }
 			# They handed him over (make_ultimatos_historicos.py).
 			NOT = { has_global_flag = mdr_hul_ok_tal }
+			# Al Gore first chooses his answer (make_gore.py).
+			OR = { NOT = { has_country_flag = mdr_gore_president } has_country_flag = mdr_gore_war }
+			NOT = { has_country_flag = mdr_gore_no_afg }
 		}
 		log = "[GetDateText]: MDR WOT: USA invades Afghanistan"
 		set_country_flag = USA_wot_enduring_freedom
@@ -31,6 +34,7 @@ mdr_wot_push = {
 			NOT = { has_war_with = IRQ }
 			NOT = { has_country_flag = USA_wot_iraqi_freedom }
 			NOT = { has_global_flag = mdr_hul_ok_irq }
+			NOT = { has_country_flag = mdr_gore_no_iraq }
 			IRQ = { has_country_leader = { name = "Saddam Hussein" ruling_only = yes } }
 		}
 		log = "[GetDateText]: MDR WOT: USA invades Iraq"

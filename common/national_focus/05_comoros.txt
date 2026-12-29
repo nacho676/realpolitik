@@ -1060,7 +1060,6 @@ focus_tree = {
 
 	focus = {
 		id = COM_convention_renewal_party
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = azali_com
@@ -1075,9 +1074,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = { has_country_flag = COM_robert_denard_seized_power }
 			democratic > 0.4
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -3257,7 +3259,6 @@ focus_tree = {
 
 	focus = {
 		id = COM_a_federal_union
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = federal_comoros
@@ -3273,7 +3274,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { has_country_flag = COM_pro_federalist }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_country_flag = COM_pro_federalist 
+			} # end 2020 available
+		}
 
 		completion_reward = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: done in history in 2020 (make_scenario_2020.py)
 			log = "[GetDateText]: [Root.GetName]: Focus COM_a_federal_union executed"

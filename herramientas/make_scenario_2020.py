@@ -540,9 +540,12 @@ for f, i, ev in (('05_china.txt', 'CHI_Form_the_SCO', r'\t+\w{3} = \{ country_ev
 
 # Focuses about things that were over before 2020 (Yeltsin, Lehman, the default of 2001...) and that the history cannot complete (they fire events, wars
 # or new leaders), so the AI went through them in 2020. In this start they count as passed, without their reward: `bypass`. Table by country in
-# enfoques_pasados_2020.py; add there whatever revisar_2020.py finds. `bypass_if_unavailable`: many also ask for a leader or a date that is gone.
+# enfoques_pasados_2020.py; add there whatever revisar_2020.py finds. The game only skips a focus that is available, and many ask for a leader or a
+# date that is gone: their conditions only count in the 2000 start (OPEN). Never use `bypass_if_unavailable` for this: it skips the focus by itself whenever
+# `available` fails, without looking at `bypass`, and in 1.2.7 one finished focus of the 2000 start carried several others with it.
 import enfoques_pasados_2020
 OVER = '# Realpolitik: over before 2020 (make_scenario_2020.py)'
+OPEN = '# Realpolitik: only counts in the 2000 start (make_scenario_2020.py)'
 # Focuses of today whose reward is a war or a border change that did not happen, or that make_2020_after.py runs on its real date: not for the AI until then.
 AI_OFF = {'SOV_the_final_strike': '2030.1.1', 'SOV_secret_strike': '2030.1.1', 'SOV_2021_ukrainian_coup': '2030.1.1', 'ISR_yemen_war': '2030.1.1', 'GEO_tskinvali_attack': '2030.1.1',
 	'ETH_eritrea_federation': '2030.1.1', 'TUR_side_with_azerbaijan_against_armenia': '2021.1.1', 'TUR_mediate_nagarno_karabakh': '2021.1.1'}
@@ -560,6 +563,12 @@ STUCK = {'AFG': 'age_of_republican_leadership', 'CHI': 'the_610_office_mandate e
 	'ROM': 'maintain_the_role_of_the_state', 'SWE': 'Pharmacia_focus strike_focus'}
 STUCK = {t: [f'{t}_{x}' for x in l.split()] for t, l in STUCK.items()}; STUCK_ALL = {x for l in STUCK.values() for x in l}
 for t, l in STUCK.items(): c(t, *[f'complete_national_focus = {x}' for x in l])
+# Our branches of the generic tree: what each country had already done, by real year (generico_caminos.py). Their rewards do nothing while history loads.
+import make_generico, generico_caminos, politica_2020
+make_generico.load_branches(); make_generico.arbol_comun.finish(make_generico.__dict__, make_generico.ORDER, set()); GEN = generico_caminos.Roads(make_generico.F)
+for t in sorted({x for l in politica_2020.GENERIC_OF.values() for x in l.split()}):
+	assert t in GEN.kind, f'{t}: usa el arbol generico y no tiene camino en generico_caminos.py'
+	c(t, *generico_caminos.history(t, GEN, make_generico.TIMED))
 REWARD = 'if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: done in history in 2020 (make_scenario_2020.py)'
 def road():
 	plain = {i for i, l in PAST_OF.items() if not set(l) & set(enfoques_pasados_2020.SHARED)}; done = {x for l in POL.focus.values() for x in l}
@@ -582,6 +591,7 @@ for p, raw in trees.items():
 	new = re.sub(r'(?m)^\t+bypass = \{ mdr_start_2020 = yes[^\n#]*' + re.escape(OVER) + r'\n\t+\}\n', '', new)
 	new = re.sub(r'bypass = \{ OR = \{ mdr_start_2020 = yes[^\n#]*' + re.escape(OVER) + r'\n\t+AND = \{(.*?)(?:\n\t+# available of its own.*?)?\n(\t+)\} \} \} # end 2020', r'bypass = {\1\n\2}', new, flags=re.S)
 	new = re.sub(r'(?m)^\t+bypass_if_unavailable = yes ' + re.escape(OVER) + r'\n', '', new)
+	new = re.sub(r' if = \{ limit = \{ NOT = \{ [^\n#]* \} \} ' + re.escape(OPEN) + r'\n', '', new); new = re.sub(r'\n\t+\} # end 2020 available\n\t+(?=\})', '', new)
 	new = re.sub(r'(?m)^\t+modifier = \{[^\n]*' + re.escape(AI_NOTE) + r'\n', '', new)
 	new = re.sub(r'(?m)^\t+available = \{ ' + ROAD + r' \}\n', '', new).replace(' ' + ROAD, '')
 	new = new.replace(' ' + REWARD, '').replace('} # end 2020 reward\n', '')
@@ -615,14 +625,15 @@ for p, raw in trees.items():
 			head = part[:q[0]]; part = head + f'{tab}completion_reward = {{ {REWARD}' + q[2].rstrip('\t') + '} # end 2020 reward\n' + tab + '}' + part[q[1]:]
 		if i in PAST_OF:
 			tags = PAST_OF[i]; shared = set(tags) & set(enfoques_pasados_2020.SHARED)
-			cond = 'mdr_start_2020 = yes' + (' OR = { ' + ' '.join('original_tag = ' + t for t in sorted(tags)) + ' }' if shared else '') + ' ' + OVER
-			own, avail = inside(part, 'bypass', tab), inside(part, 'available', tab); always = 'bypass_if_unavailable = yes' in part
-			if own:
-				# Millennium Dawn had one: it stays as it was, with the focus's own conditions, which it used to need too.
-				extra = f'\n{tab}\t\t# available of its own\n{tab}\t\t{avail[2].strip()}' if avail and not always else ''
-				part = part[:own[0]] + f'{tab}bypass = {{ OR = {{ {cond}\n{tab}\tAND = {{{own[2].rstrip()}{extra}\n{tab}}} }} }} # end 2020' + part[own[1]:]
+			start = 'mdr_start_2020 = yes' + (' OR = { ' + ' '.join('original_tag = ' + t for t in sorted(tags)) + ' }' if shared else ''); cond = f'{start} {OVER}'
+			avail = inside(part, 'available', tab)
+			if avail and 'bypass_if_unavailable = yes' not in part:
+				no = f'AND = {{ {start} }}' if shared else start
+				part = part[:avail[0]] + f'{tab}available = {{ if = {{ limit = {{ NOT = {{ {no} }} }} {OPEN}\n{avail[2]}\n{tab}\t}} # end 2020 available\n{tab}}}' + part[avail[1]:]
+			own = inside(part, 'bypass', tab)
+			# Millennium Dawn had one: it stays as it was.
+			if own: part = part[:own[0]] + f'{tab}bypass = {{ OR = {{ {cond}\n{tab}\tAND = {{{own[2].rstrip()}\n{tab}}} }} }} # end 2020' + part[own[1]:]
 			else: part = f'{tab}bypass = {{ {cond}\n{tab}}}\n' + part
-			if avail and not always: part = f'{tab}bypass_if_unavailable = yes {OVER}\n' + part
 		new = new[:m.end()] + part + new[b:]; left.discard(i)
 	new = new.replace('\n', nl)
 	if new != raw: assert new.count('{') - new.count('}') == raw.count('{') - raw.count('}'), p; open(p, 'w', encoding='utf-8', newline='').write(new)

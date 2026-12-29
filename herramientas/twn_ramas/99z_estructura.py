@@ -1,4 +1,5 @@
 # Structure of the Taiwan tree (runs last): forks, joins, shortcuts and dead ends. Helpers: herramientas/arbol_comun.py.
+import re
 import arbol_comun
 arbol_comun.install(globals(), "twn", "TAI")
 
@@ -289,6 +290,78 @@ R("D31", pre="D25 & D4", eff=[build(HUA, "radar_station"), build(PEN, "radar_sta
 N("D55", "D40", "book2", [POL, STA], [stab(0.03), pp(19), party(P_KMT, -0.02), rmidea("mdr_twn_guoguang")],
   "Abrir el archivo de Guoguang", "Open the Guoguang File", "Hay veintiséis planes de invasión que ningún soldado llegó a leer. El puesto de mando secreto de Cihu pasa a vender entradas y postales.",
   "There are twenty-six invasion plans that no soldier ever read. The secret command post at Cihu starts selling tickets and postcards.", avail="date > 2009.4.1", ai=ALT, mutex=("D41",))
+
+# Retaking the mainland: a real war behind a window, and the victory branch (effect: common/scripted_effects/mdr_taiwan.txt).
+WAR_AI = aim(3, HB, (0, "NOT = { mdr_twn_path_allows_war = yes }"))
+R("D40", ai=WAR_AI)
+R("D41", ai=WAR_AI, pre="D40|D65")
+R("D42", ai=WAR_AI, cost=5,
+  avail="date > 2002.1.1 country_exists = CHI is_subject = no NOT = { has_war_with = CHI } "
+        + tt("not_retaken", "NOT = { has_global_flag = mdr_twn_retake_done }", "Todavía no se intentó la reconquista.", "The reconquest has not been attempted yet.") + " "
+        + tt("window", "mdr_twn_window = yes",
+             "China está en problemas: guerra, guerra civil, recesión, depresión, riesgo de quiebra, estabilidad menor a 42% o agitación provocada (decisión «Agitar el continente»).",
+             "China is in trouble: war, civil war, recession, depression, looming bankruptcy, stability below 42% or unrest we stirred up (decision «Stir Up the Mainland»)."),
+  eff=[note("retake", "Declaramos la guerra a China. La guarnición de §YFujian§! se pasa a nuestro bando (4 divisiones; 8 si China ya estaba en guerra), tenemos la ofensiva «Gloria Nacional» y el ejército chino se desordena por año y medio. Si China capitula, todo su territorio es nuestro.",
+            "We declare war on China. The garrison of §YFujian§! comes over to us (4 divisions; 8 if China was already at war), we get the «National Glory» offensive and the Chinese army is in disarray for a year and a half. If China capitulates, all its territory is ours.",
+            "mdr_twn_retake_mainland = yes")],
+  des="Se cruza el Estrecho solo cuando Pekín no puede mirar. Declara la guerra: el sueño de 1949 ya no es un lema.",
+  den="We cross the Strait only when Beijing cannot watch. It declares war: the dream of 1949 is no longer a slogan.")
+idea_def("mdr_twn_glory", "war_support_boost", {"army_attack_factor": 0.23, "army_defence_factor": 0.19, "army_org_factor": 0.09, "amphibious_invasion": 0.33, "naval_invasion_prep_speed": 0.27, "conscription_factor": 0.11},
+         "Gloria Nacional", "National Glory", "Guoguang, el nombre del plan de 1961, pintado en los cascos. Esta vez los barcos salen.", "Guoguang, the name of the 1961 plan, painted on the helmets. This time the ships sail.")
+idea_def("mdr_twn_chi_broken", "generic_diplomatic_pressure", {"army_attack_factor": -0.21, "army_defence_factor": -0.23, "army_org_factor": -0.13, "air_attack_factor": -0.11, "navy_org_factor": -0.11, "surrender_limit": -0.17},
+         "Órdenes que no llegan", "Orders That Never Arrive", "La cadena de mando duda de cada firma y varias guarniciones esperan a ver quién gana.", "The chain of command doubts every signature and several garrisons wait to see who wins.")
+idea_def("mdr_twn_chi_collapse", "depression", {"army_defence_factor": -0.13, "surrender_limit": -0.09, "industrial_capacity_factory": -0.13},
+         "Dos frentes y ninguno", "Two Fronts and Neither", "El país ya estaba partido antes de que apareciera la flota.", "The country was already split before the fleet appeared.")
+N("D60", "D42", "nanjing_airport", [POL, DIP], ["set_cosmetic_tag = MDR_TWN_ROC", "if = { limit = { owns_state = 536 } set_capital = { state = 536 } }", stab(0.11), ws(0.07), pp(150), rmidea("mdr_twn_guoguang")],
+  "La bandera sobre Nanjing", "The Flag over Nanjing", "La capital de la Constitución vuelve a serlo. Volvemos a llamarnos República de China en todo el mapa, sin asteriscos.",
+  "The capital of the Constitution is the capital again. We are the Republic of China across the whole map, with no asterisks.",
+  avail="owns_state = 536 controls_state = 536 owns_state = 547 is_subject = no NOT = { has_war_with = CHI }", ai=60, cost=5)
+N("D61", "D60", "Focus_Parliament_Constitution", [POL, STA], [idea("mdr_twn_one_constitution"), party(P_KMT, 0.05), pp(75)],
+  "Una Constitución para todos", "One Constitution for All", "La de 1946 sale de la vitrina. Hay que explicar a mil trescientos millones de personas que van a votar, y que se puede elegir mal.",
+  "The one of 1946 comes out of its display case. Thirteen hundred million people have to be told that they will vote, and that they may choose badly.", ai=40,
+  avail=tt("voting", "NOT = { has_country_flag = mdr_twn_one_party }", "No gobierna un partido único.", "There is no single-party rule."))
+N("D62", "D60", "focus_generic_stockpile_currency", [ECO, STA], [idea("mdr_twn_one_dollar"), growth(), corr_down()],
+  "Del renminbi al dólar nuevo", "From the Renminbi to the New Dollar", "Se canjea a la vista, con un límite por persona y colas de tres cuadras. Los bancos del Estado cambian de dueño y de contadores.",
+  "It is exchanged over the counter, with a limit per person and queues three blocks long. The state banks change owner and accountants.", ai=40)
+N("D63", "D62", "Generic_Public_Works", [ECO, IND], [build(536, "infrastructure", 2), build(547, "infrastructure", 2), build(537, "infrastructure", 2), build(540, "industrial_complex", 3), stab(0.07), man(137000)],
+  "Reconstruir el continente", "Rebuild the Mainland", "Puentes, escuelas y un ejército que se desmoviliza por provincias. Los ingenieros de Hsinchu descubren lo que es una distancia.",
+  "Bridges, schools and an army demobilised province by province. The engineers from Hsinchu find out what a distance is.", ai=40)
+idea_def("mdr_twn_one_constitution", "CHI_the_republic_restored", {"political_power_gain": 0.13, "stability_factor": 0.09},
+         "Constitución restaurada", "Constitution Restored", "Cinco poderes, como quería Sun Yat-sen, y alguien tiene que llenar los cinco.", "Five powers, as Sun Yat-sen wanted, and somebody has to staff all five.")
+idea_def("mdr_twn_one_dollar", "economy_housing", {"consumer_goods_factor": -0.03, "production_speed_buildings_factor": 0.11, "stability_factor": 0.02},
+         "Una sola moneda", "A Single Currency", "Los billetes con Mao se guardan de recuerdo, por las dudas.", "The notes with Mao are kept as souvenirs, just in case.")
+
+# ================================================================ K: back to the old regime (undoing the democratisation of 2000)
+OLD_AI = aim(2, HB, (0, "has_game_rule = { rule = mdr_rule_path_twn option = historical }"))
+CRISIS_NOW = tt("old_crisis", "OR = { has_completed_focus = mdr_twn_P69 has_war = yes has_stability < 0.43 has_idea = recession has_idea = depression has_active_mission = bankruptcy_incoming_collapse }",
+                "Hay una crisis: guerra, estabilidad menor a 43%, recesión, depresión, riesgo de quiebra o las disposiciones temporales ya firmadas.",
+                "There is a crisis: war, stability below 43%, recession, depression, looming bankruptcy or the temporary provisions already signed.")
+MARTIAL = ("set_temp_variable = { mdr_media_target = 4 } mdr_media_set_level = yes set_temp_variable = { mdr_civil_target = 4 } mdr_assembly_set = yes "
+           "set_temp_variable = { mdr_civil_target = 3 } mdr_surveillance_set = yes")
+N("K1", None, "Generic_Barricade", [POL, STA], [stab(-0.09), pp(75), idea("mdr_twn_martial_law"), flag("mdr_twn_martial"), pop("USA", -25), fire(64, 14),
+    note("martial", "Vuelve la ley marcial: prensa censurada, reuniones prohibidas y vigilancia masiva.", "Martial law returns: a censored press, banned assemblies and mass surveillance.", MARTIAL)],
+  "Volver a la ley marcial", "Back to Martial Law", "Se levantó en 1987, después de treinta y ocho años. El decreto viejo sigue en un cajón, y solo hay que cambiarle la fecha.",
+  "It was lifted in 1987, after thirty-eight years. The old decree is still in a drawer, and only the date needs changing.",
+  avail="is_subject = no " + tt("no_independence", "NOT = { has_global_flag = mdr_twn_independence_done }", "Taiwán no declaró la independencia.", "Taiwan has not declared independence.") + " " + CRISIS_NOW, ai=OLD_AI)
+N("K2", "K1", "generic_government", [POL, INT], ["mdr_gov_tai_chiang = yes", stab(-0.07), pp(150), party(P_KMT, 0.17), party(P_DPP, -0.13),
+    flag("mdr_twn_one_party"), flag("mdr_twn_temporary_provisions"), pop("USA", -50), pop("JAP", -25), fire(65, 5, "USA"), fire(66, 30),
+    note("one_party", "Se suspenden las elecciones: gobierna solo el Kuomintang, con un nieto de Chiang al frente.", "Elections are suspended: the Kuomintang rules alone, with a grandson of Chiang at its head.",
+         "set_temp_variable = { mdr_media_target = 5 } mdr_media_set_level = yes set_temp_variable = { mdr_civil_target = 4 } mdr_ngo_set = yes")],
+  "Un partido, un líder", "One Party, One Leader", "Las elecciones se postergan hasta recuperar el continente. Nadie pregunta cuándo, porque preguntar pasó a ser delito.",
+  "Elections are postponed until the mainland is recovered. Nobody asks when, since asking has become a crime.",
+  avail=tt("martial_on", "has_country_flag = mdr_twn_martial", "Rige la ley marcial.", "Martial law is in force."), ai=OLD_AI)
+N("D65", "D0", "Generic_Invasion2", [MIL, POL], [idea("mdr_twn_guoguang"), ws(0.11), exp(25), man(23000), pop("CHI", -50)],
+  "«Recuperar el continente»", "«Recover the Mainland»", "La consigna de Chiang vuelve a las paredes de las escuelas. El cuerpo de desembarco ya no necesita un plan secreto: es el programa de gobierno.",
+  "Chiang's slogan returns to the school walls. The landing corps no longer needs a secret plan: it is the government programme.",
+  avail=tt("party_on", "has_country_flag = mdr_twn_one_party", "Gobierna el partido único.", "The single party rules."), ai=OLD_AI)
+R("D41", avail=None)
+# No yearly elections under the single party.
+NO_VOTE = tt("elections", "NOT = { has_country_flag = mdr_twn_one_party }", "Las elecciones no están suspendidas.", "Elections are not suspended.")
+for _i, _x in BY.items():
+    if re.fullmatch(r"P10\d[AB]", _i):
+        _x["avail"] = ((_x["avail"] + " ") if _x["avail"] else "") + NO_VOTE
+idea_def("mdr_twn_martial_law", "war_support_boost", {"stability_factor": 0.05, "political_power_gain": 0.19, "conscription_factor": 0.09, "drift_defence_factor": 0.33, "consumer_goods_factor": 0.03, "research_speed_factor": -0.05, "trade_opinion_factor": -0.13},
+         "Ley marcial", "Martial Law", "Toque de queda, tribunales militares y una generación que creía que eso era historia.", "Curfew, military courts and a generation that thought all that was history.")
 
 # ================================================================ M: the armed forces
 R("M3", ai=45)

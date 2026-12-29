@@ -11,8 +11,9 @@ mdr_mnc_world_monthly = {
 	}
 	mdr_mnc_births = yes
 	# AI only: nationalize and invite as the tab does (generated in mdr_mnc_gen.txt).
+	# Not in the pass that mdr_mnc_start runs before the 2020 start is set up: there is no quiet period yet and the influence of 2020 is already in place.
 	every_country = {
-		limit = { is_ai = yes }
+		limit = { is_ai = yes OR = { NOT = { mdr_start_2020 = yes } has_global_flag = mdr_2020_eco_done } }
 		mdr_mnc_ai_monthly = yes
 	}
 	mdr_mnc_tick_all = yes
@@ -139,7 +140,7 @@ mdr_mnc_host_step = {
 
 # A company that grows brings its home country's influence with it (host scope; the invitation gives 2.7% from the generated code).
 mdr_mnc_influence_step = {
-	if = { limit = { check_variable = { mdr_mnc_hq_ok = 1 } }
+	if = { limit = { check_variable = { mdr_mnc_hq_ok = 1 } OR = { NOT = { mdr_start_2020 = yes } has_global_flag = mdr_2020_eco_done } }
 		set_temp_variable = { percent_change = 1.3 }
 		event_target:mdr_mnc_hq = { set_temp_variable = { tag_index = THIS.id } }
 		set_temp_variable = { influence_target = THIS.id }

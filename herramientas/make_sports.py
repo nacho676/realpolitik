@@ -173,6 +173,7 @@ def decisions():
         y, m, d = award.split(".")
         start = f"{int(y) - 1}.{m}.{d}"
         o += [f"\tmdr_bid_{eid} = {{",
+              *(["\t\tallowed = { OR = { " + " ".join(f"original_tag = {t}" for t in SNOWY) + " } }"] if kind == "winter" else []),
               "\t\ticon = GFX_decision_generic_political_rally",
               "\t\tcost = 50", "\t\tfire_only_once = yes",
               "\t\tvisible = {",

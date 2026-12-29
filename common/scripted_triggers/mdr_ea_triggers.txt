@@ -1,0 +1,53 @@
+# Europe and NATO react when the United States changes course (mdr_ea.txt). With a usual government, no unprovoked war and the
+# United States inside NATO none of this is ever true, so those games play exactly as before.
+
+# Any scope: its government is nationalist or emerging.
+mdr_ea_usa_other_gov = {
+	country_exists = USA
+	USA = { OR = { has_government = nationalist has_government = communism } }
+}
+
+# Any scope: NATO goes on without it.
+mdr_ea_usa_out = {
+	OR = {
+		has_global_flag = mdr_ea_test_out
+		AND = {
+			NATO_currently_exists = yes
+			country_exists = USA
+			USA = { NOT = { has_idea = NATO_member } }
+		}
+	}
+}
+
+mdr_ea_rift_now = {
+	OR = {
+		mdr_ea_usa_other_gov = yes
+		mdr_ea_usa_out = yes
+		has_global_flag = mdr_ea_us_aggression
+	}
+}
+
+# Target scope of a war the United States declares: not one of the enemies it really had, and not someone who is attacking others.
+mdr_ea_unprovoked_target = {
+	has_offensive_war = no
+	NOT = { has_idea = non_state_actor }
+	NOT = {
+		OR = {
+			original_tag = USA
+			original_tag = TAL
+			original_tag = AFG
+			original_tag = IRQ
+			original_tag = PER
+			original_tag = NKO
+			original_tag = SYR
+			original_tag = LBA
+			original_tag = VEN
+			original_tag = CUB
+			original_tag = SER
+			original_tag = SOM
+			original_tag = SHB
+			original_tag = HOU
+			original_tag = YEM
+		}
+	}
+}

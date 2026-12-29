@@ -37,8 +37,8 @@ effects.update({
 
 # Ultimatum from the right-click menu (mdr_ult_demand.txt): Paraguay gets a state from Bolivia; Ecuador and Chile both threaten Peru, which refuses both,
 # so the queue is tested too. A claim is added first, and everything is undone on day 158.
-def ultimatum(target, flag):
-    return (f'set_country_flag = mdr_uld_test add_political_power = 200 {target} = {{ set_country_flag = {flag} '
+def ultimatum(target, flag, player=False):
+    return (('set_country_flag = mdr_uld_as_player ' if player else '') + f'set_country_flag = mdr_uld_test add_political_power = 200 {target} = {{ set_country_flag = {flag} '
             f'random_owned_state = {{ limit = {{ is_capital = no is_controlled_by = PREV NOT = {{ is_core_of = ROOT }} NOT = {{ has_state_flag = mdr_uld_test_state }} }} '
             f'add_claim_by = ROOT set_state_flag = mdr_uld_test_state ROOT = {{ set_variable = {{ mdr_uld_test_s = PREV.id }} }} }} }} '
             f'set_variable = {{ mdr_uld_to = {target}.id }} set_variable = {{ mdr_uld_i = 0 }} mdr_uld_build = yes '
@@ -49,13 +49,14 @@ def ultimatum_undo(target, goal):
     return ((f'if = {{ limit = {{ has_wargoal_against = {{ target = {target} type = take_state_focus }} }} remove_wargoal = {{ type = take_state_focus target = {target} }} }} ' if goal else
              f'if = {{ limit = {{ var:mdr_uld_test_s = {{ is_owned_by = ROOT }} }} {target} = {{ transfer_state = var:ROOT.mdr_uld_test_s }} }} ')
             + 'var:mdr_uld_test_s = { remove_claim_by = ROOT clr_state_flag = mdr_uld_test_state } '
-            + ''.join(f'clr_country_flag = {f} ' for f in ('mdr_uld_test', 'mdr_uld_cd', f'mdr_uld_cd{target}', 'mdr_uld_wg', 'mdr_uld_pending'))
+            + ''.join(f'clr_country_flag = {f} ' for f in ('mdr_uld_test', 'mdr_uld_cd', f'mdr_uld_cd{target}', 'mdr_uld_wg', 'mdr_uld_pending', 'mdr_uld_as_player', 'mdr_uld_nowg', 'mdr_uld_wins'))
             + f'{target} = {{ clr_country_flag = mdr_uld_force_yes clr_country_flag = mdr_uld_force_no }}')
 # The rejected nuclear ultimatum gave the United States a war goal and the AI used it: a real war with North Korea and China for seven months.
 effects['mdr_diag_ultimatum_received'] = 'USA = { set_truce = { target = NKO days = 330 } } ' + effects['mdr_diag_ultimatum_received']
 effects.update({
-    'uld_yes': ultimatum('BOL', 'mdr_uld_force_yes'),
-    'uld_no': ultimatum('PRU', 'mdr_uld_force_no'),
+    # PAR and ECU play by the rules of a player: the win is counted, and Ecuador is too weak to get a war goal against Peru. Chile stays an AI.
+    'uld_yes': ultimatum('BOL', 'mdr_uld_force_yes', True),
+    'uld_no': ultimatum('PRU', 'mdr_uld_force_no', True),
     'uld_no_2': ultimatum('PRU', 'mdr_uld_force_no'),
     'uld_yes_undo': ultimatum_undo('BOL', False),
     'uld_no_undo': ultimatum_undo('PRU', True),
@@ -99,7 +100,8 @@ CHECKS = [
     (92, 'la votacion del MERCOSUR se abre', 'check_variable = { global.mdr_mer_vote > 0 }'),
     (116, 'Egipto figura como quien cerro Suez', 'EGY = { check_variable = { global.mdr_strait_2_closer = THIS.id } }'),
     (157, 'el ultimatum aceptado entrega el territorio y deja tregua', 'PAR = { has_truce_with = BOL NOT = { has_country_flag = mdr_uld_pending } var:mdr_uld_test_s = { is_owned_by = PREV } }'),
-    (157, 'el ultimatum rechazado da un objetivo de guerra sobre el territorio', 'ECU = { has_wargoal_against = { target = PRU type = take_state_focus } has_country_flag = mdr_uld_wg }'),
+    (157, 'el ultimatum aceptado a un jugador hace que el siguiente asuste menos', 'PAR = { has_country_flag = mdr_uld_wins check_variable = { mdr_uld_wins_n = 1 } }'),
+    (157, 'el rechazo a un jugador debil no da objetivo de guerra', 'ECU = { has_country_flag = mdr_uld_nowg NOT = { has_country_flag = mdr_uld_wg } NOT = { has_wargoal_against = PRU } NOT = { has_country_flag = mdr_uld_pending } }'),
     (157, 'el segundo ultimatum al mismo pais no se mezcla', 'CHL = { has_wargoal_against = { target = PRU type = take_state_focus } has_country_flag = mdr_uld_wg }'),
     (157, 'ninguna guerra por los ultimatums de prueba', 'PRU = { NOT = { has_war_with = ECU } NOT = { has_war_with = CHL } NOT = { has_country_flag = mdr_ult_busy } }'),
     (159, 'la prueba de ultimatums queda limpia', 'NOT = { PAR = { has_country_flag = mdr_uld_test } } NOT = { ECU = { has_wargoal_against = PRU } } NOT = { CHL = { has_wargoal_against = PRU } } PAR = { var:mdr_uld_test_s = { is_owned_by = BOL NOT = { is_claimed_by = PAR } } }'),

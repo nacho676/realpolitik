@@ -93,7 +93,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_enlisting_personal
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = great_railway_incident
 
 		x = -5
@@ -106,11 +105,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -119,11 +121,6 @@ focus_tree = {
 				country_exists = TAL
 			}
 			has_war = no
-				# available of its own
-				OR = {
-				has_war_with = TAL
-				has_civil_war = yes
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -151,7 +148,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_enhanced_recruitment_efforts
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = recruitment
 
 		x = 0
@@ -164,11 +160,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -177,11 +176,6 @@ focus_tree = {
 				country_exists = TAL
 			}
 			has_war = no
-				# available of its own
-				OR = {
-				has_war_with = TAL
-				has_civil_war = yes
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -205,7 +199,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_foreign_loyalist
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = Afghan-Royal-Army_1
 
 		x = -3
@@ -218,11 +211,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -231,11 +227,6 @@ focus_tree = {
 				country_exists = TAL
 			}
 			has_war = no
-				# available of its own
-				OR = {
-				has_war_with = TAL
-				has_civil_war = yes
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -296,7 +287,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_elite_help
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = afghan_airforce
 
 		x = 0
@@ -309,11 +299,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -322,11 +315,6 @@ focus_tree = {
 				country_exists = TAL
 			}
 			has_war = no
-				# available of its own
-				OR = {
-				has_war_with = TAL
-				has_civil_war = yes
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -399,7 +387,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_going_offensive
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = afghan_na_offensive
 
 		x = -1
@@ -413,7 +400,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
@@ -429,6 +417,8 @@ focus_tree = {
 					count > 0
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -437,22 +427,6 @@ focus_tree = {
 				country_exists = TAL
 			}
 			has_war = no
-				# available of its own
-				OR = {
-				has_war_with = TAL
-				has_civil_war = yes
-			}
-			OR = {
-				num_divisions > 12
-				has_volunteers_amount_from = {
-					tag = USA
-					count > 0
-				}
-				has_volunteers_amount_from = {
-					tag = PER
-					count > 0
-				}
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -1335,7 +1309,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_the_end_of_war
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = afghan_war_ends
@@ -1354,11 +1327,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_war = no
 			TAL = {
 				exists = no
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1734,7 +1710,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_un_troops_removal
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = renounce_treaty
@@ -1749,9 +1724,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_stability > 0.7
 			has_country_flag = AFG_taliban_insurgency_eliminated
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5963,7 +5941,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_endorse_the_american_candidate
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Hamid_Karzai
@@ -5975,13 +5952,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			western_autocrats_are_in_power = yes
 			OR = {
 				has_country_leader = { name = "Hamid Karzai" ruling_only = yes }
 				has_country_flag = AFG_karzai_installed
 			}
 			NOT = { has_country_flag = AFG_political_path_chosen }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6057,7 +6037,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_basej_e_milli
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = goverment_building_sheep
@@ -6069,9 +6048,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			western_liberals_are_in_power = yes
 			NOT = { has_country_flag = AFG_political_path_chosen }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6085,7 +6067,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_ashraf_ghani
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Ashraf_Ghani
@@ -6097,10 +6078,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			western_autocrats_are_in_power = yes
 			has_country_leader = { name = "Mohammad Ashraf Ghani Ahmadzai" ruling_only = yes }
 			NOT = { has_country_flag = AFG_political_path_chosen }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6293,7 +6277,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_the_new_chairman
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = treaty
@@ -6308,7 +6291,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { has_war = no }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_war = no 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus AFG_the_new_chairman"
@@ -6333,7 +6319,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_saarc_membership
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = ExpandTrade
 
 		x = 2
@@ -6346,7 +6331,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_TRADE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			is_subject = no
 			has_war = no
 			NOT = {
@@ -6355,6 +6341,8 @@ focus_tree = {
 					has_idea = intervention_neo_imperialism
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -6392,15 +6380,6 @@ focus_tree = {
 				has_war_with = BAN
 				has_war_with = SRI
 				has_war_with = MLD
-			}
-				# available of its own
-				is_subject = no
-			has_war = no
-			NOT = {
-				OR = {
-					has_idea = intervention_isolation
-					has_idea = intervention_neo_imperialism
-				}
 			}
 		} } } # end 2020
 
@@ -6502,7 +6481,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_sway_local_warlords
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = military_deal
@@ -6520,7 +6498,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INSURGENCY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_completed_focus = AFG_endorse_the_american_candidate
 				AND = {
@@ -6531,6 +6510,8 @@ focus_tree = {
 					}
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6549,7 +6530,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_aptta
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_pakistan
 
 		x = 0
@@ -6563,7 +6543,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_TRADE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			is_subject = no
 			NOT = {
 				OR = {
@@ -6591,6 +6572,8 @@ focus_tree = {
 					has_country_flag = trade_agreement@PAK
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -6599,34 +6582,6 @@ focus_tree = {
 				NOT = { country_exists = PAK }
 				PAK = { is_subject_of = ROOT }
 				has_country_flag = trade_agreement@PAK
-			}
-				# available of its own
-				is_subject = no
-			NOT = {
-				OR = {
-					has_idea = intervention_isolation
-					has_idea = intervention_neo_imperialism
-				}
-			}
-			NOT = {
-				OR = {
-					has_war_with = PAK
-					any_allied_country = {
-						has_war_with = PAK
-					}
-				}
-			}
-			if = {
-				limit = { has_dlc = "By Blood Alone" }
-				NOT = { is_embargoed_by = PAK }
-			}
-			NOT = {
-				OR = {
-					PAK = {
-						has_country_flag = trade_agreement@PREV
-					}
-					has_country_flag = trade_agreement@PAK
-				}
 			}
 		} } } # end 2020
 
@@ -7662,7 +7617,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_ghanis_plan
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = demand_territory3
@@ -7680,7 +7634,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INSURGENCY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_completed_focus = AFG_ashraf_ghani
 				AND = {
@@ -7688,6 +7643,8 @@ focus_tree = {
 					has_country_leader = { name = "Mohammad Ashraf Ghani Ahmadzai" ruling_only = yes }
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -7875,7 +7832,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_local_military_pressure
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = green_northern_invasion_of_south_afg
@@ -7890,11 +7846,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -7910,7 +7869,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_the_francesc_vendrell_talks
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = dangerous_deal
@@ -7925,11 +7883,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -7945,7 +7906,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_mission_to_tehran
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = align_to_iran
@@ -7960,7 +7920,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
@@ -7982,6 +7943,8 @@ focus_tree = {
 					emerging_moderate_shiite_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8009,7 +7972,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_massoud_s_mig_and_sukho
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = trade_with_india
@@ -8024,12 +7986,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EQUIPMENT FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
 			country_exists = RAJ
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8062,7 +8027,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_imu_countermeasures
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = AFG_IMU_UZB
@@ -8077,10 +8041,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INSURGENCY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = UZB
 			country_exists = TAL
 			has_war_with = TAL
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8176,7 +8143,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_russian_air_lift
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = trade_with_russia
@@ -8191,12 +8157,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EQUIPMENT FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
 			country_exists = SOV
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8240,7 +8209,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_technical_specialists
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Focus_Examine_Foreign_Tanks
@@ -8255,13 +8223,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_country_flag = AFG_russian_airlift_is_active
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
 			country_exists = SOV
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8280,7 +8251,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_mil_mi_24_gunships
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = helicopter_sheep
@@ -8295,13 +8265,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EQUIPMENT FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_country_flag = AFG_russian_airlift_is_active
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
 			country_exists = SOV
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8331,7 +8304,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_cia_predator_surveillance_drones
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = drone
@@ -8346,12 +8318,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EQUIPMENT FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
 			country_exists = USA
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8371,7 +8346,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_appeal_to_washington_for_support
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = american_arms_focus
@@ -8386,12 +8360,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EQUIPMENT FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
 			country_exists = USA
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8413,7 +8390,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_return_of_dostum
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Dostum
@@ -8428,11 +8404,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MANPOWER }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8458,7 +8437,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_training_of_local_police_officers
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = colonial_crackdown
@@ -8473,11 +8451,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MANPOWER }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8523,7 +8504,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_take_command_of_rabbanis_feyzabad_forces
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_ETH_peacekeeping_forces
@@ -8538,11 +8518,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MANPOWER }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8584,7 +8567,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_assault_on_mazar_i_sharif
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = whiteflagtanklol
 
 		x = 0
@@ -8597,11 +8579,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -8612,11 +8597,6 @@ focus_tree = {
 					NOT = { country_exists = TAL }
 					has_war = no
 				}
-			}
-				# available of its own
-				OR = {
-				has_war_with = TAL
-				has_civil_war = yes
 			}
 		} } } # end 2020
 
@@ -8642,7 +8622,6 @@ focus_tree = {
 
 	focus = {
 		id = AFG_the_lions_guard
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = maquis
 
 		x = -1
@@ -8655,11 +8634,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_war_with = TAL
 				has_civil_war = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -8668,11 +8650,6 @@ focus_tree = {
 				country_exists = TAL
 			}
 			has_war = no
-				# available of its own
-				OR = {
-				has_war_with = TAL
-				has_civil_war = yes
-			}
 		} } } # end 2020
 
 		completion_reward = {

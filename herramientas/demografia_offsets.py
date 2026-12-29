@@ -87,7 +87,8 @@ def scan(text):
                     px, py = sab(f['rel'], n + 1); x += px; y += py
                 return x, y
             live = {r for r in refs if r != 'mdr_demo_root'}
-            pts += [sab(k) for k in SHARED if k != 'mdr_demo_root' and root(k) in live and not k.startswith('mdr_demo')]
+            # our branches of the generic tree (mdr_generico.txt) start right of the demography branch: they do not push it
+            pts += [sab(k) for k in SHARED if k != 'mdr_demo_root' and root(k) in live and not k.startswith(('mdr_demo', 'mdr_gen_'))]
             named.update({k: sab(k) for k in SHARED if k != 'mdr_demo_root' and root(k) in live and not k.startswith('mdr_demo')})
             if tid and pts: POINTS[tid] = named; res[tid] = (max(p[0] for p in pts), max(p[1] for p in pts))
             i = j

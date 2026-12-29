@@ -7,6 +7,29 @@ mdr_uld_nuclear = {
 	}
 }
 
+# Whose rules apply to the sender: a player (or the diagnostics pretending).
+mdr_uld_is_player = {
+	OR = { is_ai = no has_country_flag = mdr_uld_as_player }
+}
+
+# A large power or more in Millennium Dawn's ranking (recalculated every quarter), or a permanent member of the Security Council.
+mdr_uld_big = {
+	OR = { has_idea = super_power has_idea = great_power has_idea = large_power mdr_ult_is_power = yes }
+}
+
+# Scope: the target. ROOT: the sender, far stronger than it today: an economy 2.7 times as big and an army too.
+mdr_uld_superior = {
+	strength_ratio = { tag = ROOT ratio < 0.37 }
+	set_temp_variable = { mdr_t_gdpr = gdp_total }
+	multiply_temp_variable = { mdr_t_gdpr = 2.7 }
+	check_variable = { ROOT.gdp_total > mdr_t_gdpr }
+}
+
+# Scope: the target. ROOT: the sender.
+mdr_uld_strong = {
+	OR = { ROOT = { mdr_uld_big = yes } mdr_uld_superior = yes }
+}
+
 # Scope: the target. ROOT: the sender. Who can receive one at all.
 mdr_uld_target_ok = {
 	exists = yes
@@ -89,8 +112,7 @@ mdr_uld_has_army = {
 }
 mdr_uld_has_any = {
 	OR = {
-		mdr_uld_has_gov = yes
-		mdr_uld_has_army = yes
+		AND = { OR = { mdr_uld_has_gov = yes mdr_uld_has_army = yes } mdr_uld_strong = yes }
 		mdr_uld_has_embargo = yes
 		mdr_uld_has_strait = yes
 		mdr_uld_has_nuke = yes

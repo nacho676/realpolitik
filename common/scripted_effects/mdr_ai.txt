@@ -133,6 +133,13 @@ mdr_ai_world_monthly = {
 # arrays) says it wins alone. MD then takes its own path: re-elected, or "different party elected" with the usual change of government.
 mdr_ai_election_hold = {
 	mdr_ai_election_target = yes
+	# A player's disinformation campaign that left its party ahead is not undone (mdr_dsi.txt).
+	mdr_dsi_history_check = yes
+	if = { limit = { OR = { check_variable = { mdr_dsi_skip = 0 } check_variable = { mdr_target_party = mdr_dsi_helped } } } mdr_election_force = yes }
+}
+
+# Makes hold_elections give mdr_target_party the win (also used for a government a tree just installed, mdr_gov_hold_vote).
+mdr_election_force = {
 	hold_elections = yes
 	for_loop_effect = {
 		start = 0

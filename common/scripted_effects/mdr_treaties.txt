@@ -236,7 +236,9 @@ mdr_treaty_hist_apply = {
 mdr_treaties_historical = {
 	if = { limit = { date > 2002.06.12 NOT = { has_global_flag = mdr_ht_2002_abm } }
 		set_global_flag = mdr_ht_2002_abm
-		if = { limit = { country_exists = USA } USA = { set_temp_variable = { mdr_hist_id = 1 } mdr_treaty_hist_action = yes } }
+		# Al Gore decides about the ABM Treaty himself (make_gore.py).
+		if = { limit = { country_exists = USA USA = { has_country_flag = mdr_gore_president } } USA = { country_event = { id = mdr_gore.60 hours = 2 } } }
+		else_if = { limit = { country_exists = USA } USA = { set_temp_variable = { mdr_hist_id = 1 } mdr_treaty_hist_action = yes } }
 	}
 	if = { limit = { date > 2002.11.03 NOT = { has_global_flag = mdr_ht_2002_cuba_npt } }
 		set_global_flag = mdr_ht_2002_cuba_npt
@@ -290,7 +292,7 @@ mdr_treaties_historical = {
 	}
 	if = { limit = { date > 2018.05.07 NOT = { has_global_flag = mdr_ht_2018_jcpoa_exit } }
 		set_global_flag = mdr_ht_2018_jcpoa_exit
-		if = { limit = { country_exists = USA PER = { has_country_flag = mdr_treaty_10 } } USA = { set_temp_variable = { mdr_hist_id = 7 } mdr_treaty_hist_action = yes } }
+		if = { limit = { country_exists = USA USA = { NOT = { mdr_gore_dem_now = yes } } PER = { has_country_flag = mdr_treaty_10 } } USA = { set_temp_variable = { mdr_hist_id = 7 } mdr_treaty_hist_action = yes } }
 	}
 	if = { limit = { date > 2019.08.01 NOT = { has_global_flag = mdr_ht_2019_inf } }
 		set_global_flag = mdr_ht_2019_inf
@@ -349,7 +351,7 @@ mdr_treaties_historical = {
 	}
 	if = { limit = { date > 2020.11.03 NOT = { has_global_flag = mdr_ht_2020_usa_paris } }
 		set_global_flag = mdr_ht_2020_usa_paris
-		if = { limit = { country_exists = USA USA = { has_country_flag = mdr_treaty_12 } } USA = { set_temp_variable = { mdr_hist_id = 18 } mdr_treaty_hist_action = yes } }
+		if = { limit = { country_exists = USA USA = { has_country_flag = mdr_treaty_12 NOT = { mdr_gore_dem_now = yes } } } USA = { set_temp_variable = { mdr_hist_id = 18 } mdr_treaty_hist_action = yes } }
 	}
 	if = { limit = { date > 2021.02.18 NOT = { has_global_flag = mdr_ht_2021_usa_paris } }
 		set_global_flag = mdr_ht_2021_usa_paris
@@ -365,7 +367,7 @@ mdr_treaties_historical = {
 	}
 	if = { limit = { date > 2026.01.26 NOT = { has_global_flag = mdr_ht_2026_usa_paris } }
 		set_global_flag = mdr_ht_2026_usa_paris
-		if = { limit = { country_exists = USA USA = { has_country_flag = mdr_treaty_12 } } USA = { set_temp_variable = { mdr_hist_id = 18 } mdr_treaty_hist_action = yes } }
+		if = { limit = { country_exists = USA USA = { has_country_flag = mdr_treaty_12 NOT = { mdr_gore_dem_now = yes } } } USA = { set_temp_variable = { mdr_hist_id = 18 } mdr_treaty_hist_action = yes } }
 	}
 }
 

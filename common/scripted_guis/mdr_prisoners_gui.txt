@@ -3,6 +3,7 @@ scripted_gui = {
 	mdr_prisoners_button = {
 		window_name = "mdr_prisoners_button_window"
 		context_type = player_context
+		ai_enabled = { always = no }
 		parent_window_name = "countryofficercorpview"
 		triggers = {
 			mdr_prisoners_open_click_enabled = { check_variable = { mdr_pow_count > 0 } }
@@ -21,6 +22,7 @@ scripted_gui = {
 	mdr_prisoners_panel = {
 		window_name = "mdr_prisoners_window"
 		context_type = player_context
+		ai_enabled = { always = no }
 		dirty = global.mdr_pow_dirty
 		visible = { has_country_flag = mdr_pow_panel_open check_variable = { mdr_pow_count > 0 } }
 		properties = {

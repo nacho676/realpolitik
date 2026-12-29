@@ -39,7 +39,6 @@ focus_tree = {
 
 	focus = {
 		id = EST_looking_to_the_west
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Election_graphics
@@ -54,12 +53,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EUROPEAN_UNION FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1394,7 +1396,6 @@ focus_tree = {
 
 	focus = {
 		id = EST_e_residency
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = government_beu
@@ -1411,7 +1412,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_social_democrats_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_social_democrats_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus EST_e_residency executed"
@@ -1877,7 +1881,6 @@ focus_tree = {
 	# The Squirrel Party
 	focus = {
 		id = EST_re
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = reform_party_est_alt__dds_file
@@ -1892,7 +1895,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { western_liberals_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_liberals_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus EST_re executed"
@@ -2790,7 +2796,6 @@ focus_tree = {
 	# TODO: Add a sub branch for the Center Party in both outlooks
 	focus = {
 		id = EST_what_if
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = est_map
@@ -2805,11 +2810,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_government = communism
 				has_government = neutrality
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -2829,7 +2837,6 @@ focus_tree = {
 
 	focus = {
 		id = EST_center_party
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = neutral_est
@@ -2844,11 +2851,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_government = communism
 				has_government = neutrality
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

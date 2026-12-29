@@ -10,6 +10,7 @@ Tables: orgs_data.py (pages and which opens first) and <org>_data.py. Engine: or
 (make_mercosur.py) keep their own windows: here they only get the arrows.
 """
 import importlib
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -164,7 +165,7 @@ def shared(orgs):
         effects = {{ mdr_org_prev_{k}_click = {{ mdr_org_prev = yes }} mdr_org_next_{k}_click = {{ mdr_org_next = yes }} }} }}"""
     g = f"""scripted_gui = {{
     # One button for every player, where Millennium Dawn's European Union one is (that one is hidden in our copy of 01_european_union_guis.txt).
-    mdr_org_button_gui = {{ context_type = player_context window_name = mdr_org_button_window
+    mdr_org_button_gui = {{ context_type = player_context window_name = mdr_org_button_window dirty = global.mdr_org_dirty
         visible = {{ is_ai = no }} ai_enabled = {{ always = no }}
         effects = {{ mdr_org_button_click = {{ if = {{ limit = {{ mdr_org_any_open = yes }} mdr_org_close = yes mdr_org_touch = yes }} else = {{ mdr_org_open_home = yes }} }} }}
         properties = {{ mdr_org_button = {{ x = global.var_missiles_button_x image = "[MdrOrgButton]" }} }}
@@ -181,7 +182,7 @@ def shared(orgs):
     # It stays "visible" for the AI because Millennium Dawn's European Union pages, that the AI uses to vote, hang from it. The AI has nothing to do here.
     mdr_org_gui = {{ context_type = player_context window_name = mdr_org_window dirty = global.mdr_org_dirty
         visible = {{ OR = {{ is_ai = yes mdr_org_any_open = yes }} }} ai_enabled = {{ always = no }}
-        effects = {{ mdr_org_close_btn_click = {{ mdr_org_close = yes }} }}
+        effects = {{ mdr_org_close_btn_click = {{ mdr_org_close = yes mdr_org_touch = yes }} }}
         properties = {{ mdr_org_bg = {{ image = "[MdrOrgBg]" }} }}
     }}
     }}""")
@@ -259,6 +260,12 @@ def eu_window():
     assert b.count(a) == 1
     if "parent_scripted_gui = mdr_org_gui" not in b:
         p.write_bytes(b.replace(a, a + ("\r\n" if "\r\n" in b else "\n") + "\t\tparent_scripted_gui = mdr_org_gui # Realpolitik").encode("utf-8"))
+    # Its own closing cross has to refresh the shared frame and the button, that only change with global.mdr_org_dirty.
+    b = p.read_bytes().decode("utf-8")
+    m = re.search(r"euro_close_button_click = \{[^}]*?clr_country_flag = new_EU_open", b)
+    assert m, "euro_close_button_click of Millennium Dawn changed"
+    if "mdr_org_touch" not in b[m.end():m.end() + 60]:
+        p.write_bytes((b[:m.end()] + " mdr_org_touch = yes # Realpolitik" + b[m.end():]).encode("utf-8"))
 
 
 def arrow_art():

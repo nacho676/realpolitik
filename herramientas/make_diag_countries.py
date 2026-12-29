@@ -8,7 +8,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-COUNTRIES = "argentina mongolia pakistan mexico taiwan sudafrica vietnam filipinas".split()
+COUNTRIES = "argentina mongolia pakistan mexico taiwan sudafrica vietnam filipinas generico".split()
+GENERIC = "COL"        # who tries our branches of the generic tree (mdr_generico.txt); its events run in make_diag_opciones.py
 START, DAYS = 163, 72   # after the 160-day plan of make_diagnostico.pl
 RISKY = re.compile(r"\b(annex_country|annex_everything|puppet|set_autonomy|start_civil_war|transfer_state|change_tag_from|white_peace)\b")
 
@@ -70,21 +71,25 @@ for d in ("events", "common/national_focus", "common/scripted_effects", "common/
 
 for c in COUNTRIES:
     tree = clean((ROOT / f"common/national_focus/mdr_{c}.txt").read_text(encoding="utf-8"))
-    tag = re.search(r"original_tag = (\w+)", tree)[1]
+    tag = GENERIC if c == "generico" else re.search(r"original_tag = (\w+)", tree)[1]
     safe, risky = [], []
     nf = no = 0
     foc = []
-    for m in re.finditer(r"\n\tfocus = (?=\{)", tree):
+    depth = {}
+    for m in re.finditer(r"\nshared_focus = (?=\{)" if c == "generico" else r"\n\tfocus = (?=\{)", tree):
         st = statements(tree[m.end() + 1:close(tree, m.end()) - 1])
         d = {k: v for k, v, _ in st}
-        foc.append((int(d["y"]), d["id"], re.findall(r"focus = (\w+)", d.get("mutually_exclusive", "")), d["completion_reward"]))
+        depth[d["id"]] = int(d["y"]) + depth.get(d.get("relative_position_id"), 0)
+        foc.append((depth[d["id"]], d["id"], re.findall(r"focus = (\w+)", d.get("mutually_exclusive", "")), d["completion_reward"]))
     for _y, i, mut, eff in sorted(foc):
         # An exclusive partner already completed is taken back first, so both roads get to run.
         body = "".join(f"\t\tif = {{ limit = {{ has_completed_focus = {x} }} uncomplete_national_focus = {{ focus = {x} uncomplete_children = no refund_political_power = no }} }}\n" for x in mut)
         body += f"\t\tcomplete_national_focus = {i}\n\t\tif = {{ limit = {{ NOT = {{ has_completed_focus = {i} }} }} log = \"MDR PAIS FALLA enfoque {i} no se completa en [Root.GetName]\" }}\n"
+        if i == "mdr_twn_D42":   # the test must not start a war with China
+            body = "\t\tset_global_flag = mdr_twn_retake_done\n" + body
         (risky if RISKY.search(eff) else safe).append(body)
         nf += 1
-    for p in sorted((ROOT / "events").glob(f"mdr_{c}*events.txt")):
+    for p in sorted((ROOT / "events").glob(f"mdr_{c}*events.txt")) if c != "generico" else ():
         t = clean(p.read_text(encoding="utf-8-sig"))
         for m in re.finditer(r"^(?:country|news)_event\s*=\s*(?=\{)", t, re.M):
             st = statements(t[m.end() + 1:close(t, m.end()) - 1])
@@ -98,7 +103,7 @@ for c in COUNTRIES:
                 name = next(x for a, x, _ in op if a == "name")
                 eff = " ".join(flat(f) for a, _x, f in op if a not in ("name", "trigger", "ai_chance", "log"))
                 trig = " ".join(flat(x) for a, x, _ in op if a == "trigger")
-                if RISKY.search(eff) and re.search(r"\b(FROM|PREV)\b", eff):
+                if name == "mdr_twnx.60.b" or (RISKY.search(eff) and re.search(r"\b(FROM|PREV)\b", eff)):
                     skipped.append(name)      # it hands a real country over to whoever sent the event
                     continue
                 run = f'log = "MDR PAIS opcion {name} en [Root.GetName]" {eff}'

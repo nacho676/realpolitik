@@ -1,0 +1,236 @@
+# Europe and NATO react when the United States changes course. Runs once a month for the whole world (mdr_ea_on_actions.txt);
+# while nothing has changed it is only a few trigger checks. Penalties are timed ideas, so they end by themselves after 5 years.
+
+mdr_ea_monthly = {
+	mdr_ea_nato_month = yes
+	if = {
+		limit = { mdr_ea_rift_now = yes }
+		if = { limit = { NOT = { has_global_flag = mdr_ea_active } } mdr_ea_start_rift = yes }
+		mdr_ea_europe_month = yes
+	}
+	else_if = {
+		limit = { has_global_flag = mdr_ea_active }
+		clr_global_flag = mdr_ea_active
+		clr_global_flag = mdr_ea_federal
+		set_variable = { global.mdr_ea_months = 0 }
+		log = "[GetDateText]: MDR EA: el rumbo de Estados Unidos vuelve a ser el de siempre"
+	}
+}
+
+# --- Europe ---
+
+mdr_ea_start_rift = {
+	set_global_flag = mdr_ea_active
+	set_variable = { global.mdr_ea_months = 0 }
+	log = "[GetDateText]: MDR EA: Estados Unidos cambia de rumbo, Europa reacciona"
+	# One jump at most every five years, however often the United States goes back and forth.
+	if = {
+		limit = { NOT = { has_global_flag = mdr_ea_jumped } }
+		set_global_flag = { flag = mdr_ea_jumped days = 1825 value = 1 }
+		set_temp_variable = { mdr_ea_step = 0.057 }
+		mdr_ea_europeanism = yes
+		if = { limit = { NOT = { has_global_flag = mdr_ea_testing } } news_event = { id = mdr_ea.1 hours = 9 } }
+	}
+}
+
+mdr_ea_europe_month = {
+	set_temp_variable = { mdr_ea_step = 0.0063 }
+	if = { limit = { mdr_ea_usa_out = yes } set_temp_variable = { mdr_ea_step = 0.0113 } }
+	mdr_ea_europeanism = yes
+	add_to_variable = { global.mdr_ea_months = 1 }
+	# After a year and a half the AI may also open the federation votes before 2045 (mdr_ai_eu_union_blocked).
+	if = {
+		limit = { check_variable = { global.mdr_ea_months > 17 } NOT = { has_global_flag = mdr_ea_federal } }
+		set_global_flag = mdr_ea_federal
+		log = "[GetDateText]: MDR EA: se abre el debate federal europeo"
+		if = { limit = { NOT = { has_global_flag = mdr_ea_testing } } news_event = { id = mdr_ea.2 hours = 9 } }
+	}
+}
+
+# mdr_ea_step (temp): Europeanism every member of the Union gains, up to 93%.
+mdr_ea_europeanism = {
+	if = {
+		limit = { NOT = { has_global_flag = GAME_RULE_eu_disabled } }
+		for_each_scope_loop = {
+			array = global.EU_member
+			if = {
+				limit = { check_variable = { europeanism < 0.93 } }
+				add_to_variable = { europeanism = mdr_ea_step }
+				clamp_variable = { var = europeanism max = 0.93 }
+			}
+		}
+		EU_update_vars = yes
+		update_eu_dirty_variable = yes
+	}
+}
+
+# --- NATO ---
+
+mdr_ea_nato_month = {
+	if = {
+		limit = { mdr_ea_usa_out = yes NOT = { has_global_flag = mdr_ea_out } }
+		mdr_ea_us_leaves = yes
+	}
+	else_if = {
+		limit = { has_global_flag = mdr_ea_out NOT = { mdr_ea_usa_out = yes } }
+		mdr_ea_us_returns = yes
+	}
+	else_if = {
+		limit = { has_global_flag = mdr_ea_out country_exists = USA }
+		# An AI United States comes back once it has a Western government again: at once if a change of government took it out,
+		# after four years if it left by its own choice. A human decides for themselves.
+		USA = {
+			if = {
+				limit = {
+					is_ai = yes
+					NOT = { has_idea = NATO_member }
+					NOT = { has_global_flag = mdr_ea_testing }
+					has_government = democratic
+					OR = { has_country_flag = mdr_ea_left_by_gov NOT = { has_country_flag = mdr_ea_out_hold } }
+					NOT = { any_of_scopes = { array = global.nato_members has_war_with = PREV } }
+				}
+				log = "[GetDateText]: MDR EA: Estados Unidos vuelve a la OTAN"
+				NATO_join = yes
+			}
+		}
+	}
+}
+
+mdr_ea_us_leaves = {
+	set_global_flag = mdr_ea_out
+	log = "[GetDateText]: MDR EA: Estados Unidos fuera de la OTAN"
+	every_country = {
+		limit = { has_idea = NATO_member NOT = { original_tag = USA } }
+		add_timed_idea = { idea = mdr_ea_blind days = 1825 }
+		add_timed_idea = { idea = mdr_ea_logistics days = 1825 }
+		add_timed_idea = { idea = mdr_ea_rearm days = 1825 }
+	}
+	if = {
+		limit = { country_exists = USA }
+		USA = {
+			set_country_flag = { flag = mdr_ea_out_hold days = 1460 value = 1 }
+			if = { limit = { mdr_ea_usa_other_gov = yes } set_country_flag = mdr_ea_left_by_gov }
+			if = { limit = { NOT = { has_global_flag = mdr_ea_testing } } add_named_threat = { threat = 6.4 name = mdr_ea_threat_nato_exit } }
+		}
+	}
+	# Russia and China see a window.
+	if = {
+		limit = { country_exists = SOV }
+		SOV = { if = { limit = { NOT = { has_government = democratic } NOT = { has_idea = NATO_member } } add_ideas = mdr_ea_window } }
+	}
+	if = {
+		limit = { country_exists = CHI }
+		CHI = { if = { limit = { NOT = { has_government = democratic } } add_ideas = mdr_ea_window } }
+	}
+	if = { limit = { NOT = { has_global_flag = mdr_ea_testing } } news_event = { id = mdr_ea.3 hours = 7 } }
+}
+
+mdr_ea_us_returns = {
+	clr_global_flag = mdr_ea_out
+	log = "[GetDateText]: MDR EA: se deshace lo que trajo la salida de Estados Unidos"
+	every_country = {
+		limit = { has_idea = mdr_ea_blind }
+		remove_ideas = mdr_ea_blind
+	}
+	every_country = {
+		limit = { has_idea = mdr_ea_logistics }
+		remove_ideas = mdr_ea_logistics
+	}
+	every_country = {
+		limit = { has_idea = mdr_ea_rearm }
+		remove_ideas = mdr_ea_rearm
+	}
+	every_country = {
+		limit = { has_idea = mdr_ea_window }
+		remove_ideas = mdr_ea_window
+	}
+	if = {
+		limit = { country_exists = USA }
+		USA = {
+			clr_country_flag = mdr_ea_out_hold
+			clr_country_flag = mdr_ea_left_by_gov
+			if = {
+				limit = { has_idea = NATO_member NOT = { has_global_flag = mdr_ea_testing } }
+				news_event = { id = mdr_ea.4 hours = 7 }
+			}
+		}
+	}
+}
+
+# Country scope: pays mdr_ea_pct % of its GDP (temp).
+mdr_ea_pay = {
+	set_temp_variable = { treasury_change = gdp_total }
+	multiply_temp_variable = { treasury_change = mdr_ea_pct }
+	divide_temp_variable = { treasury_change = -100 }
+	modify_treasury_effect = yes
+}
+
+# --- Diagnostics (2000 start only): forces the whole chain and puts everything back. ---
+
+mdr_ea_diag_check = {
+	if = {
+		limit = { mdr_ea_rift_now = no NOT = { has_global_flag = mdr_ea_active } NOT = { has_global_flag = mdr_ea_out } }
+		set_global_flag = mdr_ea_testing
+		every_country = {
+			limit = { has_variable = europeanism }
+			set_variable = { mdr_ea_test_eur = europeanism }
+		}
+
+		set_global_flag = mdr_ea_us_aggression
+		mdr_ea_monthly = yes
+		if = {
+			limit = {
+				has_global_flag = mdr_ea_active
+				NOT = { any_country = { has_idea = mdr_ea_blind } }
+				any_country = { has_idea = EU_member check_variable = { europeanism > mdr_ea_test_eur } }
+			}
+			log = "MDR DIAG OK Rumbo de EE. UU.: una guerra sin provocacion sube el europeismo sin castigar a la OTAN [GetDateText]"
+		}
+		else = { log = "MDR DIAG FALLA Rumbo de EE. UU.: la guerra sin provocacion no subio el europeismo o castigo a la OTAN [GetDateText]" }
+
+		set_global_flag = mdr_ea_test_out
+		mdr_ea_monthly = yes
+		if = {
+			limit = { any_country = { has_idea = mdr_ea_blind has_idea = mdr_ea_logistics has_idea = mdr_ea_rearm } }
+			log = "MDR DIAG OK Rumbo de EE. UU.: la salida castiga a los miembros de la OTAN [GetDateText]"
+		}
+		else = { log = "MDR DIAG FALLA Rumbo de EE. UU.: la salida no castigo a nadie [GetDateText]" }
+		if = {
+			limit = { SOV = { OR = { has_idea = mdr_ea_window has_government = democratic } } CHI = { OR = { has_idea = mdr_ea_window has_government = democratic } } }
+			log = "MDR DIAG OK Rumbo de EE. UU.: Rusia y China ven la ventana [GetDateText]"
+		}
+		else = { log = "MDR DIAG FALLA Rumbo de EE. UU.: Rusia o China no vieron la ventana [GetDateText]" }
+
+		set_variable = { global.mdr_ea_months = 18 }
+		mdr_ea_monthly = yes
+		if = {
+			limit = { has_global_flag = mdr_ea_federal any_country = { is_ai = yes has_idea = EU_member NOT = { mdr_ai_eu_union_blocked = yes } } }
+			log = "MDR DIAG OK Rumbo de EE. UU.: la IA europea ya puede votar la federacion [GetDateText]"
+		}
+		else = { log = "MDR DIAG FALLA Rumbo de EE. UU.: la federacion sigue cerrada para la IA [GetDateText]" }
+
+		clr_global_flag = mdr_ea_test_out
+		clr_global_flag = mdr_ea_us_aggression
+		mdr_ea_monthly = yes
+		if = {
+			limit = {
+				NOT = { has_global_flag = mdr_ea_active }
+				NOT = { has_global_flag = mdr_ea_federal }
+				NOT = { any_country = { OR = { has_idea = mdr_ea_blind has_idea = mdr_ea_logistics has_idea = mdr_ea_rearm has_idea = mdr_ea_window } } }
+				NOT = { any_country = { is_ai = yes has_idea = EU_member NOT = { mdr_ai_eu_union_blocked = yes } } }
+			}
+			log = "MDR DIAG OK Rumbo de EE. UU.: al volver se deshace todo [GetDateText]"
+		}
+		else = { log = "MDR DIAG FALLA Rumbo de EE. UU.: algo quedo puesto despues de volver [GetDateText]" }
+
+		every_country = {
+			limit = { has_variable = mdr_ea_test_eur }
+			set_variable = { europeanism = mdr_ea_test_eur }
+			clear_variable = mdr_ea_test_eur
+		}
+		EU_update_vars = yes
+		clr_global_flag = mdr_ea_jumped
+		clr_global_flag = mdr_ea_testing
+	}
+	else = { log = "MDR DIAG AVISO Rumbo de EE. UU.: la prueba no corrio porque el cambio ya estaba en curso [GetDateText]" }
+}

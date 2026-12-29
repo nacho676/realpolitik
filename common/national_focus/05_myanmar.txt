@@ -76,7 +76,6 @@ focus_tree = {
 
 	focus = {
 		id = BRM_loan_refactoring
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_prosperity2
@@ -91,7 +90,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { gdp_debt_ratio_higher_80 = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ gdp_debt_ratio_higher_80 = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus BRM_loan_refactoring"
@@ -213,7 +215,6 @@ focus_tree = {
 
 	focus = {
 		id = BRM_release_opposition_figures
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = pro_immigration2
@@ -228,7 +229,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			if = {
 				limit = { is_ai = no }
 				NOT = {
@@ -237,6 +239,8 @@ focus_tree = {
 					}
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -259,7 +263,6 @@ focus_tree = {
 
 	focus = {
 		id = BRM_relax_media_censorship
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = liberal_press
@@ -274,7 +277,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			if = {
 				limit = { is_ai = no }
 				NOT = {
@@ -283,6 +287,8 @@ focus_tree = {
 					}
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -300,7 +306,6 @@ focus_tree = {
 
 	focus = {
 		id = BRM_allow_labour_strikes_and_unions
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = industry_democratic
@@ -315,7 +320,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH FOCUS_FILTER_INTERNAL_FACTION }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			if = {
 				limit = { is_ai = no }
 				NOT = {
@@ -324,6 +330,8 @@ focus_tree = {
 					}
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -344,7 +352,6 @@ focus_tree = {
 
 	focus = {
 		id = BRM_cede_power_to_the_nld
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = democracy3
@@ -361,7 +368,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			if = {
 				limit = { is_ai = no }
 				NOT = {
@@ -370,6 +378,8 @@ focus_tree = {
 					}
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -403,7 +413,6 @@ focus_tree = {
 
 	focus = {
 		id = BRM_promote_civilian_enterprises
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = industry_civilian
@@ -418,7 +427,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 
-		available = { has_elections = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_elections = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus BRM_promote_civilian_enterprises"
@@ -487,7 +499,6 @@ focus_tree = {
 
 	focus = {
 		id = BRM_end_isolationism
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = global_community
@@ -502,7 +513,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_STABILITY }
 
-		available = { has_elections = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_elections = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus BRM_end_isolationism"
@@ -694,7 +708,6 @@ focus_tree = {
 
 	focus = {
 		id = BRM_announce_the_china_myanmar_economic_corridor
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = intelligence_exchange
@@ -709,11 +722,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_war = no
 			has_full_control_of_state = 505
 			has_full_control_of_state = 502
 			CHI = { has_completed_focus = CHI_Belt_and_Road_Initiative }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -833,7 +849,6 @@ focus_tree = {
 
 	focus = {
 		id = BRM_increase_trade_with_asean
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = trade
@@ -848,7 +863,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_TRADE FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = { NOT = { has_idea = Massive_International_Sanctions } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_idea = Massive_International_Sanctions } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus BRM_increase_trade_with_asean"

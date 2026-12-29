@@ -110,3 +110,18 @@ defined_text = {
 	text = { trigger = { check_variable = { mdr_uldr_gk = 1 } } localization_key = MDR_ULDR_GOV_1 }
 	text = { localization_key = MDR_ULD_GOV_2 }
 }
+# Whether a refusal gives a war goal, and why. Scope: the sender.
+defined_text = {
+	name = mdr_uld_l_wg
+	text = { trigger = { check_variable = { mdr_uld_wg_big = 1 } } localization_key = MDR_ULD_WG_BIG }
+	text = { trigger = { check_variable = { mdr_uld_wg_sup = 1 } } localization_key = MDR_ULD_WG_SUP }
+	text = { localization_key = MDR_ULD_WG_NO }
+}
+defined_text = {
+	name = mdr_uld_l_wins
+	text = {
+		trigger = { NOT = { check_variable = { mdr_uld_c_wins = 0 } } }
+		localization_key = MDR_ULD_L_WINS
+	}
+	text = { localization_key = MDR_ULD_L_NONE }
+}

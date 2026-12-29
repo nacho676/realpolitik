@@ -15,7 +15,7 @@ START, DAYS = 301, 4
 # Votes and ultimatums need a live vote or a queue: make_un_votes.py, make_diag_auto.py and make_diag_novedades.py test them. mdr_2020*: only that start.
 SKIP = re.compile(r"mdr_(diag|un_|ult_|ultimatum|welcome|worldnews|2020_events|2020_economy|2020_past|2020_tension|2020_spirits|argentina|mongolia|pakistan|mexico|taiwan|sudafrica|vietnam|filipinas)")
 RISKY = re.compile(r"\b(annex_country|annex_everything|puppet|set_autonomy|start_civil_war|transfer_state|transfer_state_to|set_state_owner|change_tag_from|white_peace|declare_war_on|add_to_war|end_puppet|load_focus_tree|create_ship)\b")
-HOME = {"kremlin": "SOV", "911": "USA", "balkan": "SER", "gas": "UKR", "kaliningrad": "LIT", "mercosur": "BRA", "alca": "BRA", "refugee": "TUR", "health": "CHI",
+HOME = {"kremlin": "SOV", "911": "USA", "gore": "USA", "balkan": "SER", "gas": "UKR", "kaliningrad": "LIT", "mercosur": "BRA", "alca": "BRA", "generico_ramas": "COL", "refugee": "TUR", "health": "CHI",
         "postwar": "USA", "strait_pressure": "JAP", "sport": "CAN", "scandal": "ITA", "traffic": "UKR", "treaty": "FRA", "swift": "PER", "sanctions": "PER", "space": "FRA",
         "bri": "SOV", "afu": "SAF", "gcc": "SAU", "sco": "CHI", "ase": "IND", "arl": "EGY"}       # regional organisations (make_orgs.py)
 

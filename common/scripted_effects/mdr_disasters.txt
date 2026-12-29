@@ -668,6 +668,8 @@ mdr_disasters_historical = {
 	if = { limit = { date > 2005.08.28 NOT = { has_global_flag = mdr_hd_2005_katrina } }
 		set_global_flag = mdr_hd_2005_katrina
 		set_temp_variable = { mdr_dis_type = 3 } set_temp_variable = { mdr_dis_tier = 3 }
+		# The levees were rebuilt in time (decision of Al Gore, make_gore.py).
+		if = { limit = { country_exists = USA USA = { has_country_flag = mdr_gore_levees } } set_temp_variable = { mdr_dis_tier = 1 } }
 		797 = { mdr_disaster_hit_state = yes }
 	}
 	if = { limit = { date > 2005.10.07 NOT = { has_global_flag = mdr_hd_2005_kashmir } }

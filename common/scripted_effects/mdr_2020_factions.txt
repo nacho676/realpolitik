@@ -407,6 +407,11 @@ mdr_2020_factions = {
 	RAJ = { if = { limit = { NOT = { has_idea = RAJ_BRICS } } add_ideas = RAJ_BRICS } }
 	CHI = { if = { limit = { NOT = { has_idea = RAJ_BRICS } } add_ideas = RAJ_BRICS } }
 	SAF = { if = { limit = { NOT = { has_idea = RAJ_BRICS } } add_ideas = RAJ_BRICS } }
+	BRA = { if = { limit = { NOT = { is_in_array = { global.BRICS_member = THIS.id } } } add_to_array = { global.BRICS_member = THIS.id } } if = { limit = { NOT = { is_in_array = { global.BRICS_full_members = THIS.id } } } add_to_array = { global.BRICS_full_members = THIS.id } } }
+	SOV = { if = { limit = { NOT = { is_in_array = { global.BRICS_member = THIS.id } } } add_to_array = { global.BRICS_member = THIS.id } } if = { limit = { NOT = { is_in_array = { global.BRICS_full_members = THIS.id } } } add_to_array = { global.BRICS_full_members = THIS.id } } }
+	RAJ = { if = { limit = { NOT = { is_in_array = { global.BRICS_member = THIS.id } } } add_to_array = { global.BRICS_member = THIS.id } } if = { limit = { NOT = { is_in_array = { global.BRICS_full_members = THIS.id } } } add_to_array = { global.BRICS_full_members = THIS.id } } }
+	CHI = { if = { limit = { NOT = { is_in_array = { global.BRICS_member = THIS.id } } } add_to_array = { global.BRICS_member = THIS.id } } if = { limit = { NOT = { is_in_array = { global.BRICS_full_members = THIS.id } } } add_to_array = { global.BRICS_full_members = THIS.id } } }
+	SAF = { if = { limit = { NOT = { is_in_array = { global.BRICS_member = THIS.id } } } add_to_array = { global.BRICS_member = THIS.id } } if = { limit = { NOT = { is_in_array = { global.BRICS_full_members = THIS.id } } } add_to_array = { global.BRICS_full_members = THIS.id } } }
 	RAJ = { if = { limit = { NOT = { has_dynamic_modifier = { modifier = RAJ_brics_leadership } } } BRICS_update_brics_strength = yes add_dynamic_modifier = { modifier = RAJ_brics_leadership } } }
 	# African Union: what AfricanUnion.1 does, without its window
 	if = {
@@ -472,7 +477,8 @@ mdr_2020_factions_check = {
 	if = { limit = { mdr_diag_on = yes }
 		set_variable = { global.mdr_2020_bad = 0 }
 		set_variable = { global.mdr_2020_sec = 0 }
-		if = { limit = { USA = { NOT = { has_faction_template = faction_template_nato } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: USA no lidera OTAN" }
+		if = { limit = { USA = { is_faction_leader = no } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: USA no lidera OTAN" }
+		if = { limit = { USA = { is_faction_leader = yes NOT = { has_faction_template = faction_template_nato } } } log = "[GetDateText]: MDR 2020 FAC AVISO: OTAN sin la plantilla faction_template_nato" }
 		if = { limit = { country_exists = BEL BEL = { NOT = { is_in_faction_with = USA } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: falta BEL en OTAN" }
 		if = { limit = { country_exists = CAN CAN = { NOT = { is_in_faction_with = USA } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: falta CAN en OTAN" }
 		if = { limit = { country_exists = DEN DEN = { NOT = { is_in_faction_with = USA } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: falta DEN en OTAN" }
@@ -536,7 +542,8 @@ mdr_2020_factions_check = {
 		if = { limit = { check_variable = { global.mdr_2020_sec = 0 } } log = "[GetDateText]: MDR 2020 FAC OK: OTAN, 30 miembros" }
 		add_to_variable = { global.mdr_2020_bad = global.mdr_2020_sec }
 		set_variable = { global.mdr_2020_sec = 0 }
-		if = { limit = { SOV = { NOT = { has_faction_template = faction_template_csto } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: SOV no lidera OTSC" }
+		if = { limit = { SOV = { is_faction_leader = no } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: SOV no lidera OTSC" }
+		if = { limit = { SOV = { is_faction_leader = yes NOT = { has_faction_template = faction_template_csto } } } log = "[GetDateText]: MDR 2020 FAC AVISO: OTSC sin la plantilla faction_template_csto" }
 		if = { limit = { country_exists = ARM ARM = { NOT = { is_in_faction_with = SOV } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: falta ARM en OTSC" }
 		if = { limit = { country_exists = BLR BLR = { NOT = { is_in_faction_with = SOV } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: falta BLR en OTSC" }
 		if = { limit = { country_exists = KAZ KAZ = { NOT = { is_in_faction_with = SOV } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: falta KAZ en OTSC" }
@@ -552,7 +559,8 @@ mdr_2020_factions_check = {
 		if = { limit = { check_variable = { global.mdr_2020_sec = 0 } } log = "[GetDateText]: MDR 2020 FAC OK: OTSC, 6 miembros" }
 		add_to_variable = { global.mdr_2020_bad = global.mdr_2020_sec }
 		set_variable = { global.mdr_2020_sec = 0 }
-		if = { limit = { PER = { NOT = { has_faction_template = faction_template_aor } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: PER no lidera Eje de la Resistencia" }
+		if = { limit = { PER = { is_faction_leader = no } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: PER no lidera Eje de la Resistencia" }
+		if = { limit = { PER = { is_faction_leader = yes NOT = { has_faction_template = faction_template_aor } } } log = "[GetDateText]: MDR 2020 FAC AVISO: Eje de la Resistencia sin la plantilla faction_template_aor" }
 		if = { limit = { country_exists = HEZ HEZ = { NOT = { is_in_faction_with = PER } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: falta HEZ en Eje de la Resistencia" }
 		if = { limit = { country_exists = SYR SYR = { NOT = { is_in_faction_with = PER } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: falta SYR en Eje de la Resistencia" }
 		if = { limit = { country_exists = HAM HAM = { NOT = { is_in_faction_with = PER } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: falta HAM en Eje de la Resistencia" }
@@ -581,6 +589,11 @@ mdr_2020_factions_check = {
 		if = { limit = { RAJ = { NOT = { has_idea = RAJ_BRICS } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: RAJ fuera de los BRICS" }
 		if = { limit = { CHI = { NOT = { has_idea = RAJ_BRICS } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: CHI fuera de los BRICS" }
 		if = { limit = { SAF = { NOT = { has_idea = RAJ_BRICS } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: SAF fuera de los BRICS" }
+		if = { limit = { BRA = { NOT = { is_in_array = { global.BRICS_full_members = THIS.id } } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: BRA no figura entre los miembros de los BRICS" }
+		if = { limit = { SOV = { NOT = { is_in_array = { global.BRICS_full_members = THIS.id } } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: SOV no figura entre los miembros de los BRICS" }
+		if = { limit = { RAJ = { NOT = { is_in_array = { global.BRICS_full_members = THIS.id } } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: RAJ no figura entre los miembros de los BRICS" }
+		if = { limit = { CHI = { NOT = { is_in_array = { global.BRICS_full_members = THIS.id } } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: CHI no figura entre los miembros de los BRICS" }
+		if = { limit = { SAF = { NOT = { is_in_array = { global.BRICS_full_members = THIS.id } } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: SAF no figura entre los miembros de los BRICS" }
 		if = { limit = { AST = { NOT = { has_idea = Major_Non_NATO_Ally } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: AST no es aliado fuera de la OTAN" }
 		if = { limit = { BHR = { NOT = { has_idea = Major_Non_NATO_Ally } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: BHR no es aliado fuera de la OTAN" }
 		if = { limit = { EGY = { NOT = { has_idea = Major_Non_NATO_Ally } } } add_to_variable = { global.mdr_2020_sec = 1 } log = "[GetDateText]: MDR 2020 FAC FALLA: EGY no es aliado fuera de la OTAN" }

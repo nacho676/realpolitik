@@ -75,7 +75,7 @@ country_event = {{
 	id = mdr_strait_press.{i}
 	title = mdr_strait_press.{i}.t
 	desc = mdr_strait_press.{i}.d
-	picture = GFX_report_event_generic_sign_treaty1
+	picture = GFX_cargo_ship
 	is_triggered_only = yes
 
 	trigger = {{ mdr_straits_on = yes has_global_flag = mdr_strait_{i}_closed }}
@@ -134,7 +134,7 @@ country_event = {{
 	id = mdr_strait_press.{10 + i}
 	title = mdr_strait_press.{10 + i}.t
 	desc = mdr_strait_press.{10 + i}.d
-	picture = GFX_report_event_generic_sign_treaty1
+	picture = GFX_cargo_ship
 	is_triggered_only = yes
 
 	trigger = {{

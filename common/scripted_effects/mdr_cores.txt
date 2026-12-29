@@ -1,13 +1,19 @@
 # Making a core of a state by paying political power. State scope, ROOT = the country.
-# Cost: population in thousands / 17 (100 for 1.7 million), between 47 and 730, half with a claim.
+# Cost for AI: population in thousands / 17 (100 for 1.7 million), between 47 and 730, half with a claim.
+# Cost for the player: fixed 1000 (keeps it from being chained state after state).
 mdr_core_cost_calc = {
-	set_variable = { mdr_core_cost = state_population_k }
-	divide_variable = { mdr_core_cost = 17 }
-	if = { limit = { is_claimed_by = ROOT }
-		divide_variable = { mdr_core_cost = 2 }
+	if = { limit = { ROOT = { is_ai = yes } }
+		set_variable = { mdr_core_cost = state_population_k }
+		divide_variable = { mdr_core_cost = 17 }
+		if = { limit = { is_claimed_by = ROOT }
+			divide_variable = { mdr_core_cost = 2 }
+		}
+		clamp_variable = { var = mdr_core_cost min = 47 max = 730 }
+		round_variable = mdr_core_cost
 	}
-	clamp_variable = { var = mdr_core_cost min = 47 max = 730 }
-	round_variable = mdr_core_cost
+	if = { limit = { ROOT = { is_ai = no } }
+		set_variable = { mdr_core_cost = 1000 }
+	}
 }
 
 mdr_core_apply = {

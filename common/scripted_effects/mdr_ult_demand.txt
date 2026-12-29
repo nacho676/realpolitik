@@ -4,6 +4,9 @@
 # mdr_uld_state, mdr_uld_strait, mdr_uld_list (states it could ask for), mdr_uld_i (the one shown), mdr_uld_p1..p7 (chance of each demand),
 # mdr_uld_prob (the one sent) and mdr_uld_c_* (the reasons shown). Only one ultimatum per sender at a time, so nothing overlaps.
 # Target variables: mdr_uldr_*, copied when its turn in the queue comes.
+# A player only (the AI is not touched): a refusal gives a war goal only if it is a large power or more, far stronger than the target or asking for its own core
+# (flag mdr_uld_nowg, set when sent), only such a player may demand a government or a smaller army (mdr_uld_wg_any), and every accepted ultimatum makes the next
+# ones less likely (mdr_uld_wins).
 
 # Scope: the target. ROOT: the player. From the diplomatic action.
 mdr_uld_open_for = {
@@ -127,6 +130,15 @@ mdr_uld_calc = {
 	set_temp_variable = { mdr_t_shield = 0 }
 	set_temp_variable = { mdr_t_never = 0 }
 	set_temp_variable = { mdr_t_rank = 0 }
+	set_temp_variable = { mdr_t_wins = 0 }
+	set_variable = { mdr_uld_wg_big = 0 }
+	set_variable = { mdr_uld_wg_sup = 0 }
+	set_variable = { mdr_uld_wg_any = 0 }
+	set_variable = { mdr_uld_wg_land = 0 }
+	if = { limit = { mdr_uld_big = yes } set_variable = { mdr_uld_wg_big = 1 } set_variable = { mdr_uld_wg_any = 1 } }
+	if = { limit = { var:mdr_uld_to = { mdr_uld_superior = yes } } set_variable = { mdr_uld_wg_sup = 1 } set_variable = { mdr_uld_wg_any = 1 } }
+	set_variable = { mdr_uld_wg_land = mdr_uld_wg_any }
+	if = { limit = { NOT = { check_variable = { mdr_uld_state = 0 } } var:mdr_uld_state = { is_core_of = ROOT } } set_variable = { mdr_uld_wg_land = 1 } }
 	var:mdr_uld_to = {
 		# Its army against ours.
 		if = { limit = { strength_ratio = { tag = ROOT ratio < 0.12 } } set_temp_variable = { mdr_t_str = 43 } }
@@ -167,6 +179,12 @@ mdr_uld_calc = {
 		clamp_temp_variable = { var = mdr_t_bluff min = 0 max = 3 }
 		multiply_temp_variable = { mdr_t_bluff = -12 }
 	}
+	# The more of them gave in to a player, the less the next one does.
+	if = { limit = { has_country_flag = mdr_uld_wins mdr_uld_is_player = yes }
+		set_temp_variable = { mdr_t_wins = mdr_uld_wins_n }
+		multiply_temp_variable = { mdr_t_wins = -13 }
+	}
+	set_variable = { mdr_uld_c_wins = mdr_t_wins }
 	set_variable = { mdr_uld_c_str = mdr_t_str }
 	set_variable = { mdr_uld_c_nuke = mdr_t_nuke }
 	set_variable = { mdr_uld_c_ally = mdr_t_ally }
@@ -187,6 +205,7 @@ mdr_uld_calc = {
 	add_to_temp_variable = { mdr_t_sum = mdr_t_mood }
 	add_to_temp_variable = { mdr_t_sum = mdr_t_bluff }
 	add_to_temp_variable = { mdr_t_sum = mdr_t_rank }
+	add_to_temp_variable = { mdr_t_sum = mdr_t_wins }
 	# How much each demand asks for.
 	set_variable = { mdr_uld_d1 = -11 }
 	set_variable = { mdr_uld_d2 = -47 }
@@ -198,7 +217,7 @@ mdr_uld_calc = {
 	set_variable = { mdr_uld_d6 = { value = mdr_t_twar multiply = -0.53 add = -62 round = yes } }
 	set_variable = { mdr_uld_d7 = -39 }
 	if = {
-		limit = { check_variable = { mdr_uld_state > 0 } }
+		limit = { NOT = { check_variable = { mdr_uld_state = 0 } } }
 		# A state that is not even a core of its owner is easier to let go; a populous one, harder.
 		var:mdr_uld_state = {
 			if = { limit = { is_core_of = ROOT NOT = { is_core_of = OWNER } } ROOT = { set_variable = { mdr_uld_d2 = -30 } } }
@@ -235,6 +254,16 @@ mdr_uld_send = {
 	set_country_flag = { flag = mdr_uld_cd days = 113 value = 1 }
 	add_named_threat = { threat = 0.7 name = mdr_uld_threat }
 	save_event_target_as = mdr_ult_news_sender
+	# Decided now, with the strength of today.
+	clr_country_flag = mdr_uld_nowg
+	if = {
+		limit = {
+			mdr_uld_is_player = yes
+			NOT = { var:mdr_uld_to = { mdr_uld_strong = yes } }
+			NOT = { AND = { check_variable = { mdr_uld_type = 2 } var:mdr_uld_state = { is_core_of = ROOT } } }
+		}
+		set_country_flag = mdr_uld_nowg
+	}
 	if = { limit = { check_variable = { mdr_uld_type = 1 } } var:mdr_uld_vic = { save_event_target_as = mdr_uld_nv } }
 	if = { limit = { check_variable = { mdr_uld_type = 2 } } var:mdr_uld_state = { save_event_target_as = mdr_uld_ns } }
 	var:mdr_uld_to = {
@@ -396,6 +425,7 @@ mdr_uld_accept = {
 	event_target:mdr_uld_s = {
 		save_event_target_as = mdr_ult_news_sender
 		clr_country_flag = mdr_uld_pending
+		if = { limit = { mdr_uld_is_player = yes } mdr_uld_add_win = yes }
 		add_stability = 0.013
 		add_war_support = 0.023
 		country_event = { id = mdr_uld.3 }
@@ -422,7 +452,13 @@ mdr_uld_reject = {
 			}
 			add_opinion_modifier = { target = ROOT modifier = mdr_uld_threatened }
 		}
+		# A player too weak for it: no war goal, the war has to be justified the usual way.
+		else_if = {
+			limit = { has_country_flag = mdr_uld_nowg }
+			country_event = { id = mdr_uld.4 }
+		}
 		else = {
+			if = { limit = { mdr_uld_is_player = yes } add_named_threat = { threat = 1.3 name = mdr_uld_threat } }
 			mdr_uld_war_goal = yes
 			set_country_flag = { flag = mdr_uld_wg days = 184 value = 1 }
 			# FROM is the country that rejected it.
@@ -437,7 +473,7 @@ mdr_uld_reject = {
 # Scope: the sender. ROOT: the target. create_wargoal only takes literal states, hence the meta effect.
 mdr_uld_war_goal = {
 	if = {
-		limit = { check_variable = { mdr_uld_type = 2 } check_variable = { mdr_uld_state > 0 } }
+		limit = { check_variable = { mdr_uld_type = 2 } NOT = { check_variable = { mdr_uld_state = 0 } } }
 		# A state kept in a variable is not its number but number / 100000 - 10737.41824 (saves of 24 December 2026: -10737.40922 is 902).
 		set_temp_variable = { mdr_t_goal = { value = mdr_uld_state add = 10737.41824 multiply = 100000 round = yes } }
 		meta_effect = {
@@ -461,6 +497,14 @@ mdr_uld_add_bluff = {
 	add_to_variable = { mdr_uld_bluffs = 1 }
 	clamp_variable = { var = mdr_uld_bluffs min = 0 max = 3 }
 	set_country_flag = { flag = mdr_uld_bluff days = 913 value = 1 }
+}
+
+# Scope: a player whose ultimatum was accepted. For about two and a half years the next ones scare less, 13 points each (up to four).
+mdr_uld_add_win = {
+	if = { limit = { NOT = { has_country_flag = mdr_uld_wins } } set_variable = { mdr_uld_wins_n = 0 } }
+	add_to_variable = { mdr_uld_wins_n = 1 }
+	clamp_variable = { var = mdr_uld_wins_n min = 0 max = 4 }
+	set_country_flag = { flag = mdr_uld_wins days = 913 value = 1 }
 }
 
 # Every country, monthly (mdr_ult_demand_on_actions.txt). ROOT = THIS.
@@ -494,7 +538,7 @@ mdr_uld_ai_try = {
 		set_variable = { mdr_uld_prob = 0 }
 		if = {
 			limit = {
-				check_variable = { mdr_uld_state > 0 }
+				NOT = { check_variable = { mdr_uld_state = 0 } }
 				OR = { var:mdr_uld_to = { is_ai = no } NOT = { mdr_ai_hist_war_blocked = yes } }
 			}
 			set_variable = { mdr_uld_type = 2 }

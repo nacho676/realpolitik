@@ -132,7 +132,6 @@ focus_tree = {
 	###2000 Coup Aftermath/2001 Eletion Lead Up
 	focus = {
 		id = FIJ_focus_isolated_terror_attacks
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Execute_Dissidents02
@@ -147,7 +146,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { NOT = { has_country_flag = fiji_post_coup_political_shift } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_country_flag = fiji_post_coup_political_shift } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIJ_focus_isolated_terror_attacks"
@@ -295,7 +297,6 @@ focus_tree = {
 
 	focus = {
 		id = FIJ_focus_2001_elections
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = parliament_box
@@ -310,7 +311,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { date > 2001.7.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2001.7.1 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIJ_focus_2001_elections"
@@ -1526,7 +1530,6 @@ focus_tree = {
 
 	focus = {
 		id = FIJ_focus_the_2006_general_election
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Factionalism
@@ -1539,9 +1542,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2006.4.1
 			NOT = { has_country_flag = fiji_post_coup_political_shift }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -4116,7 +4122,6 @@ focus_tree = {
 	####Military Junta Path####
 	focus = {
 		id = FIJ_focus_military_radicals_force_a_junta
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = position_armies
 
 		x = 2
@@ -4127,20 +4132,18 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_country_flag = fiji_2006_coup_military_junta
 			has_completed_focus = FIJ_focus_assessing_the_farmland_leases
 			has_completed_focus = FIJ_focus_drafting_the_reconciliation_bill
 			has_completed_focus = FIJ_focus_subtle_ethnic_illusions
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { has_country_flag = fiji_fast_tracked_military_junta
-				# available of its own
-				has_country_flag = fiji_2006_coup_military_junta
-			has_completed_focus = FIJ_focus_assessing_the_farmland_leases
-			has_completed_focus = FIJ_focus_drafting_the_reconciliation_bill
-			has_completed_focus = FIJ_focus_subtle_ethnic_illusions
 		} } } # end 2020
 
 		completion_reward = {

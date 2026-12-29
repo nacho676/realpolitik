@@ -1,0 +1,52 @@
+# What NATO loses when the United States leaves (mdr_ea.txt), and the window Russia and China see. Timed or removed by script.
+ideas = {
+	country = {
+		mdr_ea_blind = {
+			picture = intelligence_community
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_intel_factor = -0.17
+				navy_intel_factor = -0.17
+				airforce_intel_factor = -0.17
+				intel_network_gain_factor = -0.11
+				positioning = -0.08
+				naval_detection = -0.08
+			}
+		}
+		mdr_ea_logistics = {
+			picture = generic_supply_lines
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.07
+				supply_consumption_factor = 0.13
+				planning_speed = -0.12
+				naval_supply_consumption_factor = 0.07
+			}
+		}
+		mdr_ea_rearm = {
+			picture = Disorganization_Military_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.08
+				stability_factor = -0.03
+				war_support_factor = -0.04
+			}
+		}
+		mdr_ea_window = {
+			picture = war_support_boost
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				justify_war_goal_time = -0.23
+				war_support_factor = 0.07
+			}
+		}
+	}
+}

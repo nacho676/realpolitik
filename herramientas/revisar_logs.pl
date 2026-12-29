@@ -14,6 +14,8 @@ my @false = (
 	[qr/Unexpected token: context_type/, 'context_type en ventanas de Diplomacia: Millennium Dawn avisa que es falso'],
 	[qr/Invalid supported_version/, 'supported_version en los .mod: el mismo aviso da Millennium Dawn'],
 	[qr/Unknown promotion "mdr_pow_\d+"/, 'Filas vacias de prisioneros antes de capturar a alguien'],
+	[qr/add_resource can't be called from a history file/, 'add_resource en la carga (inicio de 2020): a proposito, la economia de 2020 ya pone la produccion'],
+	[qr/into small portrait does not exist/, 'retratos sin version chica (no se nota en el juego)'],
 );
 my %sys = (
 	mdr_ammo=>'Municion', mdr_food=>'Comida', mdr_wheat=>'Comida', mdr_cropland=>'Comida', mdr_fertilizer=>'Comida',
@@ -42,6 +44,10 @@ my @out;
 my $ours_n = 0; $ours_n += scalar keys %{$ours{$_}} for keys %ours;
 push @out, "Informe de registros", "error.log: $total lineas. Nuestras (distintas): $ours_n. En copias de MD: ".scalar(keys %copy).". De MD o del juego: ".(scalar(keys %md) + scalar(keys %base)).".", '';
 
+# What entered in 1.2.8, one line per feature (revisar_128.py): first of all in the report.
+push @out, grep { length } split /\r?\n/, qx(python herramientas/revisar_128.py "$LOGS");
+push @out, '';
+
 # How the session ended.
 my @tail = split /\r?\n/, $game; my $last = $tail[-1] // '';
 push @out, "Ultima linea de game.log: ".substr($last,0,120);
@@ -52,8 +58,10 @@ push @out, '';
 # Speed: game days per real minute, from the timestamps of game.log ([hh:mm:ss][yyyy.mm.dd.hh]). Pauses count as slow time.
 {
 	my (%first, @months, $prev, $wrap);
+	my $late = $game =~ /MDR 2020 FIN/;   # loading a 2020 start logs the history since 2000
 	for my $l (@tail) {
 		next unless $l =~ /^\[(\d+):(\d+):(\d+)\]\[(\d+)\.(\d+)\.(\d+)\.\d+\]/;
+		next if $late && $4 < 2020;
 		my $s = $1*3600 + $2*60 + $3;
 		$wrap += 86400 if defined $prev && $s < $prev - 3600;
 		$prev = $s;
@@ -90,10 +98,10 @@ if (my @y = grep { /MDR 2020 POL (OK|FALLA|FIN)/ } @tail) {
 }
 
 # 2020 start: factions and organisations (mdr_2020_factions.txt).
-if (my @y = grep { /MDR 2020 FAC (OK|FALLA|FIN)/ } @tail) {
-	my $runs = grep { /FAC FIN/ } @y; my %seen; my @bad = grep { /FAC FALLA/ } @y;
-	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
-	push @out, "== Facciones de 2020: $runs controles, ".scalar(@bad)." fallas", (map { "  $_" } grep { !$seen{$_}++ } @bad), '';
+if (my @y = grep { /MDR 2020 FAC (OK|FALLA|AVISO|FIN)/ } @tail) {
+	my $runs = grep { /FAC FIN/ } @y; my %seen; my @bad = grep { /FAC FALLA/ } @y; my @note = grep { /FAC AVISO/ } @y;
+	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad, @note; s/^.*?(?=MDR 2020)// for @bad, @note;
+	push @out, "== Facciones de 2020: $runs controles, ".scalar(@bad)." fallas", (map { "  $_" } grep { !$seen{$_}++ } @bad, @note), '';
 }
 
 # Inicio de 2020: espiritus nacionales (espiritus_2020.py)
@@ -171,6 +179,9 @@ if (grep { /MDR DIAG AUTO/ } @auto) {
 	{ my @u = grep { /MDR DIAG (OK|FALLA|PRUEBA) Novedades|MDR DIAG NOVEDADES FIN/ } @diag; my @bad = grep { /FALLA Novedades/ } @u; my ($g) = grep { /NOVEDADES FIN/ } reverse @u;
 	  s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
 	  push @out, "== Novedades de la 1.2.7 (make_diag_novedades.py): ".(!@u ? "no empezaron (dia 2)" : scalar(grep { /OK Novedades/ } @u)." bien, ".scalar(@bad)." fallas".($g ? "" : ", SIN TERMINAR (dejar correr hasta el dia 162)")), map { "  $_" } @bad; }
+	{ my @u = grep { /MDR DIAG (OK|FALLA) Gore|MDR DIAG GORE FIN/ } @diag; my @bad = grep { /FALLA Gore/ } @u; my ($g) = grep { /GORE FIN/ } reverse @u;
+	  s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
+	  push @out, "== Eleccion de 2000 y Al Gore (make_gore.py): ".(!@u ? "no empezo (dia 300 del inicio de 2000)" : scalar(grep { /OK Gore/ } @u)." bien, ".scalar(@bad)." fallas".($g ? "" : ", SIN TERMINAR")), map { "  $_" } @bad; }
 	{ my @u = grep { /MDR DIAG (OK|FALLA|PRUEBA) Organizaciones|MDR DIAG ORGANIZACIONES FIN/ } @diag; my @bad = grep { /FALLA Organizaciones/ } @u; my ($g) = grep { /ORGANIZACIONES FIN/ } reverse @u;
 	  s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
 	  push @out, "== Organizaciones regionales (make_orgs.py): ".(!@u ? "no empezaron (dia 236 del inicio de 2000)" : scalar(grep { /OK Organizaciones/ } @u)." bien, ".scalar(@bad)." fallas".($g ? "" : ", SIN TERMINAR (dejar correr hasta el dia 237)")), map { "  $_" } @bad; }
@@ -216,13 +227,14 @@ else { push @out, "== Autodiagnostico: no se corrio en esta sesion (corre solo c
 # Countries with a tree of our own. Forced run (make_diag_countries.py): what had to run against what ran, and the errors of each one with
 # the focus or event they belong to. Before it, or without it: which roads the AI took by itself, and whether any is an alternative one.
 {
-	my %c = (argentina=>'ARG', mongolia=>'MON', pakistan=>'PAK', mexico=>'MEX', taiwan=>'TAI', sudafrica=>'SAF', vietnam=>'VIE', filipinas=>'PHI');
+	my %c = (argentina=>'ARG', mongolia=>'MON', pakistan=>'PAK', mexico=>'MEX', taiwan=>'TAI', sudafrica=>'SAF', vietnam=>'VIE', filipinas=>'PHI', generico=>'COL');
 	my ($forced, $done) = (0, 0); my (%before, %after, %opt, %na, @bad, $lastp);
 	for my $l (@tail) {
 		$forced = 1 if $l =~ /MDR PAIS INICIO/; $done++ if $l =~ /MDR PAIS FIN/;
 		$lastp = $l if $l =~ /MDR PAIS|Focus mdr_/;
 		if ($l =~ /Focus (mdr_\w+)/) { $forced ? $after{$1}++ : ($before{$1} //= ($l =~ /^\[[^\]]*\]\[(\d+\.\d+)/ ? $1 : '?')) }
 		if ($l =~ /MDR PAIS opcion (\S+) no corresponde/) { $na{$1}++ } elsif ($l =~ /MDR PAIS opcion (\S+)/) { $opt{$1}++ }
+		$opt{$1}++ if $l =~ /MDR OPCION (mdr_genx\.\S+)$/;   # the generic tree's events are forced with all the others (make_diag_opciones.py)
 		if ($l =~ /(MDR PAIS FALLA .*)/) { push @bad, $1 }
 	}
 	my $plan = slurp('common/scripted_effects/mdr_diag_countries.txt') . slurp('events/mdr_diag_countries_events.txt');
@@ -234,7 +246,7 @@ else { push @out, "== Autodiagnostico: no se corrio en esta sesion (corre solo c
 	for my $n (sort keys %c) {
 		my @files = ("common/national_focus/mdr_$n.txt", glob("events/mdr_${n}*events.txt"));
 		my $tree = slurp($files[0]); my (@ids, %alt);
-		for my $b (split /\n\tfocus = \{/, $tree) { my ($i) = $b =~ /^\r?\n\t\tid = (\w+)/ or next; push @ids, $i; $alt{$i} = 1 if $b =~ /ai_will_do = \{.*mdr_ai_hist_war_blocked/s; }
+		for my $b (split /\n(?:\tfocus|shared_focus) = \{/, $tree) { my ($i) = $b =~ /^\r?\n\t{1,2}id = (\w+)/ or next; push @ids, $i; $alt{$i} = 1 if $b =~ /ai_will_do = \{.*mdr_ai_hist_war_blocked/s; }
 		my %where;
 		for my $f (@files) { my $i = 0; for (split /\n/, slurp($f)) { $i++; push @{$block{$f}}, [$i, $1] if /^\t{1,2}id = ([\w.]+)/; } }
 		my (%e, $en);
@@ -309,5 +321,6 @@ push @out, "== De Millennium Dawn o del juego (las 25 mas repetidas; no son nues
 push @out, map { "  x$md{$_}  ".substr($_,0,170) } grep { defined } @mdl[0..24];
 open my $o, '>:raw', $ENV{MDR_OUT} // 'herramientas/informe_logs.txt' or die; print $o join("\n",@out), "\n"; close $o;
 print join("\n", @out[0..1]), "\n";
+print map { "$_\n" } grep { /Pruebas de la 1\.2\.8|^  (BIEN|FALLA|NO CORRIO) |^              / } @out;
 print map { sprintf "%-24s %d\n", $_, scalar keys %{$ours{$_}} } sort keys %ours;
 print map { "$_\n" } grep { /Autodiagnostico|ATENCION|IA en guerra|Paises con arbol|errores distintos/ } @out;

@@ -1,0 +1,40 @@
+# The player's way of opening the window when China gives none. It can fail.
+mdr_taiwan_category = {
+	mdr_twn_dec_agitate = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 90
+		days_re_enable = 730
+		fixed_random_seed = no
+		visible = { has_completed_focus = mdr_twn_D41 NOT = { has_global_flag = mdr_twn_retake_done } }
+		available = { country_exists = CHI NOT = { has_war_with = CHI } is_subject = no custom_trigger_tooltip = { tooltip = mdr_twn_no_unrest_tt CHI = { NOT = { has_country_flag = mdr_twn_unrest } } } }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_twn_dec_agitate"
+			set_temp_variable = { treasury_change = -3.7 }
+			modify_treasury_effect = yes
+			random_list = {
+				45 = {
+					custom_effect_tooltip = mdr_twn_agitate_ok
+					hidden_effect = {
+						CHI = {
+							set_country_flag = { flag = mdr_twn_unrest days = 420 value = 1 }
+							add_stability = -0.09
+							country_event = { id = mdr_twnx.63 }
+						}
+					}
+				}
+				55 = {
+					custom_effect_tooltip = mdr_twn_agitate_fail
+					hidden_effect = {
+						add_stability = -0.04
+						CHI = { add_opinion_modifier = { target = TAI modifier = mdr_twn_rel_neg_50 } }
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 0 mdr_ai_hist_war_blocked = yes }
+			modifier = { factor = 0 NOT = { mdr_twn_path_allows_war = yes } }
+		}
+	}
+}

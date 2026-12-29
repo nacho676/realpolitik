@@ -13,7 +13,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_start
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = dpr_lpr_country
@@ -25,7 +24,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -34,6 +34,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -53,7 +55,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_reform_army
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = lpr_people_militia
@@ -68,7 +69,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -77,6 +79,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -97,7 +101,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_government
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = lpr_gover
@@ -112,7 +115,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -121,6 +125,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -133,7 +139,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_bank
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = lpr_bank
@@ -148,7 +153,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -157,6 +163,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -179,7 +187,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_propaganda
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = propaganda
@@ -195,7 +202,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -204,6 +212,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -219,7 +229,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_pasports
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = lpr_passport
@@ -235,7 +244,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -244,6 +254,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -300,7 +312,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_zarya
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = lpr_zarya
@@ -315,7 +326,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -324,6 +336,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -344,7 +358,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_leshiy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = lpr_leshiy
@@ -360,7 +373,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -369,6 +383,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -389,7 +405,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_august
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = lpr_august
@@ -404,7 +419,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -413,6 +429,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -433,7 +451,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_4thguard
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = lpr_august
@@ -449,7 +466,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -458,6 +476,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -478,7 +498,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_interbrigade
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sov_nazbol_military
@@ -495,7 +514,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -504,6 +524,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -632,7 +654,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_odessa
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = opr_odessa_brigade
@@ -647,13 +668,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = { country_exists = OPR }
 			NOT = { OPR = { has_completed_focus = OPR_afini } }
 			OR = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -863,7 +887,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_infra
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = infrastructure1
@@ -879,7 +902,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -888,6 +912,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -906,7 +932,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_gaz_contracts_russia
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Rosneft
@@ -921,7 +946,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -930,6 +956,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -942,7 +970,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_mgb
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = lpr_mgb
@@ -958,7 +985,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -967,6 +995,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1085,7 +1115,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_bivaluta
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = hpr_grivna_ban
@@ -1100,7 +1129,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -1109,6 +1139,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1123,7 +1155,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_internet
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_internet
@@ -1139,7 +1170,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -1148,6 +1180,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1168,7 +1202,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_defence
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = army_defence1
@@ -1183,7 +1216,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -1192,6 +1226,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1209,7 +1245,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_create_nov
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_novorossiya
 
 		x = 5
@@ -1222,7 +1257,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = DPR
 			DPR = { is_subject = no }
 			NOT = { has_completed_focus = DPR_create_nov }
@@ -1230,18 +1266,12 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { has_idea = NOV_novorossia
-				# available of its own
-				country_exists = DPR
-			DPR = { is_subject = no }
-			NOT = { has_completed_focus = DPR_create_nov }
-			OR = {
-				emerging_autocracy_are_in_power = yes
-				emerging_reactionaries_are_in_power = yes
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -1262,7 +1292,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_nov_army
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = NOV_army
 
 		x = 5
@@ -1275,7 +1304,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = LPR
 			LPR = { is_subject = no }
 			NOT = { has_completed_focus = DPR_nov_army }
@@ -1283,18 +1313,12 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { has_idea = NOV_novorossia1
-				# available of its own
-				country_exists = LPR
-			LPR = { is_subject = no }
-			NOT = { has_completed_focus = DPR_nov_army }
-			OR = {
-				emerging_autocracy_are_in_power = yes
-				emerging_reactionaries_are_in_power = yes
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -1561,7 +1585,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_nationalise
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_nationalisation
@@ -1576,7 +1599,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -1585,6 +1609,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1607,7 +1633,6 @@ focus_tree = {
 
 	focus = {
 		id = LPR_npz
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = oil_production2
@@ -1623,7 +1648,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LPR = { is_subject_of = SOV }
 				is_subject = no
@@ -1632,6 +1658,8 @@ focus_tree = {
 				emerging_autocracy_are_in_power = yes
 				emerging_reactionaries_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

@@ -112,7 +112,6 @@ focus_tree = {
 	#Start of Putin Branch
 	focus = {
 		id = SOV_putin
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = vladimir_putin
@@ -127,7 +126,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_putin"
@@ -162,7 +164,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_the_grand_bargain
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = russia2
@@ -177,7 +178,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_the_grand_bargain"
@@ -196,7 +200,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_npp
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sov_npp_more
@@ -211,9 +214,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -233,7 +239,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_kasyanov_govern
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = mikhail_kasyanov
@@ -248,9 +253,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -294,7 +302,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_stabilisation_fund
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = russian_investments
@@ -309,9 +316,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -338,7 +348,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_young_guard
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_youth_guard
@@ -354,9 +363,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -373,7 +385,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_reform_sovfed
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_federation_council
@@ -389,9 +400,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -413,7 +427,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_putinism
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_putinismus
@@ -429,7 +442,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_putinism"
@@ -459,7 +475,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_empower_siloviki
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sov_empower_siloviki
@@ -474,12 +489,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			has_completed_focus = SOV_second_slujba
 			has_completed_focus = SOV_svr
 			has_completed_focus = SOV_pogranci_fsb
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -511,7 +529,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_gen_3_nuclear_plants
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = nuclear_science
@@ -526,9 +543,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -555,7 +575,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_revision_6
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = skynet
@@ -570,9 +589,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -589,7 +611,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_state_corporatism
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = putin_sheep
@@ -607,7 +628,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			has_completed_focus = SOV_delay_sibirneft_merger
 			has_completed_focus = SOV_economic_buy_thk_bp
@@ -616,6 +638,8 @@ focus_tree = {
 				check_variable = { SOV_statist_verdicts > 1 }
 				check_variable = { var = SOV_statist_verdicts value = SOV_oligarch_verdicts compare = greater_than }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -736,7 +760,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_continue_etatist_rise
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_rus_duma_elections
@@ -755,7 +778,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_continue_etatist_rise"
@@ -1230,7 +1256,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_referendum_in_chechnya
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = che_kadyrov
@@ -1245,7 +1270,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_SUBJECT }
 
-		available = { NOT = { country_exists = CHE } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { country_exists = CHE } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_referendum_in_chechnya"
@@ -1478,7 +1506,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_the_putinka
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = putinka
@@ -1493,7 +1520,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED FOCUS_FILTER_INDUSTRY }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_the_putinka"
@@ -1523,7 +1553,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_sign_bologna_accords
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Edinaya_Rossiya
@@ -1538,7 +1567,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_sign_bologna_accords"
@@ -1566,7 +1598,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_enforce_oligarchs_control
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = strengthening_the_duma
@@ -1581,7 +1612,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED FOCUS_FILTER_INDUSTRY }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_enforce_oligarchs_control"
@@ -1608,7 +1642,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_2011_healthcare_reforms
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_hospital
@@ -1623,9 +1656,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1646,7 +1682,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_go_russia
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_go_russia
@@ -1664,9 +1699,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			SOV_has_fixed_the_economy = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1730,7 +1768,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_mitigate_financial_crisis
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sing_on_rise
@@ -1746,9 +1783,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1774,7 +1814,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_medvedev_modernization_program
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = russian_ruble
@@ -1793,10 +1832,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			has_completed_focus = SOV_rokirovka
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1816,7 +1858,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_develop_it_industry
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = computer
@@ -1831,9 +1872,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1859,7 +1903,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_renewable_energy_investments
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = BRA_renewable_energy_funds
@@ -1874,9 +1917,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1901,7 +1947,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_rokirovka
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = medvedev
@@ -1920,7 +1965,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes has_stability > 0.5 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes has_stability > 0.5 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_rokirovka"
@@ -1948,7 +1996,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_freedom_better_than_non_freedom
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Russian_Statocratic_Government
@@ -1963,7 +2010,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_freedom_better_than_non_freedom"
@@ -1984,7 +2034,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_crush_cult_of_stalin
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = father_of_nations
@@ -1999,7 +2048,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_crush_cult_of_stalin"
@@ -2028,7 +2080,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_police_not_milice
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sov_police
@@ -2043,7 +2094,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_police_not_milice"
@@ -2060,7 +2114,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_eat_burgers_with_obama
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = medvedev_obama
@@ -2075,7 +2128,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_eat_burgers_with_obama"
@@ -2108,7 +2164,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_may_decrees
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = RUS_flag
@@ -2126,9 +2181,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_reactionaries_are_in_power = yes
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -2160,7 +2218,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_gay_propaganda_laws
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = anti_lgbt
@@ -2175,7 +2232,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_gay_propaganda_laws"
@@ -2229,7 +2289,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_loosen_government_censorship
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Strengthening_Russian_Democracy
@@ -2244,7 +2303,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_loosen_government_censorship"
@@ -2263,7 +2325,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_extend_term_limits
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = constitution
@@ -2278,7 +2339,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_extend_term_limits"
@@ -2712,7 +2776,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_counter_euromaidan
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = petrogradcircle
 
 		x = -1
@@ -2730,7 +2793,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				emerging_anarchist_communism_are_in_power = yes
 				emerging_autocracy_are_in_power = yes
@@ -2744,24 +2808,12 @@ focus_tree = {
 				NOT = { is_subject_of = SOV }
 				NOT = { is_in_faction_with = SOV }
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { UKR = { is_subject_of = SOV }
-				# available of its own
-				OR = {
-				emerging_anarchist_communism_are_in_power = yes
-				emerging_autocracy_are_in_power = yes
-				emerging_reactionaries_are_in_power = yes
-			}
-			UKR = {
-				OR = {
-					has_country_flag = ukr_revoult_bilo
-					UKR_is_pro_west = yes
-				}
-				NOT = { is_subject_of = SOV }
-				NOT = { is_in_faction_with = SOV }
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -2928,7 +2980,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_the_novorossiyan_uprising
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sov_novorossia_bunt
@@ -2944,7 +2995,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				emerging_anarchist_communism_are_in_power = yes
 				emerging_autocracy_are_in_power = yes
@@ -2960,6 +3012,8 @@ focus_tree = {
 				DPR = { NOT = { is_subject_of = UKR } }
 				LPR = { NOT = { is_subject_of = UKR } }
 			}
+		
+			} # end 2020 available
 		}
 
 		cancel = {
@@ -3014,7 +3068,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_annexation_of_crimea
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = integrate_crimea_sov
 
 		x = 1
@@ -3028,7 +3081,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				emerging_anarchist_communism_are_in_power = yes
 				emerging_autocracy_are_in_power = yes
@@ -3036,6 +3090,8 @@ focus_tree = {
 			}
 			NOT = { owns_state = 669 }
 			NOT = { UKR = { has_country_flag = UKR_crimea_2004_departed } }
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -3047,14 +3103,6 @@ focus_tree = {
 				}
 				UKR = { has_country_flag = UKR_crimea_2004_departed }
 			}
-				# available of its own
-				OR = {
-				emerging_anarchist_communism_are_in_power = yes
-				emerging_autocracy_are_in_power = yes
-				emerging_reactionaries_are_in_power = yes
-			}
-			NOT = { owns_state = 669 }
-			NOT = { UKR = { has_country_flag = UKR_crimea_2004_departed } }
 		} } } # end 2020
 
 		completion_reward = {
@@ -3105,7 +3153,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_aggressive_foreign_policy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = inter_with_rus
@@ -3121,7 +3168,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED }
 
-		available = { emerging_reactionaries_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_reactionaries_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_aggressive_foreign_policy"
@@ -3638,7 +3688,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_supportlnrdnr_rus
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sov_nord_wind
@@ -3653,7 +3702,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_UNITED FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				emerging_anarchist_communism_are_in_power = yes
 				emerging_autocracy_are_in_power = yes
@@ -3668,6 +3718,8 @@ focus_tree = {
 				country_exists = LPR
 				country_exists = HPR
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -22804,7 +22856,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_reorganize_airforce
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sov_vvs
@@ -22819,7 +22870,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ARMY FOCUS_FILTER_EXPENDITURE }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_reorganize_airforce"
@@ -23059,7 +23113,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_form_the_uac
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = oak_comp
@@ -23074,7 +23127,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ARMY FOCUS_FILTER_INDUSTRY }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_form_the_uac"
@@ -23454,7 +23510,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_2008_military_reforms
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = rus_soldier_ak12
@@ -23470,7 +23525,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ARMY FOCUS_FILTER_EXPENDITURE }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_2008_military_reforms"
@@ -23682,7 +23740,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_rosgvardia
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = Rosgvardia
 
 		x = -5
@@ -23695,7 +23752,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ARMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_completed_focus = SOV_inner_army
 			OR = {
 				emerging_anarchist_communism_are_in_power = yes
@@ -23703,6 +23761,8 @@ focus_tree = {
 				emerging_reactionaries_are_in_power = yes
 			}
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -23711,14 +23771,6 @@ focus_tree = {
 				has_completed_focus = SOV_jirik_fear
 				has_completed_focus = SOV_demilitarize_mia
 			}
-				# available of its own
-				has_completed_focus = SOV_inner_army
-			OR = {
-				emerging_anarchist_communism_are_in_power = yes
-				emerging_autocracy_are_in_power = yes
-				emerging_reactionaries_are_in_power = yes
-			}
-			NOT = { has_active_mission = bankruptcy_incoming_collapse }
 		} } } # end 2020
 
 		completion_reward = {
@@ -23825,7 +23877,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_slavic_corps
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_slavonic_corps
@@ -23837,7 +23888,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_PMC_WAGNER }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					emerging_communist_state_are_in_power = yes
@@ -23845,6 +23897,8 @@ focus_tree = {
 				}
 			}
 			has_completed_focus = SOV_gru_spetznaz
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -25037,7 +25091,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_rostech
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = rosteh_focus
@@ -25054,7 +25107,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ARMY FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_idea = corruption_level_10
@@ -25063,6 +25117,8 @@ focus_tree = {
 				}
 			}
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -25149,7 +25205,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_rosoboronprom
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = rosoboronprom
@@ -25166,7 +25221,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ARMY FOCUS_FILTER_INDUSTRY }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_rosoboronprom"
@@ -25212,7 +25270,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_kbp
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = kbp
@@ -25227,7 +25284,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ARMY FOCUS_FILTER_INDUSTRY }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_kbp"
@@ -25434,7 +25494,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_rosguard_start_org
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sov_rosgvardia
@@ -25450,12 +25509,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ARMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_completed_focus = SOV_rosgvardia
 				has_completed_focus = SOV_demilitarize_mia
 				has_completed_focus = SOV_jirik_fear
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -25543,7 +25605,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_rosguard_occup
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sov_rosgvardia_police
@@ -25558,9 +25619,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ARMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_completed_focus = SOV_omon
 			has_completed_focus = SOV_sobr
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -32123,7 +32187,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_outer_space_vostochniy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_vostochni
@@ -32138,9 +32201,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			owns_state = 1069
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -33427,7 +33493,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_rus_hydro
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = roshidro_company
@@ -33442,7 +33507,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY FOCUS_FILTER_EXPENDITURE }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_rus_hydro"
@@ -33991,7 +34059,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_khodorkovsky_trial
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = khodorkovsky_jail
@@ -34006,7 +34073,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = SOV_khodorkovsky_verdict_delivered_TT
 				OR = {
@@ -34014,6 +34082,8 @@ focus_tree = {
 					has_country_flag = SOV_khodorkovsky_acquitted
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -34066,7 +34136,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_seize_yukos_oil
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = SOV_yukos_grab
 
 		x = -2
@@ -34079,20 +34148,18 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = SOV_khodorkovsky_trigger_TT
 				has_country_flag = SOV_khodorkovsky_found_guilty
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { has_country_flag = SOV_khodorkovsky_acquitted
-				# available of its own
-				custom_trigger_tooltip = {
-				tooltip = SOV_khodorkovsky_trigger_TT
-				has_country_flag = SOV_khodorkovsky_found_guilty
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -34168,7 +34235,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_use_yukos
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = yukos
@@ -34183,7 +34249,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { has_completed_focus = SOV_economic_mmvb }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = SOV_economic_mmvb 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_use_yukos"
@@ -34206,7 +34275,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_buy_itera
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_itera
@@ -34221,7 +34289,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY FOCUS_FILTER_INDUSTRY }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_buy_itera"
@@ -34275,7 +34346,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_buy_severnaya_neft
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_nnk
@@ -34290,7 +34360,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_buy_severnaya_neft"
@@ -34319,7 +34392,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_buy_thk_bp
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_tnk_bp
@@ -34334,7 +34406,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_buy_thk_bp"
@@ -34377,7 +34452,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_gazprom_neft
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_gazprom_oil
@@ -34392,7 +34466,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { has_completed_focus = SOV_economic_reform_gazprom }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = SOV_economic_reform_gazprom 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_gazprom_neft"
@@ -34467,7 +34544,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_slavneft
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_slavneft
@@ -34483,7 +34559,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_slavneft"
@@ -34655,7 +34734,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_rubber
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_BRA_rubber_war
@@ -34670,7 +34748,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY FOCUS_FILTER_EXPENDITURE }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_rubber"
@@ -34866,7 +34947,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_mosbirja
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sov_moex
@@ -34882,7 +34962,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { has_tech = internet_3 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_tech = internet_3 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_mosbirja"
@@ -34945,7 +35028,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_inter_networks
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_regions_connect
@@ -34960,7 +35042,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_inter_networks"
@@ -34982,7 +35067,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_gosuslugi
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_gosuslug
@@ -34998,7 +35082,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { has_tech = internet_3 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_tech = internet_3 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_gosuslugi"
@@ -35087,7 +35174,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_tele2
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SWE_tele2
@@ -35102,9 +35188,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_tech = internet_3
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -35402,7 +35491,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_rjd_moscow_circle
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = SOV_moscow_central_circle
 
 		x = 4
@@ -35415,12 +35503,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { owns_state = 652  }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ owns_state = 652  
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { owns_state = 652  }
-				# available of its own
-				owns_state = 652
 		} } } # end 2020
 
 		completion_reward = {
@@ -35639,7 +35728,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_invite_investors
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = volkswagen
@@ -35655,7 +35743,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					AND = {
@@ -35669,6 +35758,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -35683,7 +35774,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_cars_europe
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = fiat_cars
@@ -35698,7 +35788,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					AND = {
@@ -35713,6 +35804,8 @@ focus_tree = {
 				}
 			}
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -35753,7 +35846,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_cars_usa
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = general_motors
@@ -35768,7 +35860,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					AND = {
@@ -35782,6 +35875,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -35798,7 +35893,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_reno_nissan_autovaz
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_reno_nissan_avtovaz
@@ -35814,7 +35908,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					AND = {
@@ -35829,6 +35924,8 @@ focus_tree = {
 				}
 			}
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -35872,7 +35969,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_cars_west_market
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = western_alignment
@@ -35888,7 +35984,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					AND = {
@@ -35903,6 +36000,8 @@ focus_tree = {
 				}
 			}
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		cancel = { SOV = { has_country_flag = SOV_western_sanctions } }
@@ -36476,7 +36575,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_aurus
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = aurus
@@ -36491,9 +36589,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			owns_state = 652
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -36529,7 +36630,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_join_wto
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = wto
@@ -36544,9 +36644,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_war = no
 			NOT = { has_country_flag = SOV_western_sanctions }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -36566,7 +36669,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_gazprom_stream
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = RUS_gazprom
@@ -36581,7 +36683,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_completed_focus = SOV_economic_reform_gazprom
 			NOT = {
 				OR = {
@@ -36596,6 +36699,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -36620,7 +36725,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_gazprom_norstream
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = SOV_nordstream
 
 		x = 1
@@ -36633,12 +36737,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { has_idea = SOV_nord_stream_sov_idea }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_idea = SOV_nord_stream_sov_idea 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { country_exists = GER }
-				# available of its own
-				has_idea = SOV_nord_stream_sov_idea
 		} } } # end 2020
 
 		completion_reward = {
@@ -36656,7 +36761,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_gazprom_bluestream
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = SOV_bluestream
 
 		x = 3
@@ -36669,12 +36773,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { has_idea = SOV_blue_stream_sov_idea }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_idea = SOV_blue_stream_sov_idea 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { country_exists = TUR }
-				# available of its own
-				has_idea = SOV_blue_stream_sov_idea
 		} } } # end 2020
 
 		completion_reward = {
@@ -36692,7 +36797,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_gazprom_turkeystream
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = SOV_turkeystream
 
 		x = 2
@@ -36705,12 +36809,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { has_idea = SOV_turkey_stream_sov_idea }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_idea = SOV_turkey_stream_sov_idea 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { country_exists = TUR }
-				# available of its own
-				has_idea = SOV_turkey_stream_sov_idea
 		} } } # end 2020
 
 		completion_reward = {
@@ -36759,7 +36864,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_it_sphere
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = russian_it_icon
@@ -36775,9 +36879,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_tech = internet_4
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -36811,7 +36918,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_destiny_vk
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = vkontakte
@@ -36827,7 +36933,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_destiny_vk"
@@ -36955,7 +37064,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_kasperskyi
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sov_kaspersky
@@ -36971,7 +37079,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = bankruptcy_incoming_collapse } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_kasperskyi"
@@ -37197,7 +37308,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_zapolyarnoe
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = siberian_pipeline_rus
 
 		x = 0
@@ -37210,12 +37320,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { owns_state = 679 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ owns_state = 679 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { owns_state = 679 }
-				# available of its own
-				owns_state = 679
 		} } } # end 2020
 
 		completion_reward = {
@@ -37239,7 +37350,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_nat_gas_sakhalin
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = oil_companies
 
 		x = 1
@@ -37252,16 +37362,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			 owns_state = 691
 			NOT = { has_active_mission = bankruptcy_incoming_collapse }
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { owns_state = 691 }
-				# available of its own
-				owns_state = 691
-			NOT = { has_active_mission = bankruptcy_incoming_collapse }
 		} } } # end 2020
 
 		completion_reward = {
@@ -37413,7 +37523,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_trikolov_tv
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = trikolor_tv
@@ -37429,7 +37538,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { has_idea = SOV_private_media_nationalisation_idea }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_idea = SOV_private_media_nationalisation_idea 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_trikolov_tv"
@@ -37445,7 +37557,6 @@ focus_tree = {
 
 	focus = {
 		id = SOV_economic_gazprom_media
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SOV_gazprom_media
@@ -37460,7 +37571,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RUSSIA_ECONOMY }
 
-		available = { has_completed_focus = SOV_economic_reform_gazprom }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = SOV_economic_reform_gazprom 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SOV_economic_gazprom_media"

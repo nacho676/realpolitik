@@ -70,7 +70,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_p8_poseidon
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = modern_bomber
@@ -86,7 +85,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_AIRCRAFT FOCUS_FILTER_EQUIPMENT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			if = {
 				limit = { has_dlc = "By Blood Alone" }
 				USA = {
@@ -106,6 +106,8 @@ focus_tree = {
 					has_tech = naval_plane4
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -205,7 +207,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_upgrade_f16s
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = fighter_plane
@@ -220,13 +221,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_AIRCRAFT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			USA = {
 				has_opinion = {
 					target = ROOT
 					value > -1
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -251,7 +255,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_order_f35s
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = f35
@@ -266,7 +269,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_AIRCRAFT FOCUS_FILTER_EQUIPMENT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			USA = {
 				has_opinion = {
 					target = ROOT
@@ -274,6 +278,8 @@ focus_tree = {
 				}
 				has_tech = MR_Fighter4
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -815,7 +821,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_women_in_the_special_forces
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = military_women
@@ -830,7 +835,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = { NOT = { has_idea = no_women_in_military } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_idea = no_women_in_military } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			add_ideas = KOR_idea_women_in_the_special_forces
@@ -1335,7 +1343,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_tolerate_objectors
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = pro_immigration2
 
 		x = 6
@@ -1349,7 +1356,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_FACTION FOCUS_FILTER_MANPOWER FOCUS_FILTER_POLITICAL }
 
-		available = { NOT = { has_idea = KOR_national_assembly_conservative } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_idea = KOR_national_assembly_conservative } 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = {
@@ -1358,8 +1368,6 @@ focus_tree = {
 				has_idea = volunteer_army
 			}
 			NOT = { has_idea = drafted_women }
-				# available of its own
-				NOT = { has_idea = KOR_national_assembly_conservative }
 		} } } # end 2020
 
 		completion_reward = {
@@ -2541,7 +2549,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_address_inequality
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = industry_democratic
@@ -2557,11 +2564,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				KOR_has_progressive_government = yes
 				KOR_has_liberal_government = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -2580,7 +2590,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_income_led_growth
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_prosperity
@@ -2595,12 +2604,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				KOR_has_progressive_government = yes
 				KOR_has_liberal_government = yes
 			}
 			NOT = { has_idea = KOR_national_assembly_conservative }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -3574,7 +3586,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_the_korean_right
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = tripartite_pact
@@ -3589,11 +3600,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				KOR_has_conservative_government = yes
 				western_liberals_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -3606,7 +3620,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_empower_the_nis
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = nis
@@ -3621,7 +3634,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_FACTION FOCUS_FILTER_POLITICAL }
 
-		available = { KOR_has_conservative_government = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ KOR_has_conservative_government = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			set_temp_variable = { temp_opinion = 5 }
@@ -3636,7 +3652,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_manipulate_public_opinion
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = elections_rigged
@@ -3651,7 +3666,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { KOR_has_conservative_government = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ KOR_has_conservative_government = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			set_temp_variable = { party_index = 1 }
@@ -3666,7 +3684,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_domestic_surveillance
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = snitch
@@ -3681,7 +3698,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_FACTION FOCUS_FILTER_POLITICAL }
 
-		available = { KOR_has_conservative_government = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ KOR_has_conservative_government = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			add_political_power = 150
@@ -3703,7 +3723,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_blacklist_artists
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = press_censorship
@@ -3718,7 +3737,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { KOR_has_conservative_government = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ KOR_has_conservative_government = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			add_political_power = 200
@@ -3737,7 +3759,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_cut_taxes_on_the_rich
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = champagne_bribes2
@@ -3752,7 +3773,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_INTERNAL_FACTION FOCUS_FILTER_POLITICAL }
 
-		available = { KOR_has_conservative_government = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ KOR_has_conservative_government = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			hidden_effect = {
@@ -3868,7 +3892,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_the_threat_from_the_north
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = kim_il_sung
@@ -3883,12 +3906,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_KOREAN_PENINSULA FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				KOR_has_conservative_government = yes
 				western_liberals_are_in_power = yes
 			}
 			country_exists = NKO
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -3901,7 +3927,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_ban_pro_northern_groups
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = juche3
@@ -3916,13 +3941,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_KOREAN_PENINSULA FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				KOR_has_conservative_government = yes
 				western_liberals_are_in_power = yes
 			}
 			country_exists = NKO
 			has_idea = KOR_national_security_law
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -3942,7 +3970,6 @@ focus_tree = {
 
 	focus = {
 		id = KOR_arrest_sympathizers
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = political_arrests
@@ -3957,13 +3984,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_KOREAN_PENINSULA FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				KOR_has_conservative_government = yes
 				western_liberals_are_in_power = yes
 			}
 			country_exists = NKO
 			has_idea = KOR_national_security_law
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

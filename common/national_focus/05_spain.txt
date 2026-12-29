@@ -15642,7 +15642,6 @@ focus_tree = {
 
 	focus = {
 		id = SPR_establish_seville_cordoba_line
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Railroads
@@ -15657,7 +15656,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		available = { has_tech = railway_system_04 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_tech = railway_system_04 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SPR_establish_seville_cordoba_line"
@@ -15687,7 +15689,6 @@ focus_tree = {
 
 	focus = {
 		id = SPR_establish_high_speed_madrid_to_toledo
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = support_rail
@@ -15702,7 +15703,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		available = { has_tech = railway_system_05 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_tech = railway_system_05 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SPR_establish_high_speed_madrid_to_toledo"
@@ -18164,7 +18168,6 @@ focus_tree = {
 
 	focus = {
 		id = SPR_fuerzas_aeromoviles_del_ejercito_de_tierra
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = POL_sikorsky
@@ -18187,7 +18190,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ARMY }
 
-		available = { NOT = { has_country_flag = SPR_initial_election_flag } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_country_flag = SPR_initial_election_flag } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SPR_fuerzas_aeromoviles_del_ejercito_de_tierra"
@@ -18213,7 +18219,6 @@ focus_tree = {
 
 	focus = {
 		id = SPR_eurocopter_tigre
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = align_to_europe
@@ -18241,7 +18246,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ARMY }
 
-		available = { GER = { has_tech = attack_helicopter_3 } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ GER = { has_tech = attack_helicopter_3 } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SPR_eurocopter_tigre"

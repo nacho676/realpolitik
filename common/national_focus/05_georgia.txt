@@ -13,11 +13,10 @@ focus_tree = {
 	shared_focus = USoE001
 	shared_focus = POTEF001
 
-	continuous_focus_position = { x = 1696 y = 1616 }
+	continuous_focus_position = { x = 1424 y = 464 }
 
 	focus = {
 		id = GEO_gergiandream2013
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = georgian_dream_party
@@ -36,7 +35,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { has_completed_focus = GEO_epoch_of_peace }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = GEO_epoch_of_peace 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_gergiandream2013"
@@ -115,7 +117,6 @@ focus_tree = {
 	#geo_elections2013
 	focus = {
 		id = GEO_geo_elections2013
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = geo_elections_ico
@@ -127,7 +128,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { date > 2013.10.27 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2013.10.27 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_geo_elections2013"
@@ -202,7 +206,6 @@ focus_tree = {
 	#polt_crisis_aknowl
 	focus = {
 		id = GEO_polt_crisis_aknowl
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Georgia_Flag_icon
@@ -217,7 +220,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { has_completed_focus = GEO_stren_garrisons }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = GEO_stren_garrisons 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_polt_crisis_aknowl"
@@ -1983,7 +1989,6 @@ focus_tree = {
 	#tskinvali_attack
 	focus = {
 		id = GEO_tskinvali_attack
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = georgian_war_lessons
 
 		x = 12
@@ -1995,12 +2000,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2008.06.2
 			controls_state = 708
 			708 = { NOT = { has_border_war = yes } }
 			705 = { NOT = { has_border_war = yes } }
 			divisions_in_state = { size > 0 state = 708 }
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -2009,12 +2017,6 @@ focus_tree = {
 				GEO = { controls_state = 705 }
 				SOO = { is_subject_of = ROOT }
 			}
-				# available of its own
-				date > 2008.06.2
-			controls_state = 708
-			708 = { NOT = { has_border_war = yes } }
-			705 = { NOT = { has_border_war = yes } }
-			divisions_in_state = { size > 0 state = 708 }
 		} } } # end 2020
 
 		completion_reward = {
@@ -2111,7 +2113,6 @@ focus_tree = {
 	#fail_war_geo2008
 	focus = {
 		id = GEO_fail_war_geo2008
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = lostwar_osset
@@ -2126,7 +2127,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { has_country_flag = GEO_lost2008_war }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_country_flag = GEO_lost2008_war 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_fail_war_geo2008"
@@ -2591,7 +2595,6 @@ focus_tree = {
 	#ukrainian_volunteers_unso
 	focus = {
 		id = GEO_ukrainian_volunteers_unso
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = ukr_nationalist_merc
 
 		x = 12
@@ -2604,7 +2607,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 
-		available = { has_country_flag = GEO_flag_chose_atak }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_country_flag = GEO_flag_chose_atak 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = {
@@ -2614,8 +2620,6 @@ focus_tree = {
 			}
 			SOO = { is_subject_of = ROOT }
 			}
-				# available of its own
-				has_country_flag = GEO_flag_chose_atak
 		} } } # end 2020
 
 		completion_reward = {
@@ -3437,7 +3441,6 @@ focus_tree = {
 	#close_monadire
 	focus = {
 		id = GEO_close_monadire
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = kviciani_kill
@@ -3452,9 +3455,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			CHE = { NOT = { is_subject_of = SOV } }
 			has_country_flag = GEO_kvic_den
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -3544,7 +3550,6 @@ focus_tree = {
 	#deal_with_monadire
 	focus = {
 		id = GEO_deal_with_monadire
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = kviciani_dogovor
@@ -3558,7 +3563,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { CHE = { NOT = { is_subject_of = SOV } } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ CHE = { NOT = { is_subject_of = SOV } } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_deal_with_monadire"
@@ -3624,7 +3632,6 @@ focus_tree = {
 	#geo_elections2003
 	focus = {
 		id = GEO_geo_elections2003
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = geo_elections_ico
@@ -3636,7 +3643,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { date > 2003.11.2  }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2003.11.2  
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_geo_elections2003"
@@ -3648,7 +3658,6 @@ focus_tree = {
 	#another_victory_shervad
 	focus = {
 		id = GEO_another_victory_shervad
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = eduard_shervan_wins
@@ -3662,7 +3671,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { has_completed_focus = GEO_rustavitwo }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = GEO_rustavitwo 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_another_victory_shervad"
@@ -3796,7 +3808,6 @@ focus_tree = {
 	#rustavitwo
 	focus = {
 		id = GEO_rustavitwo
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = rustavi2
@@ -3812,7 +3823,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { eu_trade_above_50 = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ eu_trade_above_50 = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_rustavitwo"
@@ -3944,7 +3958,6 @@ focus_tree = {
 	#release_boeviks
 	focus = {
 		id = GEO_release_boeviks
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = free_chechens
@@ -3960,7 +3973,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { eu_trade_above_50 = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ eu_trade_above_50 = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_release_boeviks"
@@ -6849,7 +6865,6 @@ focus_tree = {
 	#investigate_saakash
 	focus = {
 		id = GEO_investigate_saakash
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = saakash_nvestig
@@ -6864,7 +6879,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { has_completed_focus = GEO_epoch_of_saakash }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = GEO_epoch_of_saakash 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GEO_investigate_saakash"
@@ -8851,7 +8869,6 @@ focus_tree = {
 
 	focus = {
 		id = GEO_baku_supsa
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = baku_supsa
@@ -8866,7 +8883,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			owns_state = 712
 			OR = {
 				AZE = { owns_state = 713 }
@@ -8876,6 +8894,8 @@ focus_tree = {
 				NOT = { has_war_with = AZE }
 				AZE = { is_subject_of = GEO }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8924,7 +8944,6 @@ focus_tree = {
 
 	focus = {
 		id = GEO_tbilisi_ceyhan
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = oil_trade
@@ -8939,7 +8958,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			owns_state = 707
 			OR = {
 				TUR = { owns_state = 992 }
@@ -8949,6 +8969,8 @@ focus_tree = {
 				NOT = { has_war_with = TUR }
 				TUR = { is_subject_of = GEO }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

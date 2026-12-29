@@ -1818,7 +1818,7 @@ scripted_gui = {
 			# Closes the UI
 			euro_close_button_click = {
 				eu_screen_selection = yes
-				clr_country_flag = new_EU_open
+				clr_country_flag = new_EU_open mdr_org_touch = yes # Realpolitik
 			}
 
 			# Offices Screen
@@ -4529,6 +4529,26 @@ scripted_gui = {
 									check_variable = { v = 205 }
 								}
 							}
+							# Realpolitik: while Europe doubts the United States, an AI leans towards the federal path (mdr_ea.txt)
+							modifier = {
+								add = 60
+								has_global_flag = mdr_ea_active
+								check_variable = { THIS.europeanism > 0.6 }
+								OR = {
+									check_variable = { v = 110 }
+									check_variable = { v = 111 }
+									check_variable = { v = 206 }
+									check_variable = { v = 207 }
+									check_variable = { v = 208 }
+									check_variable = { v = 301 }
+									check_variable = { v = 302 }
+									check_variable = { v = 303 }
+									check_variable = { v = 304 }
+									check_variable = { v = 305 }
+									check_variable = { v = 306 }
+									check_variable = { v = 406 }
+								}
+							}
 							# Game Rule for the European Union AI
 							modifier = {
 								factor = 0
@@ -5169,6 +5189,26 @@ scripted_gui = {
 									check_variable = { v = 203 }
 									check_variable = { v = 204 }
 									check_variable = { v = 205 }
+								}
+							}
+							# Realpolitik: while Europe doubts the United States, an AI leans towards the federal path (mdr_ea.txt)
+							modifier = {
+								add = 60
+								has_global_flag = mdr_ea_active
+								check_variable = { THIS.europeanism > 0.6 }
+								OR = {
+									check_variable = { v = 110 }
+									check_variable = { v = 111 }
+									check_variable = { v = 206 }
+									check_variable = { v = 207 }
+									check_variable = { v = 208 }
+									check_variable = { v = 301 }
+									check_variable = { v = 302 }
+									check_variable = { v = 303 }
+									check_variable = { v = 304 }
+									check_variable = { v = 305 }
+									check_variable = { v = 306 }
+									check_variable = { v = 406 }
 								}
 							}
 							# Game Rule for the European Union AI

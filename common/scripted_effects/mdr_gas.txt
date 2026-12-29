@@ -279,9 +279,12 @@ mdr_gas_cut_sov_do = {
 	set_variable = { mdr_gas_wk_sov = mdr_gas_weeks }
 	mdr_gas_refresh = yes
 	add_opinion_modifier = { target = SOV modifier = mdr_gas_cut_them }
+	set_variable = { mdr_gas_why = mdr_gas_reason }
 	country_event = { id = mdr_gas.1 }
 	if = { limit = { OR = { is_major = yes has_idea = EU_member original_tag = UKR } }
 		save_global_event_target_as = mdr_gas_news_buyer
+		set_variable = { global.mdr_gas_news_dep = mdr_gas_dep_sov }
+		set_variable = { global.mdr_gas_news_why = mdr_gas_why }
 		SOV = { save_global_event_target_as = mdr_gas_news_supplier }
 		news_event = { id = mdr_gas.20 days = 1 }
 	}
@@ -299,9 +302,12 @@ mdr_gas_cut_alg_do = {
 	set_variable = { mdr_gas_wk_alg = mdr_gas_weeks }
 	mdr_gas_refresh = yes
 	add_opinion_modifier = { target = ALG modifier = mdr_gas_cut_them }
+	set_variable = { mdr_gas_why = mdr_gas_reason }
 	country_event = { id = mdr_gas.2 }
 	if = { limit = { OR = { is_major = yes has_idea = EU_member original_tag = UKR } }
 		save_global_event_target_as = mdr_gas_news_buyer
+		set_variable = { global.mdr_gas_news_dep = mdr_gas_dep_alg }
+		set_variable = { global.mdr_gas_news_why = mdr_gas_why }
 		ALG = { save_global_event_target_as = mdr_gas_news_supplier }
 		news_event = { id = mdr_gas.20 days = 1 }
 	}
@@ -319,9 +325,12 @@ mdr_gas_cut_bol_do = {
 	set_variable = { mdr_gas_wk_bol = mdr_gas_weeks }
 	mdr_gas_refresh = yes
 	add_opinion_modifier = { target = BOL modifier = mdr_gas_cut_them }
+	set_variable = { mdr_gas_why = mdr_gas_reason }
 	country_event = { id = mdr_gas.3 }
 	if = { limit = { OR = { is_major = yes has_idea = EU_member original_tag = UKR } }
 		save_global_event_target_as = mdr_gas_news_buyer
+		set_variable = { global.mdr_gas_news_dep = mdr_gas_dep_bol }
+		set_variable = { global.mdr_gas_news_why = mdr_gas_why }
 		BOL = { save_global_event_target_as = mdr_gas_news_supplier }
 		news_event = { id = mdr_gas.20 days = 1 }
 	}
@@ -362,70 +371,70 @@ mdr_gas_historical = {
 		if = { limit = { NOT = { has_global_flag = mdr_gas_hist_2006 } date > 2005.12.31 date < 2006.3.1 }
 			set_global_flag = mdr_gas_hist_2006
 			if = { limit = { country_exists = UKR UKR = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				UKR = { set_temp_variable = { mdr_gas_weeks = 1 } mdr_gas_cut_sov_do = yes }
+				UKR = { set_temp_variable = { mdr_gas_weeks = 1 } set_temp_variable = { mdr_gas_reason = 1 } mdr_gas_cut_sov_do = yes }
 			}
 		}
 		if = { limit = { NOT = { has_global_flag = mdr_gas_hist_2009 } date > 2008.12.31 date < 2009.3.1 }
 			set_global_flag = mdr_gas_hist_2009
 			if = { limit = { country_exists = UKR UKR = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				UKR = { set_temp_variable = { mdr_gas_weeks = 3 } mdr_gas_cut_sov_do = yes }
+				UKR = { set_temp_variable = { mdr_gas_weeks = 3 } set_temp_variable = { mdr_gas_reason = 1 } mdr_gas_cut_sov_do = yes }
 			}
 		}
 		if = { limit = { NOT = { has_global_flag = mdr_gas_hist_2009b } date > 2009.1.5 date < 2009.3.1 }
 			set_global_flag = mdr_gas_hist_2009b
 			if = { limit = { country_exists = BUL BUL = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				BUL = { set_temp_variable = { mdr_gas_weeks = 2 } mdr_gas_cut_sov_do = yes }
+				BUL = { set_temp_variable = { mdr_gas_weeks = 2 } set_temp_variable = { mdr_gas_reason = 1 } mdr_gas_cut_sov_do = yes }
 			}
 			if = { limit = { country_exists = SLO SLO = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				SLO = { set_temp_variable = { mdr_gas_weeks = 2 } mdr_gas_cut_sov_do = yes }
+				SLO = { set_temp_variable = { mdr_gas_weeks = 2 } set_temp_variable = { mdr_gas_reason = 1 } mdr_gas_cut_sov_do = yes }
 			}
 			if = { limit = { country_exists = ROM ROM = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				ROM = { set_temp_variable = { mdr_gas_weeks = 2 } mdr_gas_cut_sov_do = yes }
+				ROM = { set_temp_variable = { mdr_gas_weeks = 2 } set_temp_variable = { mdr_gas_reason = 1 } mdr_gas_cut_sov_do = yes }
 			}
 			if = { limit = { country_exists = SER SER = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				SER = { set_temp_variable = { mdr_gas_weeks = 2 } mdr_gas_cut_sov_do = yes }
+				SER = { set_temp_variable = { mdr_gas_weeks = 2 } set_temp_variable = { mdr_gas_reason = 1 } mdr_gas_cut_sov_do = yes }
 			}
 			if = { limit = { country_exists = BOS BOS = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				BOS = { set_temp_variable = { mdr_gas_weeks = 2 } mdr_gas_cut_sov_do = yes }
+				BOS = { set_temp_variable = { mdr_gas_weeks = 2 } set_temp_variable = { mdr_gas_reason = 1 } mdr_gas_cut_sov_do = yes }
 			}
 		}
 		if = { limit = { NOT = { has_global_flag = mdr_gas_hist_2022a } date > 2022.4.26 date < 2022.9.1 SOV = { has_war_with = UKR } }
 			set_global_flag = mdr_gas_hist_2022a
 			if = { limit = { country_exists = POL POL = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				POL = { set_temp_variable = { mdr_gas_weeks = 9999 } mdr_gas_cut_sov_do = yes }
+				POL = { set_temp_variable = { mdr_gas_weeks = 9999 } set_temp_variable = { mdr_gas_reason = 2 } mdr_gas_cut_sov_do = yes }
 			}
 			if = { limit = { country_exists = BUL BUL = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				BUL = { set_temp_variable = { mdr_gas_weeks = 9999 } mdr_gas_cut_sov_do = yes }
+				BUL = { set_temp_variable = { mdr_gas_weeks = 9999 } set_temp_variable = { mdr_gas_reason = 2 } mdr_gas_cut_sov_do = yes }
 			}
 		}
 		if = { limit = { NOT = { has_global_flag = mdr_gas_hist_2022b } date > 2022.5.20 date < 2022.9.1 SOV = { has_war_with = UKR } }
 			set_global_flag = mdr_gas_hist_2022b
 			if = { limit = { country_exists = FIN FIN = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				FIN = { set_temp_variable = { mdr_gas_weeks = 9999 } mdr_gas_cut_sov_do = yes }
+				FIN = { set_temp_variable = { mdr_gas_weeks = 9999 } set_temp_variable = { mdr_gas_reason = 2 } mdr_gas_cut_sov_do = yes }
 			}
 		}
 		if = { limit = { NOT = { has_global_flag = mdr_gas_hist_2022c } date > 2022.5.30 date < 2022.10.1 SOV = { has_war_with = UKR } }
 			set_global_flag = mdr_gas_hist_2022c
 			if = { limit = { country_exists = HOL HOL = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				HOL = { set_temp_variable = { mdr_gas_weeks = 9999 } mdr_gas_cut_sov_do = yes }
+				HOL = { set_temp_variable = { mdr_gas_weeks = 9999 } set_temp_variable = { mdr_gas_reason = 2 } mdr_gas_cut_sov_do = yes }
 			}
 			if = { limit = { country_exists = DEN DEN = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				DEN = { set_temp_variable = { mdr_gas_weeks = 9999 } mdr_gas_cut_sov_do = yes }
+				DEN = { set_temp_variable = { mdr_gas_weeks = 9999 } set_temp_variable = { mdr_gas_reason = 2 } mdr_gas_cut_sov_do = yes }
 			}
 		}
 		if = { limit = { NOT = { has_global_flag = mdr_gas_hist_2022d } date > 2022.7.29 date < 2022.11.1 SOV = { has_war_with = UKR } }
 			set_global_flag = mdr_gas_hist_2022d
 			if = { limit = { country_exists = LAT LAT = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				LAT = { set_temp_variable = { mdr_gas_weeks = 9999 } mdr_gas_cut_sov_do = yes }
+				LAT = { set_temp_variable = { mdr_gas_weeks = 9999 } set_temp_variable = { mdr_gas_reason = 2 } mdr_gas_cut_sov_do = yes }
 			}
 		}
 		if = { limit = { NOT = { has_global_flag = mdr_gas_hist_2022e } date > 2022.8.30 date < 2022.12.1 SOV = { has_war_with = UKR } }
 			set_global_flag = mdr_gas_hist_2022e
 			if = { limit = { country_exists = GER GER = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				GER = { set_temp_variable = { mdr_gas_weeks = 9999 } mdr_gas_cut_sov_do = yes }
+				GER = { set_temp_variable = { mdr_gas_weeks = 9999 } set_temp_variable = { mdr_gas_reason = 2 } mdr_gas_cut_sov_do = yes }
 			}
 			if = { limit = { country_exists = AUS AUS = { NOT = { is_subject_of = SOV } NOT = { is_in_faction_with = SOV } } }
-				AUS = { set_temp_variable = { mdr_gas_weeks = 9999 } mdr_gas_cut_sov_do = yes }
+				AUS = { set_temp_variable = { mdr_gas_weeks = 9999 } set_temp_variable = { mdr_gas_reason = 2 } mdr_gas_cut_sov_do = yes }
 			}
 		}
 	}

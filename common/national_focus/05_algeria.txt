@@ -72,7 +72,6 @@ focus_tree = {
 	### PATH 1: BOUTEFLIKA’S HOPE ###
 	focus = {
 		id = ALG_restore_hope
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = algeria_president
@@ -91,7 +90,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { emerging_autocracy_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_autocracy_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ALG_restore_hope"
@@ -163,7 +165,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_eliminate_GIA
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = terrorism
@@ -178,7 +179,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { date > 2002.02.08 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2002.02.08 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ALG_eliminate_GIA"
@@ -305,7 +309,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_election_day
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = election2
@@ -320,7 +323,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_completed_focus = ALG_charter_for_peace
 			has_completed_focus = ALG_eliminate_GIA
 			has_completed_focus = ALG_reintegration_programs
@@ -333,6 +337,8 @@ focus_tree = {
 				}
 				emerging_autocracy_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -358,7 +364,6 @@ focus_tree = {
 	##FLN Win
 	focus = {
 		id = ALG_FLN_path
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = alg_fln
@@ -374,7 +379,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { has_country_flag = ALG_election_pending }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_country_flag = ALG_election_pending 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ALG_FLN_path"
@@ -1782,7 +1790,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_national_reconciliation
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = war_is_over
@@ -1797,12 +1804,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_country_flag = ALG_victims_compensated
 				has_country_flag = ALG_victims_recognized
 				has_country_flag = ALG_victims_ignored
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -4072,7 +4082,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_recover_from_the_war
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = develop_algeria
@@ -4084,12 +4093,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_completed_focus = ALG_restore_hope
 				has_completed_focus = ALG_resist_le_pouvoir
 				has_completed_focus = ALG_military_coup
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -4370,7 +4382,6 @@ focus_tree = {
 # Economic Branch Start
 	focus = {
 		id = ALG_postwar_recovery_program
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sing_on_rise
@@ -4385,9 +4396,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_war = no
 			has_completed_focus = ALG_order_restored_in_algeria
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5505,7 +5519,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_grid_expansion
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = national_grid
@@ -5523,11 +5536,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				386 = { infrastructure < 5 }
 				385 = { infrastructure < 5 }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5809,7 +5825,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_finalize_recovery_phase
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = better_money_on_fire
@@ -5828,11 +5843,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2002.02.08
 			has_stability > 0.65
 			num_of_civilian_factories > 12
 			gdp_per_capita_greater_than_5 = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6071,7 +6089,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_order_restored_in_algeria
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Focus_AUS_lawmaking_leniency
@@ -6088,7 +6105,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_EXPENDITURE }
 
-		available = { date > 2002.02.08 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2002.02.08 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ALG_order_restored_in_algeria"
@@ -11701,7 +11721,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_economy_digital_initiative
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Focus_secret_rearmament
@@ -11716,7 +11735,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		available = { has_completed_focus = ALG_order_restored_in_algeria }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = ALG_order_restored_in_algeria 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ALG_economy_digital_initiative"
@@ -12197,7 +12219,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_algerian_space_programme
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = space_force
@@ -12212,7 +12233,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_EXPENDITURE }
 
-		available = { has_completed_space_program = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_space_program = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ALG_algerian_space_programme"
@@ -12563,7 +12587,6 @@ focus_tree = {
 	# Black Spring – Berber Uprising Path
 	focus = {
 		id = ALG_black_spring
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = araba_focus
@@ -12575,7 +12598,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_POLITICS }
 
-		available = { has_country_flag = ALG_black_spring_triggered }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_country_flag = ALG_black_spring_triggered 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ALG_black_spring executed"
@@ -12601,7 +12627,6 @@ focus_tree = {
 	# PATH 1: AUTONOMY - Compromise with Arrouch Movement
 	focus = {
 		id = ALG_negotiate_with_arrouch
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = meeting
@@ -12620,9 +12645,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_country_flag = ALG_kabyle_autonomy
 			has_stability > 0.40
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -12651,7 +12679,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_recognize_tamazight_2002
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = blr_denied_rus_language
@@ -12666,7 +12693,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INFLUENCE FOCUS_FILTER_STABILITY }
 
-		available = { date > 2002.04.08 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2002.04.08 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ALG_recognize_tamazight_2002"
@@ -12692,7 +12722,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_address_hogra
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = icc_justice_court
@@ -12707,7 +12736,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 
-		available = { has_idea = ALG_berber_right }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_idea = ALG_berber_right 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ALG_address_hogra"
@@ -12798,7 +12830,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_yennayer_national_holiday
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = five_year_plan
@@ -12813,7 +12844,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_STABILITY }
 
-		available = { date > 2017.12.01 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2017.12.01 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ALG_yennayer_national_holiday"
@@ -12837,7 +12871,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_tamazight_official_2016
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = alg_dostor
@@ -12852,7 +12885,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INFLUENCE FOCUS_FILTER_STABILITY }
 
-		available = { date > 2016.02.01 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2016.02.01 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ALG_tamazight_official_2016"
@@ -15031,7 +15067,6 @@ focus_tree = {
 	#####
 	focus = {
 		id = ALG_our_economy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_algerian_industry
@@ -15046,7 +15081,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		available = { has_completed_focus = ALG_order_restored_in_algeria }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = ALG_order_restored_in_algeria 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ALG_our_economy"
@@ -15583,7 +15621,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_chinese_inv
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = prc_sign
 
 		x = 1
@@ -15596,11 +15633,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = CHI
 			NOT = { has_war_with = CHI }
 			CHI = { has_opinion = { target = ALG value > 20 } }
 			has_government = communism
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -15609,11 +15649,6 @@ focus_tree = {
 				NOT = { country_exists = CHI }
 				has_war_with = CHI
 			}
-				# available of its own
-				country_exists = CHI
-			NOT = { has_war_with = CHI }
-			CHI = { has_opinion = { target = ALG value > 20 } }
-			has_government = communism
 		} } } # end 2020
 
 		completion_reward = {
@@ -15776,7 +15811,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_russian_inv
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = russian_cooperation
 
 		x = 0
@@ -15789,11 +15823,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = SOV
 			NOT = { has_war_with = SOV }
 			SOV = { has_opinion = { target = ALG value > 20 } }
 			has_government = communism
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -15802,11 +15839,6 @@ focus_tree = {
 				NOT = { country_exists = SOV }
 				has_war_with = SOV
 			}
-				# available of its own
-				country_exists = SOV
-			NOT = { has_war_with = SOV }
-			SOV = { has_opinion = { target = ALG value > 20 } }
-			has_government = communism
 		} } } # end 2020
 
 		completion_reward = {
@@ -15915,7 +15947,6 @@ focus_tree = {
 
 	focus = {
 		id = ALG_algiers_metro_expansion
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = SOV_i_like_trains
 
 		x = -1
@@ -15931,12 +15962,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = { has_idea = industrial_conglomerates }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_idea = industrial_conglomerates 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { has_idea = industrial_conglomerates }
-				# available of its own
-				has_idea = industrial_conglomerates
 		} } } # end 2020
 
 		completion_reward = {
@@ -17366,7 +17398,6 @@ focus_tree = {
 	#Bouteflika Health Crisis Branch
 	focus = {
 		id = ALG_bouteflika_health_crisis
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = alg_sick
@@ -17378,7 +17409,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = ALG_bouteflika_crisis_unlock_tt
 				has_country_flag = ALG_boteflika
@@ -17388,6 +17420,8 @@ focus_tree = {
 				ruling_only = yes
 			}
 			date > 2013.04.27
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17407,7 +17441,6 @@ focus_tree = {
 	### 2014 ELECTIONS ###
 	focus = {
 		id = ALG_2014_elections
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = elections_rigged
@@ -17422,12 +17455,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2014.04.17
 			custom_trigger_tooltip = {
 				tooltip = ALG_2014_elections_tt
 				power_balance_value = { id = algeria_power_balance value < 0.40 }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17447,7 +17483,6 @@ focus_tree = {
 	### 2014 OIL CRASH ###
 	focus = {
 		id = ALG_2014_oil_crash
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_PER_invite_oil_nations
@@ -17462,7 +17497,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
 
-		available = { has_idea = ALG_2014_oil_crash_idea }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_idea = ALG_2014_oil_crash_idea 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ALG_2014_oil_crash"
@@ -17592,7 +17630,6 @@ focus_tree = {
 	### 2019 ELECTIONS ###
 	focus = {
 		id = ALG_2019_elections
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Election
@@ -17607,7 +17644,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2019.12.1
 			custom_trigger_tooltip = {
 				tooltip = ALG_2019_elections_tt
@@ -17616,6 +17654,8 @@ focus_tree = {
 					power_balance_value = { id = algeria_power_balance value < -0.60 }
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17643,7 +17683,6 @@ focus_tree = {
 	### REFORM PATH - NEW PRESIDENT ###
 	focus = {
 		id = ALG_new_president
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = new_leader
@@ -17659,11 +17698,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = ALG_new_president_tt
 				power_balance_value = { id = algeria_power_balance value > 0.60 }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

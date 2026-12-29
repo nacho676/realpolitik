@@ -2649,7 +2649,6 @@ focus_tree = {
 
 	focus = {
 		id = DEN_refurbish_air_force_officers_school
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_university
@@ -2664,7 +2663,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = { NOT = { has_idea = no_military } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_idea = no_military } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus DEN_refurbish_air_force_officers_school"
@@ -3227,7 +3229,6 @@ focus_tree = {
 
 	focus = {
 		id = DEN_Update_F16
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = fighters
@@ -3250,7 +3251,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			USA = {
 				if = {
 					limit = { has_dlc = "By Blood Alone" }
@@ -3260,6 +3262,8 @@ focus_tree = {
 					has_tech = MR_Fighter3
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -3335,7 +3339,6 @@ focus_tree = {
 
 	focus = {
 		id = DEN_F35_Programme
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = f35
 
 		x = -1
@@ -3356,7 +3359,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 				USA = {
 					has_opinion = {
 						target = DEN
@@ -3370,7 +3374,9 @@ focus_tree = {
 						has_tech = MR_Fighter4
 					}
 				}
-			}
+			
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = {
@@ -3381,20 +3387,6 @@ focus_tree = {
 			else = {
 				has_tech = MR_Fighter4
 			}
-				# available of its own
-				USA = {
-					has_opinion = {
-						target = DEN
-						value > 25
-					}
-					if = {
-						limit = { has_dlc = "By Blood Alone" }
-						has_tech = gen_5_light
-					}
-					else = {
-						has_tech = MR_Fighter4
-					}
-				}
 		} } } # end 2020
 
 		completion_reward = {
@@ -4343,7 +4335,6 @@ focus_tree = {
 
 	focus = {
 		id = DEN_status_of_the_colonies
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = pass_legislation
@@ -4358,7 +4349,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TFV_AUTONOMY }
 
-		available = { 40_percent_government_popularity = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 40_percent_government_popularity = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus DEN_status_of_the_colonies"
@@ -4371,7 +4365,6 @@ focus_tree = {
 
 	focus = {
 		id = DEN_release_the_holdings
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = bread_and_peace
@@ -4394,7 +4387,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TFV_AUTONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				AND = {
 					40_percent_government_popularity = yes
@@ -4404,6 +4398,8 @@ focus_tree = {
 				}
 				date < 2008.11.1
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -4488,7 +4484,6 @@ focus_tree = {
 
 	focus = {
 		id = DEN_greenlandic_referendum
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Denmark_-_Greenland_3
@@ -4503,7 +4498,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TFV_AUTONOMY }
 
-		available = { 40_percent_government_popularity = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 40_percent_government_popularity = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus DEN_greenlandic_referendum"
@@ -8154,7 +8152,6 @@ focus_tree = {
 	###Monarchist Tree
 	focus = {
 		id = DEN_the_queens_truth
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = DEN_king_and_queen
@@ -8169,11 +8166,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				nationalist_monarchists_are_in_power_or_coalition = yes
 				nationalist_right_wing_populists_are_in_power_or_coalition = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -13678,7 +13678,6 @@ focus_tree = {
 	###Western Tree
 	focus = {
 		id = DEN_western_Democracy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = democracy4
@@ -13693,7 +13692,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
 
-		available = { has_elections = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_elections = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus DEN_western_Democracy"
@@ -13728,7 +13730,6 @@ focus_tree = {
 
 	focus = {
 		id = DEN_the_euro_question
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = euro
@@ -13743,7 +13744,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE }
 
-		available = { has_west_aligned_government = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_west_aligned_government = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus DEN_the_euro_question"
@@ -14590,7 +14594,6 @@ focus_tree = {
 
 	focus = {
 		id = DEN_no_industrial_nonsense
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = powerplant
@@ -14613,7 +14616,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = { DEN_right_wing_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ DEN_right_wing_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus DEN_no_industrial_nonsense"

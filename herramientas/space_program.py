@@ -1052,7 +1052,7 @@ def pages(text, panel, picture, button, section, tile, carrier):
         out[f"colony_{b}"] = (c, eff, "", f"check_variable = {{ mdr_space_tier > 0 }} check_variable = {{ mdr_space_page = 8 }} check_variable = {{ mdr_space_colony_view = {view} }} has_country_flag = {p}")
     c = text("mdr_col_none_title", 14, 5, 860, 30, "hoi_24header", "MDR_COL_NONE_TITLE") + text("mdr_col_none_text", 14, 52, 860, 44, "hoi_18mbs", "MDR_COL_NONE_TEXT")
     c += text("mdr_col_none_moon", 14, 112, 860, 24, "hoi_18mbs", "MDR_COL_NONE_MOON") + text("mdr_col_none_mars", 14, 144, 860, 24, "hoi_18mbs", "MDR_COL_NONE_MARS")
-    out["colony_none"] = (c, "", "", "check_variable = { mdr_space_tier > 0 } check_variable = { mdr_space_page = 8 } NOT = { AND = { check_variable = { mdr_space_colony_view = 1 } has_country_flag = mdr_col_moon } AND = { check_variable = { mdr_space_colony_view = 2 } has_country_flag = mdr_col_mars } }")
+    out["colony_none"] = (c, "", "", "check_variable = { mdr_space_tier > 0 } check_variable = { mdr_space_page = 8 } NOT = { OR = { AND = { check_variable = { mdr_space_colony_view = 1 } has_country_flag = mdr_col_moon } AND = { check_variable = { mdr_space_colony_view = 2 } has_country_flag = mdr_col_mars } } }")
     # Guide: the seven steps, each with a shortcut.
     c = text("mdr_space_guide_title", 14, 9, 860, 20, "hoi_16mbs", "MDR_SPACE_GUIDE_INTRO")
     eff, trig = "", ""

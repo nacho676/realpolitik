@@ -2551,7 +2551,6 @@ focus_tree = {
 
 	focus = {
 		id = IND_maluku_militarize_villages
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_military_dictatorship
@@ -2566,7 +2565,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INSURGENCY FOCUS_FILTER_INDUSTRY }
 
-		available = { 636 = { is_owned_and_controlled_by = IND } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 636 = { is_owned_and_controlled_by = IND } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus IND_maluku_militarize_villages"
@@ -3189,7 +3191,6 @@ focus_tree = {
 
 	focus = {
 		id = IND_maluku_all_quiet_for_now
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = white_peace
@@ -3206,7 +3207,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INSURGENCY FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			hidden_trigger = {
 				OR = {
 					has_country_flag = MUS5
@@ -3214,6 +3216,8 @@ focus_tree = {
 					has_country_flag = NEU6
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -7091,7 +7095,6 @@ focus_tree = {
 
 	focus = {
 		id = IND_democrat_party
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = IND_democratic_party
@@ -7106,9 +7109,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_government = neutrality
 			neutrality_neutral_conservatism_are_in_power = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

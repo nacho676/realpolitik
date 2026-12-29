@@ -16,6 +16,9 @@ QUIET = ("Long-form event calls", "pp-malus", "idea-quality", "call-shares-line"
          "identical-influence-params", "Invalid localization_key", "event-option-log", "decision-log", "missing-decision-log", "missing-can-staff-guard", "Duplicated localisation keys", "unguarded-damage", "unguarded-remove-building",
          "Decisions with target_root_trigger/target_trigger but no targets", "Decisions using FROM without a target", "DEAD_HANDLER", "script-unwritten-variable", "duplicate-event-ref", "missing-cross-country-tooltip", "unused-idea",
          "History files with missing technology prerequisites", "History files granting DLC-gated")   # las tecnologias con efecto las entrega mdr_2020_tech.txt al empezar
+# Avisos ya revisados de un solo archivo. En las ramas del arbol generico la plata es un % del PIB, que el validador no sabe si suma o resta: las que gastan
+# llevan el freno de quiebra y las que cobran, un peso mayor (gen_tree de make_generico.py).
+REVIEWED = {("missing-bankruptcy-guard-scripted", "mdr_generico.txt")}
 PARTS = ("common", "events", "history", "interface", "localisation/english", "resources/documentation", "tools", "portraits")
 
 
@@ -61,6 +64,7 @@ def main():
         base = collections.Counter(key(x) for x in issues(W / f"base_{n}.txt")); new = collections.defaultdict(list)
         for x in issues(W / f"ours_{n}.txt"):
             if base[key(x)] > 0: base[key(x)] -= 1
+            elif (str(x.get("category")), Path(str(x.get("file"))).name) in REVIEWED: continue
             elif not str(x.get("category")).startswith(QUIET): new[str(x.get("category"))].append(x)
         if not new: continue
         L += [f"## {n}", ""]

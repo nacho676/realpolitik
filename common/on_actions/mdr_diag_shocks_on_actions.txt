@@ -1,0 +1,64 @@
+# Diagnostic of the debt contagion and the dot-com bubble (make_contagion.py, make_dotcom.py). Only with the diagnostic rule, 2000 start.
+on_actions = {
+	on_daily_USA = {
+		effect = {
+			# Day 172: forces one wave from Argentina. Some victims, never more than four, and none of them can pass it on.
+			if = {
+				limit = {
+					mdr_diag_on = yes
+					NOT = { mdr_start_2020 = yes }
+					check_variable = { global.mdr_diag_days = 172 }
+					country_exists = ARG
+					country_exists = URG
+				}
+				log = "MDR DIAG PRUEBA Contagio: ola desde Argentina"
+				URG = {
+					clr_country_flag = mdr_dcg_hit
+					clr_country_flag = mdr_dcg_source
+					set_variable = { mdr_debt_pct = 83 }
+				}
+				ARG = { mdr_dcg_spread = yes }
+				if = {
+					limit = {
+						check_variable = { mdr_dcg_n > 0 }
+						check_variable = { mdr_dcg_n < 5 }
+						ARG = { any_neighbor_country = { has_country_flag = mdr_dcg_hit } }
+					}
+					log = "MDR DIAG OK Contagio: [?mdr_dcg_n|0] paises golpeados"
+				}
+				else = { log = "MDR DIAG FALLA Contagio: [?mdr_dcg_n|0] paises golpeados" }
+				ARG = {
+					random_neighbor_country = {
+						limit = { has_country_flag = mdr_dcg_hit }
+						mdr_dcg_exposed = yes
+						if = {
+							limit = { check_variable = { mdr_dcg_ok = 0 } }
+							log = "MDR DIAG OK Contagio: el golpeado no se vuelve a golpear"
+						}
+						else = { log = "MDR DIAG FALLA Contagio: un golpeado sigue expuesto" }
+					}
+				}
+			}
+			# Day 299: the bubble burst (March) and Taiwan is on the list. Its wreckage comes 290 days later, around New Year, after the test run.
+			if = {
+				limit = {
+					mdr_diag_on = yes
+					NOT = { mdr_start_2020 = yes }
+					check_variable = { global.mdr_diag_days = 299 }
+				}
+				if = {
+					limit = {
+						has_global_flag = mdr_dot_burst
+						TAI = { has_variable = mdr_dot_exp }
+					}
+					log = "MDR DIAG OK Puntocom: la burbuja pincho"
+				}
+				else_if = {
+					limit = { has_game_rule = { rule = mdr_rule_world_events option = historical } }
+					log = "MDR DIAG FALLA Puntocom: la burbuja no pincho o Taiwan no esta en la lista"
+				}
+				else = { log = "MDR DIAG AVISO Puntocom: todavia sin estallido (fecha al azar)" }
+			}
+		}
+	}
+}

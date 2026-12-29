@@ -112,16 +112,17 @@ mdr_small_price_cap = {
 		if = { limit = { check_variable = { treasury < mdr_pc_floor } } set_variable = { treasury = mdr_pc_floor } }
 	}
 	# The same the other way, 2020 start: one payment of a focus or an event (5 billion for a French base in the Comoros, 2.5 from Iran every month) is
-	# twice the GDP. Savings stop at 61% of GDP, except where they were already large in 2020 (Timor, the Seychelles).
+	# twice the GDP. Savings stop at 61% of GDP, or at what the country already had in August 2020 if that was more (mdr_2020_top: Timor, the Seychelles).
 	if = {
 		limit = {
 			is_ai = yes
 			has_variable = mdr_2020_inc0
-			NOT = { has_country_flag = mdr_2020_saver }
+			OR = { NOT = { has_country_flag = mdr_2020_saver } has_variable = mdr_2020_top }
 			check_variable = { gdp_total < 27 }
 			check_variable = { gdp_total > 0.01 }
 		}
 		set_temp_variable = { mdr_pc_top = { value = gdp_total multiply = 0.61 } }
+		if = { limit = { check_variable = { mdr_2020_top > mdr_pc_top } } set_temp_variable = { mdr_pc_top = mdr_2020_top } }
 		if = { limit = { check_variable = { treasury > mdr_pc_top } } set_variable = { treasury = mdr_pc_top } }
 	}
 }

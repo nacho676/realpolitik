@@ -265,6 +265,8 @@ mdr_food_update_display = {
 		set_variable = { mdr_food_days = mdr_food_stock }
 		divide_variable = { mdr_food_days = mdr_food_need }
 		multiply_variable = { mdr_food_days = 365 }
+		# Five decimals: 50 days came out as 49.9977 and the top bar showed 49.
+		round_variable = mdr_food_days
 	}
 
 	# The game's fuel bar (GFX_topbar_fuel_bar) takes the fill as a percentage. Divided first: big stocks x 100 would overflow.

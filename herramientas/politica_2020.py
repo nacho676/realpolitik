@@ -498,12 +498,12 @@ FOCUS = {
 FOCUS_EVENTS_OK = 'CHI_Form_the_SCO RAJ_BRICS_integer'
 # Arbol generico: por tipo de pais. Medidas corrientes de cualquier gobierno entre 2000 y 2020.
 GENERIC = {
-	'rich5': 'political_reform cabinet_reform international_diplomacy build_primary_schools assure_access_to_education',
-	'rich3': 'political_reform international_diplomacy build_primary_schools',
-	'poor5': 'build_roads build_primary_schools light_industry_investments international_diplomacy army_reform',
-	'poor3': 'build_roads build_primary_schools international_diplomacy',
-	'gulf3': 'political_reform international_diplomacy army_reform',
-	'war3': 'military_emergency army_reform build_roads',
+	'rich5': 'political_reform cabinet_reform international_diplomacy build_primary_schools assure_access_to_education strengthen_government build_roads build_railways build_highways light_industry_investments our_place diplomatic_positions network_infrastructure trade_with_the_neighbors',
+	'rich3': 'political_reform international_diplomacy build_primary_schools cabinet_reform our_place diplomatic_positions build_roads network_infrastructure assure_access_to_education trade_with_the_neighbors',
+	'poor5': 'build_roads build_primary_schools light_industry_investments international_diplomacy army_reform political_reform strengthen_government our_place diplomatic_positions build_railways trade_with_the_neighbors military_exercises network_infrastructure',
+	'poor3': 'build_roads build_primary_schools international_diplomacy political_reform our_place trade_with_the_neighbors',
+	'gulf3': 'political_reform international_diplomacy army_reform cabinet_reform strengthen_government build_roads our_place network_infrastructure light_industry_investments',
+	'war3': 'military_emergency army_reform build_roads political_reform international_diplomacy strengthen_government our_place',
 }
 GENERIC_OF = {
 	'rich5': 'AUS BEL CHL CRO HUN IRE NZL POR SLO SLV',

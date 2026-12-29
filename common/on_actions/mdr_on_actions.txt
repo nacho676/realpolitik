@@ -150,7 +150,7 @@ on_actions = {
 	on_new_term_election = {
 		effect = {
 			# A government that an ultimatum brought in is no longer in the history books: there the votes are counted as they come.
-			if = { limit = { is_ai = yes date < 2030.1.1 NOT = { has_country_flag = mdr_hul_new_gov } NOT = { has_idea = mdr_uld_imposed } } country_event = { id = mdr_ai.3 days = 12 } }
+			if = { limit = { is_ai = yes date < 2030.1.1 NOT = { AND = { original_tag = USA OR = { has_government = nationalist has_government = communism } } } NOT = { has_country_flag = mdr_hul_new_gov } NOT = { has_idea = mdr_uld_imposed } NOT = { AND = { has_country_flag = mdr_gov_recent check_variable = { ruling_party = mdr_gov_slot } } } } country_event = { id = mdr_ai.3 days = 12 } }
 			# 2020 start only: once the vote is counted, the real winner if Millennium Dawn does not know that person.
 			if = { limit = { mdr_start_2020 = yes } country_event = { id = mdr_2020.3 days = 16 } country_event = { id = mdr_2020.3 days = 47 } }
 		}

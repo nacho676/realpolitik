@@ -938,7 +938,6 @@ focus_tree = {
 	### Republican victory
 	focus = {
 		id = USA_focus_2000_republicans
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = USA_republican_party
 
 		x = 5
@@ -951,19 +950,18 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2001.1.20
 			NOT = { has_completed_focus = USA_focus_2000_democrats }
 			western_conservatism_are_in_power = yes
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = {
 			date > 2001.1.20
-			NOT = { has_completed_focus = USA_focus_2000_democrats }
-			western_conservatism_are_in_power = yes
-				# available of its own
-				date > 2001.1.20
 			NOT = { has_completed_focus = USA_focus_2000_democrats }
 			western_conservatism_are_in_power = yes
 		} } } # end 2020
@@ -2232,7 +2230,6 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2007_tax_cuts
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = USA_republican_ideas
@@ -2249,7 +2246,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		available = { date > 2006.12.31 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2006.12.31 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus USA_focus_2007_tax_cuts"
@@ -2387,7 +2387,6 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2009_tax_reforms
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = consumer_goods
@@ -2402,7 +2401,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		available = { date > 2009.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2009.1.1 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus USA_focus_2009_tax_reforms"
@@ -3578,7 +3580,6 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_2014_infrastructure
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = irish_roads
@@ -3594,7 +3595,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		available = { date > 2013.12.31 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2013.12.31 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus USA_focus_2014_infrastructure"
@@ -9606,7 +9610,6 @@ focus_tree = {
 	###Afghanistan Civil War Middle Path
 	focus = {
 		id = USA_focus_indirect_support_of_freedom
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = continuous_boost_freedom
@@ -9621,7 +9624,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_country_flag = USA_country_flag_arms_dealer
 				has_country_flag = USA_country_flag_legal_interventionism
@@ -9633,6 +9637,8 @@ focus_tree = {
 					has_completed_focus = USA_focus_starting_the_war_on_terror
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -9747,7 +9753,6 @@ focus_tree = {
 	###Afghanistan Civil War Right Path
 	focus = {
 		id = USA_focus_starting_the_war_on_terror
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = draw_up_war_plans
@@ -9762,7 +9767,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_country_flag = USA_country_flag_legal_interventionism
 				has_country_flag = USA_country_flag_war_on_terror
@@ -9773,6 +9779,8 @@ focus_tree = {
 					has_completed_focus = USA_focus_arming_our_horse
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -10438,7 +10446,6 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_war_on_terror_phase_two
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = desert_warfare
@@ -10453,7 +10460,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = { date > 2003.3.20 has_country_flag = USA_country_flag_war_on_terror }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2003.3.20 has_country_flag = USA_country_flag_war_on_terror 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus USA_focus_war_on_terror_phase_two"
@@ -11101,7 +11111,6 @@ focus_tree = {
 
 	focus = {
 		id = USA_focus_war_on_terror_policy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = attack_syria
@@ -11116,9 +11125,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_country_flag = USA_country_flag_war_on_terror
 			country_exists = FSA
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

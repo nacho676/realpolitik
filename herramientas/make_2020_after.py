@@ -778,7 +778,7 @@ for p in sorted(glob.glob(f"{MD}/history/states/*.txt")) + sorted(glob.glob(f"{R
 border = [i for i, n in name.items() if owner[i] == "SOV" and re.search(r"Belgorod|Bryansk|Kursk|Voronezh|Rostov|Crimea", n)]
 assert len(border) >= 3, border
 # The borders with NATO asked for as many divisions as a war front: 80 of 191 were at Pskov, Kaliningrad, Leningrad and Murmansk three weeks before the invasion.
-strat = strat.replace("CALM", " ".join(f"ai_strategy = {{ type = front_unit_request tag = {t} value = -71 }}" for t in "EST LAT LIT POL FIN NOR".split()))
+strat = strat.replace("CALM", " ".join(f"ai_strategy = {{ type = front_unit_request tag = {t} value = -71 }}" for t in "EST LAT LIT POL FIN NRY".split()))
 strat = strat.replace("BORDER", " ".join(map(str, sorted(border))))
 m.write("common/ai_strategy/mdr_2020_after.txt", strat, "# 2020 start: fronts that were frozen stay frozen until their real date (AI against AI), and the build-up before February 2022.\n")
 

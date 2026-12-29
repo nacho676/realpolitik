@@ -14,7 +14,7 @@ focus_tree = {
 		}
 	}
 
-	continuous_focus_position = { x = 1888 y = 2128 }
+	continuous_focus_position = { x = 1328 y = 1872 }
 
 	focus = {
 		id = CES_our_state_kaz
@@ -215,7 +215,6 @@ focus_tree = {
 
 	focus = {
 		id = CES_cis_ties
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR original_tag = UZB } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = cis_union
@@ -230,7 +229,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_STABILITY FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR original_tag = UZB } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				country_exists = SOV
 				country_exists = UKR
@@ -240,6 +240,8 @@ focus_tree = {
 				country_exists = LAT
 				country_exists = LIT
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -378,7 +380,6 @@ focus_tree = {
 
 	focus = {
 		id = CES_russian_debt_negotiations
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = russian_ruble
@@ -394,10 +395,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = SOV
 			NOT = { has_war_with = SOV }
 			is_subject = no
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -766,7 +770,6 @@ focus_tree = {
 
 	focus = {
 		id = CES_partner_cis_un
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = align_to_cis
@@ -782,7 +785,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_STABILITY FOCUS_FILTER_TRADE FOCUS_FILTER_INFLUENCE FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = SOV
 			country_exists = BLR
 			NOT = { has_war_with = SOV }
@@ -795,6 +799,8 @@ focus_tree = {
 					has_opinion = { target = ROOT value > 49 }
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -950,7 +956,6 @@ focus_tree = {
 
 	focus = {
 		id = CES_full_eaeu_integr
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = eaeu_union_icon
@@ -966,7 +971,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_STABILITY FOCUS_FILTER_TRADE FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_idea = EUR_idea_eacu_cooperation
 			country_exists = SOV
 			country_exists = BLR
@@ -980,6 +986,8 @@ focus_tree = {
 					has_opinion = { target = ROOT value > 49 }
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1423,7 +1431,6 @@ focus_tree = {
 
 	focus = {
 		id = CES_entering_CSTO
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = csto_nation
 
 		x = 2
@@ -1440,7 +1447,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			is_subject = no
 			country_exists = SOV
 			country_exists = BLR
@@ -1454,24 +1462,12 @@ focus_tree = {
 					has_opinion = { target = ROOT value > 49 }
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { country_exists = SOV }
-				# available of its own
-				is_subject = no
-			country_exists = SOV
-			country_exists = BLR
-			NOT = { has_war_with = SOV }
-			NOT = { has_war_with = BLR }
-			OR = {
-				SOV = {
-					has_opinion = { target = ROOT value > 49 }
-				}
-				BLR = {
-					has_opinion = { target = ROOT value > 49 }
-				}
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -1625,7 +1621,6 @@ focus_tree = {
 
 	focus = {
 		id = CES_raise_from_ash
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR original_tag = UZB } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = raise_from_ash
@@ -1639,13 +1634,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = KAZ original_tag = KYR original_tag = UZB } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_government = fascism
 					has_government = nationalist
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1671,7 +1669,6 @@ focus_tree = {
 
 	focus = {
 		id = CES_establ_absolu_loy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = money_laundering
@@ -1686,13 +1683,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = KAZ } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_government = fascism
 					has_government = nationalist
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1719,7 +1719,6 @@ focus_tree = {
 
 	focus = {
 		id = CES_our_beloved_autocrat_kaz
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = {
@@ -1742,13 +1741,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = KAZ } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_government = fascism
 					has_government = nationalist
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1819,7 +1821,6 @@ focus_tree = {
 
 	focus = {
 		id = CES_empow_famil_mem
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = goal_JAP_immoral_television
@@ -1834,13 +1835,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = KAZ } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_government = fascism
 					has_government = nationalist
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -2002,7 +2006,6 @@ focus_tree = {
 
 	focus = {
 		id = CES_befr_oligrachs
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = BRA_simplify_the_tax_system
@@ -2017,13 +2020,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = KAZ } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_government = fascism
 					has_government = nationalist
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -2045,7 +2051,6 @@ focus_tree = {
 
 	focus = {
 		id = CES_form_new_gov
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = {
@@ -2068,13 +2073,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = KAZ } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_government = fascism
 					has_government = nationalist
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -2096,7 +2104,6 @@ focus_tree = {
 
 	focus = {
 		id = CES_national_consolidation
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = immigration_kommission
@@ -2111,13 +2118,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = KAZ } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_government = fascism
 					has_government = nationalist
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -2303,7 +2313,6 @@ focus_tree = {
 
 	focus = {
 		id = CES_changing_city_names
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = KAZ } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = new_york_night
@@ -2318,13 +2327,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = KAZ } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_government = fascism
 					has_government = nationalist
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

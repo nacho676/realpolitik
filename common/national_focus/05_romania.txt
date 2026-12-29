@@ -88,7 +88,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_hand_against_corruption
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = colonial_crackdown
@@ -104,7 +103,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_CORRUPTION }
 
-		available = { 35_percent_government_popularity = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 35_percent_government_popularity = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_hand_against_corruption executed"
@@ -125,7 +127,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_judicial_transparency
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = judiciary
@@ -140,7 +141,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_CORRUPTION }
 
-		available = { 35_percent_government_popularity = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 35_percent_government_popularity = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_judicial_transparency executed"
@@ -164,7 +168,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_investigate_public_contracts
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = civil_service
@@ -179,7 +182,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_CORRUPTION }
 
-		available = { 35_percent_government_popularity = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 35_percent_government_popularity = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_investigate_public_contracts executed"
@@ -277,7 +283,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_form_the_dna
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = national_anti_corruption_directorate
@@ -292,7 +297,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_CORRUPTION }
 
-		available = { 35_percent_government_popularity = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 35_percent_government_popularity = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_form_the_dna executed"
@@ -690,7 +698,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_social_democratic_party
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = ROM_social_democratic_party
@@ -705,11 +712,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			western_social_democrats_are_in_power = yes
 			NOT = {
 				has_country_flag = ROM_2000_elections
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -2403,7 +2413,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_pnl_economic_reforms
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = BRA_simplify_the_tax_system
@@ -2418,7 +2427,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_liberals_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_liberals_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_pnl_economic_reforms executed"
@@ -2437,7 +2449,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_continue_privatization
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = goal_JAP_valueup
@@ -2452,7 +2463,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_liberals_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_liberals_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_continue_privatization executed"
@@ -2616,7 +2630,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_maintain_the_role_of_the_state
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = BRA_simplify_the_tax_system
@@ -2632,7 +2645,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_liberals_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_liberals_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: done in history in 2020 (make_scenario_2020.py)
 			log = "[GetDateText]: [This.GetName]: focus ROM_maintain_the_role_of_the_state executed"
@@ -2753,7 +2769,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_opening_the_romanian_market
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = liberalization
@@ -2768,7 +2783,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_liberals_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_liberals_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_opening_the_romanian_market executed"
@@ -2787,7 +2805,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_flat_tax_system
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = gen_coins_n
@@ -2802,7 +2819,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_liberals_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_liberals_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_flat_tax_system executed"
@@ -5779,7 +5799,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_pd
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = ROM_democratic_party
@@ -5794,7 +5813,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				neutrality_neutral_conservatism_are_in_power = yes
 				neutrality_neutral_social_are_in_power = yes
@@ -5802,6 +5822,8 @@ focus_tree = {
 			NOT = {
 				has_country_flag = ROM_2000_elections
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6177,7 +6199,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_conservative_branding
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = conservative
@@ -6192,7 +6213,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_conservative_branding executed"
@@ -6211,7 +6235,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_romanian_neoliberalism
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = BRA_economic_liberalization
@@ -6226,7 +6249,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_romanian_neoliberalism executed"
@@ -6244,7 +6270,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_oppose_socialist_dictatorship
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = anti_communism2
@@ -6259,7 +6284,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOCIAL_CONSERVATISM }
 
-		available = { neutrality_neutral_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_oppose_socialist_dictatorship executed"
@@ -6279,7 +6307,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_fight_bloated_bureaucracy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Tear_Paper
@@ -6294,7 +6321,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_fight_bloated_bureaucracy executed"
@@ -6314,7 +6344,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_slash_corporate_taxation
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = BRA_deregulation_new
@@ -6330,7 +6359,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_slash_corporate_taxation executed"
@@ -6351,7 +6383,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_limit_social_spending
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = BRA_cutting_the_red_tape
@@ -6366,7 +6397,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_limit_social_spending executed"
@@ -6386,7 +6420,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_promote_romanian_traditionalism
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Working_Class_Family
@@ -6401,7 +6434,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOCIAL_CONSERVATISM }
 
-		available = { neutrality_neutral_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_promote_romanian_traditionalism executed"
@@ -6420,7 +6456,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_speed_up_privatization
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = sing_on_rise
@@ -6435,7 +6470,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_EXPENDITURE }
 
-		available = { neutrality_neutral_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_speed_up_privatization executed"
@@ -6462,7 +6500,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_hardline_against_immigration
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = anti_immigration1
@@ -6477,7 +6514,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOCIAL_CONSERVATISM }
 
-		available = { neutrality_neutral_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_hardline_against_immigration executed"
@@ -6495,7 +6535,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_condemn_ceausescu
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = anti_communism
@@ -6512,7 +6551,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOCIAL_CONSERVATISM }
 
-		available = { neutrality_neutral_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus ROM_condemn_ceausescu executed"
@@ -8332,7 +8374,6 @@ focus_tree = {
 
 	focus = {
 		id = ROM_death_of_the_king
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = regency
@@ -8345,7 +8386,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { always = no }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ always = no 
+			} # end 2020 available
+		}
 
 		ai_will_do = {
 			base = 10

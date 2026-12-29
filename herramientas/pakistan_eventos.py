@@ -28,8 +28,8 @@ def write():
     E(2, ("Rawalpindi, 27 de diciembre: nada", "Rawalpindi, 27 December: Nothing"),
       ("El acto termina a las cinco y diez. Los inhibidores zumban, la camioneta sale con el techo cerrado y un muchacho con un chaleco pesado se queda mirando desde el parque Liaquat. Lo detienen dos cuadras después. Los diarios del día siguiente hablan del precio de la harina.",
        "The rally ends at ten past five. The jammers hum, the car leaves with its roof shut, and a boy in a heavy waistcoat is left watching from Liaquat Park. He is arrested two streets away. The next day's papers are about the price of flour."),
-      [O(("Benazir gana en febrero", "Benazir wins in February"), "add_stability = 0.05 " + party(PPP, 0.11) + " set_country_flag = mdr_pak_benazir_alive hidden_effect = { country_event = { id = mdr_pakx.31 days = 900 } }", "base = 70"),
-       O(("Gobernará con Sharif, o no gobernará", "She governs with Sharif, or not at all"), "add_stability = 0.07 " + party(PPP, 0.05) + " " + party(PMLN, 0.05) + " add_political_power = -13 set_country_flag = mdr_pak_benazir_alive", "base = 30")], pic=PRO)
+      [O(("Benazir gana en febrero", "Benazir wins in February"), "mdr_gov_pak_benazir = yes add_stability = 0.05 " + party(PPP, 0.11) + " set_country_flag = mdr_pak_benazir_alive hidden_effect = { country_event = { id = mdr_pakx.31 days = 900 } }", "base = 70"),
+       O(("Gobernará con Sharif, o no gobernará", "She governs with Sharif, or not at all"), "mdr_gov_pak_benazir = yes add_stability = 0.07 " + party(PPP, 0.05) + " " + party(PMLN, 0.05) + " add_political_power = -13 set_country_flag = mdr_pak_benazir_alive", "base = 30")], pic=PRO)
     E(31, ("La tercera vez de Benazir", "Benazir's Third Time"),
       ("Tres mandatos, y ninguno terminado. El presidente de la Corte le pide las cuentas suizas, los generales le piden presupuesto y su hijo le pide volver a Oxford. Esta vez, dice ella, se va cuando le toque.",
        "Three terms, and none of them finished. The chief justice wants her Swiss accounts, the generals want their budget and her son wants to go back to Oxford. This time, she says, she will leave when it is time."),

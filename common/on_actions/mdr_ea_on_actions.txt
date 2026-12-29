@@ -1,0 +1,36 @@
+# Europe and NATO react when the United States changes course (mdr_ea.txt).
+on_actions = {
+	# World pass, once a month: the first country to get here does it.
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = mdr_ea_month } }
+				set_global_flag = { flag = mdr_ea_month days = 25 value = 1 }
+				mdr_ea_monthly = yes
+			}
+		}
+	}
+
+	# ROOT declares on FROM. A war nobody provoked counts for three years.
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = { original_tag = USA FROM = { mdr_ea_unprovoked_target = yes } }
+				set_global_flag = { flag = mdr_ea_us_aggression days = 1095 value = 1 }
+				log = "[GetDateText]: MDR EA: Estados Unidos ataca a [From.GetName] sin provocacion"
+			}
+		}
+	}
+
+	# Diagnostics, 2000 start only.
+	on_startup = {
+		effect = {
+			random_country = {
+				if = {
+					limit = { mdr_diag_on = yes NOT = { mdr_start_2020 = yes } country_exists = USA }
+					USA = { country_event = { id = mdr_ea.90 days = 40 } }
+				}
+			}
+		}
+	}
+}

@@ -150,6 +150,7 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.09 }
 			change_relative_party_popularity = yes
 			add_political_power = 31
+			mdr_gov_phi_arroyo = yes
 		}
 		ai_will_do = {
 			base = 40
@@ -211,7 +212,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P4
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Coup02
@@ -219,7 +219,10 @@ focus_tree = {
 		y = 4
 		cost = 10
 		prerequisite = { focus = mdr_phi_P3 }
-		available = { date > 2003.7.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2003.7.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P4"
@@ -230,7 +233,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P5
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_election
@@ -239,7 +241,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_P3 }
 		mutually_exclusive = { focus = mdr_phi_P56 }
-		available = { date > 2004.5.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2004.5.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P5"
@@ -248,6 +253,7 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.05 }
 			change_relative_party_popularity = yes
 			add_political_power = 29
+			mdr_gov_phi_arroyo = yes
 		}
 		ai_will_do = {
 			base = 10
@@ -259,7 +265,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P6
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = elections_rigged
@@ -267,7 +272,10 @@ focus_tree = {
 		y = 5
 		cost = 10
 		prerequisite = { focus = mdr_phi_P5 }
-		available = { date > 2005.6.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2005.6.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P6"
@@ -282,7 +290,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P7
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Execution
@@ -290,7 +297,10 @@ focus_tree = {
 		y = 7
 		cost = 10
 		prerequisite = { focus = mdr_phi_P43 }
-		available = { date > 2006.2.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2006.2.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P7"
@@ -330,7 +340,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P10
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_election
@@ -338,7 +347,10 @@ focus_tree = {
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_phi_P9 }
-		available = { date > 2009.11.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2009.11.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P10"
@@ -354,7 +366,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P11
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Public_Works
@@ -362,7 +373,10 @@ focus_tree = {
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_phi_P5 focus = mdr_phi_P56 }
-		available = { date > 2007.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2007.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P11"
@@ -379,7 +393,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P12
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Election_graphics
@@ -388,7 +401,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_P10 focus = mdr_phi_P57 focus = mdr_phi_P58 }
 		prerequisite = { focus = mdr_phi_P11 }
-		available = { date > 2010.5.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2010.5.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P12"
@@ -397,6 +413,7 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.11 }
 			change_relative_party_popularity = yes
 			add_political_power = 23
+			mdr_gov_phi_noynoy = yes
 		}
 		ai_will_do = {
 			base = 10
@@ -408,7 +425,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P13
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = BLR_Anti_Corruption
@@ -416,7 +432,10 @@ focus_tree = {
 		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_phi_P12 }
-		available = { date > 2010.6.30 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2010.6.30 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P13"
@@ -435,7 +454,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P14
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_court
@@ -443,7 +461,10 @@ focus_tree = {
 		y = 13
 		cost = 10
 		prerequisite = { focus = mdr_phi_P13 }
-		available = { date > 2012.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2012.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P14"
@@ -461,7 +482,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P15
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = MEX_Political_corruption
@@ -469,7 +489,10 @@ focus_tree = {
 		y = 12
 		cost = 10
 		prerequisite = { focus = mdr_phi_P13 }
-		available = { date > 2013.6.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2013.6.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P15"
@@ -694,7 +717,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P24
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Factionalism
@@ -703,7 +725,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_P17 }
 		prerequisite = { focus = mdr_phi_P16 }
-		available = { date > 2016.5.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2016.5.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P24"
@@ -720,7 +745,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P25A
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Fascist_Guy
@@ -729,7 +753,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_P24 }
 		mutually_exclusive = { focus = mdr_phi_P25B focus = mdr_phi_P63 }
-		available = { date > 2016.6.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2016.6.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P25A"
@@ -739,6 +766,7 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.15 }
 			change_relative_party_popularity = yes
 			add_political_power = 37
+			mdr_gov_phi_duterte = yes
 		}
 		ai_will_do = {
 			base = 40
@@ -766,6 +794,7 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.09 }
 			change_relative_party_popularity = yes
 			add_stability = 0.04
+			mdr_gov_phi_roxas = yes
 		}
 		ai_will_do = {
 			base = 4
@@ -824,7 +853,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P28A
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_court
@@ -833,7 +861,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_P25A }
 		mutually_exclusive = { focus = mdr_phi_P68 }
-		available = { date > 2018.3.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2018.3.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P28A"
@@ -848,7 +879,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P29A
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Political_Killing
@@ -856,7 +886,10 @@ focus_tree = {
 		y = 19
 		cost = 10
 		prerequisite = { focus = mdr_phi_P27A }
-		available = { date > 2017.2.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2017.2.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P29A"
@@ -868,7 +901,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P30A
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_controlled_press
@@ -877,7 +909,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_P27A }
 		mutually_exclusive = { focus = mdr_phi_P69 }
-		available = { date > 2020.5.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2020.5.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P30A"
@@ -893,7 +928,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P31A
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_counter_insurgency_icon
@@ -901,7 +935,10 @@ focus_tree = {
 		y = 19
 		cost = 10
 		prerequisite = { focus = mdr_phi_P27A }
-		available = { date > 2020.6.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2020.6.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P31A"
@@ -1096,6 +1133,7 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.14 }
 			change_relative_party_popularity = yes
 			add_political_power = 37
+			mdr_gov_phi_marcos = yes
 		}
 		ai_will_do = {
 			base = 40
@@ -1121,6 +1159,7 @@ focus_tree = {
 			set_temp_variable = { party_popularity_increase = 0.07 }
 			set_temp_variable = { temp_outlook_increase = 0.07 }
 			change_relative_party_popularity = yes
+			mdr_gov_phi_robredo = yes
 		}
 		ai_will_do = {
 			base = 4
@@ -1225,7 +1264,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P40
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Woman
@@ -1233,7 +1271,10 @@ focus_tree = {
 		y = 4
 		cost = 10
 		prerequisite = { focus = mdr_phi_P3 }
-		available = { date > 2009.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2009.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P40"
@@ -1303,7 +1344,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P44
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Execute_Dissidents02
@@ -1311,7 +1351,10 @@ focus_tree = {
 		y = 11
 		cost = 10
 		prerequisite = { focus = mdr_phi_P59 focus = mdr_phi_P60 }
-		available = { date > 2019.12.19 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2019.12.19 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P44"
@@ -1433,7 +1476,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S2
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = peace
@@ -1441,7 +1483,10 @@ focus_tree = {
 		y = 2
 		cost = 10
 		prerequisite = { focus = mdr_phi_S1 }
-		available = { date > 2001.6.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2001.6.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S2"
@@ -1460,7 +1505,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S3
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Intelligence_Gathering
@@ -1468,7 +1512,10 @@ focus_tree = {
 		y = 3
 		cost = 10
 		prerequisite = { focus = mdr_phi_S2 }
-		available = { date > 2001.9.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2001.9.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S3"
@@ -1484,7 +1531,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S4
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_counter_insurgency_icon
@@ -1492,7 +1538,10 @@ focus_tree = {
 		y = 2
 		cost = 10
 		prerequisite = { focus = mdr_phi_S1 }
-		available = { date > 2002.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2002.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S4"
@@ -1505,7 +1554,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S5
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Spy_Sabotage
@@ -1513,7 +1561,10 @@ focus_tree = {
 		y = 3
 		cost = 10
 		prerequisite = { focus = mdr_phi_S4 }
-		available = { date > 2006.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2006.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S5"
@@ -1528,7 +1579,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S6
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_conference
@@ -1536,7 +1586,10 @@ focus_tree = {
 		y = 4
 		cost = 10
 		prerequisite = { focus = mdr_phi_S3 }
-		available = { date > 2008.7.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2008.7.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S6"
@@ -1553,7 +1606,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S7
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Barricade
@@ -1562,7 +1614,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_S6 }
 		mutually_exclusive = { focus = mdr_phi_S42 }
-		available = { date > 2008.8.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2008.8.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S7"
@@ -1580,7 +1635,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S8
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = peace
@@ -1588,7 +1642,10 @@ focus_tree = {
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_phi_S7 focus = mdr_phi_S42 }
-		available = { date > 2010.7.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2010.7.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S8"
@@ -1605,7 +1662,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S9
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Corporatism
@@ -1613,7 +1669,10 @@ focus_tree = {
 		y = 7
 		cost = 10
 		prerequisite = { focus = mdr_phi_S8 }
-		available = { date > 2012.10.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2012.10.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S9"
@@ -1630,7 +1689,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S10
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Tear_Paper
@@ -1638,7 +1696,10 @@ focus_tree = {
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_phi_S9 }
-		available = { date > 2014.3.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2014.3.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S10"
@@ -1655,7 +1716,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S11
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Execute_Dissidents02
@@ -1663,7 +1723,10 @@ focus_tree = {
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_phi_S10 }
-		available = { date > 2015.1.25 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2015.1.25 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S11"
@@ -1700,7 +1763,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S13A
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = election2
@@ -1709,7 +1771,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_S12 }
 		mutually_exclusive = { focus = mdr_phi_S13B }
-		available = { date > 2018.7.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2018.7.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S13A"
@@ -1865,7 +1930,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S20
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Jungle_Ghost
@@ -1873,7 +1937,10 @@ focus_tree = {
 		y = 5
 		cost = 10
 		prerequisite = { focus = mdr_phi_S5 focus = mdr_phi_S25 }
-		available = { date > 2014.7.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2014.7.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S20"
@@ -1886,7 +1953,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S21
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Barricade
@@ -1894,7 +1960,10 @@ focus_tree = {
 		y = 6
 		cost = 10
 		prerequisite = { focus = mdr_phi_S20 }
-		available = { date > 2017.5.23 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2017.5.23 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S21"
@@ -1907,7 +1976,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S22
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Execution
@@ -1915,7 +1983,10 @@ focus_tree = {
 		y = 8
 		cost = 10
 		prerequisite = { focus = mdr_phi_S44 focus = mdr_phi_S45 }
-		available = { date > 2017.5.23 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2017.5.23 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S22"
@@ -1953,7 +2024,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S24
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Soldier_Aiming
@@ -1961,7 +2031,10 @@ focus_tree = {
 		y = 9
 		cost = 10
 		prerequisite = { focus = mdr_phi_S22 }
-		available = { date > 2019.12.31 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2019.12.31 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S24"
@@ -1993,7 +2066,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S26
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Maritime
@@ -2001,7 +2073,10 @@ focus_tree = {
 		y = 5
 		cost = 10
 		prerequisite = { focus = mdr_phi_S25 }
-		available = { date > 2016.6.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2016.6.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S26"
@@ -2033,7 +2108,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S31
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = election2
@@ -2042,7 +2116,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_S30 }
 		mutually_exclusive = { focus = mdr_phi_S32 }
-		available = { date > 2001.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2001.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S31"
@@ -2181,7 +2258,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S38
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Political_Purge
@@ -2189,7 +2265,10 @@ focus_tree = {
 		y = 7
 		cost = 10
 		prerequisite = { focus = mdr_phi_S34 focus = mdr_phi_S47 }
-		available = { date > 2018.12.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2018.12.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S38"
@@ -2418,7 +2497,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_C3
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_offshore_oil_rig
@@ -2426,7 +2504,10 @@ focus_tree = {
 		y = 30
 		cost = 10
 		prerequisite = { focus = mdr_phi_C2 }
-		available = { date > 2001.10.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2001.10.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_C3"
@@ -2441,7 +2522,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_C4
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Secret_Meeting
@@ -2449,7 +2529,10 @@ focus_tree = {
 		y = 30
 		cost = 10
 		prerequisite = { focus = mdr_phi_C2 }
-		available = { date > 2005.3.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2005.3.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_C4"
@@ -2480,7 +2563,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_C6
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Redraw_Borders
@@ -2488,7 +2570,10 @@ focus_tree = {
 		y = 31
 		cost = 10
 		prerequisite = { focus = mdr_phi_C4 }
-		available = { date > 2009.3.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2009.3.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_C6"
@@ -2505,7 +2590,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_C7
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_PHI_gunboat_diplomacy
@@ -2513,7 +2597,10 @@ focus_tree = {
 		y = 32
 		cost = 10
 		prerequisite = { focus = mdr_phi_C6 }
-		available = { date > 2011.3.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2011.3.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_C7"
@@ -2529,7 +2616,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_C8
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Army_Focus_Red02
@@ -2537,7 +2623,10 @@ focus_tree = {
 		y = 33
 		cost = 10
 		prerequisite = { focus = mdr_phi_C7 }
-		available = { date > 2012.4.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2012.4.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_NAVY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_C8"
@@ -2552,7 +2641,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_C9
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_childcare
@@ -2560,7 +2648,10 @@ focus_tree = {
 		y = 35
 		cost = 10
 		prerequisite = { focus = mdr_phi_C30 focus = mdr_phi_C31 }
-		available = { date > 2013.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2013.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_C9"
@@ -2577,7 +2668,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_C10
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Liberty_Calling
@@ -2585,7 +2675,10 @@ focus_tree = {
 		y = 36
 		cost = 10
 		prerequisite = { focus = mdr_phi_C9 }
-		available = { date > 2016.7.12 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2016.7.12 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_C10"
@@ -2792,7 +2885,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_C13B
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Imperial_China_Diplomacy
@@ -2800,7 +2892,10 @@ focus_tree = {
 		y = 39
 		cost = 10
 		prerequisite = { focus = mdr_phi_C12B }
-		available = { date > 2018.6.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2018.6.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_C13B"
@@ -2912,7 +3007,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_C21
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_merchant_fleet
@@ -2920,7 +3014,10 @@ focus_tree = {
 		y = 33
 		cost = 10
 		prerequisite = { focus = mdr_phi_C20 }
-		available = { date > 2006.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2006.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_NAVY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_C21"
@@ -3050,7 +3147,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X2
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_American_Soldier2
@@ -3058,7 +3154,10 @@ focus_tree = {
 		y = 29
 		cost = 10
 		prerequisite = { focus = mdr_phi_X1 }
-		available = { date > 2003.5.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2003.5.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X2"
@@ -3092,7 +3191,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X4
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = coalition_army
@@ -3100,7 +3198,10 @@ focus_tree = {
 		y = 30
 		cost = 10
 		prerequisite = { focus = mdr_phi_X2 }
-		available = { date > 2003.7.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2003.7.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X4"
@@ -3111,7 +3212,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X5
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Republican_Japanese_Diplomacy
@@ -3119,7 +3219,10 @@ focus_tree = {
 		y = 29
 		cost = 10
 		prerequisite = { focus = mdr_phi_X1 }
-		available = { date > 2006.9.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2006.9.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X5"
@@ -3131,7 +3234,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X6
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Naval_Treaty
@@ -3139,7 +3241,10 @@ focus_tree = {
 		y = 29
 		cost = 10
 		prerequisite = { focus = mdr_phi_X1 }
-		available = { date > 2006.12.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2006.12.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X6"
@@ -3174,7 +3279,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X9
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = ExpandTrade
@@ -3182,7 +3286,10 @@ focus_tree = {
 		y = 29
 		cost = 10
 		prerequisite = { focus = mdr_phi_X1 }
-		available = { date > 2007.5.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2007.5.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X9"
@@ -3211,7 +3318,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X11
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_another_money
@@ -3219,7 +3325,10 @@ focus_tree = {
 		y = 30
 		cost = 10
 		prerequisite = { focus = mdr_phi_X6 }
-		available = { date > 2007.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2007.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X11"
@@ -3235,7 +3344,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X12
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Spy_Sabotage
@@ -3243,7 +3351,10 @@ focus_tree = {
 		y = 31
 		cost = 10
 		prerequisite = { focus = mdr_phi_X11 }
-		available = { date > 2007.9.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2007.9.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X12"
@@ -3260,7 +3371,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X13
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = European_Society
@@ -3268,7 +3378,10 @@ focus_tree = {
 		y = 30
 		cost = 10
 		prerequisite = { focus = mdr_phi_X6 }
-		available = { date > 2014.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2014.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X13"
@@ -3340,7 +3453,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X20B
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Austria_Friend
@@ -3349,7 +3461,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_X2 focus = mdr_phi_X3 }
 		mutually_exclusive = { focus = mdr_phi_X20A }
-		available = { date > 2011.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2011.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_FOREIGN_POLICY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X20B"
@@ -3403,7 +3518,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X21B
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Imperial_China_Diplomacy
@@ -3411,7 +3525,10 @@ focus_tree = {
 		y = 31
 		cost = 10
 		prerequisite = { focus = mdr_phi_X20B }
-		available = { date > 2017.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2017.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X21B"
@@ -3423,7 +3540,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X22B
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Colonial_Army
@@ -3431,7 +3547,10 @@ focus_tree = {
 		y = 31
 		cost = 10
 		prerequisite = { focus = mdr_phi_X20B }
-		available = { date > 2020.2.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2020.2.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X22B"
@@ -3586,7 +3705,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_E7
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_nationalisation
@@ -3594,7 +3712,10 @@ focus_tree = {
 		y = 47
 		cost = 10
 		prerequisite = { focus = mdr_phi_E1 }
-		available = { date > 2001.6.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2001.6.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_E7"
@@ -3722,7 +3843,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_E14
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_currency_reforms
@@ -3730,7 +3850,10 @@ focus_tree = {
 		y = 48
 		cost = 10
 		prerequisite = { focus = mdr_phi_E12 }
-		available = { date > 2013.3.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2013.3.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_E14"
@@ -3742,7 +3865,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_E15
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_civil_industry
@@ -3750,7 +3872,10 @@ focus_tree = {
 		y = 49
 		cost = 10
 		prerequisite = { focus = mdr_phi_E14 }
-		available = { date > 2018.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2018.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_E15"
@@ -4084,7 +4209,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_E53
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Farm_national_movement
@@ -4092,7 +4216,10 @@ focus_tree = {
 		y = 49
 		cost = 10
 		prerequisite = { focus = mdr_phi_E69 focus = mdr_phi_E70 }
-		available = { date > 2019.2.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2019.2.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_E53"
@@ -4274,7 +4401,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_D8
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_welfare
@@ -4282,7 +4408,10 @@ focus_tree = {
 		y = 54
 		cost = 10
 		prerequisite = { focus = mdr_phi_D1 }
-		available = { date > 2013.11.8 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2013.11.8 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_D8"
@@ -4373,7 +4502,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_D12
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_mountain_troops
@@ -4381,7 +4509,10 @@ focus_tree = {
 		y = 54
 		cost = 10
 		prerequisite = { focus = mdr_phi_D1 }
-		available = { date > 2013.10.15 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2013.10.15 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_D12"
@@ -4449,7 +4580,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_D20
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = elections4
@@ -4457,7 +4587,10 @@ focus_tree = {
 		y = 54
 		cost = 10
 		prerequisite = { focus = mdr_phi_D1 }
-		available = { date > 2009.10.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2009.10.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ENVIRONMENT FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_D20"
@@ -4487,7 +4620,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_D22
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_electrification
@@ -4495,7 +4627,10 @@ focus_tree = {
 		y = 55
 		cost = 10
 		prerequisite = { focus = mdr_phi_D20 }
-		available = { date > 2008.12.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2008.12.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ENVIRONMENT FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_D22"
@@ -4528,7 +4663,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_D24
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_blue_print
@@ -4536,7 +4670,10 @@ focus_tree = {
 		y = 55
 		cost = 10
 		prerequisite = { focus = mdr_phi_D20 }
-		available = { date > 2017.3.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2017.3.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ENVIRONMENT FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_D24"
@@ -4598,7 +4735,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_D31
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_water_supply
@@ -4606,7 +4742,10 @@ focus_tree = {
 		y = 55
 		cost = 10
 		prerequisite = { focus = mdr_phi_D30 }
-		available = { date > 2008.12.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2008.12.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ENVIRONMENT FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_D31"
@@ -4634,7 +4773,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_D33
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_land_reclamation
@@ -4642,7 +4780,10 @@ focus_tree = {
 		y = 55
 		cost = 10
 		prerequisite = { focus = mdr_phi_D30 }
-		available = { date > 2000.6.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2000.6.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ENVIRONMENT FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_D33"
@@ -4796,7 +4937,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_A11
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Military_Equipment
@@ -4804,7 +4944,10 @@ focus_tree = {
 		y = 55
 		cost = 10
 		prerequisite = { focus = mdr_phi_A2 }
-		available = { date > 2012.12.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2012.12.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MILITARY_LAWS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_A11"
@@ -4821,7 +4964,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_A12
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Military_Equipment
@@ -4829,7 +4971,10 @@ focus_tree = {
 		y = 56
 		cost = 10
 		prerequisite = { focus = mdr_phi_A11 }
-		available = { date > 2013.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2013.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_A12"
@@ -4875,7 +5020,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_A20
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Philippine_Navy
@@ -4883,7 +5027,10 @@ focus_tree = {
 		y = 56
 		cost = 10
 		prerequisite = { focus = mdr_phi_A11 }
-		available = { date > 2011.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2011.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_A20"
@@ -4895,7 +5042,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_A21
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_PHI_the_concrete_battleship
@@ -4903,7 +5049,10 @@ focus_tree = {
 		y = 57
 		cost = 10
 		prerequisite = { focus = mdr_phi_A20 }
-		available = { date > 2020.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2020.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_A21"
@@ -4956,7 +5105,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_A30
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Philippine_Air_Force
@@ -4964,7 +5112,10 @@ focus_tree = {
 		y = 56
 		cost = 10
 		prerequisite = { focus = mdr_phi_A11 }
-		available = { date > 2014.3.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2014.3.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_A30"
@@ -5121,7 +5272,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_A50
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Volunteer_Corps
@@ -5129,7 +5279,10 @@ focus_tree = {
 		y = 56
 		cost = 10
 		prerequisite = { focus = mdr_phi_A3 focus = mdr_phi_A4 }
-		available = { date > 2019.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2019.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MILITARY_LAWS }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_A50"
@@ -5215,7 +5368,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_I3A
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_healthcare
@@ -5224,7 +5376,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_I2 }
 		mutually_exclusive = { focus = mdr_phi_I3B }
-		available = { date > 2012.12.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2012.12.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_I3A"
@@ -5317,7 +5472,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_I12
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Religious_Unity
@@ -5325,7 +5479,10 @@ focus_tree = {
 		y = 64
 		cost = 10
 		prerequisite = { focus = mdr_phi_I10 }
-		available = { date > 2013.2.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2013.2.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_I12"
@@ -5369,7 +5526,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_I20
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_blue_print
@@ -5377,7 +5533,10 @@ focus_tree = {
 		y = 63
 		cost = 10
 		prerequisite = { focus = mdr_phi_I1 }
-		available = { date > 2009.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2009.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_I20"
@@ -5389,7 +5548,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_I21
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_university_1
@@ -5397,7 +5555,10 @@ focus_tree = {
 		y = 64
 		cost = 10
 		prerequisite = { focus = mdr_phi_I20 }
-		available = { date > 2013.5.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2013.5.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_I21"
@@ -5411,7 +5572,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_I22
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_university_2
@@ -5419,7 +5579,10 @@ focus_tree = {
 		y = 65
 		cost = 10
 		prerequisite = { focus = mdr_phi_I21 }
-		available = { date > 2017.8.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2017.8.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_I22"
@@ -5453,7 +5616,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_I31
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_hospital
@@ -5461,7 +5623,10 @@ focus_tree = {
 		y = 65
 		cost = 10
 		prerequisite = { focus = mdr_phi_I53 focus = mdr_phi_I54 }
-		available = { date > 2019.2.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2019.2.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_I31"
@@ -5509,7 +5674,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_I40
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Tourism_is_our_oil
@@ -5517,7 +5681,10 @@ focus_tree = {
 		y = 63
 		cost = 10
 		prerequisite = { focus = mdr_phi_I1 }
-		available = { date > 2012.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2012.1.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_I40"
@@ -5530,7 +5697,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_I41
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_tourism
@@ -5539,7 +5705,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_I40 }
 		mutually_exclusive = { focus = mdr_phi_I59 }
-		available = { date > 2018.4.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2018.4.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_ENVIRONMENT }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_I41"
@@ -5603,7 +5772,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_I45
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Working_Women
@@ -5611,7 +5779,10 @@ focus_tree = {
 		y = 64
 		cost = 10
 		prerequisite = { focus = mdr_phi_I44 }
-		available = { date > 2019.11.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2019.11.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_I45"
@@ -5641,7 +5812,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_I47
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Major_City
@@ -5649,7 +5819,10 @@ focus_tree = {
 		y = 64
 		cost = 10
 		prerequisite = { focus = mdr_phi_I46 }
-		available = { date > 2003.2.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2003.2.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_DIPLOMACY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_I47"
@@ -5715,7 +5888,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P52
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Election
@@ -5724,7 +5896,10 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = mdr_phi_P2A }
 		mutually_exclusive = { focus = mdr_phi_P53 }
-		available = { date > 2001.4.20 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2001.4.20 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P52"
@@ -5778,7 +5953,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P77
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_banks
@@ -5787,7 +5961,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_P3 }
 		mutually_exclusive = { focus = mdr_phi_P78 }
-		available = { date > 2003.7.15 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2003.7.15 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P77"
@@ -5850,6 +6027,7 @@ focus_tree = {
 			add_stability = -0.02
 			add_political_power = 17
 			country_event = { id = mdr_phix.3 days = 700 }
+			mdr_gov_phi_poe = yes
 		}
 		ai_will_do = {
 			base = 1
@@ -5880,6 +6058,7 @@ focus_tree = {
 			change_relative_party_popularity = yes
 			set_temp_variable = { temp_change = -3 }
 			PHI_change_strength_of_npa = yes
+			mdr_gov_phi_poe = yes
 		}
 		ai_will_do = {
 			base = 1
@@ -5913,6 +6092,7 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.05 }
 			change_relative_party_popularity = yes
 			add_political_power = -19
+			mdr_gov_phi_noli = yes
 		}
 		ai_will_do = {
 			base = 1
@@ -5924,7 +6104,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P54
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = accept_treaty
@@ -5933,7 +6112,10 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = mdr_phi_P7 }
 		mutually_exclusive = { focus = mdr_phi_P55 }
-		available = { date > 2007.10.25 has_completed_focus = mdr_phi_P52 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2007.10.25 has_completed_focus = mdr_phi_P52 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P54"
@@ -6008,7 +6190,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P60
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Pawns
@@ -6017,7 +6198,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_P10 }
 		mutually_exclusive = { focus = mdr_phi_P59 }
-		available = { date > 2009.12.4 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2009.12.4 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P60"
@@ -6040,7 +6224,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P61
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Election
@@ -6049,7 +6232,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_P15 }
 		mutually_exclusive = { focus = mdr_phi_P62 }
-		available = { date > 2014.6.6 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2014.6.6 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P61"
@@ -6125,6 +6311,7 @@ focus_tree = {
 			set_temp_variable = { temp_outlook_increase = 0.03 }
 			change_relative_party_popularity = yes
 			increase_economic_growth = yes
+			mdr_gov_phi_grace = yes
 		}
 		ai_will_do = {
 			base = 1
@@ -6137,7 +6324,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_P75
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Transport_Helicopter
@@ -6146,7 +6332,10 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = mdr_phi_P25A focus = mdr_phi_P25B focus = mdr_phi_P63 }
 		mutually_exclusive = { focus = mdr_phi_P76 }
-		available = { date > 2016.11.18 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2016.11.18 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_P75"
@@ -6589,7 +6778,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S45
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Firebombing
@@ -6598,7 +6786,10 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = mdr_phi_S21 }
 		mutually_exclusive = { focus = mdr_phi_S44 }
-		available = { date > 2017.6.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2017.6.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S45"
@@ -6615,7 +6806,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S46
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Outside_Aid
@@ -6623,7 +6813,10 @@ focus_tree = {
 		y = 5
 		cost = 5
 		prerequisite = { focus = mdr_phi_S35 }
-		available = { date > 2016.8.22 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2016.8.22 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S46"
@@ -6637,7 +6830,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_S47
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Tear_Paper
@@ -6646,7 +6838,10 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = mdr_phi_S46 }
 		mutually_exclusive = { focus = mdr_phi_S48 }
-		available = { date > 2017.11.23 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2017.11.23 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_S47"
@@ -6741,7 +6936,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_C30
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = refuse_treaty2
@@ -6750,7 +6944,10 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = mdr_phi_C8 }
 		mutually_exclusive = { focus = mdr_phi_C31 }
-		available = { date > 2012.6.15 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2012.6.15 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_NAVY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_C30"
@@ -6796,7 +6993,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_C37
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Pawns
@@ -6805,7 +7001,10 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = mdr_phi_C12B }
 		mutually_exclusive = { focus = mdr_phi_C38 }
-		available = { date > 2019.6.9 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2019.6.9 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_C37"
@@ -6951,7 +7150,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_C40
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = 350_ship_navy
@@ -6960,7 +7158,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_C21 }
 		mutually_exclusive = { focus = mdr_phi_C41 }
-		available = { date > 2022.3.8 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2022.3.8 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_NAVY FOCUS_FILTER_ECONOMY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_C40"
@@ -7005,7 +7206,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X29
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_government
@@ -7014,7 +7214,10 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = mdr_phi_X12 }
 		mutually_exclusive = { focus = mdr_phi_X30 }
-		available = { date > 2007.10.2 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2007.10.2 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_CORRUPTION }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X29"
@@ -7114,7 +7317,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X33
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_airport_icon
@@ -7123,7 +7325,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_X14 }
 		mutually_exclusive = { focus = mdr_phi_X34 }
-		available = { date > 2018.2.12 country_exists = KUW }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2018.2.12 country_exists = KUW 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X33"
@@ -7299,7 +7504,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_X42
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Church_icon
@@ -7307,7 +7511,10 @@ focus_tree = {
 		y = 30
 		cost = 5
 		prerequisite = { focus = mdr_phi_X2 }
-		available = { date > 2018.12.11 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2018.12.11 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_X42"
@@ -7390,7 +7597,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_E69
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Loadsamoney
@@ -7399,7 +7605,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_E50 }
 		mutually_exclusive = { focus = mdr_phi_E70 }
-		available = { date > 2008.4.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2008.4.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_E69"
@@ -7463,7 +7672,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_E71
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Farm_national_movement
@@ -7472,7 +7680,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_E50 }
 		mutually_exclusive = { focus = mdr_phi_E72 }
-		available = { date > 2011.11.22 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2011.11.22 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_E71"
@@ -7706,7 +7917,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_D36
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Danger_Focus_Alt2
@@ -7715,7 +7925,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_D14 }
 		mutually_exclusive = { focus = mdr_phi_D37 }
-		available = { date > 2020.1.12 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2020.1.12 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ENVIRONMENT }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_D36"
@@ -8043,7 +8256,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_I51
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = refuse_treaty2
@@ -8052,7 +8264,10 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = mdr_phi_I12 }
 		mutually_exclusive = { focus = mdr_phi_I52 }
-		available = { date > 2013.2.26 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2013.2.26 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_DIPLOMACY FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_I51"
@@ -8091,7 +8306,6 @@ focus_tree = {
 
 	focus = {
 		id = mdr_phi_I53
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = alg_judge
@@ -8100,7 +8314,10 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = mdr_phi_I30 }
 		mutually_exclusive = { focus = mdr_phi_I54 }
-		available = { date > 2017.12.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2017.12.1 
+			} # end 2020 available
+		}
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus mdr_phi_I53"

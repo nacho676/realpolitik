@@ -149,7 +149,8 @@ mdr_2020_eco_recalculate = {
 	if = { limit = { check_variable = { gdp_total < 27 } NOT = { has_country_flag = mdr_small_economy } }
 		set_variable = { mdr_2020_inc0 = additional_income_rate }
 		set_temp_variable = { mdr_sm_max = { value = gdp_total multiply = 0.31 } }
-		if = { limit = { check_variable = { treasury > mdr_sm_max } } set_country_flag = mdr_2020_saver }
+		# Already above that: the country keeps what it had, and no more (San Marino, 1.1 on a GDP of 1.8, piled up to 8.7 with no limit at all).
+		if = { limit = { check_variable = { treasury > mdr_sm_max } } set_country_flag = mdr_2020_saver set_variable = { mdr_2020_top = treasury } }
 	}
 	# Without this the jump from 2000 would count as growth and inflation of the first quarter.
 	set_variable = { last_quarter_gdp_total = gdp_total }

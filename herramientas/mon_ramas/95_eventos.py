@@ -20,8 +20,8 @@ EVENTS = [
   ("El Partido del Pueblo arrasa", "The People's Party Sweeps the Board"),
   ("El 2 de julio de 2000 el Partido Revolucionario del Pueblo ganó 72 de los 76 escaños del Gran Jural del Estado, la mayor victoria desde 1992. El primer ministro Nambaryn Enkhbayar, de 52 años, prometió continuar la transición sin los vaivenes de la coalición democrática de 1996 a 2000, que había cambiado cuatro primeros ministros. La oposición quedó reducida a cuatro bancas y denunció que el sistema mayoritario por distrito había convertido el 52% de los votos en el 95% de los escaños. El gobierno tiene que decidir cómo usar tanto poder.",
    "On 2 July 2000 the Mongolian People's Revolutionary Party won 72 of the 76 seats in the State Great Khural, its biggest victory since 1992. Prime Minister Nambaryn Enkhbayar, 52, promised to continue the transition without the churn of the 1996-2000 democratic coalition, which had gone through four prime ministers. The opposition was cut to four seats and complained that the first-past-the-post districts had turned about 52% of the vote into 95% of the seats. The government must decide how to use so much power."),
-  [("Gobernar con toda la mayoría.", "Govern with the full majority.", ["add_political_power = 29", "add_stability = 0.03", "XPARTY_MPP_0.05"], True),
-   ("Abrir las comisiones a la oposición.", "Open the committees to the opposition.", ["add_political_power = -13", "add_stability = 0.04", "XPARTY_DP_0.04"], False)]),
+  [("Gobernar con toda la mayoría.", "Govern with the full majority.", ["mdr_gov_mon_enkhbayar = yes", "add_political_power = 29", "add_stability = 0.03", "XPARTY_MPP_0.05"], True),
+   ("Abrir las comisiones a la oposición.", "Open the committees to the opposition.", ["mdr_gov_mon_enkhbayar = yes", "add_political_power = -13", "add_stability = 0.04", "XPARTY_DP_0.04"], False)]),
 
  (6, "S1", "GFX_eth_famine_strikes",
   ("Tres inviernos de dzud", "Three Winters of Dzud"),
@@ -35,7 +35,7 @@ EVENTS = [
   ("Un parlamento empatado", "A Tied Parliament"),
   ("En las elecciones del 27 de junio de 2004 el Partido del Pueblo obtuvo 36 escaños y la Coalición Democrática Patria, 34, de 76. Seis bancas quedaron en manos de independientes y de partidos chicos, y nadie tenía mayoría. Tras semanas de negociación, en agosto se acordó un gobierno de gran coalición con Tsakhiagiin Elbegdorj, del Partido Democrático, como primer ministro. Es la primera vez desde 1990 que los dos bloques gobiernan juntos.",
    "At the 27 June 2004 election the People's Party won 36 seats and the Motherland Democratic Coalition 34 of 76. Six seats went to independents and small parties and nobody had a majority. After weeks of haggling, a grand coalition was agreed in August with Tsakhiagiin Elbegdorj of the Democratic Party as prime minister. It is the first time since 1990 that the two blocs govern together."),
-  [("Gran coalición con Elbegdorj de primer ministro.", "Grand coalition with Elbegdorj as prime minister.", ["add_stability = 0.03", "add_political_power = 17", "XPARTY_DP_0.04", "XPARTY_MPP_-0.03"], True),
+  [("Gran coalición con Elbegdorj de primer ministro.", "Grand coalition with Elbegdorj as prime minister.", ["mdr_gov_mon_elbegdorj_pm = yes", "add_stability = 0.03", "add_political_power = 17", "XPARTY_DP_0.04", "XPARTY_MPP_-0.03"], True),
    ("Un gobierno en minoría del Partido del Pueblo.", "A People's Party minority government.", ["add_political_power = 23", "add_stability = -0.04", "XPARTY_MPP_0.03"], False),
    ("Convocar elecciones nuevas.", "Call fresh elections.", ["add_stability = -0.06", "add_political_power = -23"], False)]),
 
@@ -43,14 +43,14 @@ EVENTS = [
   ("Cae la coalición", "The Coalition Falls"),
   ("En enero de 2006 los ministros del Partido del Pueblo renunciaron en bloque y el gobierno de Elbegdorj cayó tras solo 17 meses, con un parlamento que no volvió a reunir mayoría para él. El 25 de enero Miyeegombyn Enkhbold, jefe del partido y alcalde de Ulán Bator, juró como primer ministro con el apoyo del presidente Enkhbayar. Los demócratas hablaron de golpe parlamentario y llevaron miles de personas a la plaza Sükhbaatar. El Gran Jural espera una señal del gabinete.",
    "In January 2006 the People's Party ministers resigned together and Elbegdorj's government fell after only 17 months, with a parliament that no longer gave him a majority. On 25 January Miyeegombyn Enkhbold, party chairman and mayor of Ulaanbaatar, was sworn in as prime minister with President Enkhbayar's backing. The Democrats called it a parliamentary coup and brought thousands to Sükhbaatar Square. The Great Khural awaits a signal from the cabinet."),
-  [("Aceptar el regreso del Partido del Pueblo.", "Accept the People's Party's return.", ["XPARTY_MPP_0.05", "XPARTY_DP_-0.04", "add_stability = -0.02", "add_political_power = 17"], True),
+  [("Aceptar el regreso del Partido del Pueblo.", "Accept the People's Party's return.", ["mdr_gov_mon_enkhbayar = yes", "XPARTY_MPP_0.05", "XPARTY_DP_-0.04", "add_stability = -0.02", "add_political_power = 17"], True),
    ("Defender al gobierno de Elbegdorj.", "Defend Elbegdorj's government.", ["XPARTY_DP_0.05", "add_stability = -0.05", "add_political_power = -17"], False)]),
 
  (9, "P17", "GFX_senegal_elections",
   ("Elbegdorj gana la presidencia", "Elbegdorj Wins the Presidency"),
   ("El 24 de mayo de 2009 Tsakhiagiin Elbegdorj, del Partido Democrático, venció al presidente Enkhbayar por 51,2% a 47,4% y recuperó la presidencia para su partido por primera vez desde 1997. Enkhbayar reconoció la derrota esa misma noche, algo que muchos no esperaban después de los disturbios de 2008. Años más tarde, en 2012, sería condenado a cuatro años de prisión por corrupción. El resultado cierra la etapa de dominio del Partido del Pueblo sobre ambos cargos.",
    "On 24 May 2009 Tsakhiagiin Elbegdorj of the Democratic Party beat President Enkhbayar 51.2% to 47.4% and won the presidency back for his party for the first time since 1997. Enkhbayar conceded that same night, which many had not expected after the 2008 riots. Years later, in 2012, he would be sentenced to four years in prison for corruption. The result ends the People's Party's grip on both offices."),
-  [("Reconocer el resultado.", "Recognise the result.", ["add_stability = 0.03", "XPARTY_DP_0.05", "add_political_power = 11"], True),
+  [("Reconocer el resultado.", "Recognise the result.", ["mdr_gov_mon_elbegdorj = yes", "add_stability = 0.03", "XPARTY_DP_0.05", "add_political_power = 11"], True),
    ("Impugnar el escrutinio.", "Contest the count.", ["add_stability = -0.05", "XPARTY_MPP_0.03", "add_political_power = 23"], False)]),
 
  (10, "E2", "GFX_treaty",
@@ -100,8 +100,8 @@ EVENTS = [
   ("La elección presidencial de 2021", "The 2021 Presidential Election"),
   ("El 9 de junio de 2021 Ukhnaagiin Khürelsükh, ex primer ministro del Partido Popular, ganó la presidencia con cerca de 72% de los votos. La reforma constitucional de 2019 había limitado el cargo a un solo mandato de seis años, y el opositor Sodnomzundui Erdene llegó segundo con un 20%. La participación fue de solo 60% por la pandemia y el desencanto. Khürelsükh prometió un nuevo comienzo contra la corrupción.",
    "On 9 June 2021 Ukhnaagiin Khürelsükh, a former People's Party prime minister, won the presidency with about 72% of the vote. The 2019 constitutional amendment had limited the office to a single six-year term, and the opposition's Sodnomzundui Erdene came second with about 20%. Turnout was only 60% amid the pandemic and disillusion. Khürelsükh promised a fresh start against corruption."),
-  [("Respaldar a Khürelsükh.", "Back Khürelsükh.", ["XPARTY_MPP_0.05", "add_political_power = 23", "add_stability = 0.02"], True),
-   ("Respaldar al candidato opositor.", "Back the opposition candidate.", ["XPARTY_DP_0.05", "add_stability = -0.03", "add_political_power = -11"], False)]),
+  [("Respaldar a Khürelsükh.", "Back Khürelsükh.", ["mdr_gov_mon_khurelsukh = yes", "XPARTY_MPP_0.05", "add_political_power = 23", "add_stability = 0.02"], True),
+   ("Respaldar al candidato opositor.", "Back the opposition candidate.", ["mdr_gov_mon_khurelsukh = yes", "XPARTY_DP_0.05", "add_stability = -0.03", "add_political_power = -11"], False)]),
 
  (17, "X39", "GFX_SOV_eurasian_union",
   ("Putin en Ulán Bator", "Putin in Ulaanbaatar"),

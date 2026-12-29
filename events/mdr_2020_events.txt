@@ -10,6 +10,8 @@ country_event = {
 
 	immediate = {
 		log = "[GetDateText]: [This.GetName]: mdr_2020.1 executed"
+		# Millennium Dawn's month counter: its own start-up sets January after ours, so August has to go in again here.
+		if = { limit = { date < 2020.9.1 } set_variable = { global.month = 8 } }
 		mdr_2020_subjects_repair = yes
 		mdr_2020_tension_check = yes
 		mdr_2020_politics_repair = yes

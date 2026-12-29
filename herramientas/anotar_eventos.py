@@ -50,3 +50,6 @@ for f in sorted(glob.glob(MOD + '/events/mdr_*.txt')):
 	if put:
 		open(f, 'w', encoding='utf-8', newline='').write(s.replace('\n', nl)); total += len(put); print(f'{os.path.basename(f)}: {len(put)}')
 print(f'{total} lineas de registro agregadas')
+# Regenerating brings back the wide pictures: put the right size again.
+import imagenes_eventos
+imagenes_eventos.fix()

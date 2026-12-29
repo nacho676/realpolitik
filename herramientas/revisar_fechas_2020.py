@@ -2,7 +2,7 @@
 
 Run from anywhere: python herramientas/revisar_fechas_2020.py   (writes herramientas/fechas_2020.md)
 Read only. A comparison is safe when it cannot run ("date < past day"), when its own limit also closes before the start, when the same limit
-asks for a flag that the 2020 start sets, when it only weighs a choice (AI, focus, technology) or when REVIEWED explains it. The rest is PENDIENTE.
+asks for a flag that the 2020 start sets, when the same limit only runs in the 2000 start, when it only weighs a choice (AI, focus, technology) or when REVIEWED explains it. The rest is PENDIENTE.
 """
 import re
 import sys
@@ -20,7 +20,8 @@ MUTED = {'mdr_treaties_historical': 'corre silenciado al empezar', 'mdr_straits_
 REVIEWED = {
     'mdr_00_core.txt': {'mdr_weekly_global': 'COVID: ventana cerrada en junio de 2020; el modo dinamico exige NOT mdr_covid_launched y la marca la pone el inicio'},
     'mdr_real_economy.txt': {'mdr_real_economy_lock': 'espera hasta el 13 de septiembre de 2020 en este inicio'},
-    'mdr_partitions.txt': {'*': 'reparaciones sin ventana (Chechenia, Kurdistan, maoistas): solo actuan si el mapa las pide; Taliban excluido en este inicio'},
+    'mdr_dsi.txt': {'mdr_dsi_case_try': 'desinformacion: casos conocidos, solo al empezar una campana; la de Estados Unidos de noviembre de 2020 es posterior al inicio'},
+    'mdr_partitions.txt': {'*':'reparaciones sin ventana (Chechenia, Kurdistan, maoistas): solo actuan si el mapa las pide; Taliban excluido en este inicio'},
     'mdr_scandals.txt': {'mdr_scandal_monthly': 'azar mensual sin fecha propia (0,7 % por mes)'},
     'mdr_refugees.txt': {'mdr_ref_monthly_world': 'olas nuevas por guerra o hambre: cada pais en crisis tiene su espera (mdr_ref_src_cd)'},
     **{f'mdr_{k}.txt': {f'mdr_{k}_ai_vote': 'peso del voto de la IA', f'mdr_{k}_ai_table': 'solo propone lo que falta; lo anterior a 2020 ya esta en vigor (mdr_orgs_2020)',
@@ -38,12 +39,21 @@ REVIEWED = {
     'mdr_debt.txt': {'mdr_debt_confidence': 'puntos de confianza vigentes en cada fecha: no dispara nada'},
     'mdr_gas_events.txt': {'*': 'peso de la IA'},
     'mdr_2020_after_on_actions.txt': {'*': 'entrada del calendario de guerras: solo en la partida que empieza en 2000'},
+    **{f: {'*': 'eleccion de 2000 y Al Gore: solo en la partida que empieza en 2000 (mdr_gore_on_actions.txt)'} for f in ('mdr_gore.txt', 'mdr_gore_events.txt', 'mdr_gore_on_actions.txt', 'mdr_diag_gore.txt', 'mdr_diag_gore_on_actions.txt')},
     'mdr_911.txt': {'*': 'ventana cerrada en septiembre de 2001'},
+    'mdr_gov_gen.txt': {f'mdr_gov_{k}': 'gobierno de un arbol (gobiernos.py): solo corre desde un enfoque o un evento; la fecha es el piso, no dispara nada'
+                        for k in ('pak_imran', 'pak_kayani', 'tai_tsai', 'saf_ramaphosa')},
 }
+OLD_START = re.compile(r'NOT = \{ (?:mdr_start_2020 = yes|has_start_date > 2020\.1\.1) \}')
 PASSIVE = ('ai_will_do', 'ai_chance', 'ai_weight', 'mean_time_to_happen', 'modifier', 'completion_reward')
 PASSIVE_DIRS = ('national_focus', 'technologies', 'ai_strategy', 'ai_strategy_plans', 'scripted_triggers', 'scripted_localisation', 'scripted_guis',
                 'ideas', 'ai_equipment', 'military_industrial_organization', 'special_projects', 'bookmarks')
 TOKEN = re.compile(r'"[^"]*"|#[^\n]*|[{}=<>]|[^\s{}=<>#"]+|\n')
+
+
+def only_2000(block):
+    """True when the limit itself (not a branch of an OR) rules out the 2020 start."""
+    return any(block.count('{', 0, m.start()) == block.count('}', 0, m.start()) for m in OLD_START.finditer(block))
 
 
 def flags_set():
@@ -132,6 +142,8 @@ def main():
                     why = 'archivo propio del inicio de 2020'
                 elif 'decisions/' in rel:
                     why = 'decision: habilita un boton, no dispara nada'
+                elif only_2000(block):
+                    why = 'solo corre en el inicio de 2000'
                 if not why:
                     why = 'PENDIENTE'
                     pending.append(f'{rel}:{line} [{top}] date {op} {".".join(map(str, day))}')

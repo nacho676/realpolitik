@@ -3011,7 +3011,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_debt_mounts
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_crisis
@@ -3024,11 +3023,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = GRE_debt_mounts_req_tt
 				check_variable = { GRE_unified_debt_ratio > 0.9 }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -3127,7 +3129,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_convert_to_euro
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = back_todrachma
@@ -3142,7 +3143,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		available = { NOT = { has_idea = euro } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_idea = euro } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_convert_to_euro"
@@ -4232,7 +4236,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_resolution_crisis
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_prosperity2
@@ -4247,13 +4250,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = GRE_debt_crisis_experienced_tt
 				has_country_flag = GRE_debt_crisis_experienced
 			}
 			interest_rate_lower_than_8 = yes
 			gdp_debt_ratio_lower_50 = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -4918,7 +4924,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_piraeus
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = dangerous_deal2
 
 		x = -3
@@ -4931,12 +4936,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = { country_exists = CHI }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ country_exists = CHI 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { country_exists = CHI }
-				# available of its own
-				country_exists = CHI
 		} } } # end 2020
 
 		completion_reward = {
@@ -5062,7 +5068,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_golden_visa_deals
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = classic_liberal_economy
@@ -5077,9 +5082,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			nationalist_fascist_are_in_power = no
 			emerging_communist_state_are_in_power = no
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8844,7 +8852,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_dominant_party
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = diplomatic_treaty
@@ -8873,11 +8880,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				emerging_anarchist_communism_are_in_power = yes
 				western_conservatism_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8895,7 +8905,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_new_democracy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = new_democracy
@@ -8935,7 +8944,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_new_democracy"
@@ -9031,7 +9043,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_economic_liberalism
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_banks
@@ -9046,7 +9057,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_economic_liberalism"
@@ -9068,7 +9082,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_anti_migration_policies
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = anti_immigration2
@@ -9083,7 +9096,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_anti_migration_policies"
@@ -9100,7 +9116,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_counter_radicals
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = gunpoint_diplomacy
@@ -9115,7 +9130,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_counter_radicals"
@@ -9142,7 +9160,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_increase_corruption_measures
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = dangerous_deal2
@@ -9157,7 +9174,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_increase_corruption_measures"
@@ -9174,7 +9194,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_decrease_taxes
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = consumer_goods
@@ -9189,7 +9208,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_decrease_taxes"
@@ -9212,7 +9234,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_reinforce_justice
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = neutrality
@@ -9227,7 +9248,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_reinforce_justice"
@@ -9244,7 +9268,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_increase_industrial_privatization
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = industry_democratic
@@ -9261,7 +9284,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_EXPENDITURE }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus GRE_increase_industrial_privatization"
@@ -10484,7 +10510,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_eastmed_trilateral
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_israel
 
 		x = 2
@@ -10497,22 +10522,20 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				country_exists = ISR
 				country_exists = CYP
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = {
 			NOT = { country_exists = ISR }
 			NOT = { country_exists = CYP }
-				# available of its own
-				OR = {
-				country_exists = ISR
-				country_exists = CYP
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -10688,7 +10711,6 @@ focus_tree = {
 
 	focus = {
 		id = GRE_3plus1_dialogue
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_america
 
 		x = -1
@@ -10702,9 +10724,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = USA
 			USA = { is_subject = no }
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -10713,9 +10738,6 @@ focus_tree = {
 				NOT = { country_exists = USA }
 				USA = { is_subject = yes }
 			}
-				# available of its own
-				country_exists = USA
-			USA = { is_subject = no }
 		} } } # end 2020
 
 		completion_reward = {

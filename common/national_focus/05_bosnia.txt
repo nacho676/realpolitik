@@ -10,7 +10,7 @@ focus_tree = {
 		}
 	}
 
-	continuous_focus_position = { x = 448 y = 1488 }
+	continuous_focus_position = { x = 1312 y = 1488 }
 	shared_focus = USoE001
 	shared_focus = POTEF001
 
@@ -178,7 +178,6 @@ focus_tree = {
 
 	focus = {
 		id = BOS_combine_the_armies
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = military_deal
@@ -194,7 +193,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = { hidden_trigger = { NOT = { has_country_flag = civil_war_focus } } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ hidden_trigger = { NOT = { has_country_flag = civil_war_focus } } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus BOS_combine_the_armies"
@@ -426,7 +428,6 @@ focus_tree = {
 
 	focus = {
 		id = BOS_detain_ratko_mladic
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = ratko_mladic_jail
@@ -443,7 +444,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			hidden_trigger = { NOT = { has_country_flag = civil_war_focus } }
 			OR = {
 				BOS_bosniak_attitude_friendly_trigger = yes
@@ -453,6 +455,8 @@ focus_tree = {
 				BOS_srpska_attitude_friendly_trigger = yes
 				BOS_srpska_attitude_loyal_trigger = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6058,7 +6062,6 @@ focus_tree = {
 	###########
 	focus = {
 		id = BOS_bosnian_elections
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = BOS_econ
@@ -6070,12 +6073,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			hidden_trigger = { NOT = { has_country_flag = civil_war_focus } }
 			custom_trigger_tooltip = {
 				tooltip = BOS_bosnian_elections_crisis_gate_tt
 				has_idea = BOS_financial_crisis
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6100,7 +6106,6 @@ focus_tree = {
 
 	focus = {
 		id = BOS_post_war_effort
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = gold_standard
@@ -6112,7 +6117,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_COUNTER_DEBUFF }
 
-		available = { hidden_trigger = { NOT = { has_country_flag = civil_war_focus } } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ hidden_trigger = { NOT = { has_country_flag = civil_war_focus } } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus BOS_post_war_effort"
@@ -6590,7 +6598,6 @@ focus_tree = {
 
 	focus = {
 		id = BOS_the_state
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = problem_bosnia
@@ -6605,7 +6612,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_POLITICAL }
 
-		available = { hidden_trigger = { NOT = { has_country_flag = civil_war_focus } } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ hidden_trigger = { NOT = { has_country_flag = civil_war_focus } } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus BOS_the_state"
@@ -7067,7 +7077,6 @@ focus_tree = {
 
 	focus = {
 		id = BOS_post_war_clean_up
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = production2
@@ -7082,7 +7091,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_COUNTER_DEBUFF FOCUS_FILTER_ECONOMY }
 
-		available = { hidden_trigger = { NOT = { has_country_flag = civil_war_focus } } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ hidden_trigger = { NOT = { has_country_flag = civil_war_focus } } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus BOS_post_war_clean_up"
@@ -7991,7 +8003,6 @@ focus_tree = {
 
 	focus = {
 		id = BOS_reform_agenda_adoption
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = association_agreement
@@ -8006,7 +8017,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EUROPEAN_UNION }
 
-		available = { hidden_trigger = { NOT = { has_country_flag = civil_war_focus } } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ hidden_trigger = { NOT = { has_country_flag = civil_war_focus } } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus BOS_reform_agenda_adoption"

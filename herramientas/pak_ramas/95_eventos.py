@@ -9,7 +9,7 @@ event(2, "GFX_generic_soldiers", "Tres de noviembre", "The Third of November",
       "With the Court about to rule against his re-election, Musharraf can declare a state of emergency, or accept the ruling and call elections.",
       [dict(es="Declarar el estado de emergencia.", en="Declare a state of emergency.", eff=["add_political_power = 37", "add_stability = -0.05", "add_timed_idea = { idea = mdr_pak_emergency_2007 days = 150 }"], ai=7),
        dict(es="Aceptar el fallo y convocar elecciones.", en="Accept the ruling and call elections.", eff=["add_political_power = -11", "add_stability = 0.02"], ai=3)])
-event(3, "GFX_generic_labor_crowd", "Rawalpindi, 27 de diciembre", "Rawalpindi, 27 December",
+event(3, "GFX_politics_protest", "Rawalpindi, 27 de diciembre", "Rawalpindi, 27 December",
       "Benazir Bhutto murió en un atentado al terminar un acto electoral. Las ciudades de Sindh arden y el PPP queda en manos de su viudo y su hijo de 19 años.",
       "Benazir Bhutto was killed in an attack as she left an election rally. Sindh's cities burn and the PPP passes to her widower and her 19-year-old son.",
       [dict(es="Pakistán llora.", en="Pakistan mourns.", eff=["add_stability = -0.07", "set_temp_variable = { party_index = 3 }\n\t\tset_temp_variable = { party_popularity_increase = 0.09 }\n\t\tset_temp_variable = { temp_outlook_increase = 0.09 }\n\t\tchange_relative_party_popularity = yes"], ai=1)])
@@ -34,7 +34,7 @@ event(8, "GFX_event_news_binladen", "Operación en Abbottabad", "The Abbottabad 
       "American helicopters flew in without warning and killed bin Laden a kilometre from the Kakul military academy. The world asks what the ISI knew.",
       [dict(es="Protestar por la violación de soberanía.", en="Protest the violation of sovereignty.", eff=["add_war_support = 0.05", "add_political_power = 11", "if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_neg_25 } } }"], ai=6),
        dict(es="Callar y subrayar la cooperación.", en="Stay quiet and stress cooperation.", eff=["add_stability = -0.03", "if = { limit = { country_exists = USA } USA = { add_opinion_modifier = { target = ROOT modifier = mdr_pak_rel_15 } } }"], ai=3)])
-event(9, "GFX_generic_labor_crowd", "Peshawar: la escuela del ejército", "Peshawar: the Army School",
+event(9, "GFX_generic_soldiers", "Peshawar: la escuela del ejército", "Peshawar: the Army School",
       "Siete atacantes del TTP mataron a 149 personas, 132 de ellas alumnos. Todo el país está en duelo y los partidos piden un plan común.",
       "Seven TTP attackers killed 149 people, 132 of them pupils. The whole country mourns and the parties call for a joint plan.",
       [dict(es="Levantar la moratoria de la pena de muerte y crear tribunales militares.", en="Lift the death-penalty moratorium and create military courts.", eff=["add_stability = 0.04", "add_war_support = 0.05", "set_country_flag = mdr_pak_nap_adopted", "add_political_power = 17"], ai=8),

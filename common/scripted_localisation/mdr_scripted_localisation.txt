@@ -1,4 +1,6 @@
-# Top bar ammunition, like the game's fuel: "Full", days until full, or days until empty in red; the amount when balanced.
+# Top bar ammunition, like the game's fuel: "Full" in green at the top, "0" in red when empty,
+# days until empty in red or until full in green (as the game's fuel), the amount when the pace is
+# too slow to count (over 999 days) or when the stores are over a million boxes.
 defined_text = {
 	name = mdr_ammo_topbar_text
 	text = {
@@ -6,11 +8,15 @@ defined_text = {
 		localization_key = MDR_AMMO_TOPBAR_FULL
 	}
 	text = {
-		trigger = { check_variable = { mdr_ammo_net_k < 0 } }
+		trigger = { check_variable = { mdr_ammo_k < 0.5 } }
+		localization_key = MDR_AMMO_TOPBAR_EMPTY
+	}
+	text = {
+		trigger = { check_variable = { mdr_ammo_net_k < 0 } check_variable = { mdr_ammo_eta_days < 1000 } }
 		localization_key = MDR_AMMO_TOPBAR_EMPTYING
 	}
 	text = {
-		trigger = { check_variable = { mdr_ammo_net_k > 0 } }
+		trigger = { check_variable = { mdr_ammo_net_k > 0 } check_variable = { mdr_ammo_eta_days < 1000 } }
 		localization_key = MDR_AMMO_TOPBAR_FILLING
 	}
 	text = {
@@ -22,7 +28,9 @@ defined_text = {
 	}
 }
 
-# Top bar food: days of consumption in storage, red while part of the need goes unmet.
+# Top bar food, like the game's fuel: days of consumption in storage, green while growing and red
+# while falling, red while part of the need goes unmet, "Full" in green when the stores are full,
+# "0" in red when empty, and the amount when the days would be over 999.
 defined_text = {
 	name = mdr_food_topbar_text
 	text = {
@@ -33,6 +41,26 @@ defined_text = {
 			}
 		}
 		localization_key = MDR_FOOD_TOPBAR_LOW
+	}
+	text = {
+		trigger = { check_variable = { mdr_food_capacity > 0 } NOT = { check_variable = { mdr_food_stock < mdr_food_capacity } } }
+		localization_key = MDR_FOOD_TOPBAR_FULL
+	}
+	text = {
+		trigger = { check_variable = { mdr_food_stock < 0.5 } }
+		localization_key = MDR_FOOD_TOPBAR_EMPTY
+	}
+	text = {
+		trigger = { check_variable = { mdr_food_days > 999 } }
+		localization_key = MDR_FOOD_TOPBAR_STEADY
+	}
+	text = {
+		trigger = { check_variable = { mdr_food_gain_k < 0 } }
+		localization_key = MDR_FOOD_TOPBAR_FALLING
+	}
+	text = {
+		trigger = { check_variable = { mdr_food_gain_k > 0 } }
+		localization_key = MDR_FOOD_TOPBAR_RISING
 	}
 	text = {
 		localization_key = MDR_FOOD_TOPBAR_DAYS
@@ -158,12 +186,20 @@ defined_text = {
 	text = { localization_key = MDR_SHOCK_CAUSE_21 }
 }
 
-# Ammunition tooltip: when the stores fill up or run dry at today's pace.
+# Ammunition tooltip: when the stores fill up or run dry at today's pace ("steady" when that is over 999 days).
 defined_text = {
 	name = mdr_ammo_eta_text
 	text = {
 		trigger = { NOT = { check_variable = { mdr_ammo_k < mdr_ammo_capacity_k } } NOT = { check_variable = { mdr_ammo_net_k < 0 } } }
 		localization_key = MDR_AMMO_ETA_FULL
+	}
+	text = {
+		trigger = { check_variable = { mdr_ammo_k < 0.5 } }
+		localization_key = MDR_AMMO_ETA_ZERO
+	}
+	text = {
+		trigger = { check_variable = { mdr_ammo_eta_days > 999 } }
+		localization_key = MDR_AMMO_ETA_STEADY
 	}
 	text = {
 		trigger = { check_variable = { mdr_ammo_net_k < 0 } }

@@ -1,0 +1,19 @@
+# China weak enough for Taiwan to try to go back (focus mdr_twn_D42). Scope: any country.
+mdr_twn_window = {
+	CHI = {
+		OR = {
+			has_civil_war = yes
+			has_war = yes
+			has_stability < 0.42
+			has_idea = recession
+			has_idea = depression
+			has_active_mission = bankruptcy_incoming_collapse
+			has_country_flag = mdr_twn_unrest
+		}
+	}
+}
+
+# The AI only tries it on the Republic of Taiwan road (game rule), never on the historical one.
+mdr_twn_path_allows_war = {
+	has_global_flag = mdr_path_twn_independencia
+}

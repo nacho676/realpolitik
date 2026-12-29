@@ -16,11 +16,60 @@ mdr_twn_cross_strait_accord = {
 		add_stability = -0.03
 	}
 }
+# Retaking the mainland: a real war. It only opens with China in trouble (mdr_twn_window, focus D42).
 mdr_twn_retake_mainland = {
 	if = {
-		limit = { NOT = { has_global_flag = mdr_twn_retake_done } }
+		limit = { NOT = { has_global_flag = mdr_twn_retake_done } country_exists = CHI NOT = { has_war_with = CHI } }
 		set_global_flag = mdr_twn_retake_done
-		add_war_support = 0.1
+		set_country_flag = mdr_twn_retake_war
+		add_war_support = 0.13
 		add_stability = -0.05
+		add_timed_idea = { idea = mdr_twn_glory days = 540 }
+		CHI = { add_timed_idea = { idea = mdr_twn_chi_broken days = 540 } }
+		# Already fighting someone else, or split in two: the collapse is worse and the rising is bigger.
+		if = {
+			limit = { CHI = { OR = { has_war = yes has_civil_war = yes } } }
+			set_temp_variable = { mdr_twn_rising = 8 }
+			CHI = { add_timed_idea = { idea = mdr_twn_chi_collapse days = 365 } }
+		}
+		else = { set_temp_variable = { mdr_twn_rising = 4 } }
+		# The garrison of Fujian changes sides before the first shot: a beachhead across the Strait.
+		if = {
+			limit = { 537 = { is_owned_by = CHI is_controlled_by = CHI } }
+			transfer_state = 537
+			537 = { set_state_controller_to = ROOT }
+			division_template = {
+				name = "Voluntarios de Fujian"
+				regiments = {
+					Mot_Inf_Bat = { x = 0 y = 0 }
+					Mot_Inf_Bat = { x = 0 y = 1 }
+					Mot_Inf_Bat = { x = 0 y = 2 }
+					Mot_Inf_Bat = { x = 1 y = 0 }
+					Mot_Inf_Bat = { x = 1 y = 1 }
+					Mot_Inf_Bat = { x = 1 y = 2 }
+				}
+			}
+			for_loop_effect = {
+				end = mdr_twn_rising
+				537 = {
+					create_unit = {
+						division = "division_template = \"Voluntarios de Fujian\" start_experience_factor = 0.3 start_equipment_factor = 0.8"
+						owner = ROOT
+					}
+				}
+			}
+		}
+		# No ultimatum or General Assembly vote over a civil war the powers never admitted was closed.
+		set_country_flag = { flag = mdr_ult_hit days = 365 value = 1 }
+		declare_war_on = { target = CHI type = annex_everything }
+		CHI = { country_event = { id = mdr_twnx.61 hours = 6 } }
+		if = { limit = { country_exists = USA NOT = { tag = USA } } USA = { country_event = { id = mdr_twnx.60 days = 2 } } }
 	}
+}
+
+# Scope Taiwan: China capitulated to us (or to our side). Nothing is left to carve at a peace table.
+mdr_twn_mainland_falls = {
+	annex_country = { target = CHI transfer_troops = no }
+	clr_country_flag = mdr_twn_retake_war
+	country_event = { id = mdr_twnx.62 }
 }

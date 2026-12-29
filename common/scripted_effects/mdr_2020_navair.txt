@@ -6,7 +6,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = ABK }
 		ABK = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 5 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ABK alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 5 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ABK alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ABK alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ABK" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -14,7 +15,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = AFG }
 		AFG = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 44 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AFG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 44 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AFG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 19 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AFG alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: AFG" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -23,7 +25,8 @@ mdr_2020_navair_check = {
 		AGL = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AGL flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 118 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AGL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 118 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AGL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 52 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AGL alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: AGL" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -32,7 +35,8 @@ mdr_2020_navair_check = {
 		ALG = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 18 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ALG flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 201 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ALG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 201 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ALG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 89 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ALG alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ALG" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -41,7 +45,8 @@ mdr_2020_navair_check = {
 		ARG = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 10 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ARG flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 74 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ARG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 74 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ARG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 32 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ARG alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ARG" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -49,7 +54,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = ARM }
 		ARM = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 34 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ARM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 34 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ARM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 14 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ARM alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ARM" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -58,7 +64,8 @@ mdr_2020_navair_check = {
 		AST = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 31 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AST flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 236 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AST alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 236 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AST alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 104 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AST alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: AST" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -66,7 +73,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = AUS }
 		AUS = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 36 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AUS alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 36 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AUS alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 15 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AUS alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: AUS" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -75,7 +83,8 @@ mdr_2020_navair_check = {
 		AZE = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AZE flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 65 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AZE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 65 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AZE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 28 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: AZE alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: AZE" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -83,7 +92,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = BAH }
 		BAH = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BAH alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BAH alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BAH alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BAH" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -92,7 +102,8 @@ mdr_2020_navair_check = {
 		BAN = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 15 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BAN flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 74 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BAN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 74 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BAN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 32 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BAN alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BAN" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -101,7 +112,8 @@ mdr_2020_navair_check = {
 		BEL = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 7 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BEL flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 82 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BEL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 82 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BEL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 36 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BEL alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BEL" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -109,7 +121,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = BEN }
 		BEN = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BEN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BEN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BEN alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BEN" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -117,7 +130,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = BFA }
 		BFA = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BFA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BFA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BFA alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BFA" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -126,7 +140,8 @@ mdr_2020_navair_check = {
 		BHR = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BHR flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 35 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BHR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 35 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BHR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 15 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BHR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BHR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -134,7 +149,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = BLR }
 		BLR = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 121 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BLR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 121 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BLR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 53 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BLR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BLR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -142,7 +158,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = BLZ }
 		BLZ = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BLZ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BLZ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BLZ alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BLZ" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -150,7 +167,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = BOL }
 		BOL = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 24 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BOL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 24 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BOL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 10 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BOL alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BOL" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -158,7 +176,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = BOS }
 		BOS = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BOS alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BOS alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BOS alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BOS" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -166,7 +185,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = BOT }
 		BOT = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 23 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BOT alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 23 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BOT alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 9 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BOT alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BOT" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -175,7 +195,8 @@ mdr_2020_navair_check = {
 		BRA = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 22 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BRA flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 339 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BRA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 339 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BRA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 150 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BRA alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BRA" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -184,7 +205,8 @@ mdr_2020_navair_check = {
 		BRM = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 12 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BRM flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 147 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BRM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 147 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BRM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 65 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BRM alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BRM" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -193,7 +215,8 @@ mdr_2020_navair_check = {
 		BRU = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BRU flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BRU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BRU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BRU alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BRU" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -202,7 +225,8 @@ mdr_2020_navair_check = {
 		BUL = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BUL flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 28 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BUL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 28 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BUL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 12 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: BUL alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: BUL" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -211,7 +235,8 @@ mdr_2020_navair_check = {
 		CAM = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CAM flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CAM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CAM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CAM alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: CAM" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -220,7 +245,8 @@ mdr_2020_navair_check = {
 		CAN = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 24 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CAN flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 177 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CAN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 177 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CAN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 78 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CAN alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: CAN" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -228,7 +254,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = CBD }
 		CBD = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 5 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CBD alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 5 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CBD alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CBD alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: CBD" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -236,7 +263,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = CDI }
 		CDI = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CDI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CDI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CDI alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: CDI" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -244,7 +272,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = CHA }
 		CHA = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 12 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CHA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 12 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CHA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 5 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CHA alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: CHA" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -253,7 +282,8 @@ mdr_2020_navair_check = {
 		CHI = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 186 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CHI flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2380 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CHI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2380 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CHI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1057 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CHI alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: CHI" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -262,7 +292,8 @@ mdr_2020_navair_check = {
 		CHL = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 14 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CHL flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 101 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CHL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 101 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CHL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 44 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CHL alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: CHL" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -270,7 +301,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = CNG }
 		CNG = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CNG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CNG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CNG alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: CNG" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -279,7 +311,8 @@ mdr_2020_navair_check = {
 		COL = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 9 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: COL flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 89 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: COL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 89 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: COL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 39 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: COL alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: COL" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -288,7 +321,8 @@ mdr_2020_navair_check = {
 		CRO = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CRO flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 26 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CRO alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 26 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CRO alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 11 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CRO alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: CRO" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -297,7 +331,8 @@ mdr_2020_navair_check = {
 		CUB = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CUB flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 46 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CUB alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 46 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CUB alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 20 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CUB alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: CUB" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -306,7 +341,8 @@ mdr_2020_navair_check = {
 		CYP = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CYP flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CYP alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CYP alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CYP alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: CYP" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -314,7 +350,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = CZE }
 		CZE = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 40 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CZE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 40 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CZE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 17 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: CZE alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: CZE" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -323,7 +360,8 @@ mdr_2020_navair_check = {
 		DEN = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 9 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: DEN flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 66 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: DEN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 66 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: DEN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 29 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: DEN alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: DEN" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -331,7 +369,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = DJI }
 		DJI = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: DJI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: DJI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: DJI alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: DJI" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -339,7 +378,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = DOM }
 		DOM = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: DOM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: DOM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: DOM alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: DOM" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -347,7 +387,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = DRC }
 		DRC = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: DRC alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: DRC alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: DRC alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: DRC" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -356,7 +397,8 @@ mdr_2020_navair_check = {
 		ECU = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ECU flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 34 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ECU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 34 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ECU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 14 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ECU alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ECU" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -365,7 +407,8 @@ mdr_2020_navair_check = {
 		EGU = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: EGU flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 7 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: EGU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 7 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: EGU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: EGU alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: EGU" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -374,7 +417,8 @@ mdr_2020_navair_check = {
 		EGY = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 21 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: EGY flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 481 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: EGY alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 481 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: EGY alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 213 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: EGY alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: EGY" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -382,7 +426,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = ELS }
 		ELS = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 13 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ELS alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 13 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ELS alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 5 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ELS alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ELS" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -391,7 +436,8 @@ mdr_2020_navair_check = {
 		ENG = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 63 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ENG flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 287 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ENG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 287 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ENG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 127 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ENG alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ENG" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -399,7 +445,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = ERI }
 		ERI = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 14 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ERI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 14 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ERI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 5 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ERI alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ERI" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -408,7 +455,8 @@ mdr_2020_navair_check = {
 		EST = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: EST flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: EST alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: EST alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: EST alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: EST" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -416,7 +464,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = ETH }
 		ETH = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 46 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ETH alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 46 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ETH alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 20 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ETH alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ETH" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -425,7 +474,8 @@ mdr_2020_navair_check = {
 		FIN = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 10 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: FIN flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 99 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: FIN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 99 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: FIN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 43 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: FIN alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: FIN" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -434,7 +484,8 @@ mdr_2020_navair_check = {
 		FRA = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 50 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: FRA flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 367 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: FRA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 367 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: FRA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 162 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: FRA alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: FRA" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -443,7 +494,8 @@ mdr_2020_navair_check = {
 		GAB = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GAB flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GAB alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GAB alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GAB alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: GAB" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -452,7 +504,8 @@ mdr_2020_navair_check = {
 		GAH = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GAH flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GAH alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GAH alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GAH alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: GAH" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -460,7 +513,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = GEO }
 		GEO = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 15 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GEO alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 15 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GEO alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GEO alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: GEO" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -469,7 +523,8 @@ mdr_2020_navair_check = {
 		GER = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 26 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GER flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 269 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GER alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 269 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GER alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 119 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GER alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: GER" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -478,7 +533,8 @@ mdr_2020_navair_check = {
 		GRE = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 32 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GRE flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 229 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GRE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 229 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GRE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 101 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GRE alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: GRE" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -486,7 +542,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = GUA }
 		GUA = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GUA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GUA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GUA alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: GUA" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -494,7 +551,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = GUI }
 		GUI = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GUI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GUI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GUI alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: GUI" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -502,7 +560,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = GUY }
 		GUY = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GUY alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GUY alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: GUY alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: GUY" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -519,7 +578,8 @@ mdr_2020_navair_check = {
 		HOL = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 19 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HOL flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 76 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HOL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 76 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HOL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 33 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HOL alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: HOL" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -527,7 +587,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = HON }
 		HON = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 18 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HON alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 18 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HON alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 7 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HON alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: HON" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -536,7 +597,8 @@ mdr_2020_navair_check = {
 		HOR = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HOR flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 50 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HOR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 50 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HOR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 21 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HOR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: HOR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -544,7 +606,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = HUN }
 		HUN = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 15 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HUN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 15 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HUN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: HUN alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: HUN" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -552,7 +615,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = ICE }
 		ICE = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ICE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ICE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ICE alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ICE" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -561,7 +625,8 @@ mdr_2020_navair_check = {
 		IND = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 45 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: IND flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 152 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: IND alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 152 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: IND alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 67 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: IND alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: IND" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -570,7 +635,8 @@ mdr_2020_navair_check = {
 		IRE = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: IRE flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: IRE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: IRE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: IRE alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: IRE" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -579,7 +645,8 @@ mdr_2020_navair_check = {
 		IRQ = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: IRQ flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 99 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: IRQ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 99 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: IRQ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 43 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: IRQ alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: IRQ" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -588,7 +655,8 @@ mdr_2020_navair_check = {
 		ISR = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 13 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ISR flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 339 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ISR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 339 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ISR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 150 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ISR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ISR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -597,7 +665,8 @@ mdr_2020_navair_check = {
 		ITA = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 33 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ITA flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 297 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ITA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 297 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ITA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 131 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ITA alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ITA" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -605,7 +674,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = JAM }
 		JAM = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: JAM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: JAM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: JAM alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: JAM" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -614,7 +684,8 @@ mdr_2020_navair_check = {
 		JAP = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 65 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: JAP flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 412 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: JAP alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 412 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: JAP alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 182 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: JAP alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: JAP" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -622,7 +693,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = JOR }
 		JOR = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 60 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: JOR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 60 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: JOR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 26 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: JOR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: JOR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -631,7 +703,8 @@ mdr_2020_navair_check = {
 		KAZ = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KAZ flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 122 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KAZ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 122 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KAZ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 53 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KAZ alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: KAZ" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -640,7 +713,8 @@ mdr_2020_navair_check = {
 		KEN = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KEN flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 35 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KEN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 35 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KEN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 15 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KEN alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: KEN" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -649,7 +723,8 @@ mdr_2020_navair_check = {
 		KOR = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 63 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KOR flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 549 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KOR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 549 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KOR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 243 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KOR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: KOR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -658,7 +733,8 @@ mdr_2020_navair_check = {
 		KUW = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KUW flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 62 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KUW alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 62 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KUW alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 27 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KUW alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: KUW" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -666,7 +742,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = KYR }
 		KYR = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KYR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KYR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: KYR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: KYR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -674,7 +751,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = LAO }
 		LAO = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 10 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LAO alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 10 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LAO alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LAO alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: LAO" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -683,7 +761,8 @@ mdr_2020_navair_check = {
 		LAT = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LAT flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LAT alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LAT alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LAT alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: LAT" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -692,7 +771,8 @@ mdr_2020_navair_check = {
 		LBA = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LBA flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 35 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LBA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 35 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LBA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 15 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LBA alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: LBA" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -700,7 +780,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = LEB }
 		LEB = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LEB alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LEB alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LEB alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: LEB" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -709,7 +790,8 @@ mdr_2020_navair_check = {
 		LIT = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LIT flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LIT alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LIT alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LIT alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: LIT" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -717,7 +799,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = LUX }
 		LUX = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 14 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LUX alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 14 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LUX alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 5 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: LUX alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: LUX" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -725,7 +808,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = MAD }
 		MAD = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAD alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAD alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAD alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: MAD" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -733,7 +817,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = MAL }
 		MAL = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 5 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 5 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAL alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: MAL" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -742,7 +827,8 @@ mdr_2020_navair_check = {
 		MAU = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAU flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 5 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 5 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAU alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: MAU" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -751,7 +837,8 @@ mdr_2020_navair_check = {
 		MAY = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 14 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAY flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 77 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAY alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 77 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAY alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 33 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MAY alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: MAY" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -760,7 +847,8 @@ mdr_2020_navair_check = {
 		MEX = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 17 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MEX flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 142 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MEX alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 142 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MEX alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 62 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MEX alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: MEX" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -768,7 +856,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = MLD }
 		MLD = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MLD alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MLD alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MLD alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: MLD" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -777,7 +866,8 @@ mdr_2020_navair_check = {
 		MLT = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MLT flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MLT alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MLT alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MLT alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: MLT" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -785,7 +875,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = MLV }
 		MLV = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MLV alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MLV alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MLV alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: MLV" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -801,7 +892,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = MON }
 		MON = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MON alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MON alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MON alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: MON" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -810,7 +902,8 @@ mdr_2020_navair_check = {
 		MOR = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MOR flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 127 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MOR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 127 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MOR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 56 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MOR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: MOR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -818,7 +911,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = MOZ }
 		MOZ = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MOZ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MOZ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MOZ alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: MOZ" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -827,7 +921,8 @@ mdr_2020_navair_check = {
 		MRT = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MRT flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MRT alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MRT alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: MRT alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: MRT" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -836,7 +931,8 @@ mdr_2020_navair_check = {
 		NAM = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NAM flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 11 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NAM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 11 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NAM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NAM alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: NAM" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -844,7 +940,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = NEP }
 		NEP = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NEP alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NEP alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NEP alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: NEP" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -852,7 +949,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = NGR }
 		NGR = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NGR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NGR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NGR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: NGR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -860,7 +958,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = NIC }
 		NIC = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NIC alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NIC alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NIC alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: NIC" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -869,7 +968,8 @@ mdr_2020_navair_check = {
 		NIG = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NIG flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 48 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NIG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 48 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NIG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 21 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NIG alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: NIG" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -878,7 +978,8 @@ mdr_2020_navair_check = {
 		NKO = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 39 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NKO flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 625 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NKO alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 625 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NKO alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 277 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NKO alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: NKO" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -887,7 +988,8 @@ mdr_2020_navair_check = {
 		NRY = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 13 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NRY flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 94 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NRY alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 94 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NRY alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 41 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NRY alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: NRY" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -896,7 +998,8 @@ mdr_2020_navair_check = {
 		NZL = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NZL flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 18 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NZL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 18 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NZL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 7 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: NZL alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: NZL" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -905,7 +1008,8 @@ mdr_2020_navair_check = {
 		OMA = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 7 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: OMA flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 65 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: OMA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 65 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: OMA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 28 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: OMA alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: OMA" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -914,7 +1018,8 @@ mdr_2020_navair_check = {
 		PAK = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 18 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PAK flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 560 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PAK alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 560 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PAK alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 248 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PAK alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: PAK" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -922,7 +1027,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = PAN }
 		PAN = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PAN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PAN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PAN alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: PAN" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -930,7 +1036,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = PAP }
 		PAP = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PAP alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PAP alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PAP alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: PAP" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -938,7 +1045,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = PAR }
 		PAR = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PAR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PAR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PAR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: PAR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -947,7 +1055,8 @@ mdr_2020_navair_check = {
 		PER = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 37 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PER flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 403 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PER alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 403 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PER alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 178 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PER alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: PER" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -956,7 +1065,8 @@ mdr_2020_navair_check = {
 		PHI = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 14 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PHI flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 57 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PHI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 57 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PHI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 25 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PHI alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: PHI" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -965,7 +1075,8 @@ mdr_2020_navair_check = {
 		POL = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: POL flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 141 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: POL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 141 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: POL alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 62 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: POL alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: POL" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -974,7 +1085,8 @@ mdr_2020_navair_check = {
 		POR = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 13 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: POR flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 51 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: POR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 51 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: POR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 22 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: POR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: POR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -983,7 +1095,8 @@ mdr_2020_navair_check = {
 		PRU = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 17 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PRU flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 90 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PRU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 90 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PRU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 39 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: PRU alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: PRU" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -992,7 +1105,8 @@ mdr_2020_navair_check = {
 		QAT = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: QAT flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 66 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: QAT alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 66 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: QAT alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 29 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: QAT alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: QAT" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1001,7 +1115,8 @@ mdr_2020_navair_check = {
 		RAJ = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 61 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: RAJ flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1118 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: RAJ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1118 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: RAJ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 496 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: RAJ alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: RAJ" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1010,7 +1125,8 @@ mdr_2020_navair_check = {
 		ROM = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ROM flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 61 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ROM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 61 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ROM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 26 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ROM alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ROM" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1018,7 +1134,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = RWA }
 		RWA = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: RWA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: RWA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: RWA alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: RWA" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1027,7 +1144,8 @@ mdr_2020_navair_check = {
 		SAF = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 7 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SAF flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 92 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SAF alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 92 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SAF alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 40 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SAF alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SAF" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1036,7 +1154,8 @@ mdr_2020_navair_check = {
 		SAU = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 19 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SAU flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 506 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SAU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 506 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SAU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 224 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SAU alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SAU" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1045,7 +1164,8 @@ mdr_2020_navair_check = {
 		SEN = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SEN flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 7 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SEN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 7 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SEN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SEN alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SEN" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1054,7 +1174,8 @@ mdr_2020_navair_check = {
 		SER = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { has_navy_size = { size > 0 } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SER barcos de 2000 que no deberia tener" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 54 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SER alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 54 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SER alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 23 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SER alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SER" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1062,7 +1183,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = SEY }
 		SEY = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SEY alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SEY alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SEY alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SEY" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1071,7 +1193,8 @@ mdr_2020_navair_check = {
 		SIA = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 17 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SIA flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 159 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SIA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 159 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SIA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 70 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SIA alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SIA" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1080,7 +1203,8 @@ mdr_2020_navair_check = {
 		SIN = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 24 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SIN flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 107 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SIN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 107 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SIN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 47 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SIN alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SIN" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1088,7 +1212,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = SLO }
 		SLO = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 21 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SLO alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 21 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SLO alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 9 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SLO alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SLO" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1097,7 +1222,8 @@ mdr_2020_navair_check = {
 		SLV = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SLV flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SLV alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SLV alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SLV alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SLV" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1106,7 +1232,8 @@ mdr_2020_navair_check = {
 		SOV = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 195 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SOV flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2006 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SOV alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2006 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SOV alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 891 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SOV alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SOV" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1115,7 +1242,8 @@ mdr_2020_navair_check = {
 		SPR = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 33 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SPR flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 272 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SPR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 272 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SPR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 120 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SPR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SPR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1124,7 +1252,8 @@ mdr_2020_navair_check = {
 		SRI = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 3 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SRI flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 28 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SRI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 28 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SRI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 12 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SRI alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SRI" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1132,7 +1261,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = SSU }
 		SSU = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SSU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SSU alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SSU alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SSU" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1140,7 +1270,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = SUD }
 		SUD = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 49 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SUD alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 49 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SUD alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 21 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SUD alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SUD" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1148,7 +1279,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = SUR }
 		SUR = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SUR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SUR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SUR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SUR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1157,7 +1289,8 @@ mdr_2020_navair_check = {
 		SWE = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 18 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SWE flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 137 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SWE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 137 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SWE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 60 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SWE alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SWE" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1165,7 +1298,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = SWI }
 		SWI = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 81 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SWI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 81 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SWI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 35 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SWI alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SWI" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1174,7 +1308,8 @@ mdr_2020_navair_check = {
 		SYR = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SYR flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 224 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SYR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 224 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SYR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 99 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: SYR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: SYR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1183,7 +1318,8 @@ mdr_2020_navair_check = {
 		TAI = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 37 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TAI flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 391 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TAI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 391 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TAI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 173 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TAI alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: TAI" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1191,7 +1327,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = TAJ }
 		TAJ = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TAJ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 2 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TAJ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TAJ alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: TAJ" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1200,7 +1337,8 @@ mdr_2020_navair_check = {
 		TNZ = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TNZ flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 20 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TNZ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 20 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TNZ alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TNZ alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: TNZ" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1208,7 +1346,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = TOG }
 		TOG = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TOG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TOG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TOG alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: TOG" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1217,7 +1356,8 @@ mdr_2020_navair_check = {
 		TRI = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TRI flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TRI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TRI alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TRI alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: TRI" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1226,7 +1366,8 @@ mdr_2020_navair_check = {
 		TRK = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TRK flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 45 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TRK alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 45 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TRK alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 19 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TRK alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: TRK" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1235,7 +1376,8 @@ mdr_2020_navair_check = {
 		TUN = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 10 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TUN flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 43 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TUN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 43 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TUN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 18 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TUN alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: TUN" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1244,7 +1386,8 @@ mdr_2020_navair_check = {
 		TUR = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 52 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TUR flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 549 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TUR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 549 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TUR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 243 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: TUR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: TUR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1253,7 +1396,8 @@ mdr_2020_navair_check = {
 		UAE = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: UAE flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 171 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: UAE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 171 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: UAE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 75 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: UAE alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: UAE" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1261,7 +1405,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = UGA }
 		UGA = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 16 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: UGA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 16 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: UGA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 6 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: UGA alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: UGA" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1269,7 +1414,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = UKR }
 		UKR = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 188 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: UKR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 188 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: UKR alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 83 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: UKR alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: UKR" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1278,7 +1424,8 @@ mdr_2020_navair_check = {
 		URG = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: URG flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 21 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: URG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 21 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: URG alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 9 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: URG alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: URG" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1287,7 +1434,8 @@ mdr_2020_navair_check = {
 		USA = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 218 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: USA flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4101 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: USA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 4101 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: USA alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1822 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: USA alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: USA" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1295,7 +1443,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = UZB }
 		UZB = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 89 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: UZB alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 89 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: UZB alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 39 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: UZB alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: UZB" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1304,7 +1453,8 @@ mdr_2020_navair_check = {
 		VEN = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 8 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: VEN flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 81 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: VEN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 81 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: VEN alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 35 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: VEN alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: VEN" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1312,7 +1462,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = VER }
 		VER = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: VER alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: VER alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: VER alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: VER" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1321,7 +1472,8 @@ mdr_2020_navair_check = {
 		VIE = {
 			set_temp_variable = { mdr_mar = 0 }
 			if = { limit = { NOT = { has_navy_size = { size > 28 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: VIE flota" }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 119 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: VIE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 119 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: VIE alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 52 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: VIE alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: VIE" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1329,7 +1481,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = YEM }
 		YEM = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: YEM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 1 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: YEM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 0 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: YEM alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: YEM" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1337,7 +1490,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = ZAM }
 		ZAM = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 29 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ZAM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 29 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ZAM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 12 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ZAM alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ZAM" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}
@@ -1345,7 +1499,8 @@ mdr_2020_navair_check = {
 	if = { limit = { country_exists = ZIM }
 		ZIM = {
 			set_temp_variable = { mdr_mar = 0 }
-			if = { limit = { has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 41 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ZIM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = no NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 41 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ZIM alas aereas" }
+			if = { limit = { has_dlc = "By Blood Alone" has_war = yes NOT = { has_global_flag = mdr_2020_building } NOT = { has_deployed_air_force_size = { size > 17 } } } add_to_temp_variable = { mdr_mar = 1 } log = "[GetDateText]: MDR 2020 MAR FALLA: ZIM alas aereas" }
 			if = { limit = { check_variable = { mdr_mar = 0 } } log = "[GetDateText]: MDR 2020 MAR OK: ZIM" }
 			add_to_variable = { global.mdr_2020_mar_bad = mdr_mar }
 		}

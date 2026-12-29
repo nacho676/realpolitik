@@ -49,8 +49,8 @@ def write():
     E(3, ("La presidenta Lu", "President Lu"),
       ("Annette Lu jura a las siete de la mañana, sin orquesta. Es la primera mujer en gobernar un país de cultura china sin haberlo heredado de un marido o de un hijo. Su partido la detesta con cortesía.",
        "Annette Lu is sworn in at seven in the morning, without an orchestra. She is the first woman to rule a country of Chinese culture without having inherited it from a husband or a son. Her party detests her politely."),
-      [O(("Un gobierno de limpieza hasta 2008", "A clean-up government until 2008"), DOWN + " " + stab(0.05) + " " + party(DPP, 0.03), "base = 60"),
-       O(("Un gobierno de «paz y neutralidad»", "A government of «peace and neutrality»"), op("CHI", P15) + " " + op("USA", N15) + " " + pp(23) + " " + stab(0.02), "base = 40")], pic=NEG)
+      [O(("Un gobierno de limpieza hasta 2008", "A clean-up government until 2008"), "mdr_gov_tai_lu = yes " + DOWN + " " + stab(0.05) + " " + party(DPP, 0.03), "base = 60"),
+       O(("Un gobierno de «paz y neutralidad»", "A government of «peace and neutrality»"), "mdr_gov_tai_lu = yes " + op("CHI", P15) + " " + op("USA", N15) + " " + pp(23) + " " + stab(0.02), "base = 40")], pic=NEG)
     E(4, ("El enfermo de Taichung", "The Patient of Taichung"),
       ("El recluso 2630 tiembla, tartamudea y se cae en el baño. Quince médicos piden que vuelva a casa; las encuestas también, por poco. Si sale, queda prohibido que suba a un escenario.",
        "Inmate 2630 trembles, stutters and falls in the bathroom. Fifteen doctors ask that he be sent home; so do the polls, just. If he gets out, he is forbidden to climb on a stage."),
@@ -313,6 +313,47 @@ def write():
     I("mdr_twnx_barrels", "antinuclear", {"stability_factor": -0.01, "consumer_goods_factor": 0.005}, "Cien mil barriles prestados", "A Hundred Thousand Barrels on Loan", "El alquiler se paga cada tres años.", "The rent is paid every three years.")
     I("mdr_twnx_pension_hole", "depression", {"productivity_growth_modifier": -0.005, "consumer_goods_factor": 0.02}, "El agujero de las pensiones", "The Pension Hole", "Se tapa con billetes nuevos.", "Filled with fresh banknotes.")
     I("mdr_twnx_temple_money", "national_unity", {"stability_factor": 0.02, "corruption_cost_factor": 0.04}, "Dinero del templo", "Temple Money", "Las alcancías no tienen contador.", "The offering boxes have no accountant.")
+    # Retaking the mainland (common/scripted_effects/mdr_taiwan.txt)
+    E(60, ("La flota cruzó el Estrecho", "The Fleet Has Crossed the Strait"),
+      ("Taipéi avisó con seis horas, y por cortesía. Fujian izó otra bandera sin disparar. El Pentágono tiene tres planes para defender la isla y ninguno para acompañarla a la otra orilla.",
+       "Taipei gave six hours' notice, as a courtesy. Fujian raised another flag without a shot. The Pentagon has three plans for defending the island and none for escorting it to the other shore."),
+      [O(("Armas y dinero, sin soldados", "Arms and money, no soldiers"), "if = { limit = { country_exists = TAI } TAI = { add_equipment_to_stockpile = { type = infantry_weapons_type amount = 5300 producer = USA } set_temp_variable = { treasury_change = 13.7 } modify_treasury_effect = yes } } " + op("TAI", P25) + " " + op("CHI", N50), "base = 55"),
+       O(("Entrar en la guerra", "Join the war"), "hidden_effect = { set_country_flag = { flag = mdr_ult_hit days = 365 value = 1 } } declare_war_on = { target = CHI type = annex_everything } " + ws(0.05) + " " + op("TAI", P50), "base = 4", trig="NOT = { has_war_with = CHI } country_exists = TAI"),
+       O(("Pedir un alto el fuego y no mandar nada", "Call for a ceasefire and send nothing"), op("TAI", N50) + " " + pp(-23), "base = 41")], pic=NEG)
+    E(61, ("Desembarco en Fujian", "Landing in Fujian"),
+      ("El parte de la mañana dice que la provincia se pasó entera a los de enfrente. El de la tarde dice que nunca hubo parte de la mañana.",
+       "The morning report says the whole province has gone over to the other side. The afternoon one says there never was a morning report."),
+      [O(("Movilización general", "General mobilisation"), ws(0.09) + " add_manpower = 190000 " + pp(-37), "base = 70"),
+       O(("Que nada de esto salga en la televisión", "None of this goes on television"), pp(31) + " " + stab(-0.05), "base = 30")], pic=SOL)
+    E(62, ("Pekín se rinde", "Beijing Surrenders"),
+      ("Setenta y tantos años después, un teniente de Kaohsiung iza la bandera en un edificio que solo conocía por los libros de su abuelo. Falta todo lo demás: gobernarlo.",
+       "Seventy-odd years later, a lieutenant from Kaohsiung raises the flag on a building he knew only from his grandfather's books. Everything else remains: governing it."),
+      [O(("A Nanjing", "To Nanjing"), ws(0.07) + " " + stab(0.05) + " " + pp(75), ONE)], pic=SOL)
+    E(63, ("Octavillas en Chengdu", "Leaflets in Chengdu"),
+      ("Empezó con una fábrica sin sueldos y una radio que emite desde el mar. A la semana hay tres ciudades con las persianas bajas.",
+       "It began with a factory that stopped paying wages and a radio broadcasting from the sea. A week later three cities have their shutters down."),
+      [O(("Cortar internet y mandar a la policía armada", "Cut the internet and send in the armed police"), pp(-41) + " " + stab(-0.02), ONE)], pic=PRO)
+    # Back to the old regime (focuses mdr_twn_K1 and K2)
+    FREE_AGAIN = ("clr_country_flag = mdr_twn_martial remove_ideas = mdr_twn_martial_law set_temp_variable = { mdr_media_target = 1 } mdr_media_set_level = yes "
+                  "set_temp_variable = { mdr_civil_target = 1 } mdr_assembly_set = yes set_temp_variable = { mdr_civil_target = 2 } mdr_surveillance_set = yes")
+    E(64, ("La plaza se llena", "The Square Fills Up"),
+      ("Estudiantes, jubilados que ya vivieron esto y una señora con la foto de su hermano. Acampan frente al Yuan y preguntan hasta cuándo dura.",
+       "Students, pensioners who have lived through this before and a woman holding her brother's photograph. They camp outside the Yuan and ask how long it will last."),
+      [O(("Desalojar con la policía militar", "Clear it with the military police"), stab(-0.09) + " " + ws(-0.05) + " " + here("mdr_twnx_crackdown", 730) + " " + op("USA", N15), "base = 60", trig="has_country_flag = mdr_twn_martial"),
+       O(("Ceder y levantar la ley marcial", "Give way and lift martial law"), stab(0.07) + " " + pp(-97) + " " + FREE_AGAIN, "base = 40", trig="has_country_flag = mdr_twn_martial NOT = { has_country_flag = mdr_twn_one_party }"),
+       O(("Dejarlos acampar", "Let them camp"), stab(-0.05) + " " + pp(-29), "base = 20")], pic=PRO)
+    E(65, ("Washington relee la ley de 1979", "Washington Rereads the Law of 1979"),
+      ("La ley habla del futuro pacífico de Taiwán y de los derechos humanos de sus habitantes. Dos senadores la leen en voz alta y piden frenar las entregas.",
+       "The law speaks of Taiwan's peaceful future and the human rights of its people. Two senators read it out loud and ask for deliveries to stop."),
+      [O(("Cortar las armas y la garantía", "Cut off the arms and the guarantee"), "diplomatic_relation = { country = TAI relation = guarantee active = no } " + here("mdr_twnx_arms_cutoff", 1825) + " " + op("TAI", N50), "base = 75", trig="country_exists = TAI"),
+       O(("Protestar y seguir vendiendo en silencio", "Protest and keep selling quietly"), op("TAI", N25) + " " + pp(-19), "base = 25")], pic=LET)
+    E(66, ("La noche de las urnas vacías", "The Night of the Empty Ballot Boxes"),
+      ("Era el día en que se votaba. En Kaohsiung alguien saca las urnas a la vereda, y a las nueve hay cien mil personas alrededor. La orden llega sin firma.",
+       "This was polling day. In Kaohsiung somebody carries the ballot boxes out to the pavement, and by nine a hundred thousand people stand around them. The order arrives unsigned."),
+      [O(("Disparar", "Open fire"), stab(-0.13) + " " + pp(97) + " add_manpower = -1300 " + here("mdr_twnx_crackdown", 1095) + " " + op("USA", N50) + " " + op("JAP", N25), "base = 45"),
+       O(("Negociar un calendario que nadie va a cumplir", "Negotiate a timetable nobody will keep"), stab(-0.05) + " " + pp(-73) + " " + money(-0.07), "base = 55")], pic=PRO)
+    I("mdr_twnx_crackdown", "generic_diplomatic_pressure", {"stability_factor": -0.11, "consumer_goods_factor": 0.04, "trade_opinion_factor": -0.17, "research_speed_factor": -0.05}, "Represión abierta", "Open Repression", "Las universidades cerradas, los juicios a puertas cerradas y los contratos que se van a otra parte.", "Universities shut, trials behind closed doors and contracts going elsewhere.")
+    I("mdr_twnx_arms_cutoff", "cold_war", {"army_org_factor": -0.05, "air_attack_factor": -0.09, "naval_damage_factor": -0.07, "production_factory_efficiency_gain_factor": -0.05}, "Sin repuestos estadounidenses", "No American Spares", "Los F-16 se turnan las piezas.", "The F-16s take turns using the parts.")
     m.write_events("mdr_taiwan_ramas_events")
     m.write_ideas("mdr_taiwan_ramas_ideas")
     m.write_loc("mdr_taiwan_ramas")

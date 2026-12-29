@@ -1940,7 +1940,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_food_valley
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Dutch_Food_Valley
@@ -1956,7 +1955,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		available = { NOT = { has_idea = HOL_d66_climate_action_planidea } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_idea = HOL_d66_climate_action_planidea } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_food_valley"
@@ -12577,7 +12579,6 @@ focus_tree = {
 	### Foreign Interaction
 	focus = {
 		id = HOL_global_vision
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_RAJ_to_shake_the_world
@@ -12589,9 +12590,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_western_aligned_government = yes
 			western_autocrats_are_in_power = no
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -13113,7 +13117,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_bijzondere_gemeenten
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = Decentralization
 
 		x = 0
@@ -13137,9 +13140,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_western_aligned_government = yes
 			western_autocrats_are_in_power = no
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -13148,9 +13154,6 @@ focus_tree = {
 				country_exists = NLA
 				NOT = { owns_state = 49 }
 			}
-				# available of its own
-				has_western_aligned_government = yes
-			western_autocrats_are_in_power = no
 		} } } # end 2020
 
 		completion_reward = {
@@ -13550,7 +13553,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_dutch_american_friendship
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = align_to_america2
@@ -13565,10 +13567,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_western_aligned_government = yes
 			western_autocrats_are_in_power = no
 			USA = { has_western_aligned_government = yes }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -13809,7 +13814,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_support_intervention_iraq
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = op_enduring_freedom
@@ -13824,10 +13828,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_western_aligned_government = yes
 			western_autocrats_are_in_power = no
 			USA = { has_western_aligned_government = yes }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -14827,7 +14834,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_un_mission_ehtiopia
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = un_peace_keeping_2
 
 		x = 1
@@ -14840,12 +14846,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { ETH = { has_war_with = ERI } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ ETH = { has_war_with = ERI } 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { ETH = { NOT = { has_war_with = ERI } }
-				# available of its own
-				ETH = { has_war_with = ERI }
 		} } } # end 2020
 
 		completion_reward = {
@@ -14961,7 +14968,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_vvd
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = dutch_dijkstal
@@ -14979,9 +14985,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			western_liberals_are_in_power = yes
 			has_country_flag = HOL_Purple_elections_done
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -15026,7 +15035,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_economic_paper
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = liberalization
@@ -15041,7 +15049,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_liberals_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_liberals_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_economic_paper"
@@ -15078,7 +15089,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_vvd_debt_reduction
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_bank
@@ -15093,7 +15103,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_liberals_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_liberals_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_vvd_debt_reduction"
@@ -15117,7 +15130,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_economic_stimulation_tax
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_prosperity2
@@ -15132,7 +15144,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_liberals_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_liberals_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_economic_stimulation_tax"
@@ -15156,7 +15171,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_startup_innovation_policies
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = business_man2
@@ -15171,7 +15185,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_liberals_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_liberals_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_startup_innovation_policies"
@@ -15196,7 +15213,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_vvd_leadership
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = dutch_vvd
@@ -15212,7 +15228,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_liberals_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_liberals_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_vvd_leadership"
@@ -15228,7 +15247,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_mark_rutte
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = dutch_rutte
@@ -15243,7 +15261,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { always = no }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ always = no 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_mark_rutte"
@@ -15274,7 +15295,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_consensus_politics
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = concessions2
@@ -15289,9 +15309,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			western_liberals_are_in_power = yes
 			has_country_leader = { name = "Mark Rutte" ruling_only = yes }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -15344,7 +15367,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_modernize_dutch_infrastructure
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = highway_repairs
@@ -15359,9 +15381,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			western_liberals_are_in_power = yes
 			has_country_flag = VVD_Leader_Rutte
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -15421,7 +15446,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_strong_netherlands_europe
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = hol_map
@@ -15436,9 +15460,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			western_liberals_are_in_power = yes
 			has_country_flag = VVD_Leader_Rutte
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -15461,7 +15488,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_nato_norm
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = nato_standards
 
 		x = 2
@@ -15474,16 +15500,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			western_liberals_are_in_power = yes
 			has_country_flag = VVD_Leader_Rutte
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { has_idea = NATO_member }
-				# available of its own
-				western_liberals_are_in_power = yes
-			has_country_flag = VVD_Leader_Rutte
 		} } } # end 2020
 
 		completion_reward = {
@@ -15508,7 +15534,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_teflon_mark
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = dutch_teflon_rutte
@@ -15525,10 +15550,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			western_liberals_are_in_power = yes
 			has_country_leader = { name = "Mark Rutte" ruling_only = yes }
 			has_country_flag = { flag = VVD_Leader_Rutte days > 365 }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -16565,7 +16593,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_balkenende
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = dutch_balkenende
@@ -16583,9 +16610,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			western_conservatism_are_in_power = yes
 			has_country_flag = HOL_Purple_elections_done
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -16757,7 +16787,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_solidarity_healthcare
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_hospital
@@ -16772,7 +16801,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_solidarity_healthcare"
@@ -16794,7 +16826,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_living_care
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = health_care_reform
@@ -16809,7 +16840,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_living_care"
@@ -16831,7 +16865,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_family_ministry
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = New_Government_1
@@ -16846,7 +16879,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_family_ministry"
@@ -16862,7 +16898,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_invest_childcare
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Child_Soldiers
@@ -16877,7 +16912,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_invest_childcare"
@@ -16904,7 +16942,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_child_subsidies
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = money
@@ -16919,7 +16956,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_child_subsidies"
@@ -16938,7 +16978,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_nederland_sportland
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_tennis
@@ -16954,7 +16993,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_nederland_sportland"
@@ -16975,7 +17017,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_invest_in_clean_energy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = windmill
@@ -16991,7 +17032,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_invest_in_clean_energy"
@@ -17011,7 +17055,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_financial_freedom_schools
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_university_3
@@ -17026,7 +17069,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_financial_freedom_schools"
@@ -17047,7 +17093,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_practical_job_education
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Child_Soldiers
@@ -17063,7 +17108,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_practical_job_education"
@@ -17093,7 +17141,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_business_risk_law
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = treaty
@@ -17108,7 +17155,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_business_risk_law"
@@ -17129,7 +17179,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_maatschappelijk_ondernemen
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = goal_JAP_good_business
@@ -17145,7 +17194,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_maatschappelijk_ondernemen"
@@ -17165,7 +17217,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_remove_trade_tape
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = christian_trade_unions
@@ -17180,7 +17231,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_remove_trade_tape"
@@ -17200,7 +17254,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_diversify_housing
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = dutch_house
@@ -17215,7 +17268,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_diversify_housing"
@@ -17231,7 +17287,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_balkenende_resigns
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Focus_BEL_government_resigns
@@ -17248,7 +17303,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus HOL_balkenende_resigns"
@@ -20265,7 +20323,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_lpf
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = dutch_fortuyn
@@ -20283,10 +20340,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			nationalist_right_wing_populists_are_in_power = yes
 			has_country_flag = Pim_Fortuyn_Alive
 			has_country_flag = HOL_Purple_elections_done
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21611,7 +21671,6 @@ focus_tree = {
 
 	focus = {
 		id = HOL_pvv
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = dutch_wilders
@@ -21631,11 +21690,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			nationalist_right_wing_populists_are_in_power = yes
 			has_country_flag = HOL_wilders_party_created
 			has_country_flag = HOL_Purple_elections_done
 			has_country_flag = HOL_pim_dead
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -22281,7 +22343,6 @@ focus_tree = {
 	## D66
 	focus = {
 		id = HOL_d66
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = HOL_D66_icon
@@ -22294,7 +22355,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			if = { #ADVISOR WORKING ON THE FOCUS (Show progress)
 				limit = {
 					has_country_flag = HOL_D66_in_progress_flag
@@ -22319,6 +22381,8 @@ focus_tree = {
 					always = no
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

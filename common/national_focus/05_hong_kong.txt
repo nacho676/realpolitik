@@ -196,7 +196,6 @@ focus_tree = {
 
 	focus = {
 		id = HKG_gong_zyu_ou_integration
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Hong_kong_2047
@@ -212,7 +211,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_ANNEXATION }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			CHI = { has_completed_focus = CHI_SAR_one_system_declaration }
 			595 = {
 				owns_or_subject_of = yes
@@ -231,6 +231,8 @@ focus_tree = {
 				check_variable = { influence_array^0 = CHI }
 				check_variable = { influence_array_val^0 > 79.999 }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

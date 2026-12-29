@@ -127,7 +127,10 @@ def expected():
 		q = l.split('|')
 		if len(q) == 10: E['leader'][q[0]], E['party'][q[0]] = q[1], int(q[2]); E['el'][q[0]] = [] if q[5] == '-' else [(ymd(a), int(b)) for a, b in (x.split(':') for x in q[5].split())]
 	for t, d, s, n in T.SUCCESSORS: E['succ'][t].append((ymd(d), s, n))
-	E['fac'] = {n: (tpl, {lead} | set(m.split())) for n, (lead, tpl, m, _, _) in F.FACTIONS.items()}
+	E['fac'] = {n: (tpl, {lead} | set(m.split()), lead) for n, (lead, tpl, m, _, _) in F.FACTIONS.items()}
+	# Coups of our own calendar (make_2020_after.py): from that day on the party of the election table no longer applies.
+	E['coup'] = {}
+	for t, d in re.findall(r'\("\w+", "(\w{3})", "([\d.]+)", \d+,', open(MOD + '/herramientas/make_2020_after.py', encoding='utf-8').read()): E['coup'].setdefault(t, ymd(d))
 	files = {}
 	for base in (MD, MOD):
 		for f in glob.glob(base + '/history/states/*.txt'):
@@ -319,7 +322,7 @@ def main():
 	for d in dd:
 		now = {t: q for t, q in photo[d].items()}; date = world.get(d, {}).get('fecha', '')
 		for t, el in E['el'].items():
-			if t not in now: continue
+			if t not in now or (t in E['coup'] and days(START, E['coup'][t]) <= d): continue
 			gone = [(x, s) for x, s in el if days(START, x) + 40 < d]; want = gone[-1][1] if gone else E['party'][t]
 			got = int(num(now[t].get('partido')) or 0); near = any(abs(days(START, x) - d) < 40 for x, _ in el)
 			if got != want and not near: P[t].append((2, 'politica', f'gobierna el partido {got} y en la realidad seria el {want}' + (f' (voto del {gone[-1][0][2]}/{gone[-1][0][1]}/{gone[-1][0][0]})' if gone else ''), f'dia {d}'))
@@ -384,13 +387,15 @@ def main():
 		S = SV[-1]; wars = {frozenset(x) for c in S['C'].values() for x in c['wars']}
 		w(f'Al {S["date"]}:\n'); [w(f'- Guerra {"-".join(sorted(x))}: ' + ('esperada' if x in E['wars'] else E['later'].get(x, '**no estaba prevista**'))) for x in sorted(wars, key=sorted)]
 		for x in sorted(E['wars'] - wars, key=sorted): w(f'- Termino la guerra {"-".join(sorted(x))}')
-		for n, (tpl, mem) in E['fac'].items():
-			f = next((f for f in S['factions'] if f['template'] == tpl), None); subj = set('FAO GRN NCY FSA NKR DPR LPR ABK SOO PMR'.split())
+		found = []
+		for n, (tpl, mem, lead) in E['fac'].items():
+			# By template, or by leader: game 1.20.2.1 creates these factions with the generic template.
+			f = next((f for f in S['factions'] if f['template'] == tpl), None) or next((f for f in S['factions'] if f['members'][:1] == [lead]), None); subj = set('FAO GRN NCY FSA NKR DPR LPR ABK SOO PMR'.split())
 			if not f: w(f'- **{n} no existe**'); continue
-			out, extra = mem - set(f['members']), set(f['members']) - mem - subj
-			w(f'- {n}: {len(f["members"])} miembros' + (f'; **faltan {" ".join(sorted(out))}**' if out else '') + (f'; **sobran {" ".join(sorted(extra))}**' if extra else ''))
+			found.append(f); out, extra = mem - set(f['members']), set(f['members']) - mem - subj
+			w(f'- {n}: {len(f["members"])} miembros' + ('' if f['template'] == tpl else f' (sin su plantilla: `{f["template"]}`)') + (f'; **faltan {" ".join(sorted(out))}**' if out else '') + (f'; **sobran {" ".join(sorted(extra))}**' if extra else ''))
 		for f in S['factions']:
-			if f['template'] not in {x[0] for x in E['fac'].values()}: w(f'- Faccion no prevista `{f["template"]}`: {" ".join(f["members"])}')
+			if f not in found: w(f'- Faccion no prevista `{f["template"]}`: {" ".join(f["members"])}')
 		w('- Tension: ' + ('; '.join(f'{x.get("tag")} {x.get("label")} {x.get("final_threat")}' for x in S['threat'] if num(x.get('final_threat')) and num(x['final_threat']) > 0.3) or 'ninguna'))
 		w(f'\nEstados que no son de quien los tenia al empezar ({len(lands)}):\n'); [w('- ' + x) for x in lands[:cap * 2]]
 	else: w('Sin guardados de 2020 no se puede mirar. Los automaticos tienen que estar en texto y con frecuencia mensual.')

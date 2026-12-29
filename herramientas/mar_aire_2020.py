@@ -2110,7 +2110,8 @@ for t in sorted(set(SHIPS) | set(PLANES)):
 	n, a = len(SHIPS.get(t, {})), PLANES.get(t, 0); tests = []
 	if n: tests.append(('flota', f'has_navy_size = {{ size > {max(0, int(n * .9) - 1)} }}', ''))
 	elif t in SHIPS: tests.append(('barcos de 2000 que no deberia tener', 'NOT = { has_navy_size = { size > 0 } }', ''))
-	if a: tests.append(('alas aereas', f'has_deployed_air_force_size = {{ size > {max(0, int(a * .9) - 1)} }}', 'has_dlc = "By Blood Alone" NOT = { has_global_flag = mdr_2020_building } '))
+	# A country at war loses planes in combat (Libya was down a quarter by day 30): it only has to keep 40%.
+	if a: tests += [('alas aereas', f'has_deployed_air_force_size = {{ size > {max(0, int(a * share) - 1)} }}', f'has_dlc = "By Blood Alone" has_war = {war} NOT = {{ has_global_flag = mdr_2020_building }} ') for war, share in (('no', .9), ('yes', .4))]
 	if not tests: continue
 	e += f'	if = {{ limit = {{ country_exists = {t} }}\n		{t} = {{\n			set_temp_variable = {{ mdr_mar = 0 }}\n'
 	for what, trig, dlc in tests: e += f'			if = {{ limit = {{ {dlc}NOT = {{ {trig} }} }} add_to_temp_variable = {{ mdr_mar = 1 }} log = "[GetDateText]: MDR 2020 MAR FALLA: {t} {what}" }}\n'

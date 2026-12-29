@@ -10,7 +10,7 @@ focus_tree = {
 			original_tag = CUB
 		}
 	}
-	continuous_focus_position = { x = 1328 y = 1488 }
+	continuous_focus_position = { x = 176 y = 224 }
 
 	shortcut = {
 		name = CUB_battle_ideas
@@ -75,7 +75,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_battle_ideas
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = cubabattleofidea
@@ -90,12 +89,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				neutrality_neutral_communism_are_in_power = yes
 				western_autocrats_are_in_power = yes
 				emerging_communist_state_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -204,7 +206,6 @@ focus_tree = {
 	#Army Reform
 	focus = {
 		id = CUB_coop_china
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = peoples_liberation_army
 
 		x = -1
@@ -218,11 +219,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = CHI
 			NOT = {
 				has_war_with = CHI
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -231,11 +235,6 @@ focus_tree = {
 				NOT = {
 					country_exists = CHI
 				}
-				has_war_with = CHI
-			}
-				# available of its own
-				country_exists = CHI
-			NOT = {
 				has_war_with = CHI
 			}
 		} } } # end 2020
@@ -2771,7 +2770,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_ask_russia
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = russian_ruble
 
 		x = -1
@@ -2785,7 +2783,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			SOV = {
 				has_opinion = {
 					target = CUB
@@ -2796,6 +2795,8 @@ focus_tree = {
 			NOT = {
 				has_war_with = SOV
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -2804,17 +2805,6 @@ focus_tree = {
 				NOT = {
 					country_exists = SOV
 				}
-				has_war_with = SOV
-			}
-				# available of its own
-				SOV = {
-				has_opinion = {
-					target = CUB
-					value > 29
-				}
-			}
-			country_exists = SOV
-			NOT = {
 				has_war_with = SOV
 			}
 		} } } # end 2020
@@ -2925,7 +2915,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_eastern_invest
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = prc_coal
 
 		x = -2
@@ -2938,7 +2927,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = CHI
 			NOT = {
 				has_war_with = CHI
@@ -2959,6 +2949,8 @@ focus_tree = {
 					value > 29
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -2974,27 +2966,6 @@ focus_tree = {
 					country_exists = RAJ
 				}
 				has_war_with = RAJ
-			}
-				# available of its own
-				country_exists = CHI
-			NOT = {
-				has_war_with = CHI
-			}
-			CHI = {
-				has_opinion = {
-					target = CUB
-					value > 29
-				}
-			}
-			country_exists = RAJ
-			NOT = {
-				has_war_with = RAJ
-			}
-			RAJ = {
-				has_opinion = {
-					target = CUB
-					value > 29
-				}
 			}
 		} } } # end 2020
 
@@ -3962,7 +3933,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_cooperation_with_rus
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = align_to_russia
 
 		x = -2
@@ -3975,7 +3945,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RESOURCE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			SOV = {
 				has_opinion = {
 					target = CUB
@@ -3986,6 +3957,8 @@ focus_tree = {
 			NOT = {
 				has_war_with = SOV
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -3994,17 +3967,6 @@ focus_tree = {
 				NOT = {
 					country_exists = SOV
 				}
-				has_war_with = SOV
-			}
-				# available of its own
-				SOV = {
-				has_opinion = {
-					target = CUB
-					value > 19
-				}
-			}
-			country_exists = SOV
-			NOT = {
 				has_war_with = SOV
 			}
 		} } } # end 2020
@@ -5196,7 +5158,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_blokade_economy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = blockadeeconomy
@@ -5211,11 +5172,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = CUB_blockade_fight
 				has_idea = CUB_idea_blockade1
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5324,7 +5288,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_end_common_position
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = association_agreement
 
 		x = 3
@@ -5337,12 +5300,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { EU_european_union_currently_exists = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ EU_european_union_currently_exists = yes 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { EU_european_union_currently_exists = no
-				# available of its own
-				EU_european_union_currently_exists = yes
 		} } } # end 2020
 
 		completion_reward = {
@@ -5725,7 +5689,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_ties_with_west
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = endcommonpositioncuba
 
 		x = 0
@@ -5738,7 +5701,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = GER
 			NOT = {
 				has_war_with = GER
@@ -5751,6 +5715,8 @@ focus_tree = {
 			NOT = {
 				has_war_with = FRA
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -5771,19 +5737,6 @@ focus_tree = {
 				NOT = {
 					country_exists = FRA
 				}
-				has_war_with = FRA
-			}
-				# available of its own
-				country_exists = GER
-			NOT = {
-				has_war_with = GER
-			}
-			country_exists = ENG
-			NOT = {
-				has_war_with = ENG
-			}
-			country_exists = FRA
-			NOT = {
 				has_war_with = FRA
 			}
 		} } } # end 2020
@@ -6173,7 +6126,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_castro
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CUB_fidelcastro
@@ -6188,7 +6140,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { emerging_communist_state_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_communist_state_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CUB_castro"
@@ -6234,7 +6189,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_friends_in_power
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = army_officers_communist
@@ -6250,7 +6204,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION }
 
-		available = { emerging_communist_state_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_communist_state_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CUB_friends_in_power"
@@ -6283,7 +6240,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_put_natoinalist_in_jail
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = cubatesakiconcub
@@ -6298,7 +6254,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { emerging_communist_state_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_communist_state_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CUB_put_natoinalist_in_jail"
@@ -6334,7 +6293,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_politcal_purges
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = TotSoc_Focus
@@ -6351,7 +6309,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 
-		available = { emerging_communist_state_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_communist_state_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CUB_politcal_purges"
@@ -6378,7 +6339,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_ban_opposition
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = banopposition
@@ -6393,7 +6353,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { emerging_communist_state_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_communist_state_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CUB_ban_opposition"
@@ -7540,7 +7503,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_change
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CUB_castrobrothers
@@ -7559,12 +7521,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 			neutrality_neutral_communism_are_in_power = yes
 			emerging_communist_state_are_in_power = yes
 			date > 2006.7.31
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -7601,7 +7566,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_prisoners
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = ITA_Focus_Prisoners_Rights
@@ -7616,7 +7580,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_communism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_communism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CUB_prisoners"
@@ -7659,7 +7626,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_migrants_problem
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = blr_migrant_crisis
@@ -7674,7 +7640,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_communism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_communism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CUB_migrants_problem"
@@ -7930,7 +7899,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_police_exp
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = expnadpoliceinfcuba
@@ -7945,7 +7913,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { emerging_communist_state_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_communist_state_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CUB_police_exp"
@@ -7982,7 +7953,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_cpc_new_people
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CUB_newcommunist
@@ -7997,7 +7967,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { emerging_communist_state_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ emerging_communist_state_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CUB_cpc_new_people"
@@ -8484,7 +8457,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_meet_with_obama
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = USA_obama_prism
 
 		x = -1
@@ -8497,12 +8469,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = USA
 			NOT = {
 				has_war_with = USA
 			}
 			neutrality_neutral_communism_are_in_power = yes
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -8513,12 +8488,6 @@ focus_tree = {
 			}
 			has_war_with = USA
 			}
-				# available of its own
-				country_exists = USA
-			NOT = {
-				has_war_with = USA
-			}
-			neutrality_neutral_communism_are_in_power = yes
 		} } } # end 2020
 
 		completion_reward = {
@@ -8561,7 +8530,6 @@ focus_tree = {
 
 	focus = {
 		id = CUB_meet_with_putin
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = SOV_putin_dictator
 
 		x = 0
@@ -8574,12 +8542,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = SOV
 			NOT = {
 				has_war_with = SOV
 			}
 			neutrality_neutral_communism_are_in_power = yes
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -8590,12 +8561,6 @@ focus_tree = {
 			}
 			has_war_with = SOV
 			}
-				# available of its own
-				country_exists = SOV
-			NOT = {
-				has_war_with = SOV
-			}
-			neutrality_neutral_communism_are_in_power = yes
 		} } } # end 2020
 
 		completion_reward = {
@@ -10098,7 +10063,6 @@ focus_tree = {
 #Miguel_Mario_Diaz
 	focus = {
 		id = CUB_Miguel_Mario_Diaz
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CUB_migel
@@ -10115,11 +10079,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 			western_autocrats_are_in_power = yes
 			neutrality_neutral_communism_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

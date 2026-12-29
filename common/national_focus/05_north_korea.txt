@@ -2467,7 +2467,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_rason_ftz
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = trade_with_north_korea
 
 		x = 0
@@ -2481,12 +2480,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_TRADE FOCUS_FILTER_FOREIGN_INVESTMENTS FOCUS_FILTER_INDUSTRY }
 
-		available = { owns_state = 601 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ owns_state = 601 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { owns_state = 601 }
-				# available of its own
-				owns_state = 601
 		} } } # end 2020
 
 		completion_reward = {
@@ -4968,7 +4968,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_orthodox_successor
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = NKO_kim_boom
@@ -5008,9 +5007,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_government = communism
 			has_country_leader = { name = "Kim Jong-il" ruling_only = yes }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5028,7 +5030,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_promote_self_reliance
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = NKO_self_power
@@ -5043,12 +5044,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_government = communism
 			has_country_leader = {
 				name = "Kim Jong-il"
 				ruling_only = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5068,7 +5072,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_ostracize_kim_jong_nam
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = NKO_against_nam
@@ -5083,9 +5086,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_government = communism
 			has_country_leader = { name = "Kim Jong-il" ruling_only = yes }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5120,7 +5126,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_bribe_kpa_seniors
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = NKO_bribe_officers
@@ -5135,12 +5140,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_government = communism
 			has_country_leader = {
 				name = "Kim Jong-il"
 				ruling_only = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5234,7 +5242,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_discredit_jang_seong_taek
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = NKO_against_jang
@@ -5249,12 +5256,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_government = communism
 			has_country_leader = {
 				name = "Kim Jong-il"
 				ruling_only = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6719,7 +6729,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_kim_jong_un
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Kim_Jong_un2
@@ -6759,9 +6768,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_country_flag = NKO_kim_jong_un_successor
 			NOT = { has_completed_focus = NKO_kim_yo_jongs }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8914,7 +8926,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_the_road_to_war
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = NKO_road_war
@@ -8929,11 +8940,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_KOREAN_PENINSULA FOCUS_FILTER_WAR_SUPPORT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = NKO_kor_korean_war_ceasefire_tt1
 				has_opinion_modifier = NKO_kor_korean_war_ceasefire
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8955,7 +8969,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_begin_uranium_enrichment
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = NKO_nuclear
@@ -8971,10 +8984,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_KOREAN_NUCLEAR_ISSUE FOCUS_FILTER_RESEARCH }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = { has_idea = defence_00 }
 			NOT = { has_idea = defence_01 }
 			NOT = { has_idea = defence_02 }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -9008,7 +9024,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_remove_monitoring_devices
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = politic_ban_slejka
@@ -9023,7 +9038,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_KOREAN_NUCLEAR_ISSUE FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = NKO_nuclear_approval_not_sco
 				NOT = {
@@ -9043,6 +9059,8 @@ focus_tree = {
 			}
 			set_temp_variable = { temp_value = 55 }
 			has_domestic_independence_greater_than = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -9075,7 +9093,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_expel_inspectors
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = PER_IAEA
@@ -9090,7 +9107,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_KOREAN_NUCLEAR_ISSUE FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = NKO_nuclear_approval_not_sco
 				NOT = {
@@ -9110,6 +9128,8 @@ focus_tree = {
 			}
 			set_temp_variable = { temp_value = 55 }
 			has_domestic_independence_greater_than = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -9134,7 +9154,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_withdraw_from_npt
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = PER_JCPOA
@@ -9150,7 +9169,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_KOREAN_NUCLEAR_ISSUE FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = NKO_nuclear_approval_not_sco
 				NOT = {
@@ -9170,6 +9190,8 @@ focus_tree = {
 			}
 			set_temp_variable = { temp_value = 55 }
 			has_domestic_independence_greater_than = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -9211,7 +9233,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_missile_tests
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = NKO_rocket_test
@@ -9226,7 +9247,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_KOREAN_NUCLEAR_ISSUE FOCUS_FILTER_EQUIPMENT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = NKO_nuclear_approval_not_sco
 				NOT = {
@@ -9246,6 +9268,8 @@ focus_tree = {
 			}
 			set_temp_variable = { temp_value = 55 }
 			has_domestic_independence_greater_than = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -9280,7 +9304,6 @@ focus_tree = {
 
 	focus = {
 		id = NKO_nuclear_tests
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = army_nuclear_boom
@@ -9295,7 +9318,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_KOREAN_NUCLEAR_ISSUE FOCUS_FILTER_EQUIPMENT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = NKO_nuclear_approval_not_sco
 				NOT = {
@@ -9315,6 +9339,8 @@ focus_tree = {
 			}
 			set_temp_variable = { temp_value = 55 }
 			has_domestic_independence_greater_than = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

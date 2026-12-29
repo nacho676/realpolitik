@@ -20,6 +20,7 @@ COUNTRIES = [  # file name, idea prefix, history tag
 	("argentina", "mdr_arg_", "ARG"), ("mexico", "mdr_mex_", "MEX"), ("mongolia", "mdr_mon_", "MON"),
 	("pakistan", "mdr_pak_", "PAK"), ("taiwan", "mdr_twn_", "TAI"), ("sudafrica", "mdr_saf_", "SAF"),
 	("vietnam", "mdr_vnm_", "VIE"), ("filipinas", "mdr_phi_", "PHI"),
+	("generico", "mdr_gen_", "COL"),  # our branches of the generic tree
 ]
 # Modifiers where a positive value is the bad one; in every other modifier the bad one is negative.
 POSITIVE_IS_BAD = re.compile(r"cost|interest_rate|consumer_goods|energy_use|chip_consumption|pollution|training_time")

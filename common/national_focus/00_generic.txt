@@ -28,6 +28,56 @@ focus_tree = {
 
 	# Benelux shared tree
 	shared_focus = BNL_benelux_union_treaty
+	# Realpolitik: our branches (mdr_generico.txt, herramientas/make_generico.py)
+	shared_focus = mdr_gen_S1
+	shared_focus = mdr_gen_H1
+	shared_focus = mdr_gen_D1
+	shared_focus = mdr_gen_C1
+	shared_focus = mdr_gen_M1
+	shared_focus = mdr_gen_F1
+	shared_focus = mdr_gen_W1
+	shared_focus = mdr_gen_T1
+	shortcut = {
+		name = mdr_gen_sc_seguridad
+		target = mdr_gen_S1
+		scroll_wheel_factor = 0.80
+	}
+	shortcut = {
+		name = mdr_gen_sc_sociedad
+		target = mdr_gen_H1
+		scroll_wheel_factor = 0.80
+	}
+	shortcut = {
+		name = mdr_gen_sc_mineria
+		target = mdr_gen_M1
+		scroll_wheel_factor = 0.80
+	}
+	shortcut = {
+		name = mdr_gen_sc_comida
+		target = mdr_gen_F1
+		scroll_wheel_factor = 0.80
+	}
+	shortcut = {
+		name = mdr_gen_sc_deuda
+		target = mdr_gen_D1
+		scroll_wheel_factor = 0.80
+	}
+	shortcut = {
+		name = mdr_gen_sc_ciencia
+		target = mdr_gen_C1
+		scroll_wheel_factor = 0.80
+	}
+	shortcut = {
+		name = mdr_gen_sc_mundo
+		target = mdr_gen_W1
+		scroll_wheel_factor = 0.80
+	}
+	shortcut = {
+		name = mdr_gen_sc_marca
+		target = mdr_gen_T1
+		scroll_wheel_factor = 0.80
+	}
+	# Realpolitik: end of our branches
 
 	# Focus Shortcut
 	shortcut = {
@@ -632,6 +682,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_decentralization = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				has_active_mission = bankruptcy_incoming_collapse
@@ -659,7 +710,10 @@ focus_tree = {
 			add_ideas = generic_centralization
 		}
 
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_centralization = yes } } # Realpolitik: AI road (make_generico.py)
+		}
 	}
 
 	focus = {
@@ -715,6 +769,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_the_west = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 1.25
 				OR = {
@@ -761,6 +816,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_eastern_emergence = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 1.25
 				OR = {
@@ -809,7 +865,10 @@ focus_tree = {
 			recalculate_party = yes
 		}
 
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_non_aligned = yes } } # Realpolitik: AI road (make_generico.py)
+		}
 	}
 
 	focus = {
@@ -842,6 +901,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_the_nationalist_rise = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				OR = {
@@ -1008,6 +1068,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_the_salafist_rise = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				OR = {
@@ -1418,6 +1479,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_neutrality = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				add = 5
 				has_government = neutrality
@@ -1496,6 +1558,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_interventionism = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				add = 5
 				has_government = nationalist
@@ -2190,7 +2253,10 @@ focus_tree = {
 			add_ideas = idea_generic_worker_productivity
 		}
 
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_improved_worker_productivity = yes } } # Realpolitik: AI road (make_generico.py)
+		}
 	}
 
 	focus = {
@@ -2213,7 +2279,10 @@ focus_tree = {
 			add_ideas = idea_generic_the_manpower_solution
 		}
 
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_the_manpower_solution = yes } } # Realpolitik: AI road (make_generico.py)
+		}
 	}
 
 	focus = {
@@ -2242,7 +2311,10 @@ focus_tree = {
 			}
 		}
 
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_emphasize_autarkic_measures = yes } } # Realpolitik: AI road (make_generico.py)
+		}
 	}
 
 	focus = {
@@ -2270,7 +2342,10 @@ focus_tree = {
 			change_international_bankers_opinion = yes
 		}
 
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_reaching_to_the_global_market = yes } } # Realpolitik: AI road (make_generico.py)
+		}
 	}
 
 	focus = {
@@ -2524,6 +2599,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_subsistence_agriculture_investments = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 2
 				is_agrarian_economy = yes
@@ -2588,6 +2664,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_commercialized_agriculture_investments = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				can_staff_an_agriculture_district = no
@@ -3145,6 +3222,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_fossil_powerplant = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 5
 				has_an_energy_deficit = yes
@@ -3214,6 +3292,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_renewable_retooling = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 2.5
 				any_controlled_state = {
@@ -3516,6 +3595,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_reinforced_electric_grid = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				has_active_mission = bankruptcy_incoming_collapse
@@ -3548,6 +3628,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_high_capacity_electric_grid = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				has_active_mission = bankruptcy_incoming_collapse
@@ -3700,7 +3781,10 @@ focus_tree = {
 			change_the_clergy_opinion = yes
 		}
 
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_build_churches = yes } } # Realpolitik: AI road (make_generico.py)
+		}
 	}
 
 	focus = {
@@ -3736,6 +3820,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_emphasize_separation_of_church_and_state = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				has_active_mission = bankruptcy_incoming_collapse
@@ -4165,6 +4250,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_domestic_vehicle_research = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				has_active_mission = bankruptcy_incoming_collapse
@@ -4212,6 +4298,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_domestic_naval_research = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				has_active_mission = bankruptcy_incoming_collapse
@@ -4256,6 +4343,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_domestic_aircraft_research = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				has_active_mission = bankruptcy_incoming_collapse
@@ -4300,6 +4388,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_secret_weapons_program = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				has_active_mission = bankruptcy_incoming_collapse
@@ -4703,6 +4792,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_aircraft_carriers = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				add = 5
 				has_war = yes
@@ -4754,6 +4844,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_light_helicopter_operators = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				OR = {
@@ -6286,6 +6377,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_rangers_and_light_infantry = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				NOT = { has_doctrine = special_forces_mixed }
@@ -6315,6 +6407,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0 NOT = { mdr_gen_road_specialized_mechanized_battalions = yes } } # Realpolitik: AI road (make_generico.py)
 			modifier = {
 				factor = 0
 				NOT = { has_doctrine = special_forces_mixed }

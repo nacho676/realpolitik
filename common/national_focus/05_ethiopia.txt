@@ -367,7 +367,6 @@ focus_tree = {
 
 	focus = {
 		id = ETH_request_international_loans
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_ETH_the_state_bank_of_ethiopia
@@ -386,9 +385,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_INTERNAL_FACTION }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = { has_war_with = ERI } #War With Eritrea Must Be Over
 			NOT = { has_active_mission = debt_default_main_mission } #Can't request loans when bankrupt
+		
+			} # end 2020 available
 		}
 
 		cancel = { has_active_mission = debt_default_main_mission }
@@ -421,7 +423,6 @@ focus_tree = {
 
 	focus = {
 		id = ETH_homegrown_companies
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = central_planned_economy
@@ -436,7 +437,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
-		available = { NOT = { has_active_mission = debt_default_main_mission } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_active_mission = debt_default_main_mission } 
+			} # end 2020 available
+		}
 
 		cancel = { has_active_mission = debt_default_main_mission }
 
@@ -992,7 +996,6 @@ focus_tree = {
 
 	focus = {
 		id = ETH_request_chinese_investments
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = chinese_rmb
@@ -1008,7 +1011,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		available = { NOT = { has_war_with = CHI } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_war_with = CHI } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ETH_request_chinese_investments"
@@ -1136,7 +1142,6 @@ focus_tree = {
 
 	focus = {
 		id = ETH_establish_connections_with_tongji
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = asian_investment
@@ -1151,7 +1156,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = { NOT = { has_war_with = CHI } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_war_with = CHI } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ETH_establish_connections_with_tongji"
@@ -1166,7 +1174,6 @@ focus_tree = {
 
 	focus = {
 		id = ETH_expand_the_diplomatic_corps
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = african_investment
@@ -1181,7 +1188,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { is_subject = no }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ is_subject = no 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ETH_expand_the_diplomatic_corps"
@@ -1238,7 +1248,6 @@ focus_tree = {
 
 	focus = {
 		id = ETH_the_new_african_union_headquarters
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_ETH_organization_of_african_unity
@@ -1254,9 +1263,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_idea = AU_member
 			has_completed_focus = ETH_endorse_the_african_union
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

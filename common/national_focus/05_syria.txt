@@ -18,7 +18,7 @@ focus_tree = {
 	shared_focus = SYR_greater_syria
 	shared_focus = SYR_military_reform
 
-	continuous_focus_position = { x = 2176 y = 704 }
+	continuous_focus_position = { x = 384 y = 1744 }
 
 	#Main succession branch
 	focus = {
@@ -429,7 +429,6 @@ focus_tree = {
 	##Bashar's branch
 	focus = {
 		id = SYR_bashar_al_assad
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = SYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Bashar_al_Assad
@@ -448,9 +447,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = SYR } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			emerging_autocracy_are_in_power = yes
 			NOT = { has_country_flag = Syrian_rebels }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -530,7 +532,6 @@ focus_tree = {
 
 	focus = {
 		id = SYR_constitutional_amendment
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = SYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Basrah_protests
@@ -547,11 +548,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = SYR } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				has_country_leader = { name = "Bashar al-Assad" }
 				has_country_leader = { name = "Maher al-Assad" }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -568,7 +572,6 @@ focus_tree = {
 
 	focus = {
 		id = SYR_strengthen_ties_to_HEZ_and_PER
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = iranian_nation_map
 
 		x = -2
@@ -582,7 +585,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_FACTION }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = SYR } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_country_leader = { name = "Bashar al-Assad" }
 			OR = {
 				country_exists = PER
@@ -592,6 +596,8 @@ focus_tree = {
 				country_exists = HEZ
 				NOT = { has_war_with = HEZ }
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes OR = { original_tag = SYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -601,16 +607,6 @@ focus_tree = {
 				has_war_with = PER
 				NOT = { country_exists = HEZ }
 				has_war_with = HEZ
-			}
-				# available of its own
-				has_country_leader = { name = "Bashar al-Assad" }
-			OR = {
-				country_exists = PER
-				NOT = { has_war_with = PER }
-			}
-			OR = {
-				country_exists = HEZ
-				NOT = { has_war_with = HEZ }
 			}
 		} } } # end 2020
 
@@ -706,7 +702,6 @@ focus_tree = {
 
 	focus = {
 		id = SYR_purge_opposition
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = SYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = dominant_party
@@ -721,7 +716,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { has_country_leader = { name = "Bashar al-Assad" } }
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = SYR } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_country_leader = { name = "Bashar al-Assad" } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SYR_purge_opposition"
@@ -738,7 +736,6 @@ focus_tree = {
 
 	focus = {
 		id = SYR_friend_old_guard
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = SYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = syr_party_baath
@@ -753,7 +750,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
 
-		available = { has_country_leader = { name = "Bashar al-Assad" } }
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = SYR } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_country_leader = { name = "Bashar al-Assad" } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SYR_friend_old_guard"
@@ -771,7 +771,6 @@ focus_tree = {
 
 	focus = {
 		id = SYR_loyal_marriage
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = SYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = gold_standard
@@ -789,7 +788,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = { has_country_leader = { name = "Bashar al-Assad" } }
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = SYR } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_country_leader = { name = "Bashar al-Assad" } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SYR_loyal_marriage"
@@ -3929,7 +3931,6 @@ focus_tree = {
 	#Lebanon Branch
 	focus = {
 		id = SYR_affirm_presence_in_lebanon
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = SYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = attack_lebanon
@@ -3941,9 +3942,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INFLUENCE }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = SYR } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = { has_global_flag = GLOBAL_syrian_civil_war_over }
 			LEB = { is_subject_of = ROOT }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -4616,7 +4620,6 @@ focus_tree = {
 
 	focus = {
 		id = SYR_withdraw_from_lebanon
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes OR = { original_tag = SYR } # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = align_to_lebanon2
@@ -4632,7 +4635,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INFLUENCE }
 
-		available = {
+		available = { if = { limit = { NOT = { AND = { mdr_start_2020 = yes OR = { original_tag = SYR } } } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = { has_global_flag = GLOBAL_syrian_civil_war_over }
 			LEB = { is_subject_of = ROOT }
 			OR = {
@@ -4651,6 +4655,8 @@ focus_tree = {
 					}
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

@@ -1,0 +1,70 @@
+# Three programmes: each one ends one of the penalties of mdr_ea.txt.
+mdr_ea_category = {
+	mdr_ea_program_intel = {
+		icon = GFX_decision_generic_construction
+		cost = 50
+		days_remove = 540
+
+		visible = { has_idea = mdr_ea_blind }
+		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_ea_program_intel"
+			set_temp_variable = { mdr_ea_pct = 0.87 }
+			mdr_ea_pay = yes
+		}
+		remove_effect = {
+			if = { limit = { has_idea = mdr_ea_blind } remove_ideas = mdr_ea_blind }
+		}
+
+		ai_will_do = {
+			base = 60
+			modifier = { factor = 0 check_variable = { interest_rate > 13 } }
+		}
+	}
+
+	mdr_ea_program_command = {
+		icon = GFX_decision_generic_army_support
+		cost = 50
+		days_remove = 450
+
+		visible = { has_idea = mdr_ea_logistics }
+		available = { NOT = { has_active_mission = bankruptcy_incoming_collapse } }
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_ea_program_command"
+			set_temp_variable = { mdr_ea_pct = 0.67 }
+			mdr_ea_pay = yes
+		}
+		remove_effect = {
+			if = { limit = { has_idea = mdr_ea_logistics } remove_ideas = mdr_ea_logistics }
+		}
+
+		ai_will_do = {
+			base = 70
+			modifier = { factor = 0 check_variable = { interest_rate > 13 } }
+		}
+	}
+
+	mdr_ea_program_rearm = {
+		icon = GFX_decision_generic_military
+		cost = 75
+		days_remove = 180
+
+		visible = { has_idea = mdr_ea_rearm }
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision mdr_ea_program_rearm"
+			increase_military_spending = yes
+		}
+		remove_effect = {
+			if = { limit = { has_idea = mdr_ea_rearm } remove_ideas = mdr_ea_rearm }
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = { factor = 2.3 any_neighbor_country = { OR = { original_tag = SOV original_tag = CHI } } }
+			modifier = { factor = 0 check_variable = { interest_rate > 13 } }
+		}
+	}
+}

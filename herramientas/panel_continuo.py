@@ -8,7 +8,6 @@ nearest free place from where the tree opens. Trees whose panel is already clear
 Run it after actualizar_arboles.ps1 (it calls it) and after any generator of a national tree.
 """
 import re, sys
-from multiprocessing import Pool
 import numpy as np
 import demografia_offsets as D
 
@@ -46,53 +45,106 @@ def free_near(bx, sx, sy, step=16):
             if s[b, f] - s[a, f] - s[b, e] + s[a, e] == 0: best = (c, x * step, y * step)
     return best[1], best[2]
 
-def link(s):
-    out = []
-    for c in re.split(r'\bfocus\s*=\s*\{', s)[1:]:
-        i = re.search(r'\bid\s*=\s*(\w+)', c[:400])
-        if i:
-            cur = i[1]
-            # "prerequisite = { focus = X }" has no brace after focus, so it stays in the chunk of its own focus
-            out += [(p, cur) for q in re.findall(r'\bprerequisite\s*=\s*\{([^}]*)\}', c) for p in re.findall(r'focus\s*=\s*(\w+)', q)]
+def blocks(s, kw):
+    """Every `kw = { ... }` block of s (comments already removed)."""
+    for m in re.finditer(r'(?<![\w.])' + kw + r'\s*=\s*\{', s):
+        d, i = 1, m.end()
+        for t in re.finditer(r'[{}]', s[i:]):
+            d += 1 if t[0] == '{' else -1
+            if not d: yield s[m.start():i + t.end()]; break
+
+def clean(s): return re.sub(r'#[^\n]*', '', s)
+
+def focus(b):
+    """One focus block: position, offsets, parents."""
+    top, subs, d, last = [], {}, 0, 0
+    for t in re.finditer(r'[{}]', b):
+        if t[0] == '{':
+            if d == 1: top.append(b[last:t.start()]); start = t.start(); key = re.search(r'(\w+)\s*=\s*$', b[:start])
+            d += 1
+        else:
+            d -= 1
+            if d == 1: subs.setdefault(key[1] if key else '', []).append(b[start:t.end()]); last = t.end()
+    top.append(b[last:]); top = ' '.join(top)
+    def num(k, s): m = re.search(r'(?<!\w)' + k + r'\s*=\s*(-?[\d.]+)', s); return float(m[1]) if m else 0.0
+    i = re.search(r'(?<!\w)id\s*=\s*"?([\w.]+)', top); rel = re.search(r'relative_position_id\s*=\s*"?([\w.]+)', top)
+    return i and i[1], {'x': num('x', top), 'y': num('y', top), 'rel': rel and rel[1], 'branch': 'allow_branch' in subs,
+        'ox': sum(num('x', o) for o in subs.get('offset', [])), 'oy': sum(num('y', o) for o in subs.get('offset', [])),
+        'pre': [p for q in subs.get('prerequisite', []) for p in re.findall(r'focus\s*=\s*([\w.]+)', q)]}
+
+def place(foc, offsets):
+    memo = {}
+    def at(k, seen=()):
+        if k not in memo:
+            f = foc[k]; x, y = f['x'] + f['ox'] * offsets, f['y'] + f['oy'] * offsets
+            if f['rel'] in foc and f['rel'] not in seen: px, py = at(f['rel'], seen + (k,)); x += px; y += py
+            memo[k] = (x, y)
+        return memo[k]
+    return {k: at(k) for k in foc}
+
+def hidden(foc):
+    """Focuses inside an allow_branch: the game may not be showing them."""
+    out = {k for k, f in foc.items() if f['branch']}; more = True
+    while more:
+        more = False
+        for k, f in foc.items():
+            if k not in out and f['pre'] and all(p in out for p in f['pre']): out.add(k); more = True
     return out
 
-def init(sh): D.SHARED.update(sh)
-def one(a):
-    """One file: [(tree, its part of the file, points, links)]."""
-    s = a; D.POINTS.clear(); D.scan(s); return dict(D.POINTS), link(s)
+def measure(part, shared, demo, off):
+    """Boxes and links of everything the tree can draw, in the coordinates continuous_focus_position uses."""
+    foc = dict(f for f in map(focus, blocks(part, 'focus')) if f[0])
+    have = set(re.findall(r'(?:shared|joint)_focus\s*=\s*([\w.]+)', part)) - {'mdr_demo_root'}; more = True
+    while more:                        # a shared focus brings everything that hangs from it
+        more = False
+        for k, f in shared.items():
+            if k not in have and any(p in have for p in f['pre']): have.add(k); more = True
+    foc.update({k: shared[k] for k in have if k in shared})
+    tid = re.search(r'(?<!\w)id\s*=\s*(\w+)', part)[1]
+    extra = {}
+    if 'mdr_demo_root' in part:
+        ox, oy = off.get(tid, (0, 0)); extra = {k: (x + ox, y + oy) for k, (x, y) in place(demo, 0).items()}
+    states = [{**place(foc, o), **extra} for o in (0, 1)]           # conditional offsets off and on
+    links = [(p, k) for k, f in {**foc, **(demo if extra else {})}.items() for p in f['pre']]
+    # With negative columns (or rows) the game pushes the whole tree right (down) so the first one is at 0, but not the panel.
+    # Measured on a screenshot of Serbia's tree: -11 columns, panel 1056 px off. Hidden branches may or may not count: both.
+    hide = hidden(foc); shifts = set()
+    for P in states:
+        for group in (P, {k: v for k, v in P.items() if k not in hide}):
+            if group: shifts.add((-min(0, min(v[0] for v in group.values())), -min(0, min(v[1] for v in group.values()))))
+    moved = [{k: (x + sx, y + sy) for k, (x, y) in P.items()} for P in states for sx, sy in shifts]
+    return tid, moved, links
 
 def main():
     files = [f for f in sorted(D.FOC.glob('*.txt')) if f.name != 'mdr_demography.txt']
     text = {f: f.read_bytes().decode('utf-8-sig', 'replace') for f in files}
-    for t in text.values(): D.scan_shared(t)
-    demo = (D.FOC / 'mdr_demography.txt').read_text(encoding='utf-8')
-    off = {m[3]: (int(m[1]), int(m[2])) for m in re.finditer(r'offset = \{ x = (-?\d+) y = (-?\d+) trigger = \{ has_focus_tree = (\w+) \} \}', demo)}
-    D.scan_shared(demo); own = {k: v for k, v in D.SHARED.items() if k.startswith('mdr_demo')}
-    def demo_at(k, n=0):
-        f = own[k]
-        if f['rel'] in own and n < 60: px, py = demo_at(f['rel'], n + 1); return px + f['x'], py + f['y']
-        return f['x'], f['y']
-    with Pool(6, init, (dict(D.SHARED),)) as pool: res = dict(zip(files, pool.map(one, [text[f] for f in files], chunksize=2)))
-    every = [l for _, ls in res.values() for l in ls]; dl = link(demo)
+    demotext = (D.FOC / 'mdr_demography.txt').read_text(encoding='utf-8')
+    off = {m[3]: (int(m[1]), int(m[2])) for m in re.finditer(r'offset = \{ x = (-?\d+) y = (-?\d+) trigger = \{ has_focus_tree = (\w+) \} \}', demotext)}
+    demo = dict(f for f in map(focus, blocks(clean(demotext), 'shared_focus')) if f[0])
+    shared = dict(f for t in text.values() for kw in ('shared_focus', 'joint_focus') for f in map(focus, blocks(clean(t), kw)) if f[0])
     moved = seen = 0; bad = []
     for f in files:
-        s = text[f]; heads = list(re.finditer(r'(?m)^focus_tree\s*=\s*\{', s)); P = res[f][0]; new = s
-        for n, h in enumerate(heads):
-            part = s[h.start():heads[n + 1].start() if n + 1 < len(heads) else len(s)]
-            tid = re.search(r'\bid\s*=\s*(\w+)', part)[1]; pos = re.search(r'continuous_focus_position\s*=\s*\{\s*x\s*=\s*(-?\d+)\s*y\s*=\s*(-?\d+)\s*\}', part)
-            if tid not in P or not pos: continue
-            pts = dict(P[tid]); links = [l for l in every if l[1] in pts]
-            if 'mdr_demo_root' in part:
-                ox, oy = off.get(tid, (0, 0)); d = {k: demo_at(k) for k in own}; pts.update({k: (x + ox, y + oy) for k, (x, y) in d.items()}); links += [l for l in dl if l[1] in own]
-            bx = boxes(pts, links); x0, y0 = int(pos[1]), int(pos[2]); seen += 1; c = hit(x0, y0, boxes(pts, []) if not f.name.startswith('mdr_') else bx, GAP * f.name.startswith('mdr_'))   # Millennium Dawn's own trees: only if a focus is covered, a link is not enough
-            if not c: continue
-            first = re.search(r'initial_show_position\s*=\s*\{\s*focus\s*=\s*(\w+)', part); sx, sy = pts.get(first[1], (0, 0)) if first else min(pts.values(), key=lambda p: (p[1], p[0]))
-            sx, sy = sx * COL, sy * ROW
-            x, y = free_near(bx + [EMBLEM], sx, sy)
+        s = text[f]; new = s; ours = f.name.startswith('mdr_')
+        for part in blocks(s, r'(?m:^)focus_tree'):
+            tid, states, links = measure(clean(part), shared, demo, off)
+            if not states or not states[0]: continue
+            pos = re.search(r'(?m)^[ \t]*(continuous_focus_position\s*=\s*\{\s*x\s*=\s*(-?\d+)\s*y\s*=\s*(-?\d+)\s*\})', part)
+            bx = [b for P in states for b in boxes(P, links)]; seen += 1
+            if pos:
+                x0, y0 = int(pos[2]), int(pos[3])
+                # Millennium Dawn's own trees: only if a focus is covered, a link is not enough
+                c = hit(x0, y0, bx if ours else [b for P in states for b in boxes(P, [])], GAP * ours)
+                if not c: continue
+            first = re.search(r'initial_show_position\s*=\s*\{\s*focus\s*=\s*(\w+)', part); P = states[0]
+            sx, sy = P[first[1]] if first and first[1] in P else min(P.values(), key=lambda p: (p[1], p[0]))
+            x, y = free_near(bx + [EMBLEM], sx * COL, sy * ROW)
             assert not hit(x, y, bx), tid
-            moved += 1; bad.append(f'{f.name:32} {tid:34} tapaba {c:3}: ({x0}, {y0}) -> ({x}, {y})')
-            a = new.index(part[:200]) if new.count(part[:200]) == 1 else h.start(); i = new.index(pos[0], a)
-            new = new[:i] + f'continuous_focus_position = {{ x = {x} y = {y} }}' + new[i + len(pos[0]):]
+            line = f'continuous_focus_position = {{ x = {x} y = {y} }}'
+            if pos: fixed = part[:pos.start(1)] + line + part[pos.end(1):]
+            else:                    # no position of its own: the default one falls wherever it falls
+                nl = '\r\n' if '\r\n' in part else '\n'; end = part.rindex('}'); fixed = part[:end] + '\t' + line + ' # Realpolitik' + nl + part[end:]
+            moved += 1; bad.append(f'{f.name:32} {tid:34} ' + (f'({x0}, {y0})' if pos else 'sin posicion') + f' -> ({x}, {y})')
+            new = new.replace(part, fixed, 1)
         if new != s and not VIEW: f.write_bytes((b'\xef\xbb\xbf' if f.read_bytes()[:3] == b'\xef\xbb\xbf' else b'') + new.encode('utf-8'))
     print('\n'.join(bad)); print(f'{seen} arboles medidos, {moved} con el panel encima de algo' + ('' if VIEW else ' (corregidos)'))
 

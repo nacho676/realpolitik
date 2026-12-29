@@ -15,7 +15,7 @@ country_event = {
 		hidden_effect = {
 			var:mdr_uld_to = { save_event_target_as = mdr_uld_t }
 			if = { limit = { check_variable = { mdr_uld_vic > 0 } } var:mdr_uld_vic = { save_event_target_as = mdr_uld_v } }
-			if = { limit = { check_variable = { mdr_uld_state > 0 } } var:mdr_uld_state = { save_event_target_as = mdr_uld_st } }
+			if = { limit = { NOT = { check_variable = { mdr_uld_state = 0 } } } var:mdr_uld_state = { save_event_target_as = mdr_uld_st } }
 		}
 	}
 
@@ -30,7 +30,8 @@ country_event = {
 		name = mdr_uld.1.war
 		trigger = { has_political_power > 66 check_variable = { mdr_uld_vic > 0 } }
 		custom_effect_tooltip = mdr_uld_war_tt
-		custom_effect_tooltip = mdr_uld_send_tt
+		if = { limit = { check_variable = { mdr_uld_wg_any = 1 } } custom_effect_tooltip = mdr_uld_send_tt }
+		else = { custom_effect_tooltip = mdr_uld_send_nowg_tt }
 		add_political_power = -67
 		hidden_effect = {
 			set_variable = { mdr_uld_type = 1 }
@@ -42,9 +43,10 @@ country_event = {
 	option = {
 		log = "[GetDateText]: [This.GetName]: mdr_uld.1.land executed"
 		name = mdr_uld.1.land
-		trigger = { has_political_power > 66 check_variable = { mdr_uld_state > 0 } }
+		trigger = { has_political_power > 66 NOT = { check_variable = { mdr_uld_state = 0 } } }
 		custom_effect_tooltip = mdr_uld_land_tt
-		custom_effect_tooltip = mdr_uld_send_tt
+		if = { limit = { check_variable = { mdr_uld_wg_land = 1 } } custom_effect_tooltip = mdr_uld_send_tt }
+		else = { custom_effect_tooltip = mdr_uld_send_nowg_tt }
 		add_political_power = -67
 		hidden_effect = {
 			set_variable = { mdr_uld_type = 2 }
@@ -58,7 +60,8 @@ country_event = {
 		name = mdr_uld.1.nuke
 		trigger = { has_political_power > 66 event_target:mdr_uld_t = { mdr_uld_has_nuke = yes } }
 		custom_effect_tooltip = mdr_uld_nuke_tt
-		custom_effect_tooltip = mdr_uld_send_tt
+		if = { limit = { check_variable = { mdr_uld_wg_any = 1 } } custom_effect_tooltip = mdr_uld_send_tt }
+		else = { custom_effect_tooltip = mdr_uld_send_nowg_tt }
 		add_political_power = -67
 		hidden_effect = {
 			set_variable = { mdr_uld_type = 3 }
@@ -72,7 +75,8 @@ country_event = {
 		name = mdr_uld.1.embargo
 		trigger = { has_political_power > 66 event_target:mdr_uld_t = { mdr_uld_has_embargo = yes } }
 		custom_effect_tooltip = mdr_uld_embargo_tt
-		custom_effect_tooltip = mdr_uld_send_tt
+		if = { limit = { check_variable = { mdr_uld_wg_any = 1 } } custom_effect_tooltip = mdr_uld_send_tt }
+		else = { custom_effect_tooltip = mdr_uld_send_nowg_tt }
 		add_political_power = -67
 		hidden_effect = {
 			set_variable = { mdr_uld_type = 4 }
@@ -86,7 +90,8 @@ country_event = {
 		name = mdr_uld.1.strait
 		trigger = { has_political_power > 66 check_variable = { mdr_uld_strait > 0 } }
 		custom_effect_tooltip = mdr_uld_strait_tt
-		custom_effect_tooltip = mdr_uld_send_tt
+		if = { limit = { check_variable = { mdr_uld_wg_any = 1 } } custom_effect_tooltip = mdr_uld_send_tt }
+		else = { custom_effect_tooltip = mdr_uld_send_nowg_tt }
 		add_political_power = -67
 		hidden_effect = {
 			set_variable = { mdr_uld_type = 5 }
@@ -98,7 +103,7 @@ country_event = {
 	option = {
 		log = "[GetDateText]: [This.GetName]: mdr_uld.1.gov executed"
 		name = mdr_uld.1.gov
-		trigger = { has_political_power > 66 check_variable = { mdr_uld_gov > -1 } }
+		trigger = { has_political_power > 66 check_variable = { mdr_uld_gov > -1 } check_variable = { mdr_uld_wg_any = 1 } }
 		custom_effect_tooltip = mdr_uld_gov_tt
 		custom_effect_tooltip = mdr_uld_send_tt
 		add_political_power = -67
@@ -112,7 +117,7 @@ country_event = {
 	option = {
 		log = "[GetDateText]: [This.GetName]: mdr_uld.1.army executed"
 		name = mdr_uld.1.army
-		trigger = { has_political_power > 66 event_target:mdr_uld_t = { mdr_uld_has_army = yes } }
+		trigger = { has_political_power > 66 check_variable = { mdr_uld_wg_any = 1 } event_target:mdr_uld_t = { mdr_uld_has_army = yes } }
 		custom_effect_tooltip = mdr_uld_army_tt
 		custom_effect_tooltip = mdr_uld_send_tt
 		add_political_power = -67
@@ -165,7 +170,8 @@ country_event = {
 	option = {
 		log = "[GetDateText]: [This.GetName]: mdr_uld.2.a executed"
 		name = mdr_uld.2.a
-		custom_effect_tooltip = mdr_uld_reject_tt
+		if = { limit = { var:mdr_ult_sender = { has_country_flag = mdr_uld_nowg } } custom_effect_tooltip = mdr_uld_reject_nowg_tt }
+		else = { custom_effect_tooltip = mdr_uld_reject_tt }
 		add_war_support = 0.037
 		hidden_effect = { mdr_uld_reject = yes }
 		ai_chance = {
@@ -199,7 +205,8 @@ country_event = {
 		name = mdr_uld.2.c
 		trigger = { has_country_flag = mdr_uldr_help }
 		custom_effect_tooltip = mdr_uld_help_tt
-		custom_effect_tooltip = mdr_uld_reject_tt
+		if = { limit = { var:mdr_ult_sender = { has_country_flag = mdr_uld_nowg } } custom_effect_tooltip = mdr_uld_reject_nowg_tt }
+		else = { custom_effect_tooltip = mdr_uld_reject_tt }
 		add_political_power = -19
 		hidden_effect = {
 			save_event_target_as = mdr_uld_t
@@ -231,7 +238,8 @@ country_event = {
 country_event = {
 	id = mdr_uld.4
 	title = mdr_uld.4.t
-	desc = mdr_uld.4.d
+	desc = { text = mdr_uld.4.d trigger = { NOT = { has_country_flag = mdr_uld_nowg } } }
+	desc = { text = mdr_uld.4.d_nowg trigger = { has_country_flag = mdr_uld_nowg } }
 	picture = GFX_treaty_rejected
 	is_triggered_only = yes
 

@@ -53,11 +53,12 @@ mdr_balkans_category = {
 	}
 
 	mdr_bal_call_referendum = {
+		allowed = { original_tag = MNT }
 		icon = GFX_decision_generic_political_discourse
 		cost = 50
 		fire_only_once = no
 		days_re_enable = 730
-		visible = { original_tag = MNT MNT = { is_subject_of = SER } }
+		visible = { is_subject_of = SER }
 		available = { date > 2003.2.4 has_war = no }
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_bal_call_referendum"
@@ -71,10 +72,11 @@ mdr_balkans_category = {
 	}
 
 	mdr_bal_declare_independence = {
+		allowed = { original_tag = KOS }
 		icon = GFX_decision_generic_form_nation
 		cost = 75
 		fire_only_once = no
-		visible = { original_tag = KOS has_global_flag = mdr_kos_frozen has_idea = non_state_actor }
+		visible = { has_global_flag = mdr_kos_frozen has_idea = non_state_actor }
 		available = { has_war = no is_subject = no }
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_bal_declare_independence"
@@ -88,6 +90,7 @@ mdr_balkans_category = {
 	}
 
 	mdr_bal_kfor_reinforce = {
+		allowed = { OR = { original_tag = USA original_tag = ENG original_tag = GER original_tag = ITA original_tag = FRA } }
 		icon = GFX_decision_generic_police_action
 		cost = 25
 		fire_only_once = no
@@ -106,10 +109,11 @@ mdr_balkans_category = {
 	}
 
 	mdr_bal_kfor_leave = {
+		allowed = { original_tag = USA }
 		icon = GFX_decision_generic_police_action
 		cost = 50
 		fire_only_once = yes
-		visible = { original_tag = USA KOS = { has_idea = mdr_kfor } }
+		visible = { KOS = { has_idea = mdr_kfor } }
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision mdr_bal_kfor_leave"
 			custom_effect_tooltip = mdr_bal_kfor_leave_tt

@@ -78,16 +78,16 @@ ev(10, "GFX_CHI_event_national_congress_started", "El IX Congreso: Nong Duc Manh
    "En abril de 2001 el Partido releva al general Le Kha Phieu, demasiado cerca de los conservadores, y pone al frente a Nong Duc Manh, un presidente de la Asamblea de la etnia tay. Es el primer jefe del Partido de una minoría y de formación universitaria.",
    "In April 2001 the Party removes General Le Kha Phieu, too close to the conservatives, and puts Nong Duc Manh at the helm, an Assembly chairman of the Tay minority. He is the first Party chief from a minority and with a university education.",
    [("Un tecnócrata abre el camino de las reformas.", "A technocrat paves the way for reform.",
-     ["add_political_power = 21", "add_stability = 0.015", "set_temp_variable = { party_index = 19 }", "set_temp_variable = { party_popularity_increase = 0.02 }", "set_temp_variable = { temp_outlook_increase = 0.02 }", "change_relative_party_popularity = yes"], 7),
+     ["mdr_gov_vie_manh = yes", "add_political_power = 21", "add_stability = 0.015", "set_temp_variable = { party_index = 19 }", "set_temp_variable = { party_popularity_increase = 0.02 }", "set_temp_variable = { temp_outlook_increase = 0.02 }", "change_relative_party_popularity = yes"], 7),
     ("Mantener el equilibrio entre alas.", "Keep the balance between wings.",
-     ["add_political_power = 11", "add_stability = 0.02"], 3)], "P24")
+     ["mdr_gov_vie_manh = yes", "add_political_power = 11", "add_stability = 0.02"], 3)], "P24")
 ev(11, "GFX_CHI_event_national_congress_started", "El XII Congreso: gana Trong, cae Dung", "The Twelfth Congress: Trong Wins, Dung Falls",
    "En enero de 2016 el Partido reelige a Nguyen Phu Trong y deja fuera al primer ministro Nguyen Tan Dung, que pretendía ser secretario general. Dung se retira, la balanza va a los guardianes de la ortodoxia y el aparato de seguridad gana peso.",
    "In January 2016 the Party re-elects Nguyen Phu Trong and shuts out Prime Minister Nguyen Tan Dung, who wanted to be general secretary. Dung retires, the balance tips to the guardians of orthodoxy and the security apparatus gains weight.",
    [("Cerrar filas con la ortodoxia.", "Close ranks with orthodoxy.",
-     ["add_political_power = 27", "add_stability = 0.01", "set_temp_variable = { party_index = 4 }", "set_temp_variable = { party_popularity_increase = 0.025 }", "set_temp_variable = { temp_outlook_increase = 0.025 }", "change_relative_party_popularity = yes"], 6),
+     ["mdr_gov_vie_trong = yes", "add_political_power = 27", "add_stability = 0.01", "set_temp_variable = { party_index = 4 }", "set_temp_variable = { party_popularity_increase = 0.025 }", "set_temp_variable = { temp_outlook_increase = 0.025 }", "change_relative_party_popularity = yes"], 6),
     ("Dar espacio a los reformistas del sur.", "Give room to the southern reformers.",
-     ["add_political_power = 9", "add_stability = 0.01", "set_temp_variable = { party_index = 19 }", "set_temp_variable = { party_popularity_increase = 0.025 }", "set_temp_variable = { temp_outlook_increase = 0.025 }", "change_relative_party_popularity = yes"], 4)], "P22")
+     ["mdr_gov_vie_trong = yes", "add_political_power = 9", "add_stability = 0.01", "set_temp_variable = { party_index = 19 }", "set_temp_variable = { party_popularity_increase = 0.025 }", "set_temp_variable = { temp_outlook_increase = 0.025 }", "change_relative_party_popularity = yes"], 4)], "P22")
 ev(12, "GFX_CHI_event_national_congress_started", "El XIII Congreso: un tercer mandato", "The Thirteenth Congress: A Third Term",
    "En enero de 2021 el Partido rompe el límite de edad y de dos mandatos para mantener a Trong, de 76 años, al frente. La señal es clara: en tiempos de pandemia y de rivalidad entre grandes potencias, no se cambia de timonel.",
    "In January 2021 the Party waives its age and two-term limits to keep 76-year-old Trong at the helm. The message is clear: in a pandemic and amid great-power rivalry, you do not change the helmsman.",

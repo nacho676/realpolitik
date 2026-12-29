@@ -11679,7 +11679,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_purchase_himars
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = artillery2
@@ -11695,13 +11694,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EQUIPMENT FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			USA = {
 				exists = yes
 				NOT = {
 					has_war_with = POL
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -11988,7 +11990,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_following_the_nato_doctrine
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = western_doctrine
@@ -12004,7 +12005,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
-		available = { has_idea = NATO_member }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_idea = NATO_member 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus POL_following_the_nato_doctrine"
@@ -12450,7 +12454,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_f16_c_d
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = fighter_plane
@@ -12469,13 +12472,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_AIRCRAFT FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_INFLUENCE FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			USA = {
 				exists = yes
 				NOT = {
 					has_war_with = POL
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -14589,7 +14595,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_polsa_grand_opening
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = POL_polsa_logo
@@ -14604,11 +14609,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = POL_polsa_construction_first_stage7_TT
 				has_country_flag = POL_polsa_9
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -16834,7 +16842,6 @@ focus_tree = {
 	### Socialists subtree
 	focus = {
 		id = POL_socialists_win
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = social_democracy
@@ -16851,7 +16858,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2001.9.25
 			date < 2005.10.1
 			OR = {
@@ -16861,6 +16869,8 @@ focus_tree = {
 			NOT = {
 				has_completed_focus = POL_conservatives_win
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -16878,7 +16888,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_united_we_stand
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = national_unity
@@ -16893,12 +16902,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date < 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -16915,7 +16927,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_security_summit
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = home_defense
@@ -16930,13 +16941,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date < 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 			}
 			EU_european_union_currently_exists = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17066,7 +17080,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_support_traditional_industry
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = coal_mining
@@ -17085,12 +17098,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RESOURCE FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date < 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17190,7 +17206,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_secure_unions_support
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = labor_unions
@@ -17208,12 +17223,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_FACTION }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date < 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17234,7 +17252,6 @@ focus_tree = {
 	## 911 branch
 	focus = {
 		id = POL_support_war_on_terror
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = terrorism
@@ -17249,7 +17266,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date < 2005.10.1
 			custom_trigger_tooltip = {
 				USA = { has_country_flag = USA_wot_attack_occurred }
@@ -17260,6 +17278,8 @@ focus_tree = {
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17281,7 +17301,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_polish_volunteer_corps
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = volunteers
@@ -17296,12 +17315,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date < 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17321,7 +17343,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_study_allied_reports
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = small_arms3
@@ -17336,12 +17357,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date < 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17372,7 +17396,6 @@ focus_tree = {
 	### EU subtree
 	focus = {
 		id = POL_continue_eu_intergration
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = align_to_europe
@@ -17387,13 +17410,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date < 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 			}
 			EU_european_union_currently_exists = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17414,7 +17440,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_eu_funding
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_prosperity
@@ -17429,12 +17454,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_FOREIGN_INVESTMENTS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date < 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17452,7 +17480,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_connections_to_eu_members
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = EDA_icon
@@ -17467,13 +17494,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INFLUENCE FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date < 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 			}
 			EU_european_union_currently_exists = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17543,7 +17573,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_focus_on_economic_deals
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = meeting
@@ -17559,12 +17588,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNAL_FACTION }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date < 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17595,7 +17627,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_new_ideals
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = new_ideals
@@ -17613,12 +17644,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date < 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = { log = "[GetDateText]: [Root.GetName]: Focus POL_new_ideals" add_ideas = { POL_new_ideals_idea } }
@@ -18525,7 +18559,6 @@ focus_tree = {
 	### PO and PiS (original by Crocomoth, expanded by XCezor)
 	focus = {
 		id = POL_platforma_obivatelska
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = pol_po
@@ -18547,7 +18580,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2005.10.1
 			OR = {
 				western_liberals_are_in_power = yes
@@ -18558,6 +18592,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -18575,7 +18611,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_improve_civil_administration
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = pol_gov_str
@@ -18590,7 +18625,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_liberals_are_in_power = yes
 				western_social_democrats_are_in_power = yes
@@ -18600,6 +18636,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -20707,7 +20745,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_promote_industrial_quality
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = industry4
@@ -20722,7 +20759,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -20733,6 +20771,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -20752,7 +20792,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_fight_regional_inequality
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = coins
@@ -20767,7 +20806,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNAL_FACTION }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -20778,6 +20818,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -20809,7 +20851,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_eastern_infrastructure
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = gddkia_goal
 
 		x = 0
@@ -20822,7 +20863,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -20833,21 +20875,12 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { all_controlled_state = { free_building_slots = { building = infrastructure size < 2 } }
-				# available of its own
-				OR = {
-				western_conservatism_are_in_power = yes
-				western_autocrats_are_in_power = yes
-				emerging_reactionaries_are_in_power = yes
-				AND = {
-					western_conservatism_are_in_coalition = yes
-					has_completed_focus = POL_multiparty_state
-					emerging_anarchist_communism_are_in_power = yes
-				}
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -20873,7 +20906,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_eurozone_opposition
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = MEX_Repeal_the_1977_reform
@@ -20888,7 +20920,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -20900,6 +20933,8 @@ focus_tree = {
 				}
 			}
 			EU_european_union_currently_exists = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -20936,7 +20971,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_strengthen_east_border
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = static_defense
@@ -20951,7 +20985,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -20963,6 +20998,8 @@ focus_tree = {
 				}
 			}
 			country_exists = BLR
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21014,7 +21051,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_disapproval_of_accepting_illegal_immigrants
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = GEO_We_Kneel_To_No_Other_Nation
@@ -21029,7 +21065,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -21041,6 +21078,8 @@ focus_tree = {
 				}
 			}
 			EU_european_union_currently_exists = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21118,7 +21157,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_development_of_the_capitals_office_sector
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = industrialization
 
 		x = 0
@@ -21131,7 +21169,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -21142,6 +21181,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -21155,17 +21196,6 @@ focus_tree = {
 				free_building_slots = {
 					building = infrastructure
 					size < 1
-				}
-			}
-				# available of its own
-				OR = {
-				western_conservatism_are_in_power = yes
-				western_autocrats_are_in_power = yes
-				emerging_reactionaries_are_in_power = yes
-				AND = {
-					western_conservatism_are_in_coalition = yes
-					has_completed_focus = POL_multiparty_state
-					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
 		} } } # end 2020
@@ -21209,7 +21239,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_maintenance_of_silesian_mines
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Underground_Factories
@@ -21224,7 +21253,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -21235,6 +21265,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21322,7 +21354,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_judicial_reform
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = overrule
@@ -21337,7 +21368,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -21348,6 +21380,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21501,7 +21535,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_continue_anti_corrpution
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = complete_april_constitution
 
 		x = 0
@@ -21514,7 +21547,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_FACTION FOCUS_FILTER_CORRUPTION }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -21535,6 +21569,8 @@ focus_tree = {
 				has_idea = corruption_level_04
 				has_idea = corruption_level_03
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -21542,27 +21578,6 @@ focus_tree = {
 			OR = {
 				has_idea = corruption_level_02
 				has_idea = corruption_level_01
-			}
-				# available of its own
-				OR = {
-				western_conservatism_are_in_power = yes
-				western_autocrats_are_in_power = yes
-				emerging_reactionaries_are_in_power = yes
-				AND = {
-					western_conservatism_are_in_coalition = yes
-					has_completed_focus = POL_multiparty_state
-					emerging_anarchist_communism_are_in_power = yes
-				}
-			}
-			OR = {
-				has_idea = corruption_level_10
-				has_idea = corruption_level_09
-				has_idea = corruption_level_08
-				has_idea = corruption_level_07
-				has_idea = corruption_level_06
-				has_idea = corruption_level_05
-				has_idea = corruption_level_04
-				has_idea = corruption_level_03
 			}
 		} } } # end 2020
 
@@ -21582,7 +21597,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_empower_the_law
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = dangerous_laws
 
 		x = 0
@@ -21595,7 +21609,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -21606,21 +21621,12 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { has_idea = police_05
-				# available of its own
-				OR = {
-				western_conservatism_are_in_power = yes
-				western_autocrats_are_in_power = yes
-				emerging_reactionaries_are_in_power = yes
-				AND = {
-					western_conservatism_are_in_coalition = yes
-					has_completed_focus = POL_multiparty_state
-					emerging_anarchist_communism_are_in_power = yes
-				}
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -21638,7 +21644,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_guarantee_family_support
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = family
@@ -21653,7 +21658,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -21664,6 +21670,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21683,7 +21691,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_criticize_lgbt
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = anti_lgbt
@@ -21698,7 +21705,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -21709,6 +21717,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21788,7 +21798,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_honor_lost_army
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = honor_lost_army
@@ -21803,7 +21812,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -21814,6 +21824,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21830,7 +21842,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_perpetuating_democratic_values
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = democracy3
@@ -21845,7 +21856,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -21856,6 +21868,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21879,7 +21893,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_ban_communist_symbols
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = anti_communism2
@@ -21894,7 +21907,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_FACTION }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -21905,6 +21919,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21935,7 +21951,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_removal_of_communist_monuments
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = crush_the_revolution
@@ -21950,7 +21965,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -21961,6 +21977,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -22019,7 +22037,6 @@ focus_tree = {
 
 	focus = {
 		id = POL_revisit_education_programs
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = literacy_rate_improvment2
@@ -22034,7 +22051,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_autocrats_are_in_power = yes
@@ -22045,6 +22063,8 @@ focus_tree = {
 					emerging_anarchist_communism_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {

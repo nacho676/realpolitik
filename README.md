@@ -1,8 +1,11 @@
 # Millennium Dawn: Realpolitik
 
-A realism submod for **Millennium Dawn (Developer Version)** for Hearts of Iron IV. Made for **Millennium Dawn 2.0.3** and Hearts of Iron IV **1.19**. Other versions may break it until the replaced files are updated.
+A realism submod for **Millennium Dawn (Developer Version)** for Hearts of Iron IV. Made for **Millennium Dawn 2.0.3** and Hearts of Iron IV **1.20**. Other versions may break it until the replaced files are updated.
 
 It adds real-world economics, ammunition, food, uranium, rare earths, climate, disasters, sanctions, refugees, multinational companies, a space program and eight large focus trees. You can start in **2000** or in **2020**. All text is in English and Spanish.
+
+- Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3865171287
+- Discord: https://discord.com/invite/43uwzbYAbH
 
 ## Contents
 
@@ -26,16 +29,12 @@ You need one of these mods installed and enabled:
 
 ## Installation
 
-1. Download the latest version from the **Releases** section of this repository. Unzip it, so you have the `Millennium Dawn Realpolitik` folder and the `Millennium Dawn Realpolitik.mod` file next to each other.
-2. Move **both** into your HOI4 mod folder:
-   `Documents\Paradox Interactive\Hearts of Iron IV\mod\`
-   The result must be `mod\Millennium Dawn Realpolitik.mod` and `mod\Millennium Dawn Realpolitik\` (the folder with `descriptor.mod` inside).
-3. Open `mod\Millennium Dawn Realpolitik.mod` with Notepad and replace `YOUR-USER` in the `path=` line with your Windows user name, or write the real path of the folder:
-   `path="C:/Users/YOUR-USER/Documents/Paradox Interactive/Hearts of Iron IV/mod/Millennium Dawn Realpolitik"`
-   Use forward slashes `/`, and keep the quotes.
-4. Open the Paradox Launcher, enable **Millennium Dawn: Realpolitik** together with Millennium Dawn, and start a game.
+Realpolitik is distributed through the Steam Workshop.
 
-If the mod does not appear in the launcher, check that the `Millennium Dawn Realpolitik.mod` file is directly inside `mod\` (not inside the folder) and that its `path=` line points to the `Millennium Dawn Realpolitik` folder.
+1. Subscribe to **Millennium Dawn: A Modern Day Mod** and to **Millennium Dawn: Realpolitik**.
+2. In the Paradox Launcher, add both to your playset and start a game.
+
+To change the options in `SETTINGS.txt`, open the mod's folder, which is `steamapps\workshop\content\394360\3865171287\` inside your Steam library folder. A Workshop update restores the default options, so apply them again after one.
 
 ## Start dates
 
@@ -68,6 +67,8 @@ Eight countries have their own tree, with historical paths, alternative ones and
 | South Africa | 422 |
 | Vietnam | 411 |
 | Philippines | 377 |
+
+Every country without its own tree shares Millennium Dawn's generic tree, which grows from 158 to 326 focuses. The eight new branches cover security, health and housing, mining, food and the environment, debt, science, diplomacy, and sport and culture. What you can pick depends on your coast, deposits, debt and wars, and 57 new events bring the consequences later. The AI takes the road each country really took, around its real date, and in the 2020 start what had already happened is done.
 
 All other trees get a small demographic reform branch.
 
@@ -114,6 +115,9 @@ To change one, close the game, edit and save `SETTINGS.txt`, double-click `SETTI
 | **Multinationals** | 61 real companies (28 from 2000, such as ExxonMobil, Shell, BP, Rio Tinto, Nestlé, Toyota, Intel and Foxconn, plus 33 that appear later or from other regions) with headquarters and presence levels in other countries. Host countries get royalties and taxes. A dedicated tab in International systems lets you nationalize or invite companies. The AI nationalizes extractive firms under communist or nationalist governments |
 | **Market shocks** | Oil, grain, uranium, and rare earths with price multipliers that rise and fall. Historical (2007, 2008, 2010…) or dynamic |
 | **Public debt** | A spirit with four levels (healthy, heavy, risky, crisis) that compares the weight of the debt with the confidence in the country. Austerity, IMF, debt swap or default, with dated crises such as Argentina 2001 and Greece 2009 |
+| **Debt contagion** | A debt crisis or default spreads to indebted neighbours and trade partners, with limits so it never cascades. Seven ways to defend, each with its price, some felt years later |
+| **Dot-com bubble** | 2000 start: the euphoria, the 3G licence sales, the crash and what each tech economy does with the wreckage |
+| **World summits** | 22 real meetings on their real dates (Millennium Summit, G8, G20, NATO, climate). The host picks how to stage it and may face riots; every participant answers and the result has consequences: debt relief, stimulus, defence pledges, a membership plan for Ukraine and Georgia. The AI follows history by default |
 | **Trade laws** | Isolated Economy (nothing is exported) and Protectionism (MD's "Closed Economy", renamed) |
 | **Integrating states** | A button in the state view turns an owned state into a core for political power, with 80% compliance and at peace |
 | **Building slots** | Each state gets half its base slots once (×1.5), and the cap rises from 80 to 104 |
@@ -142,17 +146,19 @@ To change one, close the game, edit and save `SETTINGS.txt`, double-click `SETTI
 | **Treaties** | NPT, CTBT, START, INF, ABM, CFE, Open Skies, Ottawa, cluster munitions, JCPOA, Kyoto, and Paris. Its own tab in "International systems" |
 | **Sanctions** | SWIFT expulsion, frozen reserves, secondary sanctions and technology embargoes |
 | **Gas cut-offs** | 32 supplier and buyer pairs. Buyers can pay, give in, hold out or invest in another source |
-| **Ultimatums** | When a country attacks another or starts a nuclear program, the five powers can answer with an ultimatum, the Security Council, a condemnation or nothing. Any country can also send one from the right-click menu: end a war, hand over a claimed state, give up a nuclear program, lift an embargo, reopen a strait, change the government or cut the army, with the chance of acceptance shown first |
+| **Ultimatums** | When a country attacks another or starts a nuclear program, the five powers can answer with an ultimatum, the Security Council, a condemnation or nothing. Any country can also send one from the right-click menu: end a war, hand over a claimed state, give up a nuclear program, lift an embargo, reopen a strait, change the government or cut the army, with the chance of acceptance shown first. For a player, a refusal gives a war goal only to a large power, a far stronger country or a claim on its own core; government and army demands need the same strength, and every acceptance makes the next ultimatum less likely. Not yet tested in game |
 | **United Nations** | Crises such as Kosovo, Crimea, Ukraine, Gaza, Iran and North Korea are voted in Millennium Dawn's United Nations, and so is any invasion. You choose your vote; permanent members can veto. Sanctions reach multinationals, reserves, SWIFT and exports |
 | **World news** | Debt crises, defaults, nationalizations and lifted sanctions in the countries that matter to you, at most one every 23 days. A game rule turns them off |
 | **UN votes** | Crises such as Crimea, Ukraine, Syria, Gaza, Iran or North Korea, and any other invasion that lasts, are voted on in the General Assembly or the Security Council. You vote, permanent members can veto, and with historical events on the AI votes as each country really did |
 | **Expropriation reprisals** | Nationalizing a company can bring protests, tariffs or frozen funds. Compensation is possible |
 | **NATO Article 5** | Members are only called when the attack touches Europe or North America, and each one decides how to help |
 | **Historical ultimatums** | Ten real ones on their date, from the Taliban in 2001 to Ukraine, Venezuela and Cuba. Both sides choose, and giving in can stop a war. The AI follows history. Not yet tested in game |
+| **Election disinformation** | While another country is campaigning, help one of its parties with your own media, account farms or leaked documents, with the risk of being caught. It decides a close race, never a lopsided one. The target can answer and protect itself, and whoever is caught loses relations and may be sanctioned. The AI does it in the known cases (USA 2016, France 2017, Moldova and Romania among others). Not yet tested in game |
 | **Regional organizations** | One button (Shift + I) opens your own organization, and arrows lead to the others: the EU, MERCOSUR, BRICS, the African Union, the Gulf Cooperation Council, the Shanghai Cooperation Organization, ASEAN and the Arab League. Each has offices, a rotating chair, joint actions, a fund and its own voting rule. Non-members can look but not vote. Not yet tested in game |
 | **MERCOSUR** | Offices, parliament, council, bank and 41 laws to vote on |
 | **Realistic factions** | The AI joins NATO, the EU, the euro and the CSTO as in reality. Players have no such limits |
 | **Postwar** | Rebuild a defeated country, occupy it cheaply or leave |
+| **The 2000 election** | Fight the Florida recount as the United States, or let the AI follow history. Al Gore brings Kyoto, a carbon tax and a different answer to 9/11 |
 | **Regional crises** | Balkans, Kaliningrad, the 2005 FTAA summit and a chance to stop 9/11 |
 | **Surplus arms** | Sell old equipment to militias and sanctioned countries, at the risk of a scandal |
 

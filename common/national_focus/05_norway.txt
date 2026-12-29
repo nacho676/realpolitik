@@ -3312,7 +3312,6 @@ focus_tree = {
 	# Fremskrisspartiset
 	focus = {
 		id = NRY_party_of_progress
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = NRY_progressive_party
@@ -3324,7 +3323,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { nationalist_right_wing_populists_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ nationalist_right_wing_populists_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus NRY_party_of_progress"
@@ -3342,7 +3344,6 @@ focus_tree = {
 
 	focus = {
 		id = NRY_shortened_wait_times # For hospitals
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = medicine2
 
 		x = -2
@@ -3355,20 +3356,18 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			nationalist_right_wing_populists_are_in_power = yes
 			31 = {
 				is_owned_and_controlled_by = NRY
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { 31 = { is_owned_and_controlled_by = NRY } }
-				# available of its own
-				nationalist_right_wing_populists_are_in_power = yes
-			31 = {
-				is_owned_and_controlled_by = NRY
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -3438,7 +3437,6 @@ focus_tree = {
 
 	focus = {
 		id = NRY_removal_of_inheritence_tax
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = MEX_Rewrite_the_constitution
@@ -3453,7 +3451,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { nationalist_right_wing_populists_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ nationalist_right_wing_populists_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus NRY_removal_of_inheritence_tax"

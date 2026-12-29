@@ -11,7 +11,7 @@ focus_tree = {
 			original_tag = MNT
 		}
 	}
-	continuous_focus_position = { x = 2208 y = 976 }
+	continuous_focus_position = { x = 4032 y = 976 }
 
 
 	focus = {
@@ -1823,7 +1823,6 @@ focus_tree = {
 
 	focus = {
 		id = MNT_european_intragrate
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = BRA_the_european_social_democrat_model
@@ -1840,7 +1839,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_EUROPEAN_UNION }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				USA = {
 					MNT = { influence_higher_15 = yes }
@@ -1858,6 +1858,8 @@ focus_tree = {
 					MNT = { influence_higher_15 = yes }
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -2921,7 +2923,6 @@ focus_tree = {
 
 	focus = {
 		id = MNT_dukanovic_rule
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = MNT_dukanovic
@@ -2936,7 +2937,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_oligarch_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_oligarch_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus MNT_dukanovic_rule"

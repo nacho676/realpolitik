@@ -47,7 +47,7 @@ def write():
     E(2, ("Se terminó de contar", "The Count Is Over"),
       ("Después de tres semanas, la última caja es de una secundaria de Iztapalapa. Trae cuatrocientas doce boletas, un chicle y una carta de amor. El presidente del tribunal pide silencio y lee dos números muy parecidos.",
        "After three weeks, the last box comes from a secondary school in Iztapalapa. It holds four hundred and twelve ballots, a piece of chewing gum and a love letter. The president of the court asks for silence and reads out two very similar numbers."),
-      [O(("Que gobierne quien ganó", "Let the winner govern"), "random_list = { 63 = { " + stab(0.05) + " " + pp(23) + " " + party(PAN, 0.05) + " } 37 = { " + stab(0.03) + " " + party(PRD, 0.17) + " set_country_flag = mdr_mex_recount_left } }", "base = 80", tt=HALF),
+      [O(("Que gobierne quien ganó", "Let the winner govern"), "random_list = { 63 = { mdr_gov_mex_calderon = yes " + stab(0.05) + " " + pp(23) + " " + party(PAN, 0.05) + " } 37 = { " + stab(0.03) + " " + party(PRD, 0.17) + " set_country_flag = mdr_mex_recount_left mdr_gov_mex_amlo06 = yes } }", "base = 80", tt=HALF),
        O(("Un gobierno con los dos adentro", "A government with both of them inside"), stab(0.09) + " " + pp(-43) + " " + party(PRD, 0.05) + " " + party(PAN, 0.03) + " " + tidea("mdr_mexx_cohabitation", 1095), "base = 20")], pic="GFX_PNL_elections")
     E(3, ("La verdad histórica prescribe", "The Historical Truth Expires"),
       ("Agosto de 2022. Una comisión oficial llama a Ayotzinapa por su nombre: crimen de Estado. El exprocurador es detenido en la puerta de su casa. En el informe hay capturas de pantalla, y en las capturas hay militares.",

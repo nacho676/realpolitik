@@ -1,5 +1,5 @@
 # Preventing 11 September: three real warnings the United States can follow up before Millennium Dawn's roll (wot.1).
-# mdr_911_intel counts the leads followed; with all three the plot is certainly stopped (flag mdr_911_foiled).
+# mdr_911_intel counts the leads followed (Clarke's memo is a fourth one if Gore governs: make_gore.py); with all three the plot is certainly stopped (flag mdr_911_foiled).
 # The real dates: the Kuala Lumpur meeting (January 2000), the Phoenix memo (10 July 2001), Moussaoui's arrest (16 August 2001).
 
 # USA, weekly (mdr_week_pass.txt).
@@ -30,7 +30,7 @@ mdr_911_follow = {
 	modify_treasury_effect = yes
 	set_temp_variable = { wot_aq_intel_change = 10 }
 	wot_al_qaeda_intel_gain = yes
-	if = { limit = { check_variable = { mdr_911_intel > 2 } }
+	if = { limit = { check_variable = { mdr_911_intel > 2 } NOT = { has_country_flag = mdr_911_foiled } }
 		set_country_flag = mdr_911_foiled
 		country_event = { id = mdr_911.4 days = 1 }
 	}

@@ -11,9 +11,11 @@ Files and the decisions they touch:
   common/decisions/EU_voting_decisions.txt         EU_apply_for_membership  mdr_eu_ai_blocked         (mdr_eu.txt)
                                                    EU_join_the_euro_decision mdr_euro_ai_blocked
   common/decisions/NATO.txt                        leave_NATO               mdr_nato_stay_ai          (mdr_factions.txt)
+  common/decisions/SubjectsOfRussia.txt            SUB_subject_annex        mdr_ai_blr_sov_blocked    (mdr_triggers.txt)
   common/decisions/05_SWI_decisions.txt            SWI_populists_take_the_country, SWI_rally_the_populists
   common/decisions/Bosnia.txt                      BOS_srpska_declares_independence, BOS_croats_declare_independence:
                                                    missions (no ai_will_do), so `NOT = { mdr_formable_ai_blocked = yes }` goes into their `activation`
+  common/decisions/Country Flag Decisions.txt      the decisions that rename a country are hidden while it carries a Yugoslav name (player and AI)
 The copy keeps Millennium Dawn's line endings (CRLF). The script refuses to write if a decision it expects is missing.
 """
 import hashlib
@@ -40,6 +42,9 @@ PLAN = {
         ("SWI_populists_take_the_country", "mdr_formable_ai_blocked", "Realpolitik: the AI does not hand the Federal Council to one party by decree before 2030"),
         ("SWI_rally_the_populists", "mdr_formable_ai_blocked", "Realpolitik: same reason"),
     ],
+    "common/decisions/SubjectsOfRussia.txt": [
+        ("SUB_subject_annex", "mdr_ai_blr_sov_blocked", "Realpolitik: the AI annexes no subject of Russia before 2035, South Ossetia included (mdr_triggers.txt)"),
+    ],
     "common/decisions/NATO.txt": [
         ("leave_NATO", "mdr_nato_stay_ai", "Realpolitik: a real AI member never leaves NATO before 2030 (mdr_factions.txt)"),
     ],
@@ -51,6 +56,28 @@ ACTIVATION = {
     "common/decisions/Bosnia.txt": ["BOS_srpska_declares_independence", "BOS_croats_declare_independence"],
 }
 
+
+# Conditions added at the start of `visible`, for players and AI alike (file -> decision -> line).
+# A restored Yugoslavia has no flag variant of its own, so any of these renamed it back (SER_flag_change to "Serbia", for free).
+_NOT_YUG = "NOT = { has_cosmetic_tag = yugoslavia_restored }"
+VISIBLE = {
+    "common/decisions/Country Flag Decisions.txt": {
+        "Reset_flag": _NOT_YUG,
+        "Autocracy_flag": _NOT_YUG,
+        "Special_flag": _NOT_YUG,
+        "More_Special_flag": _NOT_YUG,
+        "Rebel_flag": _NOT_YUG,
+        "Special_Rebel_flag": _NOT_YUG,
+        # also the Federal Republic (2000), the State Union (2003) and the focus that keeps Yugoslavia alive
+        "SER_flag_change": "NOT = { OR = { has_cosmetic_tag = yugoslavia_restored has_cosmetic_tag = SER_FRY "
+                           "has_cosmetic_tag = SER_MNT has_cosmetic_tag = SER_YUG_communism } }",
+    },
+    # The answer Al Gore gives to 11 September closes the invasions he ruled out (make_gore.py).
+    "common/decisions/War on Terror.txt": {
+        "usa_operation_enduring_freedom": "NOT = { has_country_flag = mdr_gore_no_afg }",
+        **{f"usa_{d}": "NOT = { has_country_flag = mdr_gore_no_iraq }" for d in ("petition_invasion_of_iraq", "run_war_support_campaign_against_iraq", "operation_iraqi_freedom")},
+    },
+}
 
 # Exact text changes (file -> list of (old, new, times)). LF text; the file keeps its own line endings.
 TEXT = {
@@ -210,7 +237,27 @@ def patch_activation(text, names):
     return text
 
 
+def patch_visible(text, lines):
+    nl = "\r\n" if "\r\n" in text else "\n"
+    for name, line in lines.items():
+        m = re.search(r"(?m)^\t" + re.escape(name) + r"\s*=\s*\{", text)
+        if not m:
+            sys.exit(f"decision {name} not found")
+        b = match_brace(text, m.end() - 1)
+        seg = text[m.end() - 1:b + 1]
+        v = re.search(r"visible\s*=\s*\{[ \t]*\r?\n", seg)
+        if not v:
+            sys.exit(f"{name} has no multi-line visible")
+        ins = f"\t\t\t# Realpolitik{': a Yugoslav name is kept' if 'yugoslavia' in line else ': Gore ruled it out (make_gore.py)'}{nl}\t\t\t{line}{nl}"
+        text = text[:m.end() - 1] + seg[:v.end()] + ins + seg[v.end():] + text[b + 1:]
+    return text
+
+
 def main():
+    for rel, lines in VISIBLE.items():
+        data = (MD / rel).read_bytes()
+        (ROOT / rel).write_bytes(patch_visible(data.decode("utf-8"), lines).encode("utf-8"))
+        print(f"{rel}: {len(lines)} visible changed, MD5 of MD's file {hashlib.md5(data).hexdigest()}")
     for rel, changes in TEXT.items():
         data = (MD / rel).read_bytes()
         text = data.decode("utf-8-sig")

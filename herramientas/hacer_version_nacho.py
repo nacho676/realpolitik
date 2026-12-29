@@ -95,7 +95,7 @@ tags={
 	"Balance"
 }
 name="Millennium Dawn: Realpolitik (solo para nacho)"
-supported_version="*"
+supported_version="1.20.*"
 dependencies={
 	"Millennium Dawn: Developer Version"
 	"Millennium Dawn: A Modern Day Mod"
@@ -111,8 +111,8 @@ dependencies={{
 	"Millennium Dawn: Developer Version"
 	"Millennium Dawn: A Modern Day Mod"
 }}
-supported_version="*"
-path="{DEST.as_posix()}"
+supported_version="1.20.*"
+path="mod/{DEST.name}"
 ''', encoding="utf-8", newline="\n")
 
 # ---------------------------------------------------------------- 1. Closed Economy at 0%

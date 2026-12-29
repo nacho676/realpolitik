@@ -121,6 +121,8 @@ mdr_partition_world = {
 			date < 2030.1.1
 			country_exists = KUR
 			KUR = { is_ai = yes is_subject = no }
+			# Without the invasion of 2003 Iraq does not get it back (make_gore.py).
+			NOT = { AND = { country_exists = USA USA = { has_country_flag = mdr_gore_no_iraq } } }
 			any_country = { original_tag = IRQ is_ai = yes is_subject = no NOT = { has_war_with = KUR } }
 		}
 		random_country = {

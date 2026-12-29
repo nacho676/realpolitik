@@ -29,6 +29,11 @@ $patches = @(
 	   old = "`t`t`tnewline = yes`n`t`t`tjoining_the_euro = yes`n`t`t`thidden_effect = {`n`t`t`t`tnews_event = poland_news.4`n`t`t`t}`n`t`t}`n`n`t`tai_will_do = {`n`t`t`tbase = 150`n"
 	   new = "`t`t`tnewline = yes`n`t`t`tjoining_the_euro = yes`n`t`t`thidden_effect = {`n`t`t`t`tnews_event = poland_news.4`n`t`t`t}`n`t`t}`n`n`t`tai_will_do = {`n`t`t`tbase = 150`n`t`t`t# Realpolitik: an AI Poland adopts the euro only on a real calendar (mdr_eu.txt)`n`t`t`tmodifier = { factor = 0 mdr_euro_ai_blocked = yes }`n" }
 )
+# Generic tree: the lines that name our branches (common/national_focus/mdr_generico.txt). The text comes from herramientas/make_generico.py.
+$genRefs = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'gen_ramas\referencias.txt')).Replace("`r`n", "`n")
+$patches += @{ file = '00_generic.txt'
+   old = "`tshared_focus = BNL_benelux_union_treaty`n"
+   new = "`tshared_focus = BNL_benelux_union_treaty`n" + $genRefs }
 # Focus patches: insert one modifier as the first line of a focus's ai_will_do (the focus is found by id, so no long old text is needed).
 # Iran: an AI Iran starts no wars or annexations from these focuses before 2030 (mdr_ai_hist_war_blocked); Myanmar: no handover to the NLD before 2011.
 $focusPatches = @(
@@ -190,5 +195,6 @@ $text = [regex]::Replace($text, '(?s)(\t\t# BEGIN offsets\n).*?(\t\t# END offset
 "$copied files copied, $([MdrFocusScan]::TreeFocuses.Count) trees, $($offsets.Count) offsets"
 
 # Keep the scroll area of every tree tight: the branch goes right of narrow trees and below wide ones.
+python "$PSScriptRoot\make_generico.py" --gancho
 python "$PSScriptRoot\demografia_offsets.py"
 python "$PSScriptRoot\panel_continuo.py"

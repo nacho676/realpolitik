@@ -129,8 +129,11 @@ plan += u(U + 6, test("SOV = { has_war_with = UKR }", "Ucrania: la guerra sigue"
 plan += u(U + 7, "mdr_aft_ukr_south = yes")
 plan += u(U + 8, "mdr_aft_ukr_kharkiv = yes mdr_aft_ukr_trench = yes")
 plan += u(U + 9, "mdr_aft_ukr_donbas = yes")
-plan += u(U + 11, test("SOV = { has_war_with = UKR has_idea = mdr_aft_attrition }", "Ucrania: guerra de desgaste", "Ucrania: no llego viva al desgaste") + "mdr_aft_ukr_peace = yes")
-plan += u(U + 12, test("NOT = { SOV = { has_war_with = UKR } }", "Ucrania: hay paz", "Ucrania: sigue la guerra despues de la paz") + test("693 = { is_owned_by = SOV } 1075 = { is_owned_by = SOV } NOT = { any_state = { has_state_flag = mdr_aft_ukr_held } }", "Ucrania: las dos republicas son rusas y cada uno se queda con lo que controla", "Ucrania: el reparto del alto el fuego fallo")
+plan += u(U + 11, test("SOV = { has_war_with = UKR has_idea = mdr_aft_attrition }", "Ucrania: guerra de desgaste", "Ucrania: no llego viva al desgaste")
+          # The two republics only change hands if Russia or one of its subjects holds them when it signs: in a 2000 start it may never get there.
+          + "".join(f"{r} = {{ if = {{ limit = {{ CONTROLLER = {{ OR = {{ tag = SOV is_subject_of = SOV }} }} }} set_state_flag = mdr_dg_rus }} }} " for r in (693, 1075)) + "mdr_aft_ukr_peace = yes")
+plan += u(U + 12, test("NOT = { SOV = { has_war_with = UKR } }", "Ucrania: hay paz", "Ucrania: sigue la guerra despues de la paz") + test("693 = { OR = { is_owned_by = SOV NOT = { has_state_flag = mdr_dg_rus } } } 1075 = { OR = { is_owned_by = SOV NOT = { has_state_flag = mdr_dg_rus } } } NOT = { any_state = { has_state_flag = mdr_aft_ukr_held } }", "Ucrania: cada uno se queda con lo que controla (Donetsk y Lugansk pasan a Rusia si las tenia)", "Ucrania: el reparto del alto el fuego fallo")
+          + "693 = { clr_state_flag = mdr_dg_rus } 1075 = { clr_state_flag = mdr_dg_rus } "
           + test("698 = { is_owned_by = UKR is_controlled_by = UKR } 695 = { is_owned_by = UKR is_controlled_by = UKR } 696 = { is_owned_by = UKR is_controlled_by = UKR }", "Ucrania: conserva Kiev, Odesa y Jarkov", "Ucrania: perdio mas de lo previsto") + "".join(f"clr_global_flag = mdr_aft_ok_{k} " for k in "ukr2 ukr_k ukr_l ukr_h ukr_a ukr_d".split()))
 # The flag mdr_aft_ok_ukr_p stays: it stops the monthly check that would start the war again.
 

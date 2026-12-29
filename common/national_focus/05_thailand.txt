@@ -172,7 +172,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_repay_the_imf
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = economic_banks
 
 		x = -2
@@ -185,9 +184,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2003.1.1 # Thaksin's historical early IMF payoff completed 31 Jul 2003 (2yrs ahead of the 2004 schedule)
 			has_country_flag = SIA_imf_program_active
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -196,9 +198,6 @@ focus_tree = {
 			# A repayment more than half done still pays out. Progress persists across focus
 			# switches, so a lower bar would let one parked day disable the deadline outright.
 			NOT = { focus_progress = { focus = SIA_repay_the_imf progress > 0.5 } }
-				# available of its own
-				date > 2003.1.1 # Thaksin's historical early IMF payoff completed 31 Jul 2003 (2yrs ahead of the 2004 schedule)
-			has_country_flag = SIA_imf_program_active
 		} } } # end 2020
 
 		bypass_effect = {
@@ -1735,7 +1734,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_treaty_ally
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = amercian_f16
@@ -1751,13 +1749,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_DIPLOMACY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = USA
 			NOT = { has_war_with = USA }
 			custom_trigger_tooltip = {
 				tooltip = SIA_not_ruled_by_communists_tt
 				NOT = { check_variable = { ruling_party = 4 } }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -1908,7 +1909,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_thai_rak_thai
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = political_pressure_blue
@@ -1923,9 +1923,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2001.1.1
 			SIA_populist_trunk_entry = yes
+		
+			} # end 2020 available
 		}
 
 		# Switchable trunks: engine mutual_exclusive removed.
@@ -1952,7 +1955,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_thaksinomics
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_prosperity
@@ -1967,7 +1969,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = { SIA_populist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_populist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_thaksinomics"
@@ -1988,7 +1993,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_war_on_drugs
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_drugs
@@ -2003,7 +2007,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { SIA_populist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_populist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_war_on_drugs"
@@ -2021,7 +2028,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_30_baht_healthcare
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_healthcare
@@ -2036,7 +2042,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_EXPENDITURE }
 
-		available = { SIA_populist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_populist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_30_baht_healthcare"
@@ -2060,7 +2069,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_village_fund
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_another_money
@@ -2075,7 +2083,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
 
-		available = { SIA_populist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_populist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_village_fund"
@@ -2105,7 +2116,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_otop
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = farming_sector
@@ -2120,7 +2130,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_INDUSTRY }
 
-		available = { SIA_populist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_populist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_otop"
@@ -2142,7 +2155,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_dual_track_economy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_prosperity2
@@ -2159,7 +2171,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ECONOMY }
 
-		available = { SIA_populist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_populist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_dual_track_economy"
@@ -2175,7 +2190,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_ceo_premier
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_it
@@ -2190,7 +2204,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = { SIA_populist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_populist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_ceo_premier"
@@ -2209,7 +2226,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_dominant_party_state
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = political_pressure_dark_green
@@ -2224,7 +2240,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { SIA_populist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_populist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_dominant_party_state"
@@ -2354,7 +2373,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_the_old_order
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = legislative_palace
 
 		x = 0
@@ -2367,9 +2385,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2001.1.1
 			SIA_royalist_trunk_entry = yes
+		
+			} # end 2020 available
 		}
 
 		# Committing to another trunk settles the question; the palace moment has passed.
@@ -2381,9 +2402,6 @@ focus_tree = {
 				has_completed_focus = SIA_seeds_of_reform
 				has_completed_focus = SIA_ghosts_of_the_jungle
 			}
-				# available of its own
-				date > 2001.1.1
-			SIA_royalist_trunk_entry = yes
 		} } } # end 2020
 
 		# Switchable trunks: engine mutual_exclusive removed (see SIA_thai_rak_thai).
@@ -2407,7 +2425,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_privy_council
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = general_staff
@@ -2422,8 +2439,11 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			SIA_royalist_policy_open = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -2454,7 +2474,6 @@ focus_tree = {
 	# before the 2006-coup date gate.
 	focus = {
 		id = SIA_royal_guidance
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = political_pressure
@@ -2469,7 +2488,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { SIA_royalist_policy_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_royalist_policy_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_royal_guidance"
@@ -2497,7 +2519,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_three_pillars
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = political_pressure_dark_green
@@ -2512,7 +2533,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { SIA_royalist_policy_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_royalist_policy_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_three_pillars"
@@ -2600,7 +2624,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_the_2006_coup
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = strike_at_democracy1
 
 		x = -1
@@ -2616,17 +2639,17 @@ focus_tree = {
 
 		# SIA_yellow_shirts is already the prerequisite, so the old OR reduced to this date.
 		# There is nothing to overthrow when the palace party itself governs.
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2004.10.1
 			SIA_not_ruled_by_chakri = yes
+		
+			} # end 2020 available
 		}
 
 		# A junta seated by any other route has already done this; the quiet word closes with it.
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { has_idea = SIA_junta_government
-				# available of its own
-				date > 2004.10.1
-			SIA_not_ruled_by_chakri = yes
 		} } } # end 2020
 
 		completion_reward = {
@@ -2651,7 +2674,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_guardian_of_the_nation
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = army_general_stuff1
@@ -2666,7 +2688,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MILITARY_LAWS }
 
-		available = { SIA_royalist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_royalist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_guardian_of_the_nation"
@@ -2689,7 +2714,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_judicial_activism
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = dangerous_laws
@@ -2704,7 +2728,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { SIA_royalist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_royalist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_judicial_activism"
@@ -2724,7 +2751,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_the_2014_coup
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = strike_at_democracy2
 
 		x = 0
@@ -2737,7 +2763,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = { has_idea = SIA_junta_government }
 			SIA_not_ruled_by_chakri = yes
 			OR = {
@@ -2748,23 +2775,14 @@ focus_tree = {
 					date > 2010.1.1
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		# Symmetric with the 2006 coup: you can only overthrow a civilian government, and a junta
 		# already in power has done this one. Without the bypass the 2006 coup locks the 2017 tail.
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { has_idea = SIA_junta_government
-				# available of its own
-				NOT = { has_idea = SIA_junta_government }
-			SIA_not_ruled_by_chakri = yes
-			OR = {
-				date > 2014.5.1
-				custom_trigger_tooltip = {
-					tooltip = SIA_army_patience_exhausted_tt
-					check_variable = { SIA_coup_risk > 59 }
-					date > 2010.1.1
-				}
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -2785,7 +2803,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_lese_majeste_enforcement
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = political_arrests
@@ -2803,7 +2820,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { SIA_royalist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_royalist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_lese_majeste_enforcement"
@@ -2825,7 +2845,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_isoc_state
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_counter_insurgency_icon
@@ -2840,7 +2859,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { SIA_royalist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_royalist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_isoc_state"
@@ -2861,7 +2883,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_the_2017_constitution
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = legislative_palace
@@ -2876,7 +2897,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { SIA_royalist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_royalist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_the_2017_constitution"
@@ -2897,7 +2921,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_perpetual_guardianship
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = military_sphere
@@ -2913,7 +2936,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { SIA_royalist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_royalist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_perpetual_guardianship"
@@ -3046,7 +3072,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_the_appointed_senate
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = legislative_palace
@@ -3061,7 +3086,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { SIA_royalist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_royalist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_the_appointed_senate"
@@ -5035,7 +5063,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_cavalry_of_the_sky
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = air_force
@@ -5050,7 +5077,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS FOCUS_FILTER_AIRCRAFT }
 
-		available = { date > 2002.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2002.1.1 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_cavalry_of_the_sky"
@@ -5075,7 +5105,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_gripen_deal
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = align_to_sweden2
@@ -5091,9 +5120,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_AIRCRAFT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = SWE
 			NOT = { has_war_with = SWE }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6817,7 +6849,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_prayuth_premiership
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = general_staff
@@ -6832,9 +6863,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2016.1.1
 			SIA_royalist_trunk_open = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6864,7 +6898,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_senate_of_appointees
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = legislative_palace
@@ -6879,7 +6912,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { SIA_royalist_trunk_open = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ SIA_royalist_trunk_open = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_senate_of_appointees"
@@ -7110,7 +7146,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_the_2005_landslide
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = political_pressure_blue
@@ -7125,9 +7160,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2005.2.6
 			SIA_populist_trunk_open = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -7155,7 +7193,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_rice_pledging_scheme
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = agriculture2
@@ -7170,9 +7207,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			SIA_populist_trunk_open = yes
 			date > 2011.8.1
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -7203,7 +7243,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_red_shirts_mobilized
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = flames_of_rebellion
@@ -7218,9 +7257,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			SIA_populist_trunk_open = yes
 			NOT = { has_idea = SIA_junta_government }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -7339,7 +7381,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_royal_succession_managed
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = legislative_palace
@@ -7354,9 +7395,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			SIA_royalist_trunk_open = yes
 			date > 2016.10.13
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -7527,7 +7571,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_the_southern_question
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_counter_insurgency_icon
@@ -7540,7 +7583,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-		available = { date > 2004.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2004.1.1 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_the_southern_question"
@@ -9302,7 +9348,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_kingmaker_coalition
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = coalition_army
@@ -9315,13 +9360,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2016.3.24
 			has_country_flag = SIA_bhumjaithai_coalition
 			custom_trigger_tooltip = {
 				tooltip = SIA_not_ruled_by_communists_tt
 				NOT = { has_country_flag = SIA_path_communist }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -13808,7 +13856,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_rebuild_the_andaman
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Public_Works
@@ -13823,7 +13870,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
 
-		available = { date > 2005.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2005.1.1 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_rebuild_the_andaman"
@@ -14499,7 +14549,6 @@ focus_tree = {
 
 	focus = {
 		id = SIA_promptpay_rails
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = economic_it
@@ -14514,7 +14563,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = { date > 2016.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2016.1.1 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus SIA_promptpay_rails"

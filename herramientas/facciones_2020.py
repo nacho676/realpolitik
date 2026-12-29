@@ -109,6 +109,8 @@ class Factions:
 		for t in SCO.split(): R.append(f'{t} = {{ if = {{ limit = {{ is_sco = no }} add_ideas = CHI_sco_member }} if = {{ limit = {{ NOT = {{ is_in_array = {{ global.sco_members = THIS }} }} }} add_to_array = {{ global.sco_members = THIS }} }} }}')
 		R.append('# BRICS')
 		for t in BRICS.split(): R.append(f'{t} = {{ if = {{ limit = {{ NOT = {{ has_idea = RAJ_BRICS }} }} add_ideas = RAJ_BRICS }} }}')
+		# An idea given in the history files does not run on_add, which is what lists the member (India got it from its focus).
+		for t in BRICS.split(): R.append(f'{t} = {{ ' + ' '.join(f'if = {{ limit = {{ NOT = {{ is_in_array = {{ global.{a} = THIS.id }} }} }} add_to_array = {{ global.{a} = THIS.id }} }}' for a in ('BRICS_member', 'BRICS_full_members')) + ' }')
 		R.append(f'{BRICS_LEADER} = {{ if = {{ limit = {{ NOT = {{ has_dynamic_modifier = {{ modifier = RAJ_brics_leadership }} }} }} BRICS_update_brics_strength = yes add_dynamic_modifier = {{ modifier = RAJ_brics_leadership }} }} }}')
 		R.append('# African Union: what AfricanUnion.1 does, without its window')
 		R += ['if = {', '\tlimit = { NOT = { has_global_flag = African_Union_formed } }', '\tset_global_flag = African_Union_formed',
@@ -137,12 +139,15 @@ class Factions:
 		ok = []
 		for n, (lead, tpl, mem, idea, _) in FACTIONS.items():
 			allm = (lead + ' ' + mem).split(); subs = [s for s, o in self.subjects.items() if o in allm]; ok += allm + subs
-			rows = [f'if = {{ limit = {{ {lead} = {{ NOT = {{ has_faction_template = {tpl} }} }} }} {bad}{lead} no lidera {n}" }}']
+			# Game 1.20.2.1 creates these factions with the generic template, so the template is only a note and leadership is what is checked.
+			rows = [f'if = {{ limit = {{ {lead} = {{ is_faction_leader = no }} }} {bad}{lead} no lidera {n}" }}']
+			rows.append(f'if = {{ limit = {{ {lead} = {{ is_faction_leader = yes NOT = {{ has_faction_template = {tpl} }} }} }} log = "[GetDateText]: MDR 2020 FAC AVISO: {n} sin la plantilla {tpl}" }}')
 			rows += [f'if = {{ limit = {{ country_exists = {t} {t} = {{ NOT = {{ is_in_faction_with = {lead} }} }} }} {bad}falta {t} en {n}" }}' for t in mem.split()]
 			rows += [f'if = {{ limit = {{ country_exists = {t} {t} = {{ NOT = {{ has_idea = {idea} }} }} }} {bad}{t} esta sin la idea {idea}" }}' for t in allm]
 			rows.append(f'every_country = {{ limit = {{ is_in_faction_with = {lead} NOT = {{ OR = {{ ' + ' '.join(f'tag = {t}' for t in allm + subs) + f' }} }} }} {bad}[THIS.GetTag] sobra en {n}" }}')
 			sec(f'{n}, {len(allm)} miembros', rows)
 		sec('ninguna otra faccion', ['every_country = { limit = { is_in_faction = yes NOT = { OR = { ' + ' '.join(f'tag = {t}' for t in ok) + ' } } } ' + bad + '[THIS.GetTag] esta en una faccion que no existe en 2020" }'])
 		sec('OCS, BRICS y aliados fuera de la OTAN', [f'if = {{ limit = {{ {t} = {{ is_sco = no }} }} {bad}{t} fuera de la OCS" }}' for t in SCO.split()] + [f'if = {{ limit = {{ {t} = {{ NOT = {{ has_idea = RAJ_BRICS }} }} }} {bad}{t} fuera de los BRICS" }}' for t in BRICS.split()]
+			+ [f'if = {{ limit = {{ {t} = {{ NOT = {{ is_in_array = {{ global.BRICS_full_members = THIS.id }} }} }} }} {bad}{t} no figura entre los miembros de los BRICS" }}' for t in BRICS.split()]
 			+ [f'if = {{ limit = {{ {t} = {{ NOT = {{ has_idea = Major_Non_NATO_Ally }} }} }} {bad}{t} no es aliado fuera de la OTAN" }}' for t in MNNA.split()])
 		return out + ['\tlog = "[GetDateText]: MDR 2020 FAC FIN: [?global.mdr_2020_bad] fallas"', '}']

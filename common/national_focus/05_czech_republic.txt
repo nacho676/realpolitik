@@ -364,7 +364,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_kscm_program
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_communist_party
@@ -382,7 +381,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { party5_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party5_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_kscm_program"
@@ -2345,7 +2347,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_leadership_of_vojtech_filip
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = SOV_semi_presidential_republic
 
 		x = 0
@@ -2359,24 +2360,20 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = CZE_vojtech_filip_is_leader
 				date > 2005.10.1
 				date < 2021.10.9
 			}
 			party5_allowed_trigger = yes
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2021.10.9
-				# available of its own
-				custom_trigger_tooltip = {
-				tooltip = CZE_vojtech_filip_is_leader
-				date > 2005.10.1
-				date < 2021.10.9
-			}
-			party5_allowed_trigger = yes
 		} } } # end 2020
 
 		completion_reward = {
@@ -2405,7 +2402,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_continuation_of_2002_elections_program
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_communist_party
@@ -2420,9 +2416,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party5_allowed_trigger = yes
 			NOT = { has_completed_focus = CZE_interventionism }
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -3832,7 +3831,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_ods_program
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_ods_party
@@ -3849,7 +3847,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { party2_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party2_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_ods_program"
@@ -4236,7 +4237,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_leadership_of_mirek_topolanek
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = CZE_ods_party
 
 		x = -9
@@ -4249,12 +4249,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { custom_trigger_tooltip = { tooltip = CZE_mirek_topolanek_is_leader date > 2002.12.15 date < 2010.4.13 } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ custom_trigger_tooltip = { tooltip = CZE_mirek_topolanek_is_leader date > 2002.12.15 date < 2010.4.13 } 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2010.4.13
-				# available of its own
-				custom_trigger_tooltip = { tooltip = CZE_mirek_topolanek_is_leader date > 2002.12.15 date < 2010.4.13 }
 		} } } # end 2020
 
 		completion_reward = {
@@ -4421,7 +4422,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_vaclav_klaus_for_the_president
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = democracy6
 
 		x = 0
@@ -4434,9 +4434,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2003.3.7
 			date < 2004.3.7
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -4448,9 +4451,6 @@ focus_tree = {
 				}
 				date > 2004.3.7
 			}
-				# available of its own
-				date > 2003.3.7
-			date < 2004.3.7
 		} } } # end 2020
 
 		completion_reward = {
@@ -4501,7 +4501,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_strengthening_position_in_czech_and_international_arena
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = internationalism
@@ -4516,7 +4515,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { party2_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party2_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_strengthening_position_in_czech_and_international_arena"
@@ -4536,7 +4538,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_results_of_the_2004_european_parliamnt_elections
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = treaty3
 
 		x = -1
@@ -4549,7 +4550,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { has_idea = EU_member date > 2004.1.1 date < 2005.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_idea = EU_member date > 2004.1.1 date < 2005.1.1 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = {
@@ -4557,8 +4561,6 @@ focus_tree = {
 				date > 2005.1.1
 				check_variable = { global.EU_member^num > 0 }
 			}
-				# available of its own
-				has_idea = EU_member date > 2004.1.1 date < 2005.1.1
 		} } } # end 2020
 
 		completion_reward = {
@@ -4629,7 +4631,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_results_of_the_2004_senate_and_regional_elections
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = treaty2
 
 		x = 1
@@ -4642,16 +4643,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2004.1.1
 			date < 2005.1.1
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2005.1.1
-				# available of its own
-				date > 2004.1.1
-			date < 2005.1.1
 		} } } # end 2020
 
 		completion_reward = {
@@ -4710,7 +4711,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_increasing_value_of_the_party
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Laurel_Slovakia
@@ -4726,7 +4726,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_EXPENDITURE }
 
-		available = { party2_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party2_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_increasing_value_of_the_party"
@@ -4846,7 +4849,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_start_the_new_era
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_ods_party
@@ -4861,7 +4863,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { party2_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party2_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_start_the_new_era"
@@ -4893,7 +4898,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_invite_strana_zelenych
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = eco_democracy
@@ -4908,7 +4912,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { party2_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party2_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_invite_strana_zelenych"
@@ -4947,7 +4954,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_invite_kdu_csl
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = CZE_kdu_party_cooperation
 
 		x = 2
@@ -4960,12 +4966,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { party2_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party2_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { neutrality_neutral_conservatism_are_in_coalition = yes
-				# available of its own
-				party2_allowed_trigger = yes
 		} } } # end 2020
 
 		completion_reward = {
@@ -5095,7 +5102,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_reform_of_healthcare
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_hospital
@@ -5110,7 +5116,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_MANPOWER }
 
-		available = { custom_trigger_tooltip = { tooltip = 10_percent_ods_strength_TT check_variable = { party_pop_array^1 > 0.099 } } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ custom_trigger_tooltip = { tooltip = 10_percent_ods_strength_TT check_variable = { party_pop_array^1 > 0.099 } } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_reform_of_healthcare"
@@ -5142,7 +5151,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_grand_tax_reform
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = radical_tax_reform
@@ -5157,7 +5165,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_idea = CZE_new_way_of_finance_management_idea
@@ -5170,6 +5179,8 @@ focus_tree = {
 				tooltip = 20_percent_ods_strength_TT
 				check_variable = { party_pop_array^1 > 0.199 }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5228,7 +5239,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_senate_elections
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = Focus_Roll_the_Dice
 
 		x = -2
@@ -5245,16 +5255,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			date > 2008.10.1
 			date < 2009.10.1
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { has_completed_focus = CZE_senate_elections_cssd
-				# available of its own
-				date > 2008.10.1
-			date < 2009.10.1
 		} } } # end 2020
 
 		completion_reward = {
@@ -5409,7 +5419,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_leadership_of_petr_necas
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = CZE_ods_party
 
 		x = -10
@@ -5422,12 +5431,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { custom_trigger_tooltip = { tooltip = CZE_petr_necas_is_leader date > 2010.4.13 date < 2013.6.17 } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ custom_trigger_tooltip = { tooltip = CZE_petr_necas_is_leader date > 2010.4.13 date < 2013.6.17 } 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2013.6.17
-				# available of its own
-				custom_trigger_tooltip = { tooltip = CZE_petr_necas_is_leader date > 2010.4.13 date < 2013.6.17 }
 		} } } # end 2020
 
 		completion_reward = {
@@ -5447,7 +5457,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_tomas_chalupa_new_minister_of_the_environment
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = goal_JAP_environmentalism
@@ -5462,7 +5471,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_STABILITY }
 
-		available = { custom_trigger_tooltip = { tooltip = 25_percent_ods_strength_TT check_variable = { party_pop_array^1 > 0.249 } } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ custom_trigger_tooltip = { tooltip = 25_percent_ods_strength_TT check_variable = { party_pop_array^1 > 0.249 } } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_tomas_chalupa_new_minister_of_the_environment"
@@ -5601,7 +5613,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_coalition_with_top_09_and_veci_verejne
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = CZE_top09_cooperation
 
 		x = 0
@@ -5614,12 +5625,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_STABILITY }
 
-		available = { western_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { western_liberals_are_in_coalition = yes
-				# available of its own
-				western_conservatism_are_in_power = yes
 		} } } # end 2020
 
 		completion_reward = {
@@ -5682,7 +5694,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_petr_bendl_new_minister_of_the_agriculture
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = pro-agroculture_policy
@@ -5697,7 +5708,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { custom_trigger_tooltip = { tooltip = 25_percent_ods_strength_TT check_variable = { party_pop_array^1 > 0.249 } } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ custom_trigger_tooltip = { tooltip = 25_percent_ods_strength_TT check_variable = { party_pop_array^1 > 0.249 } } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_petr_bendl_new_minister_of_the_agriculture"
@@ -5836,7 +5850,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_leadership_of_petr_fiala
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_ods_party
@@ -5851,7 +5864,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { custom_trigger_tooltip = { tooltip = CZE_petr_fiala_is_leader date > 2013.7.1 } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ custom_trigger_tooltip = { tooltip = CZE_petr_fiala_is_leader date > 2013.7.1 } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_leadership_of_petr_fiala"
@@ -6524,7 +6540,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_skoda_x_volkswagen_cooperation
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = gamble_cards
@@ -6537,13 +6552,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_SKODA FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			GER = {
 				exists = yes
 				NOT = {
 					has_war_with = CZE
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8317,7 +8335,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_new_r4_engine_version
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_engine1
@@ -8332,7 +8349,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_SKODA FOCUS_FILTER_RESEARCH FOCUS_FILTER_EQUIPMENT }
 
-		available = { custom_trigger_tooltip = { tooltip = CZE_skoda_laboratories_done_5_decisions_tooltip check_variable = { CZE_skoda_tech_progress > 4 } } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ custom_trigger_tooltip = { tooltip = CZE_skoda_laboratories_done_5_decisions_tooltip check_variable = { CZE_skoda_tech_progress > 4 } } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_new_r4_engine_version"
@@ -8473,7 +8493,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_skoda_superb_i
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_superb1
@@ -8489,7 +8508,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_SKODA FOCUS_FILTER_FOREIGN_INVESTMENTS FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_INDUSTRY }
 
-		available = { date > 2001.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ date > 2001.1.1 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_skoda_superb_i"
@@ -8542,7 +8564,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_continue_the_privatization
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = ano3
@@ -8555,7 +8576,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_ECONOMY }
 
-		available = { NOT = { has_completed_focus = CZE_interventionism } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_completed_focus = CZE_interventionism } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_continue_the_privatization"
@@ -8575,7 +8599,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_finish_the_coupon_program
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = money
@@ -8590,7 +8613,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_ECONOMY }
 
-		available = { NOT = { has_completed_focus = CZE_interventionism } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_completed_focus = CZE_interventionism } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_finish_the_coupon_program"
@@ -8653,7 +8679,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_finish_selling_state_companies
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_bank
@@ -8668,7 +8693,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_ECONOMY }
 
-		available = { NOT = { has_completed_focus = CZE_interventionism } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_completed_focus = CZE_interventionism } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_finish_selling_state_companies"
@@ -8683,7 +8711,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_more_liberalization
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = blue_democracy
@@ -8698,7 +8725,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_POLITICAL }
 
-		available = { NOT = { has_completed_focus = CZE_interventionism } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_completed_focus = CZE_interventionism } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_more_liberalization"
@@ -8974,7 +9004,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_skoda_superb_ii
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_superb2
@@ -8992,7 +9021,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_SKODA FOCUS_FILTER_FOREIGN_INVESTMENTS FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = CZE_skoda_superb_ii_tooltip
 				check_variable = { CZE_skoda_laboratories2_variable > 14 }
@@ -9001,6 +9031,8 @@ focus_tree = {
 			NOT = {
 				has_idea = CZE_projecting_skoda_superb_ii_idea
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -9241,7 +9273,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_2_0_tsi_engines
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_engine4
@@ -9256,12 +9287,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_SKODA FOCUS_FILTER_RESEARCH FOCUS_FILTER_EQUIPMENT }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = CZE_skoda_laboratories_done_25_decisions_tooltip
 				check_variable = { CZE_skoda_tech_progress > 24 }
 			}
 			CZE_skoda_set_up_new_engine_production_idea_check = no
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -9469,7 +9503,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_skoda_superb_iii
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_superb3
@@ -9489,7 +9522,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_SKODA FOCUS_FILTER_FOREIGN_INVESTMENTS FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_INDUSTRY }
 
-		available = { custom_trigger_tooltip = { tooltip = CZE_skoda_superb_iii_tooltip check_variable = { CZE_skoda_laboratories3_variable > 19 } } date > 2015.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ custom_trigger_tooltip = { tooltip = CZE_skoda_superb_iii_tooltip check_variable = { CZE_skoda_laboratories3_variable > 19 } } date > 2015.1.1 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_skoda_superb_iii"
@@ -9770,7 +9806,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_moravia #118
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_moravia
@@ -9783,7 +9818,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
 
-		available = { 118 = { is_fully_controlled_by = CZE } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 118 = { is_fully_controlled_by = CZE } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_moravia"
@@ -9829,7 +9867,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_solve_mountains_problem
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = construction3
@@ -9844,7 +9881,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
 
-		available = { 118 = { is_fully_controlled_by = CZE } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 118 = { is_fully_controlled_by = CZE } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_solve_mountains_problem"
@@ -9864,7 +9904,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_move_industry_to_plains
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = GEO_Industrialize_the_Countryside
@@ -9879,7 +9918,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
 
-		available = { 118 = { is_fully_controlled_by = CZE } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 118 = { is_fully_controlled_by = CZE } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_move_industry_to_plains"
@@ -10594,7 +10636,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_temelin_power_plant
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = uranium_imports
@@ -10609,7 +10650,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
 
-		available = { has_country_flag = CZE_temelin_reactor_completed }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_country_flag = CZE_temelin_reactor_completed 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_temelin_power_plant"
@@ -10695,7 +10739,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_open_second_temelin_reactor
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = industry3
 
 		x = 0
@@ -10708,12 +10751,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
 
-		available = { NOT = { has_idea = CZE_second_temelin_reactor_planning_idea } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ NOT = { has_idea = CZE_second_temelin_reactor_planning_idea } 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { any_controlled_state = { free_building_slots = { building = nuclear_reactor size < 1 } }
-				# available of its own
-				NOT = { has_idea = CZE_second_temelin_reactor_planning_idea }
 		} } } # end 2020
 
 		completion_reward = {
@@ -12296,7 +12340,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_eufor_althera_bosna
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Armed_Forces_of_Bosnia_and_Herzegovina_1
@@ -12311,7 +12354,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = BOS
 			BOS = {
 				has_opinion = {
@@ -12323,6 +12367,8 @@ focus_tree = {
 			NOT = {
 				has_country_flag = CZE_completed_foreign_training_flag
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -12338,7 +12384,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_kfor
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = ser_kosovo_anti
@@ -12353,7 +12398,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			KOS = {
 				exists = yes
 				has_opinion = {
@@ -12368,6 +12414,8 @@ focus_tree = {
 			NOT = {
 				has_country_flag = CZE_completed_foreign_training_flag
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -12387,7 +12435,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_eutm_mali
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = french_army
@@ -12402,7 +12449,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = MAL
 			MAL = {
 				has_opinion = {
@@ -12414,6 +12462,8 @@ focus_tree = {
 			NOT = {
 				has_country_flag = CZE_completed_foreign_training_flag
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -12428,7 +12478,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_operation_mountain_thrust
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = afghan_forces
@@ -12443,7 +12492,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			AFG = {
 				exists = yes
 				has_opinion = {
@@ -12458,6 +12508,8 @@ focus_tree = {
 			NOT = {
 				has_country_flag = CZE_completed_foreign_training_flag
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -12472,7 +12524,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_operation_enduring_freedom
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = afghan_na_offensive
@@ -12487,7 +12538,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			AFG = {
 				exists = yes
 				has_opinion = {
@@ -12502,6 +12554,8 @@ focus_tree = {
 			NOT = {
 				has_country_flag = CZE_completed_foreign_training_flag
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -12518,7 +12572,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_provincial_reconstruction_team_logar
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = afghan_govt
@@ -12533,7 +12586,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			AFG = {
 				exists = yes
 				has_opinion = {
@@ -12547,6 +12601,8 @@ focus_tree = {
 			NOT = {
 				has_country_flag = CZE_completed_foreign_training_flag
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -12561,7 +12617,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_baltic_air_policing
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = flying_clubs
@@ -12576,7 +12631,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				LIT = {
 					OR = {
@@ -12618,6 +12674,8 @@ focus_tree = {
 			NOT = {
 				has_country_flag = CZE_completed_foreign_training_flag
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -12638,7 +12696,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_air_policing_iceland
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_ICE_iceland_defense_force
@@ -12653,7 +12710,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			ICE = {
 				OR = {
 					AND = {
@@ -12669,6 +12727,8 @@ focus_tree = {
 			NOT = {
 				has_country_flag = CZE_completed_foreign_training_flag
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -12683,7 +12743,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_task_force_hippo_afghanistan
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Afghan-Royal-Air-Force_2
@@ -12698,7 +12757,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			AFG = {
 				exists = yes
 				has_opinion = {
@@ -12713,6 +12773,8 @@ focus_tree = {
 			NOT = {
 				has_country_flag = CZE_completed_foreign_training_flag
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -12774,7 +12836,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_mfo_sinaj
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = egypt_planes
@@ -12789,7 +12850,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				EGY = {
 					exists = yes
@@ -12815,6 +12877,8 @@ focus_tree = {
 			NOT = {
 				has_country_flag = CZE_completed_foreign_training_flag
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -14538,7 +14602,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_kducsl_program
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_kdu_party
@@ -14555,7 +14618,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { party15_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party15_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_kducsl_program"
@@ -14871,7 +14937,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_leadership_of_miroslav_kalousek
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_kdu_party
@@ -14886,13 +14951,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party15_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_miroslav_kalousek_is_kducsl_leader
 				date > 2003.11.8
 				date < 2006.8.25
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -15097,7 +15165,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_jiri_cunek_will_lead_us
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = CZE_kdu_party
 
 		x = 0
@@ -15110,24 +15177,20 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party15_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_jiri_cunek_is_kducsl_leader
 				date > 2006.8.25
 				date < 2009.4.30
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2009.4.30
-				# available of its own
-				party15_allowed_trigger = yes
-			custom_trigger_tooltip = {
-				tooltip = CZE_jiri_cunek_is_kducsl_leader
-				date > 2006.8.25
-				date < 2009.4.30
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -15228,7 +15291,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_cooperation_with_ods_and_strana_zelenych
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = national_unity_red
@@ -15243,7 +15305,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { party15_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party15_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_cooperation_with_ods_and_strana_zelenych"
@@ -15369,7 +15434,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_leadership_of_pavel_belobradek
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = CZE_kdu_party
 
 		x = -3
@@ -15382,24 +15446,20 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party15_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_pavel_belohradek_is_leader
 				date > 2010.6.7
 				date < 2017.6.15
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2017.6.15
-				# available of its own
-				party15_allowed_trigger = yes
-			custom_trigger_tooltip = {
-				tooltip = CZE_pavel_belohradek_is_leader
-				date > 2010.6.7
-				date < 2017.6.15
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -15603,7 +15663,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_back_into_parliament
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_kdu_party
@@ -15618,7 +15677,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = { party15_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party15_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_back_into_parliament"
@@ -15641,7 +15703,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_cssd_and_ano_coalition
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = national_unity_red
 
 		x = 0
@@ -15654,12 +15715,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				neutrality_neutral_autocracy_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 				party15_allowed_trigger = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -15667,12 +15731,6 @@ focus_tree = {
 			OR = {
 				has_completed_focus = CZE_ano_and_kducsl_coalition
 				has_completed_focus = CZE_cssd_and_kducsl_coalition
-			}
-				# available of its own
-				OR = {
-				neutrality_neutral_autocracy_are_in_power = yes
-				western_social_democrats_are_in_power = yes
-				party15_allowed_trigger = yes
 			}
 		} } } # end 2020
 
@@ -15710,7 +15768,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_succes_in_eu_elections
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = align_to_europe
@@ -15725,7 +15782,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { party15_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party15_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_succes_in_eu_elections"
@@ -15743,7 +15803,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_new_ministers_of_culture_and_agriculture
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = agriculture
@@ -15758,7 +15817,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
-		available = { party15_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party15_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_new_ministers_of_culture_and_agriculture"
@@ -15838,7 +15900,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_leadership_of_marek_vyborny_and_marian_jurecka
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = CZE_kdu_party
 
 		x = -6
@@ -15851,24 +15912,20 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party15_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_jan_hamacek_is_leader
 				date > 2017.6.15
 				date < 2021.10.25
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2021.10.25
-				# available of its own
-				party15_allowed_trigger = yes
-			custom_trigger_tooltip = {
-				tooltip = CZE_jan_hamacek_is_leader
-				date > 2017.6.15
-				date < 2021.10.25
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -16140,7 +16197,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_path_towards_european_union
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = closer_ties_with_eu
@@ -16155,7 +16211,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = CZE_ue_has_to_be_enabled
 				NOT = {
@@ -16166,6 +16223,8 @@ focus_tree = {
 				}
 			}
 			40_percent_government_popularity = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -16195,7 +16254,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_prepare_for_the_new_law
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = examine_foreign_laws
@@ -16210,7 +16268,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { 40_percent_government_popularity = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 40_percent_government_popularity = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_prepare_for_the_new_law"
@@ -16227,7 +16288,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_visit_to_brussels
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = align_to_belgium
@@ -16242,7 +16302,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { 40_percent_government_popularity = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 40_percent_government_popularity = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_visit_to_brussels"
@@ -16260,7 +16323,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_start_the_reforms
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = MEX_Rewrite_the_constitution
@@ -16275,7 +16337,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { 40_percent_government_popularity = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 40_percent_government_popularity = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_start_the_reforms"
@@ -16435,7 +16500,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_country_wide_referendum
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Election
@@ -16454,7 +16518,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { 40_percent_government_popularity = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 40_percent_government_popularity = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_country_wide_referendum"
@@ -16470,7 +16537,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_eu_candidate
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = association_agreement
@@ -16485,11 +16551,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_country_flag = CZE_referendum_accepted
 			date > 2004.1.1
 			40_percent_government_popularity = yes
 			has_completed_focus = CZE_grand_eu_integration
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -16904,7 +16973,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_cssd_program
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_social_democracy
@@ -16921,7 +16989,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { party4_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party4_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_cssd_program"
@@ -17295,7 +17366,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_european_parliament_elections
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_social_democracy
@@ -17310,7 +17380,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = { party4_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party4_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_european_parliament_elections"
@@ -17386,7 +17459,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_vladimir_spidl_leaves_party
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = westwards
@@ -17402,7 +17474,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { party4_allowed_trigger = yes date > 2004.6.26 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party4_allowed_trigger = yes date > 2004.6.26 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_vladimir_spidl_leaves_party"
@@ -17421,7 +17496,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_stanislav_gross_as_a_new_leader
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = social_credit_score
 
 		x = 0
@@ -17434,24 +17508,20 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party4_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_cssd_gross_leadership
 				date > 2004.6.26
 				date < 2005.9.24
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2005.9.24
-				# available of its own
-				party4_allowed_trigger = yes
-			custom_trigger_tooltip = {
-				tooltip = CZE_cssd_gross_leadership
-				date > 2004.6.26
-				date < 2005.9.24
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -17559,7 +17629,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_shifts_in_economy_development
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = market_liberal
@@ -17577,7 +17646,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY FOCUS_FILTER_INDUSTRY FOCUS_FILTER_EXPENDITURE }
 
-		available = { party4_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party4_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_shifts_in_economy_development"
@@ -17673,7 +17745,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_leadership_of_jiri_paroubek
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = champagne_green
@@ -17689,13 +17760,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party4_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_cssd_paroubek_leadership
 				date > 2005.9.24
 				date < 2010.6.7
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -17786,7 +17860,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_grand_eu_integration
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = POTEF650
 
 		x = 0
@@ -17799,7 +17872,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party4_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_vladimir_spidl_is_leader
@@ -17810,6 +17884,8 @@ focus_tree = {
 				tooltip = 20_percent_cssd_strength_TT
 				check_variable = { party_pop_array^3 > 0.199 }
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -17817,17 +17893,6 @@ focus_tree = {
 			OR = {
 				date > 2010.6.7
 				check_variable = { global.EU_member^num > 0 }
-			}
-				# available of its own
-				party4_allowed_trigger = yes
-			custom_trigger_tooltip = {
-				tooltip = CZE_vladimir_spidl_is_leader
-				has_completed_focus = CZE_victory_of_vladimir_spidl
-				date < 2010.6.7
-			}
-			custom_trigger_tooltip = {
-				tooltip = 20_percent_cssd_strength_TT
-				check_variable = { party_pop_array^3 > 0.199 }
 			}
 		} } } # end 2020
 
@@ -17855,7 +17920,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_increasing_czech_position_on_the_international_arena
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = global_hegemony
 
 		x = 0
@@ -17868,24 +17932,20 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party4_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_vladimir_spidl_is_leader
 				has_completed_focus = CZE_victory_of_vladimir_spidl
 				date < 2010.6.7
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2010.6.7
-				# available of its own
-				party4_allowed_trigger = yes
-			custom_trigger_tooltip = {
-				tooltip = CZE_vladimir_spidl_is_leader
-				has_completed_focus = CZE_victory_of_vladimir_spidl
-				date < 2010.6.7
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -17947,7 +18007,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_accept_the_fate
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_social_democracy
@@ -17962,7 +18021,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = { party4_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party4_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_accept_the_fate"
@@ -18064,7 +18126,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_short_term_stagnation
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = bread_and_peace
@@ -18079,7 +18140,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_ECONOMY FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { party4_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party4_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_short_term_stagnation"
@@ -18201,7 +18265,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_senate_elections_cssd
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = focus_ARG_keep_it_in_the_party
 
 		x = 0
@@ -18214,12 +18277,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { party4_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party4_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { has_completed_focus = CZE_senate_elections
-				# available of its own
-				party4_allowed_trigger = yes
 		} } } # end 2020
 
 		completion_reward = {
@@ -18423,7 +18487,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_leadership_of_bohuslav_sobotka
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = cze_leader_2017
 
 		x = 3
@@ -18436,24 +18499,20 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party4_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_bohuslav_sobotka_is_leader
 				date > 2010.6.7
 				date < 2017.6.15
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2017.6.15
-				# available of its own
-				party4_allowed_trigger = yes
-			custom_trigger_tooltip = {
-				tooltip = CZE_bohuslav_sobotka_is_leader
-				date > 2010.6.7
-				date < 2017.6.15
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -18791,7 +18850,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_cssd_2013_program
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_social_democracy
@@ -18806,7 +18864,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_ECONOMY }
 
-		available = { party4_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party4_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_cssd_2013_program"
@@ -18888,7 +18949,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_ano_and_kducsl_coalition
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = CZE_ano_party_cooperation
 
 		x = 0
@@ -18901,13 +18961,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party4_allowed_trigger = yes
 			OR = {
 				neutrality_neutral_autocracy_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 				party15_allowed_trigger = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -18915,13 +18978,6 @@ focus_tree = {
 			OR = {
 				has_completed_focus = CZE_cssd_and_ano_coalition
 				has_completed_focus = CZE_cssd_and_kducsl_coalition
-			}
-				# available of its own
-				party4_allowed_trigger = yes
-			OR = {
-				neutrality_neutral_autocracy_are_in_power = yes
-				western_social_democrats_are_in_power = yes
-				party15_allowed_trigger = yes
 			}
 		} } } # end 2020
 
@@ -19215,7 +19271,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_leadership_of_jan_hamacek
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = CZE_social_democracy
 
 		x = 0
@@ -19228,24 +19283,20 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party4_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_jan_hamacek_is_leader
 				date > 2017.6.15
 				date < 2021.10.25
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2021.10.25
-				# available of its own
-				party4_allowed_trigger = yes
-			custom_trigger_tooltip = {
-				tooltip = CZE_jan_hamacek_is_leader
-				date > 2017.6.15
-				date < 2021.10.25
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -19749,7 +19800,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_usdeu_program
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_unie_party
@@ -19766,7 +19816,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { party3_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party3_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_usdeu_program"
@@ -20485,7 +20538,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_stabilize_the_situation
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_unie_party
@@ -20500,7 +20552,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = { party3_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party3_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_stabilize_the_situation"
@@ -20637,7 +20692,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_pavel_nemec_for_the_leader
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = focus_ARG_strengthening_the_concordancia
 
 		x = 0
@@ -20650,22 +20704,19 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_usdeu_not_collapsed
 				date < 2011.1.1
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2006.6.5
-				# available of its own
-				party3_allowed_trigger = yes
-			custom_trigger_tooltip = {
-				tooltip = CZE_usdeu_not_collapsed
-				date < 2011.1.1
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -20720,7 +20771,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_preparations_for_the_2006_elections
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = election2
@@ -20735,7 +20785,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { party3_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party3_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_preparations_for_the_2006_elections"
@@ -20953,7 +21006,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_jan_hadrav_leadership
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = CZE_unie_party
 
 		x = 15
@@ -20966,7 +21018,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_usdeu_not_collapsed
@@ -20977,21 +21030,12 @@ focus_tree = {
 				date > 2006.6.5
 				date < 2007.6.2
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2007.6.2
-				# available of its own
-				party3_allowed_trigger = yes
-			custom_trigger_tooltip = {
-				tooltip = CZE_usdeu_not_collapsed
-				date < 2011.1.1
-			}
-			custom_trigger_tooltip = {
-				tooltip = CZE_jan_hadrava_is_leader
-				date > 2006.6.5
-				date < 2007.6.2
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -21035,7 +21079,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_jan_cerny_leadership
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = liberal_par
@@ -21050,7 +21093,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_usdeu_not_collapsed
@@ -21060,6 +21104,8 @@ focus_tree = {
 				tooltip = CZE_jan_cerny_is_leader
 				date > 2007.6.2
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21120,7 +21166,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_reform_of_the_housing_sector
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = middle_class_focus
@@ -21135,12 +21180,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_usdeu_not_collapsed
 				date < 2011.1.1
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21230,7 +21278,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_increase_maternity_leave_time
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_generic_population_growth
@@ -21245,12 +21292,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_usdeu_not_collapsed
 				date < 2011.1.1
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21309,7 +21359,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_finish_repair_of_damage_after_communist_regime
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = construct_factory
@@ -21324,12 +21373,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_usdeu_not_collapsed
 				date < 2011.1.1
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21489,7 +21541,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_further_upgrade_of_infrastructure_network
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = construction4
@@ -21504,12 +21555,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_usdeu_not_collapsed
 				date < 2011.1.1
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21627,7 +21681,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_take_more_advantage_of_renewable_energy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = windmill
@@ -21642,12 +21695,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_usdeu_not_collapsed
 				date < 2011.1.1
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21767,7 +21823,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_aim_for_lower_taxes
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = better_money_on_fire
@@ -21786,12 +21841,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_usdeu_not_collapsed
 				date < 2011.1.1
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21850,7 +21908,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_end_of_usdeu
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_unie_party
@@ -21865,12 +21922,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_usdeu_not_collapsed
 				date < 2011.1.1
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -21883,7 +21943,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_ano_program
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_ano_party
@@ -21898,7 +21957,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { party14_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party14_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_ano_program"
@@ -21921,7 +21983,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_we_are_not_politicians
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_War_Propaganda02
@@ -21936,7 +21997,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { party14_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party14_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_we_are_not_politicians"
@@ -21952,7 +22016,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_corruption_problem
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_ARG_crackdown_on_corruption
@@ -21967,7 +22030,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { party14_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party14_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_corruption_problem"
@@ -21980,7 +22046,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_prepare_for_the_2013_elections
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Woman
@@ -21995,7 +22060,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { party14_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party14_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_prepare_for_the_2013_elections"
@@ -22086,7 +22154,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_eticky_kodex
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_ano_party
@@ -22101,7 +22168,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { party14_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party14_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_eticky_kodex"
@@ -22261,7 +22331,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_cssd_and_kducsl_coalition
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = CZE_social_democracy_cooperation
 
 		x = 0
@@ -22274,13 +22343,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party14_allowed_trigger = yes
 			OR = {
 				neutrality_neutral_autocracy_are_in_power = yes
 				western_social_democrats_are_in_power = yes
 				party15_allowed_trigger = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -22288,13 +22360,6 @@ focus_tree = {
 			OR = {
 				has_completed_focus = CZE_cssd_and_ano_coalition
 				has_completed_focus = CZE_ano_and_kducsl_coalition
-			}
-				# available of its own
-				party14_allowed_trigger = yes
-			OR = {
-				neutrality_neutral_autocracy_are_in_power = yes
-				western_social_democrats_are_in_power = yes
-				party15_allowed_trigger = yes
 			}
 		} } } # end 2020
 
@@ -22332,7 +22397,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_join_the_ministry_of_finance
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = balance_buget
@@ -22351,12 +22415,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party14_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = 20_percent_ano_strength_TT
 				check_variable = { party_pop_array^13 > 0.199 }
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -22496,7 +22563,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_2014_european_parliamentary_elections
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = MEX_Purge_corrupt_judges
 
 		x = 4
@@ -22509,12 +22575,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNAL_AFFAIRS }
 
-		available = { party14_allowed_trigger = yes date > 2014.1.1 date < 2015.1.1 }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party14_allowed_trigger = yes date > 2014.1.1 date < 2015.1.1 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2015.1.1
-				# available of its own
-				party14_allowed_trigger = yes date > 2014.1.1 date < 2015.1.1
 		} } } # end 2020
 
 		completion_reward = {
@@ -22554,7 +22621,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_makat_a_neblabolit
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_ano_party
@@ -22569,7 +22635,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMY }
 
-		available = { party14_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party14_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_makat_a_neblabolit"
@@ -22903,7 +22972,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_the_lithium_case
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = generic_resource_extr
@@ -22918,7 +22986,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { party14_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party14_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_the_lithium_case"
@@ -22984,7 +23055,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_top_09_program
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_top_party
@@ -22999,7 +23069,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { party3_allowed_trigger = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ party3_allowed_trigger = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_top_09_program"
@@ -23131,7 +23204,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_seek_ods_coalition
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_ods_party_cooperation
@@ -23146,12 +23218,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			OR = {
 				western_conservatism_are_in_power = yes
 				western_liberals_are_in_power = yes
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -23186,7 +23261,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_karel_schwarzenberg_ministry_of_foreign_affairs
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = treaty
 
 		x = 0
@@ -23199,22 +23273,19 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_karel_schwarzenberg_is_leader
 				date < 2015.11.29
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2015.11.29
-				# available of its own
-				party3_allowed_trigger = yes
-			custom_trigger_tooltip = {
-				tooltip = CZE_karel_schwarzenberg_is_leader
-				date < 2015.11.29
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -23820,7 +23891,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_miroslav_kalousek_for_the_leader
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = conservative_par
 
 		x = 0
@@ -23833,24 +23903,20 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_miroslav_kalousek_is_leader
 				date > 2015.11.29
 				date < 2017.11.26
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2017.11.26
-				# available of its own
-				party3_allowed_trigger = yes
-			custom_trigger_tooltip = {
-				tooltip = CZE_miroslav_kalousek_is_leader
-				date > 2015.11.29
-				date < 2017.11.26
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -23906,7 +23972,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_leadership_of_jiri_pospisil
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = CZE_top_party
 
 		x = 14
@@ -23919,24 +23984,20 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_jiri_pospisil_is_leader
 				date > 2017.11.26
 				date < 2019.11.24
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { date > 2019.11.24
-				# available of its own
-				party3_allowed_trigger = yes
-			custom_trigger_tooltip = {
-				tooltip = CZE_jiri_pospisil_is_leader
-				date > 2017.11.26
-				date < 2019.11.24
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -24105,7 +24166,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_leadership_of_marketa_pekarova_adamova
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = angel
@@ -24120,12 +24180,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			party3_allowed_trigger = yes
 			custom_trigger_tooltip = {
 				tooltip = CZE_top_marketa_pekarova_is_leader
 				date > 2019.11.24
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -24412,7 +24475,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_join_ii_persian_gulf_war
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = iraq_flag_soldier
@@ -24427,13 +24489,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			USA = {
 				has_war_with = IRQ
 			}
 			NOT = {
 				has_war_with = USA
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -24455,7 +24520,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_centcom_liaison_officer
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = american_military_agreement
@@ -24470,13 +24534,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			USA = {
 				has_war_with = IRQ
 			}
 			NOT = {
 				has_war_with = USA
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -24493,7 +24560,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_coordination_from_qatar
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = quatar_allied
@@ -24508,7 +24574,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			USA = {
 				has_war_with = IRQ
 			}
@@ -24519,6 +24586,8 @@ focus_tree = {
 				}
 			}
 			country_exists = QAT
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -24569,7 +24638,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_protect_nato_northern_flank
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = nato_protect_geo
 
 		x = 0
@@ -24582,7 +24650,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				DEN = {
 					is_in_faction_with = USA
@@ -24595,6 +24664,8 @@ focus_tree = {
 				}
 			}
 			is_in_faction_with = USA
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -24615,19 +24686,6 @@ focus_tree = {
 				}
 				has_global_flag = GAME_RULE_nato_disabled
 			}
-				# available of its own
-				OR = {
-				DEN = {
-					is_in_faction_with = USA
-				}
-				ENG = {
-					is_in_faction_with = USA
-				}
-				NRY = {
-					is_in_faction_with = USA
-				}
-			}
-			is_in_faction_with = USA
 		} } } # end 2020
 
 		completion_reward = {
@@ -24643,7 +24701,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_extend_deterrence_policy
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = skull
@@ -24658,7 +24715,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = { is_in_faction = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ is_in_faction = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_extend_deterrence_policy"
@@ -24740,7 +24800,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_special_forces_commander
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Command_Power
@@ -24755,7 +24814,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = { has_completed_focus = CZE_brigadni_general }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = CZE_brigadni_general 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_special_forces_commander"
@@ -24775,7 +24837,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_brigadni_general
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_pavel_rank_one
@@ -24791,7 +24852,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = { CZE_check_petr_pavel_training_points = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ CZE_check_petr_pavel_training_points = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_brigadni_general"
@@ -24807,7 +24871,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_generalmajor
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_pavel_rank_two
@@ -24822,7 +24885,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS FOCUS_FILTER_RESEARCH }
 
-		available = { CZE_check_petr_pavel_training_points = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ CZE_check_petr_pavel_training_points = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_generalmajor"
@@ -24843,7 +24909,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_generalporucik
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_pavel_rank_three
@@ -24858,7 +24923,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS FOCUS_FILTER_RESEARCH }
 
-		available = { CZE_check_petr_pavel_training_points = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ CZE_check_petr_pavel_training_points = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_generalporucik"
@@ -24882,7 +24950,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_armadni_general
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = CZE_pavel_rank_four
@@ -24898,7 +24965,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = { CZE_check_petr_pavel_training_points = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ CZE_check_petr_pavel_training_points = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_armadni_general"
@@ -24955,7 +25025,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_shape_representative
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = military_planning
 
 		x = 0
@@ -24968,12 +25037,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			has_completed_focus = CZE_generalmajor
 			BEL = {
 				is_in_faction_with = USA
 			}
 			is_in_faction_with = USA
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -24984,12 +25056,6 @@ focus_tree = {
 					exists = no
 				}
 			}
-				# available of its own
-				has_completed_focus = CZE_generalmajor
-			BEL = {
-				is_in_faction_with = USA
-			}
-			is_in_faction_with = USA
 		} } } # end 2020
 
 		completion_reward = {
@@ -25006,7 +25072,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_support_for_czech_forces_in_afghanistan
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = afghan_move
@@ -25021,13 +25086,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			AFG = {
 				has_war_with = TAL
 				NOT = {
 					has_war_with = CZE
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -25049,7 +25117,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_head_of_the_nato_military_committee
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = nato
 
 		x = 0
@@ -25062,7 +25129,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = { has_completed_focus = CZE_armadni_general }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = CZE_armadni_general 
+			} # end 2020 available
+		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = {
@@ -25072,8 +25142,6 @@ focus_tree = {
 					is_in_faction_with = USA
 				}
 			}
-				# available of its own
-				has_completed_focus = CZE_armadni_general
 		} } } # end 2020
 
 		completion_reward = {
@@ -25089,7 +25157,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_declare_russia_as_a_major_threat
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = russia
@@ -25104,13 +25171,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_war_with = SOV
 					is_in_faction_with = SOV
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -25131,7 +25201,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_strengthen_eastern_flank
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = eastern_european_defense
 
 		x = 0
@@ -25144,7 +25213,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS FOCUS_FILTER_DIPLOMACY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				is_in_faction_with = POL
 				is_in_faction_with = LIT
@@ -25152,6 +25222,8 @@ focus_tree = {
 				is_in_faction_with = EST
 			}
 			has_war = no
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
@@ -25160,14 +25232,6 @@ focus_tree = {
 				has_global_flag = GAME_RULE_nato_disabled
 				is_in_faction_with = SOV
 			}
-				# available of its own
-				OR = {
-				is_in_faction_with = POL
-				is_in_faction_with = LIT
-				is_in_faction_with = LAT
-				is_in_faction_with = EST
-			}
-			has_war = no
 		} } } # end 2020
 
 		completion_reward = {
@@ -25337,7 +25401,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_deputy_director_of_the_czech_ministry_of_defence
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Generic_Partisan
@@ -25352,7 +25415,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = { has_completed_focus = CZE_brigadni_general }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = CZE_brigadni_general 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_deputy_director_of_the_czech_ministry_of_defence"
@@ -25409,7 +25475,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_deputy_chief_of_the_general_staff
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = ODKB_uniform_upgr
@@ -25424,7 +25489,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS }
 
-		available = { has_completed_focus = CZE_generalmajor }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = CZE_generalmajor 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_deputy_chief_of_the_general_staff"
@@ -25443,7 +25511,6 @@ focus_tree = {
 
 	focus = {
 		id = CZE_chief_of_staff_of_the_czech_armed_forces
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = army_general_stuff3
@@ -25458,7 +25525,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MILITARY_LAWS FOCUS_FILTER_INDUSTRY }
 
-		available = { has_completed_focus = CZE_generalporucik }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_completed_focus = CZE_generalporucik 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus CZE_chief_of_staff_of_the_czech_armed_forces"

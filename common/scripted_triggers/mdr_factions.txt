@@ -74,11 +74,24 @@ mdr_nato_date_passed = {
 
 # Official aspirants at the end of 2026: from 2027 on they have no historical limit.
 mdr_nato_aspirant_free = {
-	date > 2027.1.1
 	OR = {
-		original_tag = UKR
-		original_tag = GEO
-		original_tag = BOS
+		AND = {
+			date > 2027.1.1
+			OR = {
+				original_tag = UKR
+				original_tag = GEO
+				original_tag = BOS
+			}
+		}
+		# Bucharest gave Ukraine and Georgia the membership plan (mdr_summit.txt).
+		AND = {
+			has_global_flag = mdr_sum_map
+			date > 2010.1.1
+			OR = {
+				original_tag = UKR
+				original_tag = GEO
+			}
+		}
 	}
 }
 
@@ -93,6 +106,8 @@ mdr_nato_ai_ok = {
 # Millennium Dawn's leave_NATO makes any AI with a non-democratic government (neutral-labelled parties) leave; a real member stays.
 mdr_nato_stay_ai = {
 	is_ai = yes
+	# A nationalist or emerging United States may leave (mdr_ea.txt).
+	NOT = { AND = { original_tag = USA OR = { has_government = nationalist has_government = communism } } }
 	mdr_nato_ai_ok = yes
 	date < 2030.1.1
 }
@@ -119,6 +134,8 @@ mdr_nato_ai_gate = {
 # An AI country whose real accession date has come and that still fits: it joins by itself.
 mdr_nato_join_due = {
 	is_ai = yes
+	# The United States is only ever missing because it left: mdr_ea.txt decides when it comes back.
+	NOT = { original_tag = USA }
 	is_subject = no
 	NATO_currently_exists = yes
 	NOT = { has_idea = NATO_member }

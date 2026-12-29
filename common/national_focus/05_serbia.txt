@@ -10,7 +10,7 @@ focus_tree = {
 	# European Union Focuses
 	shared_focus = USoE001
 	shared_focus = POTEF001
-	continuous_focus_position = { x = 1888 y = 0 }
+	continuous_focus_position = { x = 1520 y = 0 }
 
 
 
@@ -5305,7 +5305,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_final_chapters_of_milosevic
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = broken_serbia
@@ -5321,7 +5320,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { has_country_flag = SER_bulldozer_revolution }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ has_country_flag = SER_bulldozer_revolution 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus SER_final_chapters_of_milosevic executed"
@@ -5341,7 +5343,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_democratic_ascendant
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Serbia_dem
@@ -5356,13 +5357,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = { has_country_leader = { name = "Slobodan Milošević" ruling_only = yes } }
 			has_country_flag = SER_bulldozer_revolution
 			OR = {
 				has_government = neutrality
 				has_government = democratic
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5382,7 +5386,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_Join_the_united_nations
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = align_to_united_nations
@@ -5400,7 +5403,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -5408,6 +5412,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5455,7 +5461,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_punish_war_criminals
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = ratko_mladic_jail
@@ -5470,7 +5475,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -5478,6 +5484,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5548,7 +5556,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_end_isolationism
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SER_congress_of_belgrade
@@ -5564,7 +5571,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -5572,6 +5580,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5605,7 +5615,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_novi_sad_railroad
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = warsaw_main_station
@@ -5621,7 +5630,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INFRASTRUCTURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -5630,6 +5640,8 @@ focus_tree = {
 				}
 			}
 			owns_state = 130
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5673,7 +5685,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_bluechip_corporations
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = superconductors
@@ -5688,7 +5699,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -5699,6 +5711,8 @@ focus_tree = {
 			SER = {
 				owns_state = 131
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5728,7 +5742,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_fiat_chrysier
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = fiat_cars
@@ -5743,7 +5756,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_INVESTMENTS FOCUS_FILTER_INDUSTRY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			ITA = { has_opinion = { target = SER value > 24 } }
 			NOT = {
 				OR = {
@@ -5752,6 +5766,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5854,7 +5870,6 @@ focus_tree = {
 	# Javno preduzeće Elektroprivreda Srbije
 	focus = {
 		id = SER_jp_electric_power_industry_of_serbia
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = goal_JAP_mid
@@ -5869,7 +5884,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POWER_INFRASTRUCTURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -5877,6 +5893,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -5921,7 +5939,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_smederevo_steel_mill
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = steel_production2
@@ -5936,7 +5953,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_RESOURCE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			CHI = { has_opinion = { target = SER value > 19 } }
 			NOT = {
 				OR = {
@@ -5945,6 +5963,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6015,7 +6035,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_further_belt_and_road_cooperation
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = chinese_rmb
@@ -6030,7 +6049,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INFRASTRUCTURE FOCUS_FILTER_EXPENDITURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			CHI = { has_opinion = { target = SER value > 19 } }
 			NOT = {
 				OR = {
@@ -6039,6 +6059,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6129,7 +6151,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_national_assembly
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = serbian_parliament
@@ -6147,7 +6168,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -6155,6 +6177,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6420,7 +6444,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_crush_the_old_system
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = flag_serbia
@@ -6435,7 +6458,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -6443,6 +6467,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6481,7 +6507,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_eu_integration
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = BRA_the_european_social_democrat_model
@@ -6496,7 +6521,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -6504,6 +6530,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6542,7 +6570,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_revive_cefta
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SER_cefta_rof
@@ -6557,7 +6584,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			POL = { has_opinion = { target = SER value > 9 } }
 			CZE = { has_opinion = { target = SER value > 9 } }
 			MLV = { has_opinion = { target = SER value > 9 } }
@@ -6570,6 +6598,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6623,7 +6653,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_new_constitution
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = European_Society
@@ -6638,7 +6667,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -6646,6 +6676,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6778,7 +6810,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_national_framework
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = serb_unity
@@ -6793,7 +6824,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -6801,6 +6833,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6830,7 +6864,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_support_serbian_bosniaks
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Milorad_Dodik1
@@ -6845,7 +6878,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INFLUENCE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -6853,6 +6887,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -6877,7 +6913,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_Redevelop_Ties_with_Bosnia
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = serbian_bosnia
@@ -6892,7 +6927,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -6900,6 +6936,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -7099,7 +7137,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_free_elections
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = focus_NRY_restore_public_trust_in_the_storting
@@ -7117,7 +7154,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -7125,6 +7163,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -7142,7 +7182,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_nova_democratica_stranka
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SER_new_dem_party
@@ -7157,7 +7196,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { neutrality_neutral_conservatism_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ neutrality_neutral_conservatism_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus SER_nova_democratica_stranka executed"
@@ -7394,7 +7436,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_democratica_stranka
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SER_dem_party
@@ -7409,7 +7450,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { western_liberals_are_in_power = yes }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ western_liberals_are_in_power = yes 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus SER_democratica_stranka executed"
@@ -7658,7 +7702,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_progressivna_stranka
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SER_progressive_party
@@ -7673,12 +7716,15 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			custom_trigger_tooltip = {
 				tooltip = SER_radical_div_TT
 				has_country_flag = SER_radical_divided
 			}
 			neutrality_neutral_autocracy_are_in_power = yes
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8431,7 +8477,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_orthodox_values
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = SER_Vidovdan_Speech
@@ -8446,7 +8491,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -8454,6 +8500,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8483,7 +8531,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_church_and_state
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = Church_icon
@@ -8498,7 +8545,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = {
 				OR = {
 					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
@@ -8506,6 +8554,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
@@ -8532,7 +8582,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_kosovo_question
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = Kosovo1
 
 		x = -8
@@ -8548,7 +8597,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INFLUENCE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = KOS
 			NOT = {
 				OR = {
@@ -8557,19 +8607,12 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { country_exists = KOS }
-				# available of its own
-				country_exists = KOS
-			NOT = {
-				OR = {
-					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
-					nationalist_monarchists_are_in_power = yes
-					nationalist_fascist_are_in_power = yes
-				}
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -8597,7 +8640,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_coperate_kosovo_separatists
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = serbia_map_with_guns
 
 		x = 0
@@ -8610,7 +8652,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INFLUENCE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = KOS
 			NOT = {
 				OR = {
@@ -8619,19 +8662,12 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { country_exists = KOS }
-				# available of its own
-				country_exists = KOS
-			NOT = {
-				OR = {
-					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
-					nationalist_monarchists_are_in_power = yes
-					nationalist_fascist_are_in_power = yes
-				}
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -8656,7 +8692,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_brussels_agreement
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		icon = belguim_start_leader
 
 		x = -1
@@ -8669,7 +8704,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			country_exists = KOS
 			BEL = { has_opinion = { target = SER value > 24 } }
 			NOT = {
@@ -8679,20 +8715,12 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 			AND = { NOT = { country_exists = KOS }
-				# available of its own
-				country_exists = KOS
-			BEL = { has_opinion = { target = SER value > 24 } }
-			NOT = {
-				OR = {
-					has_country_leader = { name = "Slobodan Milošević" ruling_only = yes }
-					nationalist_monarchists_are_in_power = yes
-					nationalist_fascist_are_in_power = yes
-				}
-			}
 		} } } # end 2020
 
 		completion_reward = {
@@ -11477,7 +11505,6 @@ focus_tree = {
 
 	focus = {
 		id = SER_loosened_union
-		bypass_if_unavailable = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
 		}
 		icon = serbia_montenegro
@@ -11494,7 +11521,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			NOT = { country_exists = MNT }
 			NOT = {
 				OR = {
@@ -11503,6 +11531,8 @@ focus_tree = {
 					nationalist_fascist_are_in_power = yes
 				}
 			}
+		
+			} # end 2020 available
 		}
 
 		completion_reward = {
