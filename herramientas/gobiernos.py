@@ -56,7 +56,7 @@ G("arg_duhalde", 13, "Eduardo Duhalde", "gfx/leaders/ARG/eduardo_duhalde.dds", "
 G("arg_junta", 22, "General Staff of the Argentine Armed Forces", "gfx/leaders/ARG/argentinian_armed_forces.dds", "P7M", vote=False, past=True)
 G("arg_nestor", 6, "Néstor Kirchner", "gfx/leaders/ARG/nestor_kirchner.dds", "P11A P16B", since="2003.4.1", until="2007.10.1")
 G("arg_cristina", 6, "Cristina Fernández de Kirchner", "gfx/leaders/ARG/ARG_Cristina_Fernandez_de_Kirchner.dds", "P16", since="2007.10.1", until="2015.10.1")
-G("arg_menem", 13, "Carlos Menem", "gfx/leaders/ARG/carlos_menem.dds", "P11B P74", past=True)
+G("arg_menem", 13, "Carlos Menem", "gfx/leaders/ARG/carlos_menem_2003.dds", "P11B P74", past=True)
 G("arg_murphy", 1, "Ricardo López Murphy", "gfx/leaders/ARG/ricardo_lopez_murphy.dds", "P11C P84", past=True)
 G("arg_carrio", 2, "Elisa Carrió", "gfx/leaders/ARG/elisa_carrio.dds", "P11D", past=True)
 G("arg_macri", 1, "Mauricio Macri", "dump:ARG/ARG_Mauricio_Macri.dds", "P25A P31B", ev=["mdr_arg.9.a", "mdr_arg.9.b"], since="2015.10.1", until="2019.10.1")

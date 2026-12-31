@@ -1,0 +1,17 @@
+# Takes the place of the file with the same name in "MD: Semiconductor Industry Expanded" (we load after it).
+# The folder has to exist without that mod too, because our countrytechtreeview.gui carries its tab: unavailable,
+# the game hides the tab. sci_equip_base is a variable that mod sets at game start. See COMPATIBILIDAD.md.
+technology_folders = {
+	sci_semiconductor_folder = {
+		ledger = civilian
+		available = {
+			OR = {
+				USA = { has_variable = sci_equip_base }
+				JAP = { has_variable = sci_equip_base }
+				KOR = { has_variable = sci_equip_base }
+				HOL = { has_variable = sci_equip_base }
+				GER = { has_variable = sci_equip_base }
+			}
+		}
+	}
+}

@@ -502,3 +502,44 @@ effects += "\nmdr_aft_rail_rename = {\n" + "".join(f"    if = {{ limit = {{ coun
 
 
 
+
+# ---------------------------------------------------------------- Iran without Raisi (May and July 2024) and the Riyadh pact (September 2025). Last on purpose: the numbers of the news stay the same.
+# Millennium Dawn keeps Raisi until its election of March 2025, with him as a candidate: make_scenario_2020.py skips that election once ours was held.
+ISLREP = ("sigue la república islámica con presidente", "PER = { has_government = communism NOT = { has_country_flag = PER_presidency_abolished } NOT = { has_country_flag = PER_turn_off_IR_stuff } }")
+m.ev(217, ("Niebla en Varzaqán", "Fog over Varzaqan"), ("El presidente volvía de inaugurar una represa en la frontera con Azerbaiyán. De tres helicópteros aterrizaron dos. Los equipos de rescate tardaron quince horas en encontrar el tercero, en una ladera quemada. La Constitución da cincuenta días para elegir a otro.",
+     "The president was on his way back from opening a dam on the border with Azerbaijan. Of three helicopters, two landed. Rescue teams took fifteen hours to find the third, on a burnt hillside. The Constitution gives fifty days to elect another."),
+     [O(("Cinco días de luto.", "Five days of mourning."), f"add_stability = -0.023 add_political_power = -17 {ok('rai')} " + hid("if = { limit = { has_idea = PER_raisi_idea } remove_ideas = PER_raisi_idea }"), YES, tt=("Ebrahim Raisi deja de ser presidente. Habrá elecciones el 5 de julio.", "Ebrahim Raisi is no longer president. There will be an election on 5 July."))], "GFX_chairman_of_iran")
+plain_step("rai", "2024.5.19", "Muere el presidente Raisi", ex("PER") + [quiet("PER"), ISLREP, ("Raisi es el presidente", "PER = { has_idea = PER_raisi_idea }")], fire("PER", 217), "PER = { NOT = { has_idea = PER_raisi_idea } }", "PER",
+    (("El tercer helicóptero", "The Third Helicopter"), ("Ebrahim Raisi, presidente de Irán, murió con su canciller y otras seis personas al chocar contra una montaña en medio de la niebla. Volaban en un aparato estadounidense de los años setenta, sin repuestos por las sanciones.",
+     "Ebrahim Raisi, the president of Iran, died with his foreign minister and six other people when they hit a mountain in the fog. They were flying in an American machine from the seventies, without spare parts because of the sanctions."), "GFX_soldiers_helicopter"), uses="evento propio; quita `PER_raisi_idea` de MD")
+m.idea("mdr_aft_jalili", "resistance", {"stability_factor": -0.027, "political_power_factor": 0.043, "drift_defence_factor": 0.07, "return_on_investment_modifier": -0.013},
+       "Presidencia de Jalili", "Jalili Presidency", "El antiguo negociador nuclear cree que las sanciones se aguantan y que conversar con Washington es perder el tiempo.",
+       "The former nuclear negotiator believes that sanctions can be endured and that talking to Washington is a waste of time.")
+def per_president(party, rest): return hid(f"set_temp_variable = {{ rul_party_temp = {party} }} change_ruling_party_effect = yes PER_scripted_effect_finish_election = yes add_to_variable = {{ iranian_president_change = 1 }} {rest}")
+m.ev(218, ("Segunda vuelta", "Second Round"), ("En la primera vuelta fue a votar el cuarenta por ciento, menos que nunca. Quedan dos: un cirujano que quiere volver a hablar con Occidente y aflojar con el velo, y el negociador que durante años dijo que no a todo.",
+     "In the first round forty per cent turned out, fewer than ever. Two are left: a surgeon who wants to talk to the West again and ease off on the veil, and the negotiator who for years said no to everything."),
+     [O(("Masud Pezeshkian.", "Masoud Pezeshkian."), f"add_stability = 0.027 {ok('pez')} " + per_president(8, "set_country_flag = PER_president_pezeshkian add_ideas = PER_pezeshkian_idea"), YES, tt=("Los moderados llegan a la presidencia. El líder supremo no cambia.", "The moderates take the presidency. The supreme leader does not change.")),
+      O(("Said Jalili.", "Saeed Jalili."), f"add_war_support = 0.029 {no('pez')} " + per_president(9, "add_timed_idea = { idea = mdr_aft_jalili days = 1460 }"), NO, tt=("Los principalistas conservan la presidencia. El líder supremo no cambia.", "The principlists keep the presidency. The supreme leader does not change."))], "GFX_election")
+plain_step("pez", "2024.7.5", "Irán elige a Pezeshkian", ex("PER") + [quiet("PER"), ISLREP, ("murió Raisi", has("rai"))], fire("PER", 218), "PER = { has_idea = PER_pezeshkian_idea }", "PER",
+    (("Un cirujano en Teherán", "A Surgeon in Tehran"), ("Masud Pezeshkian gana la presidencia de Irán con el 54% de los votos. Promete negociar el fin de las sanciones. Las decisiones que importan las sigue tomando otro.",
+     "Masoud Pezeshkian wins the Iranian presidency with 54% of the vote. He promises to negotiate an end to the sanctions. The decisions that matter are still taken by someone else."), "GFX_iranian_republic_world"), uses="evento propio con los efectos de MD para sus presidentes (`PER_scripted_effect_finish_election`, `PER_pezeshkian_idea`)")
+
+m.idea("mdr_aft_riyadh_pact", "international_treaty", {"army_core_defence_factor": 0.031, "war_support_factor": 0.019, "political_power_factor": -0.013},
+       "Pacto de Riad", "Riyadh Pact", "Arabia Saudita y Pakistán firmaron que un ataque contra uno es un ataque contra los dos. Sobre las armas nucleares, el texto no dice nada y los ministros se contradicen.",
+       "Saudi Arabia and Pakistan signed that an attack on one is an attack on both. About nuclear weapons the text says nothing, and the ministers contradict each other.")
+effects += f"""
+mdr_aft_riyadh_go = {{
+    SAU = {{ if = {{ limit = {{ NOT = {{ has_guaranteed = PAK }} }} give_guarantee = PAK }} add_ideas = mdr_aft_riyadh_pact {influence('SAU', 'PAK', 2.3)} }}
+    PAK = {{ if = {{ limit = {{ NOT = {{ has_guaranteed = SAU }} }} give_guarantee = SAU }} add_ideas = mdr_aft_riyadh_pact }}
+    {both('SAU', 'PAK', 'diplomatic_support')}
+    if = {{ limit = {{ country_exists = RAJ }} {op('RAJ', 'SAU', 'usa_fp_diplomatic_protest')} }}
+    {ok('rpk')}
+}}"""
+m.ev(219, ("Una firma en Riad", "A Signature in Riyadh"), ("Hace una semana Israel bombardeó Doha, con una base estadounidense a treinta kilómetros. El acuerdo entre Arabia Saudita y Pakistán llevaba años en un cajón: soldados y experiencia de un lado, dinero del otro. Una sola frase es nueva: un ataque contra uno es un ataque contra los dos.",
+     "A week ago Israel bombed Doha, with an American base thirty kilometres away. The agreement between Saudi Arabia and Pakistan had been in a drawer for years: soldiers and experience on one side, money on the other. Only one sentence is new: an attack on one is an attack on both."),
+     [O(("Firmar.", "Sign."), "add_political_power = -29 mdr_aft_riyadh_go = yes", YES, tt=("Los dos países se garantizan la independencia.", "The two countries guarantee each other's independence.")),
+      O(("Seguir como hasta ahora, sin papeles.", "Carry on as before, with no papers."), f"add_political_power = 19 {no('rpk')}", NO)], "GFX_treaty")
+plain_step("rpk", "2025.9.17", "Pacto de defensa saudí-pakistaní", ex("SAU", "PAK") + [nowar("SAU", "PAK"), quiet("SAU"), quiet("PAK"), ("ninguno es súbdito", "SAU = { is_subject = no } PAK = { is_subject = no }"), ("no son ya aliados", "NOT = { SAU = { is_in_faction_with = PAK } }")],
+    f"if = {{ limit = {{ SAU = {{ is_ai = yes }} PAK = {{ is_ai = no }} }} {fire('PAK', 219)} }} else = {{ {fire('SAU', 219)} }}", "SAU = { has_idea = mdr_aft_riyadh_pact }", "SAU",
+    (("Un ataque contra uno", "An Attack on One"), ("Mohamed bin Salmán y Shehbaz Sharif firman un pacto de defensa mutua. Es la primera vez que un país árabe se cubre con uno que tiene la bomba. India dice que estudiará las consecuencias.",
+     "Mohammed bin Salman and Shehbaz Sharif sign a mutual defence pact. It is the first time an Arab country has taken cover behind one that has the bomb. India says it will study the implications."), "GFX_news_bin_Salman"), uses="garantías mutuas, espíritu propio y opinión de India")

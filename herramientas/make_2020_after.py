@@ -731,7 +731,7 @@ DEC = [
      "base = 0 modifier = { add = 1 mdr_aft_dynamic = yes }", ("Ofensiva final", "Final Offensive"), ("Aprovechar que el régimen está hueco e ir hasta Damasco.", "Take advantage of the hollow regime and go all the way to Damascus.")),
 ]
 m.loc("mdr_2020_after_category", "Después de agosto de 2020", "After August 2020")
-m.loc("mdr_2020_after_category_desc", "Lo que la historia hizo en su fecha y todavía se puede decidir. Con la regla de acontecimientos históricos la IA sigue el calendario real y no usa estas decisiones.", "What history did on its date and can still be decided. With the historical events rule the AI follows the real calendar and does not use these decisions.")
+m.loc("mdr_2020_after_category_desc", "Lo que la historia hizo en su fecha y todavía se puede decidir. Con el mundo histórico la IA sigue el calendario real y no usa estas decisiones.", "What history did on its date and can still be decided. In a historical world the AI follows the real calendar and does not use these decisions.")
 dd = "mdr_2020_after_category = { "
 for k, tag, cost, vis, av, eff, ai, nm, ds in DEC:
     m.loc(k, *nm); m.loc(k + "_desc", *ds)

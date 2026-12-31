@@ -73,8 +73,12 @@ def add(m):
           "set_country_flag = mdr_mer_looks_east if = { limit = { country_exists = CHI NOT = { tag = CHI } } " + influence("CHI", "THIS", 5.3) + " } " + money(1.1),
           "base = 10")], pic=PIC)
     ev(11, ("De vuelta en la mesa", "Back at the Table"),
-       ("Levantaron la suspensión. Nadie pide perdón, pero alguien nos guardó el lugar y la taza de café.",
-        "The suspension is lifted. Nobody apologizes, but someone kept our place and our coffee cup."),
+       [("NOT = { has_country_flag = mdr_mer_was_ex }",
+         "Levantaron la suspensión. Nadie pide perdón, pero alguien nos guardó el lugar y la taza de café.",
+         "The suspension is lifted. Nobody apologizes, but someone kept our place and our coffee cup."),
+        ("has_country_flag = mdr_mer_was_ex",
+         "Somos socios otra vez. En Montevideo el mástil seguía en su lugar; faltaba la bandera, y la trajimos doblada en la valija.",
+         "We are partners again. In Montevideo the pole was still standing; only the flag was missing, and we brought it folded in the suitcase.")],
        [O(("Sin rencores", "No hard feelings"), "add_political_power = 23 " + integ(5), "base = 70"),
         O(("Volvemos, pero no olvidamos", "We are back, but we do not forget"), "set_country_flag = mdr_mer_grudge add_war_support = 0.017 " + integ(-7), "base = 20 modifier = { factor = 3 original_tag = PAR }")], pic=PIC)
     ev(12, ("Suspensión en el MERCOSUR", "A Suspension in MERCOSUR"),

@@ -51,6 +51,14 @@ PAST = {
 	'DEN': '''status_of_the_colonies release_the_holdings greenlandic_referendum the_euro_question the_wedding_of_crone_prince_frederik NemID NemKonto Digital_post
 		Government_app copenhagen_opera_house Copenhagen_Metro Naviair Energinet_dk form_Postnord Finansiel_Stabilitet found_New_Aliance found_Alternatived
 		found_Nye_Borgerlige F35_Programme increase_royal_influence''',
+	'ENG': '''ambitions_for_britain deeper_prosperity every_region_of_the_country the_foundation nhs_reform a_grand_promise more_frontline_staff
+		britain_forward_not_back competition_planning_and_regulation new_rights_new_choices codify_key_of_convetions generations_of_tomorrow
+		invitation_to_the_government_of_britain cleanup_westminster power_of_recall big_society_not_big_government get_britain_moving_again
+		the_sun_which_never_set operation_barras acknowledge_industrial_collapse building_brittain_fit_future northern_powerhouse
+		universaties_engines_of_growth type_23_lifex future_surface_combatant queen_elizabeth_class_carrier albion_class_lpd astute_class
+		type_45_daring_class auxiliary_royal_navy river_class_patrol_boat point_class_sealift_ships bay_slass_landing_ships fix_civil_servant
+		nlaw_anti_tank_system startstreak_anti_air_system fres_program general_dynamics_ajax typhoon_tranche_debate c19_globemasters
+		boeing_p8_poseidon apache_wah64 joint_strike_fighter_project desert_hawk reaper_purchase utility_vehicle_modernisation''',
 	'EST': 'estonias_future looking_to_the_west re center_party e_residency',
 	'FRA': '''free_market state_of_french_politics LR PS UDF_LREM oef_hoa operation_licorne the_second_ivory_coast_civil_war operation_artemis CAR_intervention
 		haitian_coup operation_serval sahel_region sahel_support_initiative looming_crisis greece_eurozone NOTRe_law ps_lgbt startup_nation abolish_ISF
@@ -74,7 +82,9 @@ PAST = {
 	'KOS': 'patch_the_scars kpc police legacy_of_kla kfs repairing_damages struggle_for_recognition recruitment_campaign',
 	'LIC': 'preparing_prince_alois Prince_Alois',
 	'MNT': 'questio_of_direction european_intragrate nato_affairs nato_aspiration independent_politics dukanovic_rule',
-	'NRY': 'removal_of_inheritence_tax',
+	'NRY': '''removal_of_inheritence_tax norsk_industri bergen_engines_rolls_royce shipbuilding_investments aker_yards
+		ministry_of_transport_communication statens_vangsen avinor oslo_airport_expansion baneservice ekofisk_oil_field scan_wind
+		electric_vehicle_incentives''',
 	'POL': '''socialists_win united_we_stand security_summit continue_eu_intergration eu_funding support_war_on_terror polish_volunteer_corps study_allied_reports
 		secure_unions_support connections_to_eu_members new_ideals platforma_obivatelska improve_civil_administration establish_gddkia f16_c_d kto_rosomak
 		ppk_spike ahs_krab creation_of_the_territorial_defense_forces following_the_nato_doctrine anaconda_16 purchase_himars wisla

@@ -111,11 +111,11 @@ f("X18", [["X1"]], 10, "DPP", [POL, DIP], [flag("mdr_twn_tsai_formula"), pp(23),
   "In May 2016, Tsai respects the 1992 meeting as a historical fact but does not accept the consensus.", avail="date > 2016.5.20",
   ai=aim(25, (1.5, GREEN)))
 f("X19", [["X18"]], 10, "focus_generic_arms_trade", [DIP, ECO], [tidea("mdr_twn_hotline_cut", 1095), money(-0.07)],
-  "Pekín corta la línea", "Beijing Cuts the Line",
+  "Pekín corta la línea", "Beijing Suspends Contacts",
   "En junio de 2016 Pekín suspende los contactos oficiales y reduce los grupos de turistas.",
   "In June 2016 Beijing suspends official contacts and cuts tourist groups.", avail="date > 2016.6.1", ai=20)
 f("X20", [["X19"]], 10, "CHI_no_terms", [POL, DIP, STA], [stab(0.05), pp(29), ws(0.03), pop("CHI", -25)],
-  "Rechazo a «un país, dos sistemas»", "Rejecting «One Country, Two Systems»",
+  "Rechazo a «un país, dos sistemas»", "Reject One Country, Two Systems",
   "El 2 de enero de 2019, ante el discurso de Xi, Tsai dice que Taiwán nunca la aceptará.",
   "On 2 January 2019, answering Xi's speech, Tsai says Taiwan will never accept it.", avail="date > 2019.1.2", ai=30)
 f("X21", [["X20"]], 10, "cyber_police", [INT, POL], [stab(0.02), pp(17), flag("mdr_twn_anti_infiltration")],

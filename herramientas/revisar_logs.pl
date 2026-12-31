@@ -164,6 +164,11 @@ for my $q (['Recientes', 'Lo mas nuevo (make_diag_recientes.py)', '', ''], ['Ult
 	s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad, @inf;
 	push @out, "== $t: ".scalar(grep { /OK $k:/ } @u)." bien, ".scalar(@bad)." fallas".($fin ? '' : ", SIN TERMINAR ($hint)"), (map { "  $_" } @bad, @inf), '';
 }
+# War AI: both starts, so it does not depend on the long run below.
+	{ my @u = grep { /MDR DIAG (OK|FALLA|AVISO|PRUEBA) IA:|MDR DIAG IA FIN/ } @diag; my @bad = grep { /(FALLA|AVISO) IA:/ } @u; my ($g) = grep { /IA FIN/ } reverse @u; my $forced = grep { /PRUEBA IA:/ } @u;
+	  s/^\[[^\]]*\]\[[^\]]*\]:\s*// for @bad;
+	  push @out, "== IA de guerra (make_diag_ia.py): ".(!@u ? "no empezo (dia 20)" : scalar(grep { /OK IA:/ } @u)." bien, ".scalar(grep { /FALLA/ } @bad)." fallas, ".scalar(grep { /AVISO/ } @bad)." avisos".($g ? "" : $forced ? ", SIN TERMINAR (dejar correr hasta el dia 155)" : ", la guerra de prueba es el dia 147 del inicio de 2000")), map { "  $_" } @bad; }
+push @out, '';
 # Automatic mode: the whole session, not just the last run. Same message on other days counts once.
 my @auto = grep { /MDR DIAG (FALLA|AVISO|PRUEBA|AUTO)/ } @diag;
 if (grep { /MDR DIAG AUTO/ } @auto) {
@@ -284,7 +289,7 @@ else { push @out, "== Autodiagnostico: no se corrio en esta sesion (corre solo c
 }
 
 # AI at war (MDR AI lines, monthly with the diagnostics rule): first and last month per country.
-my (%war, @worder);
+my (%war, @worder, %stance, %rule, %prev, %emp, @wrong, @clean);
 for (grep { /MDR AI guerra/ } @tail) {
 	my ($who) = /:\s*([^:]+?):\s*MDR AI guerra/ or next;
 	my ($date) = /(\d{1,2} \w+,? \d{4})/;
@@ -294,6 +299,25 @@ for (grep { /MDR AI guerra/ } @tail) {
 	$w->{last} = {%v}; $w->{to} = $date // '?'; $w->{n}++;
 	$w->{cas} += $v{bajas_mes_k} // 0;
 	$w->{short} = $v{escasez} if ($v{escasez} // 0) > $w->{short};
+	$stance{$v{postura}}++ if defined $v{postura};
+	if (defined $v{postura} && $date =~ /(February|March|April|May),? 2000/) { $clean[0]++; $clean[1] += $v{postura} == 4 || $v{postura} == 5; $clean[2] += $v{bajas_mes_k}; }
+	# The stance has to agree with the numbers of its own line (mdr_war_ai.txt). 9 = no strength yet, or a player.
+	if (defined $v{postura} && $v{postura} != 9) {
+		my $w = $v{escasez} == 3 ? 0 : ($v{escasez} == 2 || $v{rendicion} >= 33) ? 1 : ($v{enemigos} < 0.63 && $v{combustible} > 0.2) ? 4 : ($v{enemigos} < 0.87 && $v{combustible} > 0.2) ? 5 : $v{bando} > 1.43 ? 3 : $v{bando} < 0.57 ? 1 : 2;
+		my $edge = grep { abs($_) < 0.011 } $v{enemigos} - 0.63, $v{enemigos} - 0.87, $v{combustible} - 0.2, $v{bando} - 1.43, $v{bando} - 0.57;
+		push @wrong, "$who ($date): postura $v{postura}, por sus numeros es $w" if $w != $v{postura} && !$edge && abs($v{rendicion} - 33) > 1;
+	}
+	# Undefended fronts: did the country gain states by the next month?
+	if (my $p = $prev{$who}) {
+		my $k = $p->{frente} ? ($p->{vacios} / $p->{frente} > 0.57 ? 'vacio' : 'defendido') : undef;
+		if ($k) { $emp{$k}[0]++; $emp{$k}[1]++ if $v{estados} > $p->{estados}; $emp{$k}[2]++ if $v{estados} < $p->{estados}; }
+	}
+	$prev{$who} = defined $v{frente} ? {%v} : undef;
+	if (defined $v{armas}) {
+		$rule{'primer golpe'}++ if $v{golpe}; $rule{'su tierra primero'}++ if $v{casa}; $rule{'ayuda a un aliado'}++ if $v{ayuda};
+		$rule{'recibe ayuda'}++ if $v{ayudantes}; $rule{'pocas armas (menos de 57%)'}++ if $v{armas} < 57;
+		$rule{'marina fuerte'}++ if $v{marina} > 1.7; $rule{'marina debil'}++ if $v{marina} > 0 && $v{marina} < 0.43;
+	}
 }
 if (@worder) {
 	push @out, "== IA en guerra: ".scalar(@worder)." paises (meses, divisiones y estados al inicio -> al final, bajas en miles, bajas por estado ganado)";
@@ -301,10 +325,26 @@ if (@worder) {
 		my $w = $war{$c}; my ($f, $l) = ($w->{first}, $w->{last});
 		my $gain = ($l->{estados} // 0) - ($f->{estados} // 0);
 		my $per = $gain > 0 ? sprintf('%.1f', $w->{cas} / $gain) : '-';
-		push @out, sprintf "  %-22s %3d meses (%s a %s)  div %s->%s  estados %s->%s  bajas %.1f  por estado %s  territorio %s%%  rendicion %s%%  enemigos %s  peor escasez %d",
+		push @out, sprintf "  %-22s %3d meses (%s a %s)  div %s->%s  estados %s->%s  bajas %.1f  por estado %s  territorio %s%%  rendicion %s%%  enemigos %s  bando %s  peor escasez %d",
 			substr($c,0,22), $w->{n}, $w->{from}, $w->{to}, $f->{div} // '?', $l->{div} // '?', $f->{estados} // '?', $l->{estados} // '?',
-			$w->{cas}, $per, $l->{territorio} // '?', $l->{rendicion} // '?', $l->{enemigos} // '?', $w->{short};
+			$w->{cas}, $per, $l->{territorio} // '?', $l->{rendicion} // '?', $l->{enemigos} // '?', $l->{bando} // '?', $w->{short};
 	}
+	if (%stance) {
+		my @n = ([4, 'arrolladora'], [5, 'empuja con cuidado'], [3, 'ventaja'], [2, 'pareja'], [1, 'aguantar'], [0, 'sin municion'], [9, 'decide el motor']);
+		my $all = 0; $all += $_ for values %stance;
+		push @out, "  Posturas (meses de guerra de todos los paises): ".join(', ', map { sprintf "%s %d (%.0f%%)", $_->[1], $stance{$_->[0]}, 100 * $stance{$_->[0]} / $all } grep { $stance{$_->[0]} } @n);
+	}
+	if (%stance) {
+		my $n = 0; $n += $_ for values %stance;
+		my $hold = 100 * ($stance{1} // 0) / $n;
+		# January to June of 2000, before the forced wars and trees: how much it really fights. Old games: 24 to 27% and 0.12 to 0.14.
+		push @out, sprintf("  %s  ordena atacar en %.0f%% de los meses de guerra hasta mayo de 2000 (antes 24 a 27%%) y pierde %.2f mil hombres por mes (antes 0.12 a 0.14)", $clean[1] / $clean[0] >= 0.2 ? 'BIEN ' : 'MIRAR', 100 * $clean[1] / $clean[0], $clean[2] / $clean[0]) if $clean[0];
+		push @out, sprintf("  %s  la IA aguanta sin avanzar %.0f%% de sus meses de guerra (antes 52 a 73%%; se busca menos de 45%%)", $hold < 45 ? 'BIEN ' : 'MIRAR', $hold);
+		push @out, @wrong ? ("  FALLA  posturas que no coinciden con sus numeros: ".scalar(@wrong), map { "    $_" } @wrong[0 .. ($#wrong > 9 ? 9 : $#wrong)]) : "  BIEN   todas las posturas coinciden con sus numeros";
+	}
+	for my $k ('vacio', 'defendido') { push @out, sprintf("  Frente %s: %d meses, gano estados en %d y perdio en %d", $k, $emp{$k}[0], $emp{$k}[1] // 0, $emp{$k}[2] // 0) if $emp{$k}; }
+	push @out, "  Reglas activas (meses de guerra): ".join(', ', map { "$_ $rule{$_}" } sort keys %rule) if %rule;
+	push @out, map { "  ".substr($_, 0, 200) } grep { /MDR AI (ayuda a|conquista demasiado|termina la coalicion|pide la paz|acepta la paz)/ } @tail;
 	push @out, '';
 }
 else { push @out, "== IA en guerra: no hay lineas MDR AI (hace falta la regla de diagnostico y alguna guerra).", ''; }
@@ -323,4 +363,4 @@ open my $o, '>:raw', $ENV{MDR_OUT} // 'herramientas/informe_logs.txt' or die; pr
 print join("\n", @out[0..1]), "\n";
 print map { "$_\n" } grep { /Pruebas de la 1\.2\.8|^  (BIEN|FALLA|NO CORRIO) |^              / } @out;
 print map { sprintf "%-24s %d\n", $_, scalar keys %{$ours{$_}} } sort keys %ours;
-print map { "$_\n" } grep { /Autodiagnostico|ATENCION|IA en guerra|Paises con arbol|errores distintos/ } @out;
+print map { "$_\n" } grep { /Autodiagnostico|ATENCION|IA en guerra|IA de guerra|Paises con arbol|errores distintos/ } @out;

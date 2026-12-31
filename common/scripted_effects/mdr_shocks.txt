@@ -88,11 +88,11 @@ mdr_shocks_weekly = {
 		set_temp_variable = { mdr_shock_mute = 0 }
 	}
 
-	if = { limit = { has_game_rule = { rule = mdr_rule_market_shocks option = historical } }
+	if = { limit = { has_game_rule = { rule = mdr_rule_world_events option = historical } }
 		mdr_shocks_historical = yes
 	}
 	mdr_shocks_from_game = yes
-	if = { limit = { has_game_rule = { rule = mdr_rule_market_shocks option = dynamic } }
+	if = { limit = { has_game_rule = { rule = mdr_rule_world_events option = dynamic } }
 		mdr_shocks_random = yes
 	}
 
@@ -259,7 +259,7 @@ mdr_shocks_from_game = {
 				# Under the historical rule the 2003 invasion (Millennium Dawn mission USA_invasion_in_iraq_mission) has its own shock.
 				AND = {
 					country_exists = USA country_exists = IRQ USA = { has_war_with = IRQ }
-					NOT = { AND = { has_game_rule = { rule = mdr_rule_market_shocks option = historical } date > 2002.06.01 date < 2012.01.01 } }
+					NOT = { AND = { has_game_rule = { rule = mdr_rule_world_events option = historical } date > 2002.06.01 date < 2012.01.01 } }
 				}
 				AND = { country_exists = USA country_exists = SAU USA = { has_war_with = SAU } }
 				AND = { country_exists = PER country_exists = SAU PER = { has_war_with = SAU } }
@@ -293,7 +293,7 @@ mdr_shocks_from_game = {
 			# Under the historical rule: Crimea in 2014 did not move prices, and 2022 has its own shock.
 			NOT = {
 				AND = {
-					has_game_rule = { rule = mdr_rule_market_shocks option = historical }
+					has_game_rule = { rule = mdr_rule_world_events option = historical }
 					OR = {
 						AND = { date > 2014.01.01 date < 2016.01.01 }
 						date > 2022.01.01

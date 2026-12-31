@@ -1,0 +1,35 @@
+# Written by hand. An AI militia does not run other countries: Millennium Dawn's general rule wants puppets (125) for whoever wins.
+# ROOT is the negotiator, FROM.FROM.FROM the state. Players are not limited: this is only the desire of the AI.
+peace_ai_desires = {
+	mdr_militia_no_puppets = {
+		peace_action_type = { puppet force_government }
+		enable = { ROOT = { mdr_is_militia = yes } }
+		ai_desire = -50000
+	}
+	# Nor does a small country (below Millennium Dawn's regional power): this cancels the general wish for puppets (125 and 25) and leaves standing
+	# the ones a country has for a reason of its own (400 to 1000).
+	mdr_small_no_puppets = {
+		peace_action_type = { puppet force_government }
+		enable = {
+			ROOT = {
+				is_major = no
+				NOT = {
+					OR = { has_idea = regional_power has_idea = large_power has_idea = great_power has_idea = super_power }
+				}
+			}
+		}
+		ai_desire = -200
+	}
+	# The Islamic State is left out: taking what was not its own is what it did.
+	mdr_jihadists_only_home = {
+		peace_action_type = { take_states }
+		enable = {
+			ROOT = { mdr_is_jihadist = yes }
+			ROOT.FROM.FROM.FROM = {
+				NOT = { is_core_of = ROOT }
+				NOT = { is_claimed_by = ROOT }
+			}
+		}
+		ai_desire = -50000
+	}
+}

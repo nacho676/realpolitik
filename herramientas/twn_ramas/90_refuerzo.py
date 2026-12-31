@@ -44,7 +44,7 @@ f("X29", [["X10"]], 10, "Generic_Secret_Meeting", [DIP], [pp(17), pop("CHI", 15)
   "Foro Taipéi–Shanghái", "The Taipei–Shanghai Forum",
   "Las dos ciudades hablan de transporte, medio ambiente y cultura desde 2010.", "The two cities discuss transport, the environment and culture since 2010.", avail="date > 2010.1.1", ai=18)
 f("X38", [["X6"]], 10, "TAI_flag_burning", [POL, DIP], [idea("mdr_twn_four_wants"), party(P_DPP, 0.03)],
-  "Cuatro quieres y uno sin", "Four Wants and One Without",
+  "Cuatro quieres y uno sin", "Chen's Four Wants",
   "En marzo de 2007 Chen dice que Taiwán quiere independencia, un nombre, una constitución y desarrollo.", "In March 2007 Chen says Taiwan wants independence, a name, a constitution and development.", avail="date > 2007.3.1", ai=aim(15, (2, GREEN), (0.3, BLUE)))
 f("X39", [["X20"]], 10, "Generic_Imperial_China_Diplomacy", [POL, DIP], [idea("mdr_twn_ma_xi"), pop("CHI", 15), party(P_KMT, 0.03)],
   "Ma Ying-jeou visita a Xi", "Ma Ying-jeou Visits Xi",
@@ -111,7 +111,7 @@ f("C37", [["C11"]], 10, "TAI_videocards", [IND, RES], [tech("CAT_microchips", 0.
   "2 nanómetros", "2 Nanometres",
   "Producción en masa de chips de 2 nm a partir de 2025.", "Mass production of 2 nm chips from 2025.", avail="date > 2025.1.1", ai=22)
 f("C38", [["C16"]], 10, "TAI_auo", [IND, DIP], [pop("USA", 15), money(0.05)],
-  "Cláusula de «una generación atrás»", "The «One Generation Behind» Rule",
+  "Cláusula de «una generación atrás»", "The One-Generation-Behind Rule",
   "Taipéi exige que las fábricas en el extranjero estén una generación atrás de las propias.", "Taipei requires overseas fabs to stay one generation behind the home ones.", avail="date > 2023.1.1", ai=20)
 f("C39", [["C21"]], 10, "TAI_yageo", [IND], [tech("CAT_robotics", 0.15), growth()],
   "Chips de potencia y automotrices", "Power and Automotive Chips",

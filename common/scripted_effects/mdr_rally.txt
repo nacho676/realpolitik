@@ -1,0 +1,51 @@
+# Two small habits of a country under pressure: people close ranks around a government that has just been sanctioned, and an AI country
+# that has capitulated stops dragging others into its war. Ideas in common/ideas/mdr_rally_ideas.txt, sanction triggers in mdr_map_modes_triggers.txt.
+
+# Country scope, weekly (mdr_week_pass.txt). The first pass only takes note: whoever starts the game sanctioned got used to it long ago.
+mdr_rally_weekly = {
+	if = {
+		limit = { OR = { mdr_sn_heavy = yes mdr_sn_general = yes } }
+		if = {
+			limit = { NOT = { has_country_flag = mdr_rally_sanctioned } }
+			set_country_flag = mdr_rally_sanctioned
+			# Sanctions on and off do not work twice: once every two years.
+			if = {
+				limit = { has_country_flag = mdr_rally_ready NOT = { has_country_flag = mdr_rally_recent } }
+				set_country_flag = { flag = mdr_rally_recent days = 743 value = 1 }
+				mdr_rally_start = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = mdr_rally_sanctioned }
+		clr_country_flag = mdr_rally_sanctioned
+		if = { limit = { has_idea = mdr_rally_strong } remove_ideas = mdr_rally_strong }
+		if = { limit = { has_idea = mdr_rally_weak } remove_ideas = mdr_rally_weak }
+	}
+	if = { limit = { NOT = { has_country_flag = mdr_rally_ready } } set_country_flag = mdr_rally_ready }
+	# An AI that is back on its feet, or a country a player has taken over.
+	if = {
+		limit = { has_idea = mdr_cap_no_calls OR = { has_capitulated = no is_ai = no } }
+		remove_ideas = mdr_cap_no_calls
+	}
+}
+
+# Seven months. Less where the press is free to blame the government, and none where nobody believes in it.
+mdr_rally_start = {
+	if = {
+		limit = { has_stability > 0.23 }
+		if = {
+			limit = { OR = { has_elections = no check_variable = { mdr_media_level > 3 } } }
+			add_timed_idea = { idea = mdr_rally_strong days = 211 }
+		}
+		else = { add_timed_idea = { idea = mdr_rally_weak days = 211 } }
+	}
+}
+
+# Country scope, on_capitulation (mdr_on_actions.txt). Only the AI: a player in exile may still look for friends.
+mdr_cap_quiet = {
+	if = {
+		limit = { is_ai = yes NOT = { has_idea = mdr_cap_no_calls } }
+		add_ideas = mdr_cap_no_calls
+	}
+}

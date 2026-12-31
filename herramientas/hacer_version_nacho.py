@@ -174,7 +174,7 @@ lake = (T*3 + "// Realpolitik: lakes are painted in the colormap with the fixed 
 fxwr("pdxmap.shader", s.replace(anchor[0], anchor[0] + N + lake))
 # Water: Millennium Dawn's own pdxwater.shader with the lake fix (lakes keep their water instead of the country color), no globe.
 w = rd(SRC / "gfx/FX/pdxwater.shader").split(N)
-k = next(i for i, l in enumerate(w) if "MdrGlobeBend() >= MDR_GLOBE_WATER_FADE" in l)
+k = next(i for i, l in enumerate(w) if "if( MdrGlobeWaterLeft() <= 0.0f )" in l)
 assert "float4( 2.0f, 2.0f, 2.0f, 1.0f )" in w[k + 1]
 del w[k:k + 2]
 k = next(i for i, l in enumerate(w) if "MdrGlobeWaterLeft()" in l)
@@ -249,8 +249,7 @@ wr("common/decisions/categories/mdr_categories.txt", cats["mdr_treaties_category
 ) + "\n")
 trg = top_blocks(rd(SRC / "common/scripted_triggers/mdr_triggers.txt"))
 wr("common/scripted_triggers/mdr_triggers.txt",
-   trg["mdr_is_cfe_party"] + "\n\n" + trg["mdr_treaties_tab_open"] +
-   "\n\nmdr_society_on = { always = yes }\n")
+   trg["mdr_is_cfe_party"] + "\n\n" + trg["mdr_treaties_tab_open"] + "\n")
 opn = top_blocks(rd(SRC / "common/opinion_modifiers/mdr_opinion_modifiers.txt"), 1)
 wr("common/opinion_modifiers/mdr_opinion_modifiers.txt",
    "opinion_modifiers = {\n" + opn["mdr_left_arms_treaty"] + "\n" + opn["mdr_left_climate_treaty"] +

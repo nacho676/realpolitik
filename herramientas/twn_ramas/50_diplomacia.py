@@ -13,7 +13,7 @@ idea_def("mdr_twn_checkbook", "generic_diplomatic_pressure", {"political_power_g
 idea_def("mdr_twn_diplomatic_truce", "generic_diplomatic_pressure", {"stability_factor": 0.02, "political_power_gain": 0.03, "trade_opinion_factor": 0.03},
          "Tregua diplomática", "Diplomatic Truce", "Pekín y Taipéi dejan de comprar aliados uno del otro.", "Beijing and Taipei stop buying each other's allies.")
 idea_def("mdr_twn_isolation", "generic_diplomatic_pressure", {"political_power_gain": -0.04, "stability_factor": -0.01},
-         "Efecto dominó diplomático", "Diplomatic Domino", "Panamá, Dominicana, Burkina Faso, El Salvador, Salomón, Kiribati, Nicaragua, Honduras y Nauru cambian de bando.", "Panama, Dominican Republic, Burkina Faso, El Salvador, Solomon Islands, Kiribati, Nicaragua, Honduras and Nauru switch sides.")
+         "Efecto dominó diplomático", "Loss of Diplomatic Allies", "Panamá, Dominicana, Burkina Faso, El Salvador, Salomón, Kiribati, Nicaragua, Honduras y Nauru cambian de bando.", "Panama, Dominican Republic, Burkina Faso, El Salvador, Solomon Islands, Kiribati, Nicaragua, Honduras and Nauru switch sides.")
 idea_def("mdr_twn_new_southbound", "economy_housing", {"trade_opinion_factor": 0.07, "consumer_goods_factor": 0.01, "production_factory_efficiency_gain_factor": 0.02},
          "Nueva política hacia el sur", "New Southbound Policy", "Más comercio con la ASEAN, el sur de Asia y Oceanía para depender menos de China.", "More trade with ASEAN, South Asia and Oceania to rely less on China.")
 idea_def("mdr_twn_mask_diplomacy", "health_care", {"political_power_gain": 0.04, "trade_opinion_factor": 0.04},

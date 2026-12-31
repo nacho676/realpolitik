@@ -37,6 +37,20 @@ mdr_ase_candidate = {
 	NOT = { has_country_flag = mdr_ase_suspended }
 }
 
+# It was in and is out: it left, Millennium Dawn took it out, or it is suspended. These may ask to come back.
+mdr_ase_was_member = {
+	OR = { has_country_flag = mdr_ase_ex has_country_flag = mdr_ase_suspended }
+	NOT = { mdr_ase_member = yes }
+}
+
+# A suspended one, only once the cause is over.
+mdr_ase_may_ask = {
+	OR = {
+		NOT = { has_country_flag = mdr_ase_suspended }
+		AND = { nationalist_military_junta_are_in_power = no has_civil_war = no }
+	}
+}
+
 mdr_ase_suspendable = {
 	mdr_ase_member = yes
 	OR = { check_variable = { mdr_ase_b > 4.9 } nationalist_military_junta_are_in_power = yes }

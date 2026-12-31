@@ -33,7 +33,10 @@ out.append("mdr_d128_core_player = {\n"
     + "set_variable = { mdr_128_pp = political_power } set_temp_variable = { mdr_128_d = { value = 1500 subtract = political_power } } add_political_power = mdr_128_d\n"
     + "random_owned_state = { limit = { is_controlled_by = ROOT is_core_of = ROOT }\n"
     + "mdr_core_cost_calc = yes " + test("check_variable = { mdr_core_cost = 1000 }", "Nucleo", "al jugador hacer nucleo le cuesta 1000 ([?mdr_core_cost|0])")
-    + "mdr_core_apply = yes }\n"
+    + "mdr_core_days_calc = yes " + test("check_variable = { mdr_core_days > 66 } check_variable = { mdr_core_days < 368 }", "Nucleo", "tarda entre 67 y 367 dias ([?mdr_core_days|0])")
+    + "mdr_core_start = yes " + test("mdr_core_running = yes", "Nucleo", "queda en la cuenta de Integracion de estados")
+    # The test state is already a core: take the countdown back before it refunds by itself.
+    + "ROOT = { remove_targeted_decision = { target = PREV decision = mdr_core_integration } remove_from_array = { mdr_core_list = PREV.id } } }\n"
     + test("check_variable = { political_power > 499 } check_variable = { political_power < 501 }", "Nucleo", "se descuentan 1000 de poder politico (quedan [?political_power|0] de 1500)")
     + "set_temp_variable = { mdr_128_d = { value = mdr_128_pp subtract = political_power } } add_political_power = mdr_128_d clear_variable = mdr_128_pp\n}")
 out.append("mdr_d128_core = {\n"

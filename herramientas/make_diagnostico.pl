@@ -78,7 +78,7 @@ $e .= "# Country scope: the player who runs it.\nmdr_diag_run = {\n\tlog = \"MDR
 $e .= "\tset_temp_variable = { mdr_diag_pow_rows = 0 }\n\t$POP_SUM\n";
 $e .= "\tif = { limit = { check_variable = { global.mdr_pow_owner_$_ = THIS.id } } add_to_temp_variable = { mdr_diag_pow_rows = 1 } }\n" for 1..$N;
 $e .= check(@$_) for @always;
-$e .= "\tif = { limit = { mdr_ammo_on = yes } mdr_diag_run_ammo = yes }\n\tif = { limit = { mdr_food_on = yes } mdr_diag_run_food = yes }\n\tif = { limit = { mdr_climate_on = yes } mdr_diag_run_climate = yes }\n\tif = { limit = { mdr_society_on = yes } mdr_diag_run_society = yes }\n\tmdr_diag_run_world = yes\n\tmdr_diag_run_slots = yes\n\tmdr_diag_run_orders = yes\n\tmdr_diag_run_info = yes\n";
+$e .= "\tif = { limit = { mdr_ammo_on = yes } mdr_diag_run_ammo = yes }\n\tif = { limit = { mdr_food_on = yes } mdr_diag_run_food = yes }\n\tif = { limit = { mdr_climate_on = yes } mdr_diag_run_climate = yes }\n\tmdr_diag_run_society = yes\n\tmdr_diag_run_world = yes\n\tmdr_diag_run_slots = yes\n\tmdr_diag_run_orders = yes\n\tmdr_diag_run_info = yes\n";
 $e .= "\tlog = \"MDR DIAG FIN: [?global.mdr_diag_ok] OK, [?global.mdr_diag_bad] FALLA\"\n";
 # The automatic weekly run sets mdr_diag_quiet so no window interrupts an unattended game.
 $e .= "\tif = { limit = { NOT = { check_variable = { mdr_diag_quiet = 1 } } } country_event = { id = mdr_diag.1 } }\n}\n\n";
@@ -153,7 +153,7 @@ $e .= "}\n\n";
 # Data worth seeing, not pass or fail.
 $e .= "mdr_diag_run_info = {\n";
 my @info = (
-	'Reglas: municion [?global.mdr_diag_r1], comida [?global.mdr_diag_r2], clima [?global.mdr_diag_r3], estrechos [?global.mdr_diag_r4], protestas [?global.mdr_diag_r5], barcos [?global.mdr_diag_r6] (1 activada)',
+	'Reglas: municion [?global.mdr_diag_r1], comida [?global.mdr_diag_r2], clima [?global.mdr_diag_r3], estrechos [?global.mdr_diag_r4] (1 activada)',
 	'Municion: reserva [?mdr_ammo_k], capacidad [?mdr_ammo_capacity_k], produccion [?mdr_ammo_gain_k], consumo [?mdr_ammo_use_k], maniobras [?mdr_ammo_drill_k]',
 	'Comida: reserva [?mdr_food_stock], capacidad [?mdr_food_capacity], dias [?mdr_food_days]',
 	'Precios: comida [?global.mdr_food_price], granos [?global.mdr_wheat_price], uranio [?global.mdr_uranium_price], tierras raras [?global.mdr_ree_price]',
@@ -163,7 +163,7 @@ my @info = (
 	'Ticks: dias [?global.mdr_diag_days], semanas [?global.mdr_diag_weeks], meses [?global.mdr_diag_months]',
 	'Mundo: [?mdr_w_a] estados con suelo cultivable',
 );
-my @rules = (['mdr_ammo_on',1],['mdr_food_on',2],['mdr_climate_on',3],['mdr_straits_on',4],['mdr_society_on',5],['mdr_ships_on',6]);
+my @rules = (['mdr_ammo_on',1],['mdr_food_on',2],['mdr_climate_on',3],['mdr_straits_on',4]);
 for my $r (@rules) { $e .= "\tset_variable = { global.mdr_diag_r$r->[1] = 0 }\n\tif = { limit = { $r->[0] = yes } set_variable = { global.mdr_diag_r$r->[1] = 1 } }\n"; }
 $e .= "\tlog = \"MDR DIAG INFO $_\"\n" for @info;
 for my $i (1..7) { $e .= "\tif = { limit = { has_global_flag = mdr_strait_${i}_closed } log = \"MDR DIAG INFO Estrecho $i cerrado\" }\n"; }
@@ -198,7 +198,7 @@ my @plan = (
 		'set_variable = { global.mdr_diag_pow_before = mdr_pow_count } random_neighbor_country = { limit = { exists = yes } set_temp_variable = { mdr_pow_max = mdr_pow_lost } add_to_temp_variable = { mdr_pow_max = 1 } mdr_pow_take = yes }',
 		[[81, 'hay un preso mas (puede faltar si el vecino no tiene generales)', 'check_variable = { mdr_pow_count > global.mdr_diag_pow_before }', 'mdr_pow_count', 1],
 		 [81, 'la cuenta de presos no pasa de 30', range('mdr_pow_count',0,30), 'mdr_pow_count']]],
-	[90, 'Un vecino pide comprar un barco', 'mdr_ships_on = yes any_neighbor_country = { exists = yes }',
+	[90, 'Un vecino pide comprar un barco', 'any_neighbor_country = { exists = yes }',
 		'random_neighbor_country = { limit = { exists = yes } country_event = { id = mdr_diag.2 } }',
 		[[110, 'las listas de pedidos siguen del mismo largo', 'check_variable = { mdr_sc_buyer^num = mdr_sc_qty^num }', 'mdr_sc_buyer^num']]],
 	[100, 'Empezar el COVID historico', 'NOT = { has_global_flag = mdr_covid_launched } NOT = { has_global_flag = COVID_start_of_pandemic } NOT = { has_game_rule = { rule = mdr_rule_covid option = disabled } }', 'mdr_covid_launch = yes',

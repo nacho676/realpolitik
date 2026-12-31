@@ -288,6 +288,8 @@ def finish(g, order, icons):
     names = {}
     for d in ("common/scripted_effects", "common/scripted_triggers", "common/decisions", "common/on_actions", "common/scripted_guis", "events", "common/ideas", "common/ai_strategy"):
         for p in (ROOT / d).glob("mdr_*.txt"):
+            if p.name.startswith("mdr_diag"):
+                continue      # generated from the trees, after them
             for f_ in re.findall(rf"(?:has_completed_focus|focus|complete_national_focus|unlock_national_focus) = ({P}\w+)", p.read_text(encoding="utf-8-sig")):
                 if f_ not in by:
                     names.setdefault(f_, set()).add(p.name)
@@ -302,10 +304,16 @@ def finish(g, order, icons):
     print("icons used more than 3 times:", rep)
 
 
-def layout(F, order, width=74):
+def own_icon(fid, md_icon):
+    """Our own picture (enfoques_desde_png.py) when there is one, else the Millennium Dawn icon."""
+    name = "mdr_goal_" + fid[len("mdr_"):]
+    return name if (ROOT / f"gfx/interface/goals/mdr/{name}.dds").exists() else md_icon
+
+
+def layout(F, order):
     sys.path.insert(0, str(Path(__file__).parent))
     import arg_layout
-    pos, max_x, report = arg_layout.layout(F, order, width)
+    pos, max_x, report = arg_layout.layout(F, order)
     for br, n, w, h, nc, ap, over in report:
         print(f"  {br}: {n} focuses, {w} x {h}, {nc} crossings, {ap} exclusive pairs apart, {over} lines over a focus")
     return pos, max_x

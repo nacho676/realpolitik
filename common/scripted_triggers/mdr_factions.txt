@@ -276,6 +276,93 @@ mdr_faction_too_early = {
 # AI only: BRICS and the SCO stay organisations. As factions they pulled Russia out of the CSTO, which then fell apart (2 February 2022, seen in the game).
 mdr_ai_bloc_blocked = { is_ai = yes }
 
+# Without the DLC "No Compromise, No Surrender" the game gives every faction its own original_generic_faction_template: no template of
+# Millennium Dawn is ever recognised and its rules (who joins, who can be called to war) do not exist. NATO tells whether that is the case.
+mdr_faction_templates_lost = {
+	OR = {
+		NOT = { has_dlc = "No Compromise, No Surrender" }
+		USA = {
+			is_faction_leader = yes
+			has_idea = NATO_member
+			NOT = { has_faction_template = faction_template_nato }
+		}
+	}
+}
+
+# The CSTO brake (mdr_csto_sync) is only for games without Millennium Dawn's faction rules: with them its own rule already does this.
+# It gives way when a member is attacked, except during the war in Ukraine: lifting it there would bring the others into that war too.
+mdr_csto_brake_allowed = {
+	mdr_faction_templates_lost = yes
+	NOT = { SOV = { has_country_flag = CSTO_is_offensive } }
+	OR = {
+		UKR = { has_war_with = SOV }
+		NOT = {
+			any_country = {
+				has_idea = CSTO_member
+				is_subject = no
+				has_defensive_war = yes
+			}
+		}
+	}
+}
+
+mdr_in_nato = {
+	OR = {
+		has_faction_template = faction_template_nato
+		has_idea = NATO_member
+	}
+}
+
+mdr_in_csto = {
+	OR = {
+		has_faction_template = faction_template_csto
+		has_idea = CSTO_member
+	}
+}
+
+mdr_in_fao = {
+	OR = {
+		has_faction_template = faction_template_fao
+		AND = {
+			original_tag = IRQ
+			is_faction_leader = yes
+			has_completed_focus = IRQ_the_regions_shield
+		}
+	}
+}
+
+# Faction leader, when templates are lost: a faction that exists in the real world, or one that cannot be told apart and is being attacked.
+mdr_real_faction_leader = {
+	OR = {
+		has_idea = NATO_member
+		has_idea = CSTO_member
+		AND = {
+			original_tag = PER
+			NOT = { has_completed_focus = PER_return_cento }
+		}
+		AND = {
+			has_idea = idea_gcc_member_state
+			OR = {
+				has_country_flag = gcc_formed
+				has_global_flag = GCC_a_robust_alliance_completed
+				has_global_flag = SAU_unif_robust_alliance_completed
+			}
+		}
+		AND = {
+			has_idea = European_Security_Council
+			has_global_flag = EDU
+		}
+		AND = {
+			date > 2008.5.23
+			date < 2019.3.22
+			has_dynamic_modifier = { modifier = unasul_member_state_modifier }
+		}
+		has_completed_focus = AST_an_oceanic_alliance
+		country_exists = ZOM
+		has_defensive_war = yes
+	}
+}
+
 mdr_faction_banned_now = {
 	OR = {
 		mdr_fictional_faction = yes

@@ -582,7 +582,7 @@ def texts():
             "MDR_MARS_CHIP_ROUTE": ("RUTA DE CARGA", "CARGO ROUTE"), "MDR_MARS_CHIP_ROUTE_V": ("[mdr_mars_route_state]", "[mdr_mars_route_state]"),
             "MDR_MARS_CHIP_ROUTE_TT": (f"Trae 6 de cada suministro por semana y cuesta $${num(COLONY[9])}B por semana.", f"Brings 6 of each supply a week and costs $${num(COLONY[9])}B a week."),
             "MDR_MARS_ROUTE_ON_V": (f"§YAbierta§! · $${num(COLONY[9])}B", f"§YOpen§! · $${num(COLONY[9])}B"), "MDR_MARS_ROUTE_OFF_V": ("§gCerrada§!", "§gClosed§!"),
-            "MDR_MARS_CARD_NAME": (f"§YColonia de {of(COLONY, 0)}§!", f"§Y{of(COLONY, 1)[0].upper() + of(COLONY, 1)[1:]} colony§!"), "MDR_MARS_CARD_LEVEL": ("Módulos: [?mdr_mars_built|0] de 13", "Modules: [?mdr_mars_built|0] of 13"),
+            "MDR_MARS_CARD_NAME": (f"§YColonia de {of(COLONY, 0)}§!".replace("de los asteroides", "en asteroides"), f"§Y{of(COLONY, 1)[0].upper() + of(COLONY, 1)[1:]} colony§!"), "MDR_MARS_CARD_LEVEL": ("Módulos: [?mdr_mars_built|0] de 13", "Modules: [?mdr_mars_built|0] of 13"),
             "MDR_MARS_CARD_WORKS": ("En obra: [?mdr_mars_jobs|0]", "Under construction: [?mdr_mars_jobs|0]"),
             "MDR_MARS_BACK_HINT": ("§gCerrá con la X para volver al programa.§!", "§gClose with the X to go back to the programme.§!"),
             "MDR_MARS_SUPPLIES": ("SUMINISTROS", "SUPPLIES"),

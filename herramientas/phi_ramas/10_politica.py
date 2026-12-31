@@ -155,7 +155,7 @@ f("P20", [["P19A", "P19B"]], "focus_generic_election", [POL, INT], [pp(23), part
   "Una asamblea elegida redacta el nuevo texto, y un plebiscito lo aprueba o lo rechaza.",
   "An elected assembly drafts the new text, and a plebiscite approves or rejects it.")
 f("P21", [["P19A"]], "Generic_Public_Works", [POL, INT], [stab(0.03), money(0.07), build(MORO, "infrastructure")],
-  "Regiones con presupuesto", "Regions with Budgets",
+  "Regiones con presupuesto", "Fund the Regions",
   "Visayas y Mindanao reciben la parte de impuestos que Manila les debía.", "The Visayas and Mindanao get the tax share Manila owed them.")
 f("P22", [["P19B"]], "Generic_Factionalism", [POL], [party(P_AKB, 0.03), party(P_LP, 0.03), pp(19)],
   "Ley de partidos programáticos", "Programmatic Parties Law",
@@ -207,7 +207,7 @@ f("P31A", [["P27A"]], "generic_counter_insurgency_icon", [POL, INT], [idea("mdr_
   "La ley de julio de 2020 reemplaza a la de seguridad humana con definiciones amplias y detención de 24 días.",
   "The July 2020 law replaces the Human Security Act with broad definitions and 24-day detention.", avail="date > 2020.6.1", ai=aim(15))
 f("P32A", [["P28A", "P29A"]], "Focus_Parliament_Constitution", [POL], [idea("mdr_phi_strongman_rule"), stab(-0.03)],
-  "Un solo hombre manda", "One Man Rules",
+  "Un solo hombre manda", "Concentrate Power in the Presidency",
   "Los poderes del Estado giran en torno al presidente: una forma de autoritarismo electoral.",
   "State powers revolve around the president: a form of electoral authoritarianism.", ai=aim(6, (0, HIST)))
 f("P33A", [["P30A", "P31A"]], "Generic_Cult_of_Reason", [POL], [pp(31), stab(0.02)],
@@ -245,7 +245,7 @@ f("P35A", [["P34"]], "Generic_Cult_of_Washington", [POL], [idea("mdr_phi_bongbon
   "Ferdinand 'Bongbong' Marcos Jr. wins 59%, with Sara Duterte, the vice president, as running mate.",
   mutex=("P35B",), avail="date > 2022.6.1", ai=aim(40))
 f("P35B", [["P34"]], "Generic_Liberalism", [POL], [pp(31), party(P_LP, 0.07)],
-  "Una oposición que gana", "An Opposition That Wins",
+  "Una oposición que gana", "An Opposition Victory",
   "Otra elección posible: el campo reformista rompe la maquinaria. La historia no fue así.",
   "Another possible election: the reformist camp breaks the machine. History did not go that way.",
   mutex=("P35A",), avail="date > 2022.6.1", ai=aim(4))
@@ -258,7 +258,7 @@ f("P37A", [["P35A"]], "Generic_Public_Works", [POL, ECO], [growth(), pp(31)],
   "El eslogan de la nueva administración: infraestructura y digitalización con inversión extranjera.",
   "The new administration's slogan: infrastructure and digitalisation with foreign investment.")
 f("P38A", [["P35A"]], "focus_generic_commission", [POL], [party(P_PDP, -0.05), stab(-0.02), pp(29)],
-  "La ruptura de las dos familias", "The Break of the Two Families",
+  "La ruptura de las dos familias", "The Marcos-Duterte Split",
   "Marcos y Duterte pelean por la Cámara, la Corte Penal y las lealtades regionales; la alianza se quiebra.",
   "Marcos and Duterte fight over the House, the Criminal Court and regional loyalties; the alliance breaks.", avail="date > 2024.1.1")
 f("P39A", [["P36A", "P37A"]], "Generic_Cult_of_Reason", [POL], [stab(0.03), pp(31)],

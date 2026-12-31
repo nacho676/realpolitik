@@ -30,15 +30,14 @@ NDefines.NGraphics.COUNTER_MODE_ALLEGIANCE_OURS = { 0.24, 0.84, 0.34, 1.0 }
 NDefines.NGraphics.COUNTER_MODE_ALLEGIANCE_ALLIED = { 0.22, 0.6, 1.0, 1.0 }
 NDefines.NGraphics.COUNTER_MODE_ALLEGIANCE_ENEMY = { 1.0, 0.22, 0.22, 1.0 }
 
--- Globe: the game stops the camera where its view reaches the map's edge plus this margin (Millennium Dawn: 100). At full zoom-out
--- the view goes from height / 3 behind the camera to height * 0.4913 ahead. This is big enough for the camera to look at both ends
--- of the map from its top, so zooming out leaves it over the same place, and each pole is just past the last row (see MdrGlobeLat0).
--- With zoom close the margin shows past the map: seven frames each way in map/ambient_object.txt cover it.
+-- Globe: the game stops the camera where its view reaches the map's edge plus this margin (Millennium Dawn: 100, base game: 200).
+-- At full zoom-out the view goes from height / 3 behind the camera to height * 0.4913 ahead, so this keeps it away from the poles.
+-- The one frame at each edge (map/ambient_object.txt) is 210 tall: more than that and the void shows past it.
 -- SETTINGS.txt: with the globe off these two lines are commented out (herramientas/settings_apply.ps1), so Millennium Dawn's 100 applies.
-NDefines.NGraphics.CAMERA_OUTSIDE_MAP_DISTANCE_TOP = 1300.0
-NDefines.NGraphics.CAMERA_OUTSIDE_MAP_DISTANCE_BOTTOM = 1280.0
+NDefines.NGraphics.CAMERA_OUTSIDE_MAP_DISTANCE_TOP = 193.0
+NDefines.NGraphics.CAMERA_OUTSIDE_MAP_DISTANCE_BOTTOM = 193.0
 
--- AI (MEJORAR IA.md, stage 1): fewer reckless attacks, fewer encirclements, motorize supply earlier.
+-- AI: fewer reckless attacks, fewer encirclements, motorize supply earlier.
 -- ATTACK_HEAVILY_DEFENDED_LIMIT (MD 1.2, vanilla 0.5) is already cautious and is left alone.
 NDefines.NAI.PLAN_ATTACK_DEPTH_FACTOR = 0.83 -- Millennium Dawn: 1.2, vanilla 0.5. Shorter thrusts that can't be cut off.
 NDefines.NAI.GARRISON_FRACTION = 0.11 -- vanilla 0.0. Part of each front keeps holding the line while the rest attacks.
@@ -48,3 +47,7 @@ NDefines.NAI.PLAN_ATTACK_MIN_ORG_FACTOR_HIGH = 0.53 -- vanilla 0.45
 NDefines.NAI.PLAN_ATTACK_MIN_STRENGTH_FACTOR_HIGH = 0.37 -- vanilla 0.3
 NDefines.NAI.DIVISION_SUPPLY_RATIO_TO_MOTORIZE = 0.93 -- vanilla 0.8. Trucks before units starve, not after.
 NDefines.NAI.MAIN_ENEMY_FRONT_IMPORTANCE = 3.3 -- Millennium Dawn: 2.5, vanilla 4. The main front gets more units.
+NDefines.NAI.PLAN_ATTACK_MIN_STRENGTH_FACTOR_LOW = 0.67 -- vanilla 0.6. Careful plans need better equipped units.
+NDefines.NAI.PLAN_ACTIVATION_PLAYER_WEIGHT_FACTOR = 3.7 -- vanilla 50. AI allies no longer wait for the player's plan on the same front.
+NDefines.NAI.PLAN_ACTIVATION_MAJOR_WEIGHT_FACTOR = 1.1 -- vanilla 1.5. Same, for a bigger ally of the AI.
+NDefines.NAI.PLAN_ACTIVATION_SUPERIORITY_AGGRO = 0.73 -- Millennium Dawn: 0.1, vanilla 1. The engine decides the attacks of whoever has strong allies (mdr_war_ai.txt); 0.37 was too shy.

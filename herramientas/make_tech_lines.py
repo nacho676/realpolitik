@@ -224,7 +224,7 @@ LINES = [
 # Technologies.
 a = "technologies = {\n\t# Ammunition branch, infantry folder, column 13 (11 = camouflage). One technology every ten years, from the folder's first year.\n"
 for i, year in enumerate(LINES[0][3], 1):
-    a += "\n" + tech("mdr_ammo_tech", i, 12, year, 1.75, 13, (year - 1965) // 5 * 2, "infantry_folder", ["CAT_inf", "CAT_Military"],
+    a += "\n" + tech("mdr_ammo_tech", i, 12, year, 1.75, 13, (year - 1965) // 5 * 2, "infantry_folder", ["CAT_infantry_weapons", "CAT_Military"],
                      AMMO_FX[i - 1],
                      ["num_of_military_factories > 10", "has_war = yes"])
 a += "}\n"

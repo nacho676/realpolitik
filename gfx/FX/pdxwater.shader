@@ -195,7 +195,7 @@ VertexShader =
 			VS_OUTPUT_WATER VertexOut;
 			VertexOut.pos = float3( VertexIn.position.x, WATER_HEIGHT, VertexIn.position.y );
 			VertexOut.position = mul( ViewProjectionMatrix, float4( VertexOut.pos.x, VertexOut.pos.y, VertexOut.pos.z, 1.0f ) );
-			if( MdrGlobeBend() >= MDR_GLOBE_WATER_FADE ) // Realpolitik: globe, the terrain paints the sea
+			if( MdrGlobeWaterLeft() <= 0.0f ) // Realpolitik: globe, the terrain paints the sea
 				VertexOut.position = float4( 2.0f, 2.0f, 2.0f, 1.0f );
 			VertexOut.screen_pos = VertexOut.position;
 			VertexOut.screen_pos.y = FIX_FLIPPED_UV( VertexOut.screen_pos.y );

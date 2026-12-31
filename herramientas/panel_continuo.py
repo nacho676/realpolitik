@@ -116,7 +116,7 @@ def measure(part, shared, demo, off):
     return tid, moved, links
 
 def main():
-    files = [f for f in sorted(D.FOC.glob('*.txt')) if f.name != 'mdr_demography.txt']
+    files = [f for f in sorted(D.FOC.glob('*.txt')) if f.name != 'mdr_demography.txt' and f.name not in D.MOVE]
     text = {f: f.read_bytes().decode('utf-8-sig', 'replace') for f in files}
     demotext = (D.FOC / 'mdr_demography.txt').read_text(encoding='utf-8')
     off = {m[3]: (int(m[1]), int(m[2])) for m in re.finditer(r'offset = \{ x = (-?\d+) y = (-?\d+) trigger = \{ has_focus_tree = (\w+) \} \}', demotext)}

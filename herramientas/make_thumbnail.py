@@ -1,4 +1,5 @@
 """Builds thumbnail.png (Workshop/launcher icon): MD's thumbnail with REALPOLITIK under it. Only reads MD's folder."""
+import re
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -42,6 +43,19 @@ shadow = Image.new("RGBA", mask.size, (0, 0, 0, 0))
 shadow.paste((0, 0, 0, 200), (2 * S, 2 * S), mask)
 layer = Image.alpha_composite(shadow, Image.composite(gold, Image.new("RGBA", mask.size, (0, 0, 0, 0)), mask))
 base.alpha_composite(layer.resize((W, H), Image.LANCZOS))
+
+# Update badge, with the version of descriptor.mod
+version = re.search(r'(?m)^version="([^"]+)"', (ROOT / "descriptor.mod").read_text(encoding="utf-8")).group(1)
+badge = Image.new("RGBA", mask.size, (0, 0, 0, 0))
+b = ImageDraw.Draw(badge)
+big = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 40 * S)
+text = f"UPDATE {version}"
+half, mid = big.getlength(text) / 2 + 24 * S, 442 * S
+b.rounded_rectangle((W * S / 2 - half, mid - 31 * S, W * S / 2 + half, mid + 31 * S), radius=12 * S,
+                    fill=(192, 36, 44, 255), outline=(255, 222, 140, 255), width=3 * S)
+b.text((W * S / 2, mid), text, font=big, fill=(255, 255, 255, 255), anchor="mm")
+base.alpha_composite(badge.resize((W, H), Image.LANCZOS))
+
 out = ROOT / "thumbnail.png"
 base.convert("RGB").save(out, optimize=True)
 print(out.name, out.stat().st_size, "bytes")

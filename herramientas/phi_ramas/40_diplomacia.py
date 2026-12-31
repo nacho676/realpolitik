@@ -96,7 +96,7 @@ f("X22B", [["X20B"]], "Generic_Colonial_Army", [DIP, MIL], [opin("CHI", "mdr_phi
   "Cancelar el VFA", "Cancelling the VFA",
   "En febrero de 2020 se notifica la terminación del VFA; luego queda suspendida y finalmente revertida.", "In February 2020 termination of the VFA is notified; it is then suspended and finally reversed.", avail="date > 2020.2.1", ai=aim(10))
 f("X23", [["X21A"], ["X22B"]], "focus_generic_conference", [DIP], [pp(23)],
-  "El equilibrio filipino", "The Filipino Balance",
+  "El equilibrio filipino", "A Balanced Foreign Policy",
   "Sea cual sea el rumbo, Manila busca no quedar sola frente a Pekín.", "Whatever the course, Manila seeks not to be left alone before Beijing.")
 f("X24", [["X20A"]], "Generic_Intelligence_Gathering", [DIP, MIL], [opin("TAI", "mdr_phi_rel_25"), pp(19)],
   "La crisis de Taiwán", "The Taiwan Crisis",

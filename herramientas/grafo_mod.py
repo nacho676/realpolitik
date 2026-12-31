@@ -201,9 +201,10 @@ def main():
 
     # docs: link to the files and definitions they mention
     file_by_name = {Path(n["label"]).name: k for k, n in nodes.items() if k.startswith("file_")}
-    for md in sorted(ROOT.glob("*.md")):
-        did = nid("doc", md.name)
-        nodes[did] = dict(id=did, label=md.name, file_type="document", source_file=md.name)
+    for md in sorted(ROOT.glob("*.md")) + ([] if MD_MODE else sorted(p for p in ROOT.glob("guia/*.md"))):
+        rel = md.relative_to(ROOT).as_posix()
+        did = nid("doc", rel)
+        nodes[did] = dict(id=did, label=rel, file_type="document", source_file=rel)
         text = md.read_text(encoding="utf-8", errors="replace")
         hits = set(re.findall(r"\w+_[\w.]+" if MD_MODE else r"mdr_[\w.]+", text))
         for h in hits:
@@ -211,7 +212,7 @@ def main():
             if not tgt and h.endswith(".txt"):
                 tgt = file_by_name.get(h)
             if tgt:
-                edges.append(dict(source=did, target=tgt, relation="references", source_file=md.name))
+                edges.append(dict(source=did, target=tgt, relation="references", source_file=rel))
 
     for e in edges:
         e.update(confidence="EXTRACTED", confidence_score=1.0, weight=1.0, _origin="ast")

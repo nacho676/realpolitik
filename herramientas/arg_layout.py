@@ -1,4 +1,7 @@
-"""Layout of the Argentina tree: each branch on its own, layered, with few crossings.
+"""Layout of the eight national trees: each branch on its own, layered, with few crossings.
+
+Format measured on the trees of Millennium Dawn and the base game: focuses 2 columns apart (exclusive ones too), a parent
+1 or 2 columns from its children, the main branches side by side from the top row, short ones under them.
 
 Rows are the longest path from the root. An edge that skips rows gets invisible nodes, so no line runs over a focus.
 The order of each row is searched (barycentre sweeps from several random starts, then swaps) to minimise crossings and
@@ -11,7 +14,7 @@ import tempfile
 from bisect import bisect_right
 from pathlib import Path
 
-GAP, MUTEX_GAP, CLIQUE_GAP = 2, 5, 3
+GAP, MUTEX_GAP, CLIQUE_GAP = 2, 2, 2
 
 
 def pav(want, gaps):
@@ -31,7 +34,43 @@ def pav(want, gaps):
     return [v + o for v, o in zip(out, off)]
 
 
-def _place(items, seed, tries, long_w):
+def _stagger(by, par, kid, mut, dep, cap):
+    """Rows wider than `cap` focuses: whole sub-branches start some rows lower, as the wide fans of MD do."""
+    def unit(n):
+        s, todo = set(), [n]
+        while todo:
+            q = todo.pop()
+            if q not in s:
+                s.add(q)
+                todo += kid[q] + list(mut[q])
+        return s
+    units = {frozenset(unit(n)) for n in by}
+    units = sorted((u for u in units if all(par[n] for n in u)), key=lambda u: (len(u), sorted(u)))
+
+    def cost(e):
+        rows = {}
+        for n in by:
+            rows[e[n]] = rows.get(e[n], 0) + 1
+            for r in range(min((e[p] for p in par[n]), default=e[n]) + 1, e[n]):
+                rows[r] = rows.get(r, 0) + 0.5
+        long = sum(e[n] - e[p] - 1 for n in by for p in par[n])
+        return 3 * sum(max(0, v - cap) ** 2 for v in rows.values()) + long + 2 * max(rows)
+    c = cost(dep)
+    while True:
+        best = None
+        for u in units:
+            for s in (1, 2, 3, 4, 5):
+                e = {n: d + s * (n in u) for n, d in dep.items()}
+                k = cost(e)
+                if k < c - 1e-9 and (best is None or k < best[0]):
+                    best = (k, e)
+        if not best:
+            return
+        c = best[0]
+        dep.update(best[1])
+
+
+def _place(items, seed, tries, long_w, cap=None):
     by = {x["id"]: x for x in items}
     par = {n: sorted({p for g in x["pre"] for p in g if p in by}) for n, x in by.items()}
     kid = {n: [] for n in by}
@@ -62,6 +101,8 @@ def _place(items, seed, tries, long_w):
             for p in par[n]:
                 if dep[n] <= dep[p]:
                     dep[n] = dep[p] + 1
+    if cap:
+        _stagger(by, par, kid, mut, dep, cap)
     rows = [[] for _ in range(max(dep.values()) + 1)]
     for n in by:
         rows[dep[n]].append(n)
@@ -202,38 +243,76 @@ def one(items):
     if f.exists():
         p, *rest = json.loads(f.read_text(encoding="utf-8"))
         return ({n: tuple(v) for n, v in p.items()}, *rest)
-    o = _search(items)
+    o = _search(items, (9, 11, 14))
     f.parent.mkdir(exist_ok=True)
     f.write_text(json.dumps(o), encoding="utf-8")
     return o
 
 
-def _search(items):
-    """Best of several placements: fewest lines over a focus, then crossings, then width."""
+def _search(items, caps=(None,)):
+    """Best of several placements: fewest lines over a focus, then crossings, then width and length of the lines."""
     best = None
-    for seed in range(9):
-        for long_w in (1, 3, 9):
-            o = _place(items, seed, 9, long_w)
-            k = (o[3] * 7 + o[1] + 3 * o[2] + max(v[0] for v in o[0].values()) / 2,)
-            if best is None or k < best[0]:
-                best = (k, o)
+    for cap in caps:
+        for seed in range(9):
+            for long_w in (1, 3, 9):
+                o = _place(items, seed, 9, long_w, cap)
+                k = (o[3] * 7 + o[1] + 3 * o[2] + max(v[0] for v in o[0].values()) / 2,)
+                if cap:
+                    k = (k[0] + 9 * _reach(items, o[0]),)
+                if best is None or k < best[0]:
+                    best = (k, o)
     return best[1]
 
 
-def layout(F, order, width=74, gap=3):
-    """Branches side by side on shelves, in reading order."""
+def _reach(items, p):
+    """Mean columns between a focus and its parents (1.0 to 2.3 in the trees of MD)."""
+    d = [abs(p[q][0] - p[x["id"]][0]) for x in items for g in x["pre"] for q in g if q in p]
+    return sum(d) / max(1, len(d))
+
+
+def layout(F, order, gap=3, vgap=2):
+    """Branches from left to right in reading order; one that fits under a neighbour goes there."""
     from concurrent.futures import ProcessPoolExecutor
-    pos, cx, cy, rowh, report = {}, 0, 0, 0, []
+    pos, report = {}, []
     groups = [(br, [dict(id=x["id"], pre=x["pre"], mutex=x["mutex"]) for x in F if x["branch"] == br]) for br in order]
     with ProcessPoolExecutor(max_workers=4) as ex:
-        placed = list(ex.map(one, [g[1] for g in groups]))
-    for (br, items), (p, nc, ap, over) in zip(groups, placed):
-        w, h = max(v[0] for v in p.values()) + 1, max(v[1] for v in p.values()) + 1
-        if cx and cx + w > width:
-            cx, cy, rowh = 0, cy + rowh + 2, 0
+        placed = dict(zip(order, ex.map(one, [g[1] for g in groups])))
+    size = {br: (max(v[0] for v in o[0].values()) + 1, max(v[1] for v in o[0].values()) + 1) for br, o in placed.items()}
+    top = max(26, *(h for _w, h in size.values())) + 1      # MD's trees are 14 to 30 rows high
+    at = _pack(order, size, top, gap, vgap)
+    for br, items in groups:
+        p, nc, ap, over = placed[br]
         for n, (x, y) in p.items():
-            pos[n] = (x + cx, y + cy)
-        report.append((br, len(items), w, h, nc, ap, over))
-        cx += w + gap
-        rowh = max(rowh, h)
+            pos[n] = (x + at[br][0], y + at[br][1])
+        report.append((br, len(items), *size[br], nc, ap, over))
     return pos, max(v[0] for v in pos.values()), report
+
+
+def _pack(order, size, top, gap, vgap):
+    """Columns of one or more stacked branches: the narrowest total width, then the least shuffling of the order."""
+    from functools import lru_cache
+    n = len(order)
+
+    @lru_cache(None)
+    def best(left):
+        if not left:
+            return 0, ()
+        out = None
+        first, rest = left[0], left[1:]
+        for m in range(1 << len(rest)):
+            col = (first,) + tuple(b for i, b in enumerate(rest) if m >> i & 1)
+            if len(col) > 3 or sum(size[b][1] for b in col) + vgap * (len(col) - 1) > top:
+                continue
+            w, c = best(tuple(b for b in rest if b not in col))
+            w += max(size[b][0] for b in col) + gap + sum(order.index(b) - order.index(a) - 1 for a, b in zip(col, col[1:]))
+            if out is None or w < out[0]:
+                out = (w, (col,) + c)
+        return out
+    at, x = {}, 0
+    for col in best(tuple(order))[1]:
+        w, y = max(size[b][0] for b in col), 0
+        for b in sorted(col, key=lambda b: -size[b][1]):
+            at[b] = (x + (w - size[b][0]) // 2, y)
+            y += size[b][1] + vgap
+        x += w + gap
+    return at

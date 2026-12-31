@@ -1,0 +1,21 @@
+# Country scope. How hard a country is sanctioned, for the sanctions map mode and the rally around the government (mdr_rally.txt).
+mdr_sn_heavy = {
+	OR = {
+		has_country_flag = mdr_swift_cut
+		has_country_flag = mdr_sec_active
+	}
+}
+
+mdr_sn_general = { mdr_is_under_western_sanctions = yes }
+
+# A technology embargo, or the ones that run out by themselves: a closed strait, a broken Article 5, a coup.
+mdr_sn_partial = {
+	OR = {
+		has_country_flag = mdr_te_active
+		has_idea = mdr_strait_sanctioned
+		has_idea = mdr_art5_sanctioned
+		has_idea = mdr_aft_junta_sanctions
+		has_idea = mdr_2020_sanctions_sectoral
+		has_idea = mdr_2020_sanctions_oil
+	}
+}

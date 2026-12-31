@@ -187,7 +187,7 @@ def shared(orgs):
     }}
     }}""")
     # The frame needs a real background under its picture (mdr_org_bg changes with the page and lets the mouse through): without one it cannot be dragged.
-    w = ['''containerWindowType = { name = "mdr_org_button_window" position = { x = 742 y = 38 }
+    w = ['''containerWindowType = { name = "mdr_org_button_window" position = { x = 738 y = 35 }
         buttonType = { name = "mdr_org_button" spriteType = "GFX_EU_help_button_custom" position = { x = 0 y = 0 } shortcut = "shift+i" pdx_tooltip = "MDR_ORG_BTN_TT" pdx_tooltip_delayed = "MDR_ORG_BTN_DTT" scale = 0.9 } }''',
          f'''containerWindowType = {{ name = "mdr_org_window" size = {{ width = 659 height = 665 }} position = {{ x = 215 y = 0 }} clipping = no orientation = center origo = center moveable = yes
         background = {{ name = "Background" quadTextureSprite = "GFX_mdr_mer_background" }}
@@ -207,6 +207,8 @@ def shared(orgs):
         "MAP_DTT": "Abre el diagrama en el navegador del juego: requisitos, categorías y exclusiones.|Opens the diagram in the game's browser: requirements, categories and exclusions.", "LIST_EN": "EN|EN", "LIST_EN_TT": "Lista en inglés|List in English",
         "CLOSE_TT": "Cerrar|Close", "VACANT": "§gVacante§!|§gVacant§!", "RETIRE": "Dejar el cargo|Leave office", "RETIRE_TT": "Renunciamos al cargo que tenemos (11 de poder político). No podremos postularnos por 180 días.|We resign the office we hold (11 political power). We cannot run again for 180 days.",
         "LEAVE": "Salir|Leave", "LEAVE2": "¿Seguro? Firmar|Sure? Sign",
+        "BACK_ASK": "Pedir el reingreso|Ask to come back",
+        "BACK_ASK_TT": "Pedir a los miembros que nos dejen volver. Cuesta 75 de poder político y se vota durante 30 días; los miembros ofendidos pueden decir que no.|Ask the members to let us back in. Costs 75 political power and the vote lasts 30 days; offended members may say no.",
         "H_COUNTRY": "País|Country", "H_POP": "Población|Population", "H_SHARE": "% del total|% of total", "H_C": "Comp.|Comm.", "H_B": "Incump.|Breaches",
         "H_C_TT": "Compromiso, de 0 a 100: cuánto cree cada gobierno en la organización. Decide los votos de la IA.|Commitment, 0 to 100: how much each government believes in the organisation. It decides the AI's votes.",
         "H_B_TT": "Incumplimientos, de 0 a 12. Con 5 se puede pedir la suspensión; con 7 un país ya no propone nada. El buen comportamiento los baja.|Breaches, 0 to 12. At 5 a suspension can be requested; at 7 a country can no longer table anything. Good conduct lowers them.",
@@ -225,6 +227,8 @@ def shared(orgs):
     }.items():
         m.loc("MDR_ORG_" + k, *B.two(v))
     for k, v in {
+        "back_cd_tt": "No salimos ni pedimos volver en los últimos 180 días.|We have not left or asked to return in the last 180 days.",
+        "back_cause_tt": "Ya no rige la causa de la suspensión.|The cause of the suspension is over.",
         "no_vote_tt": "No hay otra votación en curso.|No other vote is under way.", "wait_tt": "No propusimos nada en los últimos 120 días.|We have not tabled anything in the last 120 days.", "breach_tt": "Tenemos menos de 7 incumplimientos.|We have fewer than 7 breaches.",
         "repeal_dep_tt": "Ninguna norma vigente depende de esta.|No decision in force depends on this one.", "decl_ok_tt": "Si la mitad de los miembros la apoya, se aplica en el acto.|If half the members back it, it applies at once.",
         "office_free_tt": "El cargo está vacante.|The office is vacant.", "office_law_tt": "La norma que lo crea está vigente.|The decision that creates it is in force.", "office_one_tt": "No tenemos otro cargo electivo de la organización.|We hold no other elected office of the organisation.", "office_cd_tt": "No perdimos ni dejamos un cargo en los últimos 180 días.|We have not lost or left an office in the last 180 days.",

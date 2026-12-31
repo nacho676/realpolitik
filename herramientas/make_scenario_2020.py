@@ -527,6 +527,10 @@ assert raw.count('MD_event_on_startup_events = {') == 1 and 'days = 14' in raw[a
 KEPT_EVENTS = '\telse = {\n\t\tPER = { country_event = iranian_events.900 }\n\t\tSLV = { country_event = { id = slovenia.0 days = 1 } }\n\t\tMOR = { country_event = { id = morocco.401 days = 1 } }\n\t}\n'
 for e in ('iranian_events.900', 'slovenia.0', 'morocco.401'): assert e in raw[a:b], e
 wrote['common/scripted_effects/00_yearly_effects.txt'] = raw[:a] + '\n\tif = { # Realpolitik: the events of 2000 are not scheduled in the 2020 start (herramientas/make_scenario_2020.py)\n\t\tlimit = { NOT = { mdr_start_2020 = yes } }' + raw[a:b].rstrip() + '\n\t}\n' + KEPT_EVENTS + raw[b:]
+# Raisi died in May 2024 (guerras_2026.py, event mdr_aft.217): Millennium Dawn's election of 2025, with him as a candidate, is not held then.
+ELEC = '\tPER = { country_event = { id = PER_election_events.71 days = 90 } }'
+assert wrote['common/scripted_effects/00_yearly_effects.txt'].count(ELEC) == 1
+wrote['common/scripted_effects/00_yearly_effects.txt'] = wrote['common/scripted_effects/00_yearly_effects.txt'].replace(ELEC, '\t# Realpolitik: Raisi died in May 2024 and the election was brought forward (herramientas/guerras_2026.py, make_scenario_2020.py)\n\tif = { limit = { NOT = { has_global_flag = mdr_aft_ok_rai } } ' + ELEC.strip() + ' }')
 
 # Two focuses that found the SCO and the BRICS send events and a news item. In the 2020 start they are done while history loads and everybody is
 # already a member, so our copies of those trees do not send them there. actualizar_arboles.ps1 copies the trees again: run this after it.

@@ -9,9 +9,9 @@ idea_def("mdr_twn_single_member", "democracy", {"stability_factor": 0.03, "polit
 idea_def("mdr_twn_red_shirts", "generic_political_pressure", {"stability_factor": -0.04, "political_power_gain": -0.04},
          "Camisas rojas", "The Red Shirts", "Cientos de miles de personas en la calle piden la renuncia del presidente.", "Hundreds of thousands in the streets demand the president's resignation.")
 idea_def("mdr_twn_blue_mandate", "CHI_the_republic_restored", {"political_power_gain": 0.07, "stability_factor": 0.03},
-         "Mandato azul", "Blue Mandate", "El Kuomintang controla la presidencia y 81 de 113 escaños.", "The Kuomintang holds the presidency and 81 of 113 seats.")
+         "Mandato azul", "Kuomintang Mandate", "El Kuomintang controla la presidencia y 81 de 113 escaños.", "The Kuomintang holds the presidency and 81 of 113 seats.")
 idea_def("mdr_twn_green_mandate", "democratic_drift_bonus", {"political_power_gain": 0.07, "stability_factor": 0.03},
-         "Mandato verde", "Green Mandate", "El DPP gobierna con mayoría propia por primera vez.", "The DPP governs with a majority of its own for the first time.")
+         "Mandato verde", "DPP Mandate", "El DPP gobierna con mayoría propia por primera vez.", "The DPP governs with a majority of its own for the first time.")
 idea_def("mdr_twn_sunflower", "generic_political_pressure", {"stability_factor": -0.03, "political_power_gain": -0.03},
          "Movimiento Girasol", "Sunflower Movement", "Estudiantes ocupan el Yuan Legislativo contra el acuerdo de servicios con China.", "Students occupy the Legislative Yuan against the services pact with China.")
 idea_def("mdr_twn_digital_democracy", "digitalize_idea", {"stability_factor": 0.02, "research_speed_factor": 0.03, "political_power_gain": 0.03},
@@ -118,11 +118,11 @@ f("P34A", [["P33A"]], 10, "Generic_Public_Works", [POL, EXP], [growth(), stab(0.
   "El gabinete necesita el voto de la legislatura y los ministros rinden cuentas.",
   "The cabinet needs the legislature's vote and ministers answer to it.")
 f("P34B", [["P33B"]], 10, "Generic_Command_Power", [POL], [pp(31), corr_up()],
-  "Premier a dedo", "A Hand-Picked Premier",
+  "Premier a dedo", "A Premier Chosen by the President",
   "El presidente elige sin consultar y gobierna a través de su gabinete.",
   "The president chooses without consulting and rules through the cabinet.")
 f("P35", [["P34A", "P34B"]], 10, "focus_generic_court", [POL, INT], [stab(0.03), corr_down()],
-  "Tribunal Constitucional con dientes", "A Constitutional Court With Teeth",
+  "Tribunal Constitucional con dientes", "Strengthen the Constitutional Court",
   "Las leyes se revisan antes de aplicarse; el tribunal falla sobre referendos y poderes.",
   "Laws are reviewed before they apply; the court rules on referendums and powers.")
 f("P36", [["P35"]], 10, "free_internet", [POL], [pp(23), tidea("mdr_twn_digital_democracy", 1825)],

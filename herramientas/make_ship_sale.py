@@ -511,9 +511,9 @@ def scripted_gui():
             vis[f"mdr_sale_c{r}_{el}"] = f"check_variable = {{ mdr_sc_buyer^num > {r - 1} }}"
         props.append(f'mdr_sale_c{r}_flag = {{ image = "[?ROOT.mdr_sale_c{r}_who.GetFlag]" }}')
         props.append(f"mdr_sale_c{r}_bar = {{ frame = mdr_sale_c{r}_frame }}")
-    e.append("mdr_sale_send_click = { mdr_sale_ui_refresh = yes clr_country_flag = mdr_sale_open }")
-    # mdr_sale_pending: an offer to a player buyer is waiting for its answer (mdr_ship_sale.2)
-    enabled["mdr_sale_send"] = "check_variable = { mdr_sale_valid = 1 } check_variable = { mdr_sale_prob > 0 } NOT = { has_country_flag = mdr_sale_pending }"
+    e.append("mdr_sale_send_click = { if = { limit = { check_variable = { mdr_sale_buying = 1 } } mdr_buy_send_offer = yes } else = { mdr_sale_send_offer = yes } clr_country_flag = mdr_sale_open }")
+    # One offer of each kind at a time: the flags last until the answer (mdr_ship_sale.5 to .8)
+    enabled["mdr_sale_send"] = "check_variable = { mdr_sale_valid = 1 } check_variable = { mdr_sale_prob > 0 } OR = { AND = { check_variable = { mdr_sale_buying = 0 } NOT = { has_country_flag = mdr_sale_pending } } AND = { check_variable = { mdr_sale_buying = 1 } NOT = { has_country_flag = mdr_buy_pending } } }"
     vis["mdr_sale_contracts_empty"] = "check_variable = { mdr_sc_buyer^num < 1 }"
     for r in (1, 2, 3):
         for el in ("text", "bar", "days"):
@@ -709,7 +709,7 @@ def scripted_loc():
     s += defined("mdr_sale_rel_text", [(f"check_variable = {{ mdr_sale_rel = {k} }}", f"MDR_SALE_REL_{k}") for k in (1, 2, 3, 4)])
     s += defined("mdr_sale_sanction_text", [("check_variable = { mdr_sale_sanctioned = 1 }", "MDR_SALE_SANCTION_YES")], "MDR_SALE_SANCTION_NO")
     s += defined("mdr_sale_port_text", [("check_variable = { mdr_sale_port = 1 }", "MDR_SALE_PORT_YES")], "MDR_SALE_PORT_NO")
-    s += defined("mdr_sale_reason_text", [(f"check_variable = {{ mdr_sale_reason = {k} }}", f"MDR_SALE_REASON_{k}") for k in range(1, 16)], "MDR_SALE_REASON_0")
+    s += defined("mdr_sale_reason_text", [(f"check_variable = {{ mdr_sale_reason = {k} }}", f"MDR_SALE_REASON_{k}") for k in range(1, 17)], "MDR_SALE_REASON_0")
     s += defined("mdr_sale_build_title_text", [("check_variable = { mdr_sale_mode = 3 }", "MDR_SALE_REFIT_TITLE_T")], "MDR_SALE_BUILD_TITLE_T")
     s += defined("mdr_sale_build_note_text", [("check_variable = { mdr_sale_mode = 3 }", "MDR_SALE_REFIT_NOTE_T")], "MDR_SALE_BUILD_NOTE_T")
     s += defined("mdr_sale_design_text", [(f"check_variable = {{ mdr_sd_design = {r} }}", f"MDR_SD_ROLE_{r}") for r in range(1, NR + 1)], "MDR_SALE_DESIGN_CUSTOM")
@@ -741,13 +741,6 @@ ES = r'''
  MDR_SELL_SHIP: "Vender barcos"
  MDR_SELL_SHIP_TITLE: "Vender barcos"
  MDR_SELL_SHIP_ACTION_DESC: "Abre la oficina de ventas navales: vender o regalar barcos de la flota, en lote, reacondicionados o construidos para este país."
- mdr_sell_ship_offer: "Enviar oferta de barcos"
- MDR_SELL_SHIP_OFFER_ACTION_DESC: "Envía la oferta preparada en la oficina de ventas navales (tipo, cantidad y precio). Si el comprador acepta, paga todo y empieza el pedido."
- MDR_SELL_SHIP_OFFER_ACCEPT_T: "Oferta de barcos aceptada"
- MDR_SELL_SHIP_OFFER_ACCEPT_D: "El comprador aceptó la oferta. Pagó y el pedido ya está en curso."
- MDR_SELL_SHIP_OFFER_REJECT_T: "Oferta de barcos rechazada"
- MDR_SELL_SHIP_OFFER_REJECT_D: "El comprador rechazó la oferta. No se le puede ofrecer nada por 30 días."
- mdr_sale_offer_ready_tt: "Prepará una oferta válida en la oficina de ventas navales (Vender barcos) para este país."
  mdr_sale_rival_tt: "No es un país rival"
  mdr_sale_port_tt: "Tiene un puerto"
  mdr_sale_cooldown_tt: "Pasaron 30 días desde que nos rechazó una oferta"
@@ -877,17 +870,14 @@ ES = r'''
  MDR_SALE_REASON_7: "§RNo te alcanza el tesoro para pagar la obra.§!"
  MDR_SALE_REASON_8: "§RTe rechazó una oferta hace menos de 30 días.§!"
  MDR_SALE_REASON_9: "§RNo puede comprar: no tiene puerto, es rival o está en guerra con nosotros.§!"
- MDR_SALE_SEND: "Listo, enviar por diplomacia"
- MDR_SALE_SEND_TT: "Cierra la oficina. Después usa "Enviar oferta de barcos" en el panel de diplomacia del país: el comprador acepta o rechaza como en cualquier acción."
+ MDR_SALE_SEND: "Enviar oferta"
+ MDR_SALE_SEND_TT: "Manda la oferta y cierra la oficina. El otro país contesta en un día, con la probabilidad que se muestra, y te llega el aviso."
  MDR_SALE_CLOSE: "Cerrar"
  mdr_sale_undelivered: "No entregó los barcos que vendió"
  mdr_sale_gift: "Nos regaló barcos"
  mdr_sale_to_sanctioned: "Le vendió barcos a un país sancionado"
  mdr_sale_dockyards: "Astilleros ocupados en exportaciones"
  mdr_sale_dockyards_desc: "Parte de nuestros astilleros trabaja en barcos para otros países."
- MDR_RULE_SHIPS: "Venta de barcos"
- MDR_RULE_SHIPS_ENABLED_DESC: "Los países pueden vender, regalar, reacondicionar y construir barcos para otros desde Diplomacia."
- MDR_RULE_SHIPS_DISABLED_DESC: "Sin venta de barcos entre países."
  mdr_ship_sale.1.t: "Quieren comprarnos un barco"
  mdr_ship_sale.1.d: "[From.GetNameDefCap] quiere comprarnos un barco de nuestra flota y ofrece $$[?global.mdr_sale_offer_price|2]B."
  mdr_ship_sale.1.a: "Aceptar la venta"
@@ -902,24 +892,18 @@ ES = r'''
  MDR_SALE_REASON_13: "§REse país no tiene barcos de este tipo.§!"
  MDR_SALE_REASON_14: "§RNo tenés tantos barcos de este tipo.§!"
  MDR_SALE_REASON_15: "§REse país no tiene tantos barcos de este tipo.§!"
+ MDR_SALE_REASON_16: "§YEsperando la respuesta a tu oferta anterior.§!"
  MDR_SALE_TAB_BUY: "[ROOT.mdr_sale_tab_buy_text]"
  MDR_SALE_TAB_BUY_ON: "§YComprar de su flota§!"
  MDR_SALE_TAB_BUY_OFF: "Comprar de su flota"
  MDR_SALE_TAB_BUY_TT: "Comprar barcos que ese país tiene de verdad: elegís tipo, año del casco, cantidad y precio."
  MDR_SALE_BUY_TITLE: "COMPRAR BARCOS DE SU FLOTA"
- MDR_SALE_INFO_BUY: "Elegís tipo, año del casco y cantidad entre lo que ese país tiene de verdad, y ofrecés un porcentaje de su valor. Después de cerrar esta ventana, enviá la oferta con «Enviar oferta de compra» en la diplomacia: el vendedor acepta o rechaza. Se queda siempre con 3 barcos como mínimo y el barco sale apenas haya uno en puerto (180 días como máximo)."
+ MDR_SALE_INFO_BUY: "Elegís tipo, año del casco y cantidad entre lo que ese país tiene de verdad, y ofrecés un porcentaje de su valor. Apretá «Enviar oferta»: el vendedor contesta en un día. Se queda siempre con 3 barcos como mínimo y el barco sale apenas haya uno en puerto (180 días como máximo)."
  MDR_SALE_COST_BUY: "Sale de su flota apenas haya un barco en puerto · plazo §Y180 días§!"
  mdr_buy_ship: "Comprar barcos"
  MDR_BUY_SHIP: "Comprar barcos"
  MDR_BUY_SHIP_TITLE: "Comprar barcos"
  MDR_BUY_SHIP_ACTION_DESC: "Abre la oficina de compras navales: ver qué barcos tiene este país, elegir tipo, año del casco y cantidad, y ofrecer un precio."
- mdr_buy_ship_offer: "Enviar oferta de compra"
- MDR_BUY_SHIP_OFFER_ACTION_DESC: "Envía la oferta de compra preparada en la oficina de compras navales. Si el vendedor acepta, pagás todo y sus barcos salen hacia vos."
- MDR_BUY_SHIP_OFFER_ACCEPT_T: "Oferta de compra aceptada"
- MDR_BUY_SHIP_OFFER_ACCEPT_D: "El vendedor aceptó. Pagaste y los barcos salen hacia vos apenas estén en puerto."
- MDR_BUY_SHIP_OFFER_REJECT_T: "Oferta de compra rechazada"
- MDR_BUY_SHIP_OFFER_REJECT_D: "El vendedor rechazó la oferta. No se le puede ofrecer nada por 30 días."
- mdr_buy_offer_ready_tt: "Prepará una oferta válida en la oficina de compras navales (Comprar barcos) para este país."
  mdr_buy_stock_tt: "Tiene barcos"
  MDR_SALE_CONTRACTS_SUM: "Pedidos abiertos: §Y[?ROOT.mdr_sc_buyer^num|0]§!  ·  En construcción: §Y[?ROOT.mdr_sale_n_build|0]§!  ·  Reacondicionando: §Y[?ROOT.mdr_sale_n_refit|0]§!  ·  En cola: §Y[?ROOT.mdr_sale_n_queue|0]§!\nLa lista muestra los primeros 7 pedidos."
 '''
@@ -929,13 +913,6 @@ EN = r'''
  MDR_SELL_SHIP: "Sell Ships"
  MDR_SELL_SHIP_TITLE: "Sell Ships"
  MDR_SELL_SHIP_ACTION_DESC: "Opens the naval sales office: sell or give ships from the fleet, in batches, refitted or built for this country."
- mdr_sell_ship_offer: "Send Ship Offer"
- MDR_SELL_SHIP_OFFER_ACTION_DESC: "Sends the offer prepared in the naval sales office (type, amount and price). If the buyer accepts, it pays everything and the order starts."
- MDR_SELL_SHIP_OFFER_ACCEPT_T: "Ship offer accepted"
- MDR_SELL_SHIP_OFFER_ACCEPT_D: "The buyer accepted the offer. It paid and the order is under way."
- MDR_SELL_SHIP_OFFER_REJECT_T: "Ship offer rejected"
- MDR_SELL_SHIP_OFFER_REJECT_D: "The buyer rejected the offer. Nothing can be offered to it for 30 days."
- mdr_sale_offer_ready_tt: "Prepare a valid offer in the naval sales office (Sell Ships) for this country."
  mdr_sale_rival_tt: "Is not a rival"
  mdr_sale_port_tt: "Has a port"
  mdr_sale_cooldown_tt: "30 days have passed since it rejected an offer"
@@ -1065,17 +1042,14 @@ EN = r'''
  MDR_SALE_REASON_7: "§RYour treasury cannot pay for the work.§!"
  MDR_SALE_REASON_8: "§RIt rejected an offer less than 30 days ago.§!"
  MDR_SALE_REASON_9: "§RIt cannot buy: no port, a rival or at war with us.§!"
- MDR_SALE_SEND: "Ready, send via diplomacy"
- MDR_SALE_SEND_TT: "Closes the office. Then use "Send Ship Offer" in the country's diplomacy panel: the buyer accepts or rejects like any action."
+ MDR_SALE_SEND: "Send offer"
+ MDR_SALE_SEND_TT: "Sends the offer and closes the office. The other country answers in a day, with the chance shown, and you get a notice."
  MDR_SALE_CLOSE: "Close"
  mdr_sale_undelivered: "Did not deliver the ships it sold"
  mdr_sale_gift: "Gave us ships"
  mdr_sale_to_sanctioned: "Sold ships to a sanctioned country"
  mdr_sale_dockyards: "Dockyards busy with exports"
  mdr_sale_dockyards_desc: "Part of our dockyards works on ships for other countries."
- MDR_RULE_SHIPS: "Ship Sales"
- MDR_RULE_SHIPS_ENABLED_DESC: "Countries can sell, give, refit and build ships for others from Diplomacy."
- MDR_RULE_SHIPS_DISABLED_DESC: "No ship sales between countries."
  mdr_ship_sale.1.t: "They Want to Buy a Ship"
  mdr_ship_sale.1.d: "[From.GetNameDefCap] wants to buy a ship from our fleet and offers $$[?global.mdr_sale_offer_price|2]B."
  mdr_ship_sale.1.a: "Accept the sale"
@@ -1090,24 +1064,18 @@ EN = r'''
  MDR_SALE_REASON_13: "§RThat country has no ships of this type.§!"
  MDR_SALE_REASON_14: "§RYou do not have that many ships of this type.§!"
  MDR_SALE_REASON_15: "§RThat country does not have that many ships of this type.§!"
+ MDR_SALE_REASON_16: "§YWaiting for the answer to your previous offer.§!"
  MDR_SALE_TAB_BUY: "[ROOT.mdr_sale_tab_buy_text]"
  MDR_SALE_TAB_BUY_ON: "§YBuy From Their Fleet§!"
  MDR_SALE_TAB_BUY_OFF: "Buy From Their Fleet"
  MDR_SALE_TAB_BUY_TT: "Buy ships that country really has: pick type, hull year, quantity and price."
  MDR_SALE_BUY_TITLE: "BUY SHIPS FROM THEIR FLEET"
- MDR_SALE_INFO_BUY: "Pick type, hull year and quantity among what that country really has, and offer a percentage of its value. After closing this window, send the offer with «Send Purchase Offer» in diplomacy: the seller accepts or refuses. It always keeps at least 3 ships, and the ship leaves as soon as one is in port (180 days at most)."
+ MDR_SALE_INFO_BUY: "Pick type, hull year and quantity among what that country really has, and offer a percentage of its value. Press «Send offer»: the seller answers in a day. It always keeps at least 3 ships, and the ship leaves as soon as one is in port (180 days at most)."
  MDR_SALE_COST_BUY: "Leaves their fleet as soon as a ship is in port · deadline §Y180 days§!"
  mdr_buy_ship: "Buy Ships"
  MDR_BUY_SHIP: "Buy Ships"
  MDR_BUY_SHIP_TITLE: "Buy Ships"
  MDR_BUY_SHIP_ACTION_DESC: "Opens the naval purchasing office: see which ships this country has, pick type, hull year and quantity, and offer a price."
- mdr_buy_ship_offer: "Send Purchase Offer"
- MDR_BUY_SHIP_OFFER_ACTION_DESC: "Sends the purchase offer prepared in the naval purchasing office. If the seller accepts, you pay in full and its ships head your way."
- MDR_BUY_SHIP_OFFER_ACCEPT_T: "Purchase offer accepted"
- MDR_BUY_SHIP_OFFER_ACCEPT_D: "The seller accepted. You paid and the ships leave for you as soon as they are in port."
- MDR_BUY_SHIP_OFFER_REJECT_T: "Purchase offer rejected"
- MDR_BUY_SHIP_OFFER_REJECT_D: "The seller rejected the offer. Nothing can be offered to it for 30 days."
- mdr_buy_offer_ready_tt: "Prepare a valid offer in the naval purchasing office (Buy Ships) for this country."
  mdr_buy_stock_tt: "Has ships"
  MDR_SALE_CONTRACTS_SUM: "Open orders: §Y[?ROOT.mdr_sc_buyer^num|0]§!  ·  Building: §Y[?ROOT.mdr_sale_n_build|0]§!  ·  Refitting: §Y[?ROOT.mdr_sale_n_refit|0]§!  ·  Queued: §Y[?ROOT.mdr_sale_n_queue|0]§!\nThe list shows the first 7 orders."
 '''
@@ -1155,8 +1123,8 @@ def texts():
 
 
 OFFER_EVENT = {   # events/mdr_ship_sale_events.txt, written by hand
-    "spanish": [' mdr_ship_sale.2.t: "Oferta de barcos"', ' mdr_ship_sale.2.d: "[From.GetNameDefCap] nos ofrece barcos de su flota por un total de $$[?FROM.mdr_sale_p_total|2]B. ¿Aceptamos el trato?"', ' mdr_ship_sale.2.a: "Aceptar la oferta"', ' mdr_ship_sale.2.b: "Rechazar la oferta"'],
-    "english": [' mdr_ship_sale.2.t: "Ship offer"', ' mdr_ship_sale.2.d: "[From.GetNameDefCap] offers us ships from its fleet for a total of $$[?FROM.mdr_sale_p_total|2]B. Do we accept the deal?"', ' mdr_ship_sale.2.a: "Accept the offer"', ' mdr_ship_sale.2.b: "Decline the offer"'],
+    "spanish": [' mdr_ship_sale.2.t: "Oferta de barcos"', ' mdr_ship_sale.2.d: "[From.GetNameDefCap] nos ofrece barcos de su flota por un total de $$[?FROM.mdr_sale_p_total|2]B. ¿Aceptamos el trato?"', ' mdr_ship_sale.2.a: "Aceptar la oferta"', ' mdr_ship_sale.2.b: "Rechazar la oferta"', ' mdr_ship_sale.3.t: "Pedido de compra de barcos"', ' mdr_ship_sale.3.d: "[From.GetNameDefCap] quiere comprarnos barcos de la flota por un total de $$[?FROM.mdr_buy_p_total|2]B. ¿Aceptamos el trato?"', ' mdr_ship_sale.3.a: "Aceptar la venta"', ' mdr_ship_sale.3.b: "Rechazar"', ' mdr_ship_sale.5.t: "Oferta de barcos aceptada"', ' mdr_ship_sale.5.d: "[From.GetNameDefCap] aceptó la oferta. Pagó y el pedido ya está en curso."', ' mdr_ship_sale.6.t: "Oferta de barcos rechazada"', ' mdr_ship_sale.6.d: "[From.GetNameDefCap] rechazó la oferta. No se le puede ofrecer nada por 30 días."', ' mdr_ship_sale.7.t: "Oferta de compra aceptada"', ' mdr_ship_sale.7.d: "[From.GetNameDefCap] aceptó. Pagamos y los barcos salen hacia nosotros apenas estén en puerto."', ' mdr_ship_sale.7.fail: "[From.GetNameDefCap] aceptó, pero el trato no se pudo cerrar: cambió su flota o ya no nos alcanza el tesoro. No se cobró nada."', ' mdr_ship_sale.8.t: "Oferta de compra rechazada"', ' mdr_ship_sale.8.d: "[From.GetNameDefCap] rechazó la oferta. No se le puede pedir nada por 30 días."', ' mdr_ship_sale.ok: "Entendido"'],
+    "english": [' mdr_ship_sale.2.t: "Ship offer"', ' mdr_ship_sale.2.d: "[From.GetNameDefCap] offers us ships from its fleet for a total of $$[?FROM.mdr_sale_p_total|2]B. Do we accept the deal?"', ' mdr_ship_sale.2.a: "Accept the offer"', ' mdr_ship_sale.2.b: "Decline the offer"', ' mdr_ship_sale.3.t: "Request to buy ships"', ' mdr_ship_sale.3.d: "[From.GetNameDefCap] wants to buy ships from our fleet for a total of $$[?FROM.mdr_buy_p_total|2]B. Do we accept the deal?"', ' mdr_ship_sale.3.a: "Accept the sale"', ' mdr_ship_sale.3.b: "Decline"', ' mdr_ship_sale.5.t: "Ship offer accepted"', ' mdr_ship_sale.5.d: "[From.GetNameDefCap] accepted the offer. It paid and the order is under way."', ' mdr_ship_sale.6.t: "Ship offer rejected"', ' mdr_ship_sale.6.d: "[From.GetNameDefCap] rejected the offer. Nothing can be offered to it for 30 days."', ' mdr_ship_sale.7.t: "Purchase offer accepted"', ' mdr_ship_sale.7.d: "[From.GetNameDefCap] accepted. We paid and the ships leave for us as soon as they are in port."', ' mdr_ship_sale.7.fail: "[From.GetNameDefCap] accepted, but the deal could not be closed: its fleet changed or our treasury no longer covers it. Nothing was charged."', ' mdr_ship_sale.8.t: "Purchase offer rejected"', ' mdr_ship_sale.8.d: "[From.GetNameDefCap] rejected the offer. Nothing can be asked of it for 30 days."', ' mdr_ship_sale.ok: "Understood"'],
 }
 
 

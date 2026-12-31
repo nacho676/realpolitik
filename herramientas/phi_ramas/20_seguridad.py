@@ -225,7 +225,7 @@ f("S53A", [["S51"]], "focus_generic_education", [INT, STA], [idea("mdr_phi_rehab
   "Tratamiento y prevención en barrios, con la meta de reducir el consumo sin matar.",
   "Treatment and prevention in neighbourhoods, aiming to reduce use without killing.", mutex=("S53B",), ai=aim(10, (0.2, "has_idea = mdr_phi_drug_war")))
 f("S53B", [["S51"]], "secret_police", [INT], [idea("mdr_phi_vigilantism"), pp(23), stab(-0.02)],
-  "Mano dura en los barrios", "Hard Line in the Neighbourhoods",
+  "Mano dura en los barrios", "Tough Policing in the Barangays",
   "Redadas casa por casa con listas de sospechosos; miles de rendidos y muchos muertos.",
   "House-to-house sweeps with lists of suspects; thousands surrender and many die.", mutex=("S53A",), ai=aim(8, (4, "has_idea = mdr_phi_drug_war")))
 f("S54", [["S50"]], "Generic_Policeman", [INT], [idea("mdr_phi_jail_reform"), stab(0.02)],

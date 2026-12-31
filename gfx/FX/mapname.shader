@@ -51,8 +51,8 @@ VertexShader =
 			float4 vPos = float4( v.vPosition, 1.0f );
 			vPos.x += Transp_OffsetX.y;
 			vPos.xz = MdrGlobeGreenlandName( vPos.xz, MdrGlobeNameShare() ); // Realpolitik: globe
-			float vGlobeBehind = MdrGlobeBehind( vPos.xyz ); // Realpolitik: globe
 			vPos.xyz = MdrGlobePos( vPos.xyz );
+			float vGlobeShow = MdrGlobeNameShow( v.vPosition.xyz, vPos.xyz );
 			float4 vDistortedPos = vPos - float4( vCamLookAtDir * 0.5f, 0.0f );
 		
 			vPos = mul( ViewProjectionMatrix, vPos );
@@ -62,9 +62,7 @@ VertexShader =
 			
 			Out.vPosition = float4( vPos.xy, vNewZ, vPos.w );
 			Out.vPosition.z = min( Out.vPosition.z, Out.vPosition.w * 0.9999f ); // Realpolitik: globe, the far side of the sphere must not be cut by the far plane
-			if( vGlobeBehind > 0.0f ) // Realpolitik: globe
-				Out.vPosition = float4( 2.0f, 2.0f, 2.0f, 1.0f );
-			Out.vPrepos = v.vPosition.xyz;
+			Out.vPrepos = float3( v.vPosition.x, vGlobeShow, v.vPosition.z ); // Realpolitik: globe, the height is not used below
 			Out.vTexCoord = v.vTexCoord;
 		
 			return Out;
@@ -82,7 +80,7 @@ PixelShader =
 		{
 			float4 vSample = tex2D( DiffuseTexture, v.vTexCoord );
 			vSample.a *= Transp_OffsetX.x;// * vFade;
-			vSample.a *= MdrGlobeNameShow( v.vPrepos.x, v.vPrepos.z ); // Realpolitik: globe
+			vSample.a *= v.vPrepos.y; // Realpolitik: globe, MdrGlobeNameShow
 			vSample.rgb *= 1.0f - ( DayNightFactor( CalcGlobeNormal( v.vPrepos.xz ) ) * 0.35f );
 			return vSample;
 		}

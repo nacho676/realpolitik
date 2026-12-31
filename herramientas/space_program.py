@@ -737,7 +737,7 @@ STATIC = {
  # Frame of the big menu: figures on top, groups of the side bar, bottom bar.
  "MDR_SPACE_TOP_TREASURY": ("TESORO", "TREASURY"), "MDR_SPACE_TOP_TREASURY_V": ("§Y$$[?treasury|1]B§!", "§Y$$[?treasury|1]B§!"),
  "MDR_SPACE_TOP_TREASURY_TT": ("Dinero del país. Paga proyectos, misiones, sede y obras en colonias.", "The country's money. It pays for projects, missions, headquarters and colony works."),
- "MDR_SPACE_TOP_UPKEEP": ("GASTO SEMANAL", "WEEKLY UPKEEP"), "MDR_SPACE_TOP_UPKEEP_V": ("§R$$[?mdr_space_week_cost|3]B§!", "§R$$[?mdr_space_week_cost|3]B§!"),
+ "MDR_SPACE_TOP_UPKEEP": ("GASTO SEM.", "WEEKLY UPKEEP"), "MDR_SPACE_TOP_UPKEEP_V": ("§R$$[?mdr_space_week_cost|3]B§!", "§R$$[?mdr_space_week_cost|3]B§!"),
  "MDR_SPACE_TOP_UPKEEP_TT": ("Presupuesto, sueldos, rutas de carga y empresas contratadas, cada semana. Figura en Economía.", "Budget, wages, cargo routes and hired companies, every week. It shows in Economy."),
  "MDR_SPACE_TOP_SCIENCE": ("CIENCIA", "SCIENCE"), "MDR_SPACE_TOP_SCIENCE_V": ("§G[?mdr_space_science|0]§! (+[?mdr_space_science_week|1])", "§G[?mdr_space_science|0]§! (+[?mdr_space_science_week|1])"),
  "MDR_SPACE_TOP_SCIENCE_TT": ("Ciencia juntada y lo que entra por semana. Paga proyectos y misiones.", "Science gathered and what comes in each week. It pays for projects and missions."),

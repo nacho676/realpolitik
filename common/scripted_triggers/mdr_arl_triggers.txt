@@ -50,6 +50,15 @@ mdr_arl_candidate = {
 	NOT = { has_country_flag = mdr_arl_suspended }
 }
 
+# It was in and is out: it left, Millennium Dawn took it out, or it is suspended. These may ask to come back.
+mdr_arl_was_member = {
+	OR = { has_country_flag = mdr_arl_ex has_country_flag = mdr_arl_suspended }
+	NOT = { mdr_arl_member = yes }
+}
+
+# A suspended one, only once the cause is over.
+mdr_arl_may_ask = { OR = { NOT = { has_country_flag = mdr_arl_suspended } AND = { has_civil_war = no } } }
+
 mdr_arl_suspendable = { mdr_arl_member = yes OR = { check_variable = { mdr_arl_b > 4.9 } has_civil_war = yes } }
 
 mdr_arl_can_1 = { NOT = { is_in_array = { global.mdr_arl_laws = 1 } } }

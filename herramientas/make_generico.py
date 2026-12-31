@@ -26,9 +26,12 @@ sys.path.insert(0, str(Path(__file__).parent))
 ROOT = Path(__file__).resolve().parent.parent
 MD = ROOT.parent / "Millennium-Dawn-2.0.3"
 PFX = "mdr_gen_"
-X0, WIDTH = 66, 116         # first free column right of the generic tree and its demography branch; width of a shelf
-NUDGE = {"H11": -2}         # columns moved by hand, where a line seemed to come from a focus it has nothing to do with
-ORDER = ["S", "H", "D", "C", "M", "F", "W", "T"]
+# Top left corner of each branch: the free places under Millennium Dawn's own tree (columns -13 to 51, rows 0 to 10). What sits below row 18 for some
+# countries (African Union, MERCOSUR, Gulf) is pushed down by bajar_conjuntas.py; the EU branch starts at column 3, row 18.
+PLACE = {"W": (-14, 5), "T": (-14, 9), "D": (-14, 14), "M": (0, 9), "H": (16, 12), "E": (32, 10), "C": (37, 7), "F": (37, 13), "S": (47, 7)}
+NUDGE = {"H10": -1, "H11": -1}         # columns moved by hand, where a line would run over a focus
+ORDER = ["W", "T", "D", "M", "H", "E", "C", "F", "S"]
+IN_ENV = {"F16", "F17", "F18", "F19", "F20", "F21", "F23"}      # branch E (environment): it keeps the ids it had when it was part of food
 
 F, IDEAS, SHORTCUTS, TEXTS = [], [], [], {}
 
@@ -171,7 +174,7 @@ def aim(base, *mods):
 
 def f(fid, pre, icon, filt, eff, es, en, des, den, cost=None, mutex=(), avail=None, ai=1, bypass=None):
     F.append(dict(id=PFX + fid, pre=[[PFX + p for p in g] for g in pre], mutex=[PFX + m for m in mutex], cost=7 if cost in (None, 10) else cost, icon=icon, filt=filt,
-                  eff=[e.replace("@ID@", PFX + fid) for e in eff], avail=avail, ai=ai, es=es, en=en, des=des, den=den, bypass=bypass, branch=fid[0]))
+                  eff=[e.replace("@ID@", PFX + fid) for e in eff], avail=avail, ai=ai, es=es, en=en, des=des, den=den, bypass=bypass, branch="E" if fid in IN_ENV else fid[0]))
 
 
 POL, ECO, IND, DIP, FOR = "FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_ECONOMY", "FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_DIPLOMACY", "FOCUS_FILTER_FOREIGN_POLICY"
@@ -232,9 +235,9 @@ def gen_tree(pos, roads):
     for x in sorted(F, key=lambda x: (ORDER.index(x["branch"]), pos[x["id"]][1], pos[x["id"]][0])):
         r = root[x["branch"]]
         px, py = pos[x["id"]]
-        out += ["shared_focus = {", f"\tid = {x['id']}", f"\ticon = {x['icon']}"]
+        out += ["shared_focus = {", f"\tid = {x['id']}", f"\ticon = {arbol_comun.own_icon(x['id'], x['icon'])}"]
         if x["id"] == r:
-            out += [f"\tx = {px + X0}", f"\ty = {py}"]
+            out += [f"\tx = {px}", f"\ty = {py}"]
         else:
             out += [f"\tx = {px - pos[r][0]}", f"\ty = {py - pos[r][1]}", f"\trelative_position_id = {r}"]
         out.append(f"\tcost = {x['cost']}")
@@ -371,6 +374,36 @@ def hook():
         p.write_bytes(new.encode("utf-8"))
 
 
+def place():
+    """Every branch in its corner (PLACE), as tight as Millennium Dawn's: two columns between focuses, also between exclusive ones."""
+    import arg_layout
+    was = arg_layout.GAP, arg_layout.MUTEX_GAP, arg_layout.CLIQUE_GAP
+    arg_layout.GAP = arg_layout.MUTEX_GAP = arg_layout.CLIQUE_GAP = 2
+    pos, cut = {}, lambda i: i[len(PFX):]
+    for b, (x0, y0) in PLACE.items():
+        items = [dict(id=cut(x["id"]), pre=[[cut(p) for p in g] for g in x["pre"]], mutex=[cut(m) for m in x["mutex"]]) for x in F if x["branch"] == b]
+        p, crossings, _apart, over = arg_layout._search(items)
+        for i, (x, y) in p.items():
+            pos[PFX + i] = (x + x0 + NUDGE.get(i, 0), y + y0)
+        print(f"  {b}: {len(items)} focuses, {max(v[0] for v in p.values()) + 1} x {max(v[1] for v in p.values()) + 1}, {crossings} crossings, {over} lines over a focus")
+    arg_layout.GAP, arg_layout.MUTEX_GAP, arg_layout.CLIQUE_GAP = was
+    # nothing on top of anything, Millennium Dawn's focuses included
+    md, spot = (ROOT / "common/national_focus/00_generic.txt").read_text(encoding="utf-8"), dict(pos)
+    for m in re.finditer(r"(?s)\n\tfocus = \{(.*?)\n\t\}", md):
+        g = lambda k: re.search(rf"\n\t\t{k} = (\S+)", m[1])
+        a = spot[g("relative_position_id")[1]] if g("relative_position_id") else (0, 0)
+        spot[g("id")[1]] = (float(g("x")[1]) + a[0], float(g("y")[1]) + a[1])
+    assert len(spot) == len(pos) + 158, ("the generic tree of Millennium Dawn changed: check PLACE", len(spot) - len(pos))
+    rows = {}
+    for i, (x, y) in spot.items():
+        rows.setdefault(y, []).append((x, i))
+    for l in rows.values():
+        l.sort()
+        close = [(a[1], b[1]) for a, b in zip(l, l[1:]) if b[0] - a[0] < 2 and (a[1] in pos or b[1] in pos)]
+        assert not close, ("focuses on top of each other: check PLACE", close)
+    return pos
+
+
 def main():
     load_branches()
     gfx = "".join(p.read_text(encoding="utf-8", errors="replace") for p in (MD / "interface").glob("goals*.gfx"))
@@ -395,10 +428,7 @@ def main():
     import generico_caminos
     roads = generico_caminos.Roads(F)
     triggers = roads.triggers()
-    pos, max_x = arbol_comun.layout(F, ORDER, WIDTH)
-    for i, dx in NUDGE.items():
-        pos[PFX + i] = (pos[PFX + i][0] + dx, pos[PFX + i][1])
-    assert len(set(pos.values())) == len(pos), "two focuses in the same place: check NUDGE"
+    pos = place()
     w = lambda rel, s, bom=False: (ROOT / rel).write_text(s, encoding="utf-8-sig" if bom else "utf-8", newline="\n")
     w("common/national_focus/mdr_generico.txt", gen_tree(pos, roads))
     w("common/ideas/mdr_generico_ideas_gen.txt", gen_ideas())
@@ -411,7 +441,7 @@ def main():
             f' {i["id"]}: "{q(i["es" if es else "en"])}"\n {i["id"]}_desc: "{q(i["des" if es else "den"])}"\n' for i in IDEAS), True)
     w("common/scripted_triggers/mdr_generico_triggers.txt", triggers + "\n" + "\n".join(f"{PFX}road_{i} = {{ {c} }}" for i, (c, _x) in MD_ROADS.items()) + "\n")
     hook()
-    print(f"{len(F)} focuses, columns {X0} to {X0 + max_x}, rows 0 to {max(v[1] for v in pos.values())}, {len(IDEAS)} spirits")
+    print(f"{len(F)} focuses, columns {min(v[0] for v in pos.values())} to {max(v[0] for v in pos.values())}, rows to {max(v[1] for v in pos.values())}, {len(IDEAS)} spirits")
 
 
 if __name__ == "__main__":

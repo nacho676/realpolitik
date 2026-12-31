@@ -40,10 +40,8 @@ mdr_alerts_update = {
 	# Hidden unrest: building up, red once a social explosion can happen (above 60, mdr_civil_laws_weekly).
 	set_temp_variable = { alert_id = token:mdr_alert_unrest }
 	set_temp_variable = { mdr_alert_want = 0 }
-	if = { limit = { mdr_society_on = yes }
-		if = { limit = { check_variable = { mdr_unrest_hidden > 60 } } set_temp_variable = { mdr_alert_want = 2 } }
-		else_if = { limit = { check_variable = { mdr_unrest_hidden > 40 } } set_temp_variable = { mdr_alert_want = 1 } }
-	}
+	if = { limit = { check_variable = { mdr_unrest_hidden > 60 } } set_temp_variable = { mdr_alert_want = 2 } }
+	else_if = { limit = { check_variable = { mdr_unrest_hidden > 40 } } set_temp_variable = { mdr_alert_want = 1 } }
 	set_temp_variable = { mdr_alert_shown = mdr_alert_unrest_shown }
 	mdr_alert_apply = yes
 	set_variable = { mdr_alert_unrest_shown = mdr_alert_want }

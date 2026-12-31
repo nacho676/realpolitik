@@ -6,7 +6,8 @@ heavy_tank_chassis plus a for_each `variant_name`, and only the attack helicopte
 explicit derived_variant_name) shows up as a base hull. Here the transport hull is written out by hand, as a copy of our
 MD_tank_chassis.txt heavy_tank_chassis block and its hulls 0..7, each hull with an explicit derived_variant_name; and
 common/units/equipment/MD_x_tank_chassis.txt (the copy that make_tank_role_chassis.py writes) loses that duplicate entry.
-Stats, research and costs are not touched: transport_helicopter_1..7 keep their archetype name and parents.
+Hull stats, research and costs are not touched: transport_helicopter_1..7 keep their archetype name and parents.
+The engine modules do change (patch_engines): +2.4% speed per generation and a more reliable piston engine.
 Run it AFTER make_tank_role_chassis.py, and again after every Millennium Dawn update.
 
 Usage: python herramientas/make_heli_role_chassis.py [path to Millennium-Dawn folder]
@@ -71,6 +72,9 @@ def block(text, name):
 ICON_TEX = ["UH-1D", "UH-1D", "CV-22B", "SB-1_A1", "HX-20", "CH-94", "CH-94", "Caesar_A1"]
 ICONS = os.path.join(MOD, "interface", "zz_mdr_heli_role_icons.gfx")  # zz_: loads after MD's sprite files
 MODULES = os.path.join(MOD, EQ, "modules", "MD_helicopter_modules.txt")
+MD_MODULES = os.path.join(MD, EQ, "modules", "MD_helicopter_modules.txt")
+ENGINE_SPEED_PER_GEN = 0.024
+PISTON_RELIABILITY = -0.13  # MD: -0.2
 JAP_SRC = os.path.join(MD, "interface", "equipmentdesigner", "tanks", "tank_chassis_heavy_tank_amphibious_jap.gui")
 JAP_OUT = os.path.join(MOD, "interface", "equipmentdesigner", "tanks", "tank_chassis_heavy_tank_amphibious_jap.gui")
 
@@ -108,6 +112,37 @@ def patch_modules():
         t = t.replace(m.group(0), nb, 1)
     with open(MODULES, "w", encoding="utf-8", newline="\n") as f:
         f.write(t)
+
+
+def patch_engines():
+    """Every helicopter engine gets +2.4% speed per generation over MD's value (gen 1 unchanged), and the cheap piston
+    engine loses less reliability. Both are computed from MD's file, never from ours, so running it again adds nothing."""
+    md = open(MD_MODULES, encoding="utf-8-sig").read()
+    t = open(MODULES, encoding="utf-8-sig").read()
+    rx = re.compile(r"^\t(helicopter_(?:module_)?(turbine|piston|coaxial|twin|hover)_engine_gen(\d))\s*=\s*\{.*?^\t\}", re.M | re.S)
+    speed = re.compile(r"(\bmaximum_speed\s*=\s*)(-?[\d.]+)")
+    reliability = re.compile(r"(\breliability\s*=\s*)(-?[\d.]+)")
+    ours = {m.group(1): m.group(0) for m in rx.finditer(t)}
+    done = 0
+    for m in rx.finditer(md):
+        name, kind, gen = m.group(1), m.group(2), int(m.group(3))
+        values = speed.findall(m.group(0))
+        if name not in ours or len(values) != 1:
+            raise SystemExit("unexpected engine module " + name)
+        value = round(float(values[0][1]) * (1 + ENGINE_SPEED_PER_GEN * (gen - 1)), 1)
+        new, n = speed.subn(lambda s: s.group(1) + "%g" % value, ours[name])
+        if kind == "piston":
+            new, r = reliability.subn(lambda s: s.group(1) + str(PISTON_RELIABILITY), new)
+            n = min(n, r)
+        if n != 1:
+            raise SystemExit("stat not found in " + name)
+        t = t.replace(ours[name], new, 1)
+        done += 1
+    if done != len(ours) or not done:
+        raise SystemExit("engine modules do not match MD's")
+    with open(MODULES, "w", encoding="utf-8", newline="\n") as f:
+        f.write(t)
+    return done
 
 
 def copy_sov_blueprint():
@@ -192,6 +227,7 @@ def main():
         f.write("\n".join(d) + "\n")
     write_icons()
     patch_modules()
+    print("engines patched:", patch_engines())
     copy_jap_blueprint()
     copy_sov_blueprint()
     print("wrote", OUT, DB_OUT, "and updated", X_OUT, "pools:", sorted(pools))

@@ -210,6 +210,8 @@ country_event = {
 		add_political_power = -19
 		hidden_effect = {
 			save_event_target_as = mdr_uld_t
+			# It is asked for protection itself, not for its posture.
+			event_target:mdr_uld_h = { set_country_flag = { flag = mdr_pst_asked days = 23 value = 1 } }
 			mdr_uld_reject = yes
 			event_target:mdr_uld_h = { country_event = { id = mdr_uld.6 } }
 		}

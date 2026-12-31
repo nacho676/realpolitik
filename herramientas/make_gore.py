@@ -538,8 +538,8 @@ m.write("common/game_rules/mdr_gore_rules.txt", """mdr_rule_usa_2000 = { name = 
     default = { name = events text = "MDR_RULE_USA_2000_EVENTS" desc = "MDR_RULE_USA_2000_EVENTS_DESC" }
     """ + " ".join(f'option = {{ name = {k} text = "MDR_RULE_USA_2000_{k.upper()}" desc = "MDR_RULE_USA_2000_{k.upper()}_DESC" allow_achievements = yes }}' for k in ("bush", "gore", "random")) + " }")
 m.loc("MDR_RULE_USA_2000", "Estados Unidos: la elección de 2000", "United States: the Election of 2000")
-m.loc("MDR_RULE_USA_2000_EVENTS", "Según los acontecimientos", "According to World Events")
-m.loc("MDR_RULE_USA_2000_EVENTS_DESC", "Con acontecimientos históricos gana Bush. Con dinámicos, Gore gana 43 de cada 100 partidas. Solo cuenta si la IA maneja Estados Unidos: un jugador pelea el recuento.", "With historical events Bush wins. With dynamic ones, Gore wins 43 games in 100. It only counts when the AI runs the United States: a player fights the recount.")
+m.loc("MDR_RULE_USA_2000_EVENTS", "Según la regla Mundo", "According to the World rule")
+m.loc("MDR_RULE_USA_2000_EVENTS_DESC", "Con el mundo histórico gana Bush; con el dinámico, Gore gana 43 de cada 100. Solo cuenta con Estados Unidos en manos de la IA.", "In a historical world Bush wins; in a dynamic one Gore wins 43 games in 100. Only counts with an AI United States.")
 m.loc("MDR_RULE_USA_2000_BUSH", "George W. Bush", "George W. Bush")
 m.loc("MDR_RULE_USA_2000_BUSH_DESC", "Cinco jueces, 537 votos y la historia que ya conocemos.", "Five justices, 537 votes and the history we already know.")
 m.loc("MDR_RULE_USA_2000_GORE", "Al Gore", "Al Gore")

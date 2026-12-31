@@ -140,7 +140,7 @@ f("E42", [["E41A", "E41B"]], "economic_prosperity2", [ECO, RSC], [growth(), mone
   "Una prohibición parcial de exportar mineral en bruto, para procesar en el país.", "A partial ban on raw-ore exports, to process at home.")
 # agriculture
 f("E50", [["E1"]], "farming", [ECO, STA], [idea("mdr_phi_rice_policy"), stab(0.02)],
-  "El arroz, un asunto de Estado", "Rice, a State Matter",
+  "El arroz, un asunto de Estado", "State Rice Policy",
   "El NFA importa y vende arroz subsidiado; la dependencia de los importadores es una preocupación nacional.", "The NFA imports and sells subsidised rice; dependence on importers is a national concern.", ai=30)
 f("E51", [["E50"]], "focus_generic_agricultural_subsidies", [ECO, STA], [stab(0.02), money(-0.05)],
   "Semillas y riego", "Seeds and Irrigation",

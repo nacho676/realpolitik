@@ -17,6 +17,14 @@ scripted_gui = {
 			mdr_arl_foot_visible = { mdr_arl_on = yes }
 			mdr_arl_leave_visible = { mdr_arl_on = yes mdr_arl_member = yes NOT = { has_country_flag = mdr_org_leave_ask } }
 			mdr_arl_leave2_visible = { mdr_arl_on = yes mdr_arl_member = yes has_country_flag = mdr_org_leave_ask }
+			mdr_arl_back_ask_visible = { mdr_arl_on = yes mdr_arl_was_member = yes }
+			mdr_arl_back_ask_click_enabled = {
+				has_political_power > 74.9
+				is_subject = no
+				custom_trigger_tooltip = { tooltip = mdr_org_back_cause_tt mdr_arl_may_ask = yes }
+				custom_trigger_tooltip = { tooltip = mdr_org_no_vote_tt NOT = { mdr_arl_vote_running = yes } }
+				custom_trigger_tooltip = { tooltip = mdr_org_back_cd_tt NOT = { has_country_flag = mdr_arl_ex_cd } }
+			}
 			mdr_arl_leave_click_enabled = { has_political_power > 99.9 has_war = no }
 		}
 		effects = {
@@ -27,6 +35,7 @@ scripted_gui = {
 			mdr_arl_tab_5_click = { set_variable = { mdr_org_tab = 5 } mdr_arl_odds_calc = yes mdr_arl_touch = yes }
 			mdr_arl_leave_click = { set_country_flag = mdr_org_leave_ask mdr_org_touch = yes }
 			mdr_arl_leave2_click = { clr_country_flag = mdr_org_leave_ask mdr_arl_leave = yes }
+			mdr_arl_back_ask_click = { mdr_arl_ask_back = yes }
 		}
 	}
 	mdr_arl_offices_gui = {

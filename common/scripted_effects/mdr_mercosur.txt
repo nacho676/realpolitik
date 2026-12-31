@@ -63,12 +63,14 @@ mdr_mer_sync = {
 			add_dynamic_modifier = { modifier = mdr_mercosur_modifier }
 		}
 		if = { limit = { has_country_flag = mdr_mer_suspended } mdr_mer_unmark_suspended = yes }
+		if = { limit = { has_country_flag = mdr_mer_ex } clr_country_flag = mdr_mer_ex }
 	}
 	for_each_scope_loop = {
 		array = global.mdr_mer_ever
 		if = {
 			limit = { has_dynamic_modifier = { modifier = mdr_mercosur_modifier } NOT = { mdr_mer_member = yes } }
 			mdr_mer_drop_perks = yes
+			if = { limit = { NOT = { has_country_flag = mdr_mer_suspended } } set_country_flag = mdr_mer_ex }
 		}
 	}
 	mdr_mer_shares = yes
@@ -1422,10 +1424,28 @@ mdr_mer_resolve = {
 			limit = { check_variable = { global.mdr_mer_no^num = 0 } check_variable = { global.mdr_mer_yes^num > 1 } }
 			set_global_flag = mdr_mer_last_passed
 		}
+		# A return only needs somebody to say yes: the partners left may be one.
+		else_if = {
+			limit = {
+				check_variable = { global.mdr_mer_no^num = 0 }
+				check_variable = { global.mdr_mer_yes^num > 0 }
+				check_variable = { global.mdr_mer_vote = 91 }
+			}
+			set_global_flag = mdr_mer_last_passed
+		}
 		set_temp_variable = { mdr_mer_v = global.mdr_mer_vote }
 		set_variable = { global.mdr_mer_vote = 0 }
 		if = { limit = { has_global_flag = mdr_mer_last_passed } mdr_mer_enact = yes }
-		else = { mdr_mer_reject = yes }
+		else = {
+			mdr_mer_reject = yes
+			# The country that asked to come back is not a member: it gets the answer here.
+			if = {
+				limit = { check_variable = { mdr_mer_v = 91 } }
+				var:global.mdr_mer_target = {
+					if = { limit = { is_ai = no NOT = { mdr_mer_member = yes } } country_event = { id = mdr_mer.3 } }
+				}
+			}
+		}
 		log = "[GetDateText]: MDR MERCOSUR vote [?global.mdr_mer_last] closed: yes [?global.mdr_mer_last_yes], no [?global.mdr_mer_last_no]"
 		for_each_scope_loop = {
 			array = global.mercosur_member_state
@@ -2000,14 +2020,30 @@ mdr_mer_unmark_suspended = {
 # Millennium Dawn's accession event (mercosur.92) puts it back with the current values of the other members.
 mdr_mer_readmit = {
 	if = {
-		limit = { has_country_flag = mdr_mer_suspended }
+		limit = { mdr_mer_was_member = yes NOT = { mdr_mer_member = yes } }
+		if = {
+			limit = { NOT = { has_country_flag = mdr_mer_suspended } }
+			set_country_flag = { flag = mdr_mer_was_ex days = 30 value = 1 }
+		}
 		mdr_mer_unmark_suspended = yes
+		clr_country_flag = mdr_mer_ex
 		country_event = { id = mercosur.92 }
 		country_event = { id = mdr_mer.11 days = 1 }
 	}
 }
 
-# Leaving for good. It stays an associate, so Millennium Dawn's petition for full membership is the way back.
+# Former or suspended member: asks to come back. The partners vote it like any readmission; if nobody is left, it walks in.
+mdr_mer_ask_back = {
+	add_political_power = -75
+	set_country_flag = { flag = mdr_mer_ex_cd days = 180 value = 1 }
+	set_country_flag = mdr_mer_wants_back
+	set_variable = { global.mdr_mer_target = THIS.id }
+	if = { limit = { check_variable = { global.mercosur_member_state^num < 1 } } mdr_mer_readmit = yes }
+	else = { set_temp_variable = { mdr_mer_id = 91 } mdr_mer_open_vote = yes }
+	mdr_mer_touch = yes
+}
+
+# Leaving. It stays an associate. The way back is mdr_mer_ask_back: Millennium Dawn's petition needs a law or a Brazilian focus.
 mdr_mer_leave = {
 	add_political_power = -100
 	add_stability = -0.031
@@ -2022,6 +2058,8 @@ mdr_mer_leave = {
 	}
 	MER_suspend_mercosur_member_effect = yes
 	mdr_mer_drop_perks = yes
+	set_country_flag = mdr_mer_ex
+	set_country_flag = { flag = mdr_mer_ex_cd days = 180 value = 1 }
 	if = { limit = { NOT = { has_idea = BRA_idea_associate_states } } add_ideas = BRA_idea_associate_states }
 	random_other_country = { limit = { mdr_mer_member = yes } news_event = { id = mdr_mer.6 days = 1 } }
 	mdr_mer_sync = yes
@@ -3068,6 +3106,28 @@ mdr_mer_ai_table = {
 				set_variable = { global.mdr_mer_target = THIS.id }
 				set_temp_variable = { mdr_mer_id = 91 }
 			}
+		}
+	}
+	# An AI that left or was expelled asks to come back about once a year, unless its government does not believe in the bloc.
+	for_each_scope_loop = {
+		array = global.mdr_mer_ever
+		if = {
+			limit = {
+				check_variable = { mdr_mer_id = 0 }
+				is_ai = yes
+				exists = yes
+				has_country_flag = mdr_mer_ex
+				NOT = { mdr_mer_member = yes }
+				NOT = { has_country_flag = mdr_mer_ex_cd }
+				has_elections = yes
+				is_subject = no
+				has_war = no
+				check_variable = { mdr_mer_integ > 39 }
+			}
+			set_country_flag = { flag = mdr_mer_ex_cd days = 410 value = 1 }
+			set_country_flag = mdr_mer_wants_back
+			set_variable = { global.mdr_mer_target = THIS.id }
+			set_temp_variable = { mdr_mer_id = 91 }
 		}
 	}
 	# Somebody without elections for well over a year.

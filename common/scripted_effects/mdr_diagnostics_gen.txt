@@ -376,7 +376,7 @@ mdr_diag_run = {
 	if = { limit = { mdr_ammo_on = yes } mdr_diag_run_ammo = yes }
 	if = { limit = { mdr_food_on = yes } mdr_diag_run_food = yes }
 	if = { limit = { mdr_climate_on = yes } mdr_diag_run_climate = yes }
-	if = { limit = { mdr_society_on = yes } mdr_diag_run_society = yes }
+	mdr_diag_run_society = yes
 	mdr_diag_run_world = yes
 	mdr_diag_run_slots = yes
 	mdr_diag_run_orders = yes
@@ -2064,11 +2064,7 @@ mdr_diag_run_info = {
 	if = { limit = { mdr_climate_on = yes } set_variable = { global.mdr_diag_r3 = 1 } }
 	set_variable = { global.mdr_diag_r4 = 0 }
 	if = { limit = { mdr_straits_on = yes } set_variable = { global.mdr_diag_r4 = 1 } }
-	set_variable = { global.mdr_diag_r5 = 0 }
-	if = { limit = { mdr_society_on = yes } set_variable = { global.mdr_diag_r5 = 1 } }
-	set_variable = { global.mdr_diag_r6 = 0 }
-	if = { limit = { mdr_ships_on = yes } set_variable = { global.mdr_diag_r6 = 1 } }
-	log = "MDR DIAG INFO Reglas: municion [?global.mdr_diag_r1], comida [?global.mdr_diag_r2], clima [?global.mdr_diag_r3], estrechos [?global.mdr_diag_r4], protestas [?global.mdr_diag_r5], barcos [?global.mdr_diag_r6] (1 activada)"
+	log = "MDR DIAG INFO Reglas: municion [?global.mdr_diag_r1], comida [?global.mdr_diag_r2], clima [?global.mdr_diag_r3], estrechos [?global.mdr_diag_r4] (1 activada)"
 	log = "MDR DIAG INFO Municion: reserva [?mdr_ammo_k], capacidad [?mdr_ammo_capacity_k], produccion [?mdr_ammo_gain_k], consumo [?mdr_ammo_use_k], maniobras [?mdr_ammo_drill_k]"
 	log = "MDR DIAG INFO Comida: reserva [?mdr_food_stock], capacidad [?mdr_food_capacity], dias [?mdr_food_days]"
 	log = "MDR DIAG INFO Precios: comida [?global.mdr_food_price], granos [?global.mdr_wheat_price], uranio [?global.mdr_uranium_price], tierras raras [?global.mdr_ree_price]"
@@ -2345,7 +2341,7 @@ mdr_diag_auto_daily = {
 		}
 	}
 	if = { limit = { check_variable = { global.mdr_diag_days = 90 } }
-		if = { limit = { mdr_ships_on = yes any_neighbor_country = { exists = yes } }
+		if = { limit = { any_neighbor_country = { exists = yes } }
 			log = "MDR DIAG PRUEBA Un vecino pide comprar un barco: empieza [GetDateText]"
 			set_global_flag = mdr_diag_t_90
 			random_neighbor_country = { limit = { exists = yes } country_event = { id = mdr_diag.2 } }

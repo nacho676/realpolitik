@@ -76,6 +76,8 @@ mdr_ase_sync = {
 			add_to_array = { global.mdr_ase_mem = THIS }
 			mdr_ase_init_country = yes
 			clr_country_flag = mdr_ase_declined
+			clr_country_flag = mdr_ase_ex
+			clr_country_flag = mdr_ase_left_for_good
 			if = {
 				limit = { NOT = { has_dynamic_modifier = { modifier = mdr_ase_modifier } } }
 				add_dynamic_modifier = { modifier = mdr_ase_modifier }
@@ -91,6 +93,7 @@ mdr_ase_sync = {
 			}
 			remove_from_array = { array = global.mdr_ase_mem value = THIS }
 			mdr_ase_drop_perks = yes
+			if = { limit = { exists = yes NOT = { has_country_flag = mdr_ase_suspended } } set_country_flag = mdr_ase_ex }
 		}
 	}
 	mdr_ase_shares = yes
@@ -1325,7 +1328,16 @@ mdr_ase_resolve = {
 		set_temp_variable = { mdr_ase_v = global.mdr_ase_vote }
 		set_variable = { global.mdr_ase_vote = 0 }
 		if = { limit = { has_global_flag = mdr_ase_last_passed } mdr_ase_enact = yes }
-		else = { mdr_ase_reject = yes }
+		else = {
+			mdr_ase_reject = yes
+			# Who asked to come back is not a member: it gets the answer here.
+			if = {
+				limit = { check_variable = { mdr_ase_v > 90 } check_variable = { mdr_ase_v < 93 } }
+				var:global.mdr_ase_target = {
+					if = { limit = { is_ai = no mdr_ase_was_member = yes } country_event = { id = mdr_ase.3 } }
+				}
+			}
+		}
 		log = "[GetDateText]: MDR ORG asean vote [?global.mdr_ase_last] closed: yes [?global.mdr_ase_last_yes], no [?global.mdr_ase_last_no]"
 		for_each_scope_loop = {
 			array = global.mdr_ase_mem
@@ -1704,7 +1716,23 @@ mdr_ase_admit = {
 	log = "[GetDateText]: [THIS.GetName]: MDR ORG asean: new member"
 }
 
-# Leaving for good.
+# Former or suspended member: asks to come back. It is voted like any admission; if nobody is left, it walks in.
+mdr_ase_ask_back = {
+	add_political_power = -75
+	set_country_flag = { flag = mdr_ase_ex_cd days = 180 value = 1 }
+	clr_country_flag = mdr_ase_declined
+	set_variable = { global.mdr_ase_target = THIS.id }
+	if = { limit = { check_variable = { global.mdr_ase_mem^num < 1 } } mdr_ase_admit = yes }
+	else_if = {
+		limit = { has_country_flag = mdr_ase_suspended }
+		set_temp_variable = { mdr_ase_id = 91 }
+		mdr_ase_open_vote = yes
+	}
+	else = { set_temp_variable = { mdr_ase_id = 92 } mdr_ase_open_vote = yes }
+	mdr_ase_touch = yes
+}
+
+# Leaving. The way back is mdr_ase_ask_back.
 mdr_ase_leave = {
 	add_political_power = -100
 	add_stability = -0.031
@@ -1718,6 +1746,8 @@ mdr_ase_leave = {
 		}
 	}
 	if = { limit = { has_idea = ASEAN_Member } remove_ideas = ASEAN_Member }
+	set_country_flag = mdr_ase_ex
+	set_country_flag = { flag = mdr_ase_ex_cd days = 180 value = 1 }
 	random_scope_in_array = {
 		array = global.mdr_ase_mem
 		limit = { NOT = { tag = ROOT } }
@@ -2573,6 +2603,27 @@ mdr_ase_ai_table = {
 				set_variable = { global.mdr_ase_target = THIS.id }
 				set_temp_variable = { mdr_ase_id = 90 }
 			}
+		}
+	}
+	# An AI that left or was taken out asks to come back about once a year, unless its government does not believe in this.
+	for_each_scope_loop = {
+		array = global.mdr_ase_ever
+		if = {
+			limit = {
+				check_variable = { mdr_ase_id = 0 }
+				exists = yes
+				is_ai = yes
+				has_country_flag = mdr_ase_ex
+				NOT = { mdr_ase_member = yes }
+				NOT = { has_country_flag = mdr_ase_ex_cd }
+				NOT = { has_country_flag = mdr_ase_declined }
+				is_subject = no
+				has_war = no
+				check_variable = { mdr_ase_c > 39 }
+			}
+			set_country_flag = { flag = mdr_ase_ex_cd days = 410 value = 1 }
+			set_variable = { global.mdr_ase_target = THIS.id }
+			set_temp_variable = { mdr_ase_id = 92 }
 		}
 	}
 	if = {

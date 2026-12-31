@@ -320,23 +320,6 @@ def write(G):
       [O(("Aceptar el préstamo y no devolverlo", "Accept the loan and not return it"), j([opin("ENG", "bad_30"), ws(0.03), gov(0.021), pp(11)]), ai(25, (2.7, "has_government = nationalist"), (0.3, WEST))),
        O(("Aceptar el préstamo", "Accept the loan"), j([opin("ENG", "good_15"), money(0.05), stab(0.01)]), ai(50)),
        O(("Una vitrina vacía con la carta adentro", "An empty case with the letter inside"), j([stab(0.02), pp(9), opin("FRA", "bad_15"), opin("EGY", "good_15"), opin("GRE", "good_15")]), ai(35))], pic=LET)
-    E(43, None, None, hidden=True, imm="random_list = { 57 = { modifier = { factor = 1.4 has_completed_focus = mdr_gen_T12 } country_event = { id = mdr_genx.59 } } 43 = { country_event = { id = mdr_genx.60 } } }", comment="The award of the regional games (focus mdr_gen_T14).")
-    E(59, ("«…y la sede es…»", "«...and the Host Is...»"),
-      ("Somos nosotros. Hay fuegos artificiales, un abrazo del embajador rival y una planilla que dice cuánto cuesta. La planilla la mira una sola persona, que no festeja.",
-       "It is us. There are fireworks, an embrace from the rival ambassador and a spreadsheet that says what it costs. Only one person is looking at the spreadsheet, and she is not celebrating."),
-      [O(("Todo nuevo, todo grande", "All new, all big"), j([tidea("sede", 900), money(-0.61), works("infrastructure"), corr_up(), fire(46, 760)]), ai(45, (1.7, CROOKED), (0.4, BROKE))),
-       O(("Usar lo que ya hay", "Use what there is"), j([tidea("sede", 900), money(-0.17), pp(-7), fire(46, 760)]), ai(55, (1.7, CLEAN))),
-       O(("Renunciar a la sede", "Give up the games"), j([gov(-0.017), money(0.03), near("bad_15"), stab(0.01)]), ai(10, (4.1, BROKE)))], pic=RALLY)
-    E(60, ("La ciudad del otro lado del río", "The City across the River"),
-      ("Ganaron ellos por un voto. Tenían un estadio, un video con delfines y un primo en el comité.",
-       "They won by one vote. They had a stadium, a video with dolphins and a cousin on the committee."),
-      [O(("Felicitar y mandar atletas", "Congratulate them and send athletes"), j([near("good_15"), stab(0.01)]), ai(65)),
-       O(("Pedir que se investigue al primo", "Ask for the cousin to be investigated"), j([near("bad_15"), pp(11), ws(0.01)]), ai(35))], pic=PRESS)
-    E(46, ("Ceremonia de clausura", "Closing Ceremony"),
-      ("Una niña apaga la llama. En el palco hay siete presidentes que se fueron antes del final para no hacer cola. El saldo: cuarenta y una medallas y una sola escalera mecánica rota.",
-       "A little girl puts out the flame. In the box are seven presidents who left before the end to avoid the queue. The balance: forty-one medals and only one broken escalator."),
-      [O(("Convertir la villa en viviendas", "Turn the village into homes"), j([idea("festival"), stab(0.03), money(-0.05), unrest(-6)]), ai(65)),
-       O(("Vender la villa", "Sell the village"), j([money(0.27), corr_up(), growth()]), ai(35, (2.3, BROKE)))], pic=RALLY)
     E(44, ("El cartel de la escuela del norte", "The Sign at the Northern School"),
       ("La maestra tapó el cartel nuevo con el viejo. El inspector lo destapó. Los padres sentaron a los chicos en la vereda, y desde hace un mes dan clase ahí, en la lengua que no figura.",
        "The teacher covered the new sign with the old one. The inspector uncovered it. The parents sat the children on the pavement, where for a month lessons have been given in the language that is not listed."),

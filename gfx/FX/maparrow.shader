@@ -187,9 +187,10 @@ VertexShader =
 			float3 vPos = VertexIn.position;
 			vPos.x += vOfsX_vOfsTex_vOfsFx.x;
 			VertexOut.prepos = vPos;
-			VertexOut.position = mul( ViewProjectionMatrix, float4( MdrGlobePos( vPos ), 1.0f ) ); // Realpolitik: globe
+			float3 vGlobe = MdrGlobePos( vPos ); // Realpolitik: globe
+			VertexOut.position = mul( ViewProjectionMatrix, float4( vGlobe, 1.0f ) );
 			VertexOut.position.z = min( VertexOut.position.z, VertexOut.position.w * 0.9999f ); // Realpolitik: globe, the far side of the sphere must not be cut by the far plane
-			if( MdrGlobeBehind( vPos ) > 0.0f )
+			if( MdrGlobeBehind( vGlobe ) > 0.0f )
 				VertexOut.position = float4( 2.0f, 2.0f, 2.0f, 1.0f );
 			VertexOut.uv_isHead_variant = VertexIn.uv_isHead_variant;
 		#ifdef ANIM_TEXTURE
@@ -222,9 +223,10 @@ VertexShader =
 			vTruePosition.xz = RotateVector2D( vTruePosition.xz, vTime_IsSelected_IsIntersect_Rot.w );
 			vTruePosition += Position_Scale.xyz;
 			VertexOut.prepos = vTruePosition;
-			VertexOut.position = mul( ViewProjectionMatrix, float4( MdrGlobePos( vTruePosition ), 1.0f ) ); // Realpolitik: globe
+			float3 vGlobe = MdrGlobePos( vTruePosition ); // Realpolitik: globe
+			VertexOut.position = mul( ViewProjectionMatrix, float4( vGlobe, 1.0f ) );
 			VertexOut.position.z = min( VertexOut.position.z, VertexOut.position.w * 0.9999f ); // Realpolitik: globe, the far side of the sphere must not be cut by the far plane
-			if( MdrGlobeBehind( vTruePosition ) > 0.0f )
+			if( MdrGlobeBehind( vGlobe ) > 0.0f )
 				VertexOut.position = float4( 2.0f, 2.0f, 2.0f, 1.0f );
 			VertexOut.uv = VertexIn.uv.xy;
 			VertexOut.uv_terrain_id = float2( ( vTruePosition.x + 0.5f ) / MAP_SIZE_X, ( vTruePosition.z + 0.5f ) / MAP_SIZE_Y );

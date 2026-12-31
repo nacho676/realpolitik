@@ -127,6 +127,8 @@ mdr_sco_sync = {
 			add_to_array = { global.mdr_sco_mem = THIS }
 			mdr_sco_init_country = yes
 			clr_country_flag = mdr_sco_declined
+			clr_country_flag = mdr_sco_ex
+			clr_country_flag = mdr_sco_left_for_good
 			if = {
 				limit = { NOT = { has_dynamic_modifier = { modifier = mdr_sco_modifier } } }
 				add_dynamic_modifier = { modifier = mdr_sco_modifier }
@@ -142,6 +144,7 @@ mdr_sco_sync = {
 			}
 			remove_from_array = { array = global.mdr_sco_mem value = THIS }
 			mdr_sco_drop_perks = yes
+			if = { limit = { exists = yes } set_country_flag = mdr_sco_ex }
 		}
 	}
 	mdr_sco_shares = yes
@@ -1300,7 +1303,16 @@ mdr_sco_resolve = {
 		set_temp_variable = { mdr_sco_v = global.mdr_sco_vote }
 		set_variable = { global.mdr_sco_vote = 0 }
 		if = { limit = { has_global_flag = mdr_sco_last_passed } mdr_sco_enact = yes }
-		else = { mdr_sco_reject = yes }
+		else = {
+			mdr_sco_reject = yes
+			# Who asked to come back is not a member: it gets the answer here.
+			if = {
+				limit = { check_variable = { mdr_sco_v > 90 } check_variable = { mdr_sco_v < 93 } }
+				var:global.mdr_sco_target = {
+					if = { limit = { is_ai = no mdr_sco_was_member = yes } country_event = { id = mdr_sco.3 } }
+				}
+			}
+		}
 		log = "[GetDateText]: MDR ORG ocs vote [?global.mdr_sco_last] closed: yes [?global.mdr_sco_last_yes], no [?global.mdr_sco_last_no]"
 		for_each_scope_loop = {
 			array = global.mdr_sco_mem
@@ -1587,7 +1599,18 @@ mdr_sco_admit = {
 	log = "[GetDateText]: [THIS.GetName]: MDR ORG ocs: new member"
 }
 
-# Leaving for good.
+# Former or suspended member: asks to come back. It is voted like any admission; if nobody is left, it walks in.
+mdr_sco_ask_back = {
+	add_political_power = -75
+	set_country_flag = { flag = mdr_sco_ex_cd days = 180 value = 1 }
+	clr_country_flag = mdr_sco_declined
+	set_variable = { global.mdr_sco_target = THIS.id }
+	if = { limit = { check_variable = { global.mdr_sco_mem^num < 1 } } mdr_sco_admit = yes }
+	else = { set_temp_variable = { mdr_sco_id = 92 } mdr_sco_open_vote = yes }
+	mdr_sco_touch = yes
+}
+
+# Leaving. The way back is mdr_sco_ask_back.
 mdr_sco_leave = {
 	add_political_power = -100
 	add_stability = -0.031
@@ -1605,6 +1628,8 @@ mdr_sco_leave = {
 	if = { limit = { has_idea = CHI_sco_member_pol } remove_ideas = CHI_sco_member_pol }
 	if = { limit = { has_idea = CHI_sco_member_mil } remove_ideas = CHI_sco_member_mil }
 	remove_from_array = { global.sco_members = THIS }
+	set_country_flag = mdr_sco_ex
+	set_country_flag = { flag = mdr_sco_ex_cd days = 180 value = 1 }
 	random_scope_in_array = {
 		array = global.mdr_sco_mem
 		limit = { NOT = { tag = ROOT } }
@@ -2743,6 +2768,27 @@ mdr_sco_ai_monthly = {
 # The president tables it when it is an AI; otherwise any AI member does.
 mdr_sco_ai_table = {
 	set_temp_variable = { mdr_sco_id = 0 }
+	# An AI that left or was taken out asks to come back about once a year, unless its government does not believe in this.
+	for_each_scope_loop = {
+		array = global.mdr_sco_ever
+		if = {
+			limit = {
+				check_variable = { mdr_sco_id = 0 }
+				exists = yes
+				is_ai = yes
+				has_country_flag = mdr_sco_ex
+				NOT = { mdr_sco_member = yes }
+				NOT = { has_country_flag = mdr_sco_ex_cd }
+				NOT = { has_country_flag = mdr_sco_declined }
+				is_subject = no
+				has_war = no
+				check_variable = { mdr_sco_c > 39 }
+			}
+			set_country_flag = { flag = mdr_sco_ex_cd days = 410 value = 1 }
+			set_variable = { global.mdr_sco_target = THIS.id }
+			set_temp_variable = { mdr_sco_id = 92 }
+		}
+	}
 	if = {
 		limit = { has_game_rule = { rule = mdr_rule_world_events option = historical } }
 		if = {

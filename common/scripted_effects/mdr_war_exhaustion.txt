@@ -1,5 +1,5 @@
 # War exhaustion (mdr_wex, 0 to 30 percent): public weariness of a long or bloody war. Grows weekly at war with the
-# week's casualties per million people, occupied home states, shortages and the length of the war; fades in peace.
+# week's casualties per million people, occupied home states, bombed industry, shortages and the length of the war; fades in peace.
 # Its penalties go through the dynamic modifier mdr_war_exhaustion. Separate from Millennium Dawn's anti-bully weariness.
 
 # Most countries are at peace with nothing left to heal: they only keep the casualty counter current (the full pass would
@@ -15,6 +15,7 @@ mdr_war_exhaustion_weekly = {
 		set_variable = { mdr_wex_last_casualties_k = casualties_k }
 		set_variable = { mdr_wex_change = 0 }
 		set_variable = { mdr_wex_from_peace = 0 }
+		set_variable = { mdr_wex_from_bombs = 0 }
 	}
 	else = { mdr_war_exhaustion_step = yes }
 }
@@ -27,6 +28,7 @@ mdr_war_exhaustion_step = {
 	set_variable = { mdr_wex_from_losses = 0 }
 	set_variable = { mdr_wex_from_land = 0 }
 	set_variable = { mdr_wex_from_shortage = 0 }
+	set_variable = { mdr_wex_from_bombs = 0 }
 	set_variable = { mdr_wex_from_length = 0 }
 	set_variable = { mdr_wex_from_peace = 0 }
 	set_variable = { mdr_wex_from_regime = 0 }
@@ -52,6 +54,32 @@ mdr_war_exhaustion_step = {
 		clamp_temp_variable = { var = mdr_wex_lost max = 2.3 }
 		set_variable = { mdr_wex_from_land = mdr_wex_lost }
 
+		# Factories, shipyards and power plants wrecked at home, against all the country has: 0.047 a week per percent destroyed, at most 1.3,
+		# until they are repaired. Infrastructure is left out: every battlefield wrecks it, and occupied land already counts above.
+		if = { limit = { has_damaged_buildings = yes }
+			set_temp_variable = { mdr_wex_hit = 0 }
+			set_temp_variable = { mdr_wex_all = 0 }
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT }
+				add_to_temp_variable = { mdr_wex_hit = damaged_building_level@industrial_complex }
+				add_to_temp_variable = { mdr_wex_hit = damaged_building_level@arms_factory }
+				add_to_temp_variable = { mdr_wex_hit = damaged_building_level@dockyard }
+				add_to_temp_variable = { mdr_wex_hit = damaged_building_level@fossil_powerplant }
+				add_to_temp_variable = { mdr_wex_hit = damaged_building_level@nuclear_reactor }
+				add_to_temp_variable = { mdr_wex_all = building_level@industrial_complex }
+				add_to_temp_variable = { mdr_wex_all = building_level@arms_factory }
+				add_to_temp_variable = { mdr_wex_all = building_level@dockyard }
+				add_to_temp_variable = { mdr_wex_all = building_level@fossil_powerplant }
+				add_to_temp_variable = { mdr_wex_all = building_level@nuclear_reactor }
+			}
+			# Very small countries: a single workshop is not the whole country.
+			clamp_temp_variable = { var = mdr_wex_all min = 7 }
+			multiply_temp_variable = { mdr_wex_hit = 4.7 }
+			divide_temp_variable = { mdr_wex_hit = mdr_wex_all }
+			clamp_temp_variable = { var = mdr_wex_hit min = 0 max = 1.3 }
+			set_variable = { mdr_wex_from_bombs = mdr_wex_hit }
+		}
+
 		# Running short of ammunition or food at war.
 		if = { limit = { mdr_ammo_on = yes check_variable = { mdr_ammo_level > 1 } } add_to_variable = { mdr_wex_from_shortage = 0.37 } }
 		if = { limit = { mdr_food_on = yes check_variable = { mdr_food_unmet > 0 } } add_to_variable = { mdr_wex_from_shortage = 0.41 } }
@@ -62,6 +90,7 @@ mdr_war_exhaustion_step = {
 		# Democracies with a free press feel it most; controlled media and high war support blunt it.
 		set_temp_variable = { mdr_wex_gain = mdr_wex_from_losses }
 		add_to_temp_variable = { mdr_wex_gain = mdr_wex_from_land }
+		add_to_temp_variable = { mdr_wex_gain = mdr_wex_from_bombs }
 		add_to_temp_variable = { mdr_wex_gain = mdr_wex_from_shortage }
 		add_to_temp_variable = { mdr_wex_gain = mdr_wex_from_length }
 		set_temp_variable = { mdr_wex_mult = 1 }
@@ -85,6 +114,7 @@ mdr_war_exhaustion_step = {
 
 	set_variable = { mdr_wex_change = mdr_wex_from_losses }
 	add_to_variable = { mdr_wex_change = mdr_wex_from_land }
+	add_to_variable = { mdr_wex_change = mdr_wex_from_bombs }
 	add_to_variable = { mdr_wex_change = mdr_wex_from_shortage }
 	add_to_variable = { mdr_wex_change = mdr_wex_from_length }
 	add_to_variable = { mdr_wex_change = mdr_wex_from_regime }

@@ -192,7 +192,7 @@ def gen_tree(icons):
         if x["icon"] not in icons:
             missing.append((x["id"], x["icon"]))
         px, py = pos[x["id"]]
-        out += ["\tfocus = {", f"\t\tid = {x['id']}", f"\t\ticon = {x['icon']}", f"\t\tx = {px}", f"\t\ty = {py}",
+        out += ["\tfocus = {", f"\t\tid = {x['id']}", f"\t\ticon = {arbol_comun.own_icon(x['id'], x['icon'])}", f"\t\tx = {px}", f"\t\ty = {py}",
                 f"\t\tcost = {x['cost']}"]
         for g in x["pre"]:
             out.append("\t\tprerequisite = { " + " ".join(f"focus = {p}" for p in g) + " }")

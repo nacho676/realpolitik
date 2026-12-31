@@ -145,7 +145,9 @@ PixelShader =
 			vColor.rgb = ApplyDistanceFog( vColor.rgb, Input.pos ) * max( 1.0f, vPulseFactor );
 			vColor.rgb = DayNightWithBlend( vColor.rgb, CalcGlobeNormal( Input.pos.xz ), 1.0 );
 			
-			return float4( vColor.rgb, max( vColor.a, vPulseFactor - 0.2f ) * vTime_Transparency.y );
+			// Realpolitik: globe, no line where the map ends: the ice goes on past it
+			float vMdrEnd = smoothstep( 0.03f, 0.25f, MdrGlobeBend() ) * ( 1.0f - smoothstep( 5.0f, 13.0f, min( Input.pos.z, MAP_SIZE_Y - Input.pos.z ) ) );
+			return float4( vColor.rgb, max( vColor.a, vPulseFactor - 0.2f ) * vTime_Transparency.y * ( 1.0f - vMdrEnd ) );
 		}
 		
 	]]

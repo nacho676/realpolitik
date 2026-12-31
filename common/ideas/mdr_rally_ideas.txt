@@ -1,0 +1,34 @@
+# See common/scripted_effects/mdr_rally.txt.
+ideas = {
+	country = {
+		mdr_rally_strong = {
+			picture = resistance
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			modifier = {
+				war_support_factor = 0.047
+				stability_factor = 0.023
+			}
+		}
+		mdr_rally_weak = {
+			picture = resistance
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			modifier = {
+				war_support_factor = 0.029
+			}
+		}
+	}
+	# Never shown.
+	hidden_ideas = {
+		mdr_cap_no_calls = {
+			picture = embargo
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			modifier = {
+				ai_call_ally_desire_factor = -10000
+				ai_join_ally_desire_factor = -10000
+			}
+		}
+	}
+}

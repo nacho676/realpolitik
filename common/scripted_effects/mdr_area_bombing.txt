@@ -1,0 +1,56 @@
+# Area bombing (common/raids/mdr_raids.txt). ROOT is the raid: actor_country, victim_country, target_state.
+
+# State scope. Input: temp variable mdr_bomb_mult, dead per thousand inhabitants. Up to 23,000 in one night.
+mdr_area_bombing_dead = {
+	set_temp_variable = { mdr_bomb_dead = state_population_k }
+	multiply_temp_variable = { mdr_bomb_dead = mdr_bomb_mult }
+	clamp_temp_variable = { var = mdr_bomb_dead min = 90 max = 23000 }
+	multiply_temp_variable = { mdr_bomb_dead = -1 }
+	round_temp_variable = mdr_bomb_dead
+	add_manpower = mdr_bomb_dead
+}
+
+# Raid scope. The factories destroyed go on wearing people down week after week (mdr_wex_from_bombs); this is the night itself.
+mdr_area_bombing_done = {
+	var:victim_country = {
+		add_war_support = 0.013
+		add_stability = -0.017
+		if = {
+			limit = { has_variable = mdr_wex }
+			add_to_variable = { mdr_wex = 0.7 }
+			clamp_variable = { var = mdr_wex min = 0 max = 30 }
+		}
+		add_opinion_modifier = { target = var:ROOT.actor_country modifier = mdr_bomb_never_forgive }
+		save_event_target_as = mdr_bomb_v
+	}
+	var:actor_country = {
+		save_event_target_as = mdr_bomb_a
+		# Once every half year: after the first city, the second is not news.
+		if = {
+			limit = { NOT = { has_country_flag = mdr_bomb_told } }
+			set_country_flag = { flag = mdr_bomb_told days = 183 value = 1 }
+			add_named_threat = { threat = 1.7 name = mdr_bomb_threat }
+			if = { limit = { has_elections = yes } add_stability = -0.029 add_war_support = -0.023 }
+			every_other_country = {
+				limit = {
+					NOT = { tag = event_target:mdr_bomb_v }
+					NOT = { is_in_faction_with = PREV }
+					NOT = { is_subject_of = PREV }
+					OR = {
+						has_elections = yes
+						is_neighbor_of = event_target:mdr_bomb_v
+						is_in_faction_with = event_target:mdr_bomb_v
+					}
+				}
+				add_opinion_modifier = { target = PREV modifier = mdr_bomb_condemned }
+			}
+			news_event = { id = mdr_bomb.1 hours = 9 }
+			# Whoever started the war also answers to the General Assembly (mdr_un.txt).
+			if = {
+				limit = { has_offensive_war_with = event_target:mdr_bomb_v }
+				set_variable = { mdr_un_gvic = event_target:mdr_bomb_v.id }
+				country_event = { id = mdr_un.6 days = 5 }
+			}
+		}
+	}
+}

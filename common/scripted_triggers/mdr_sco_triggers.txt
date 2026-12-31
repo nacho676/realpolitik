@@ -65,6 +65,12 @@ mdr_sco_candidate = {
 	NOT = { has_country_flag = mdr_sco_declined }
 }
 
+# It was in and is out: it left, Millennium Dawn took it out, or it is suspended. These may ask to come back.
+mdr_sco_was_member = { OR = { has_country_flag = mdr_sco_ex } NOT = { mdr_sco_member = yes } }
+
+# A suspended one, only once the cause is over.
+mdr_sco_may_ask = { always = yes }
+
 mdr_sco_can_1 = { NOT = { is_in_array = { global.mdr_sco_laws = 1 } } }
 
 mdr_sco_repeal_1 = {

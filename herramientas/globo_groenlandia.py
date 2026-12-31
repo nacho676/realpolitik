@@ -20,18 +20,20 @@ from scipy.spatial import cKDTree
 Image.MAX_IMAGE_PIXELS = None
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.dirname(HERE)
-W, H = 5632.0, 2304.0
-BOX = (1640.0, 2740.0, 1860.0, 2400.0)  # x and z where the correction acts; it fades out to nothing at the edges
+W, H = 4864.0, 2560.0
+BOX = (1416.0, 2366.0, 1964.0, 2656.0)  # x and z where the correction acts; it fades out to nothing at the edges
 FADE = 80.0
-SEED = (2200, 2150)                     # a column and a row of the island, row 0 at the bottom
+TOP = (2515.0, 2560.0)  # but at the north it is gone by the map's last row: that row is the edge of the polar ice, and has to be round
+SEED = (1900, 2320)                     # a column and a row of the island, row 0 at the bottom
 DEGREE = 7
-NAME_BOX = (1800.0, 2600.0, 2000.0, 2300.0)  # where the game puts the island's name on the map
-NAME_CENTER = (2265.3, 2147.2)               # where the game has the name on the map, measured from a screenshot of the globe
-NAME_BASELINE = (415.0, 78.1)                # and the name from end to end, measured the same way
+NAME_BOX = (1554.0, 2246.0, 2134.0, 2484.0)  # where the game puts the island's name on the map
+NAME_CENTER = (1947.0, 2299.0)               # where the game has the name on the map, measured from a screenshot of the globe
+NAME_BASELINE = (358.4, 78.1)                # and the name from end to end, measured the same way
 NAME_DEGREE = 4                              # of the polynomials that place its vertices
 NAME_ANGLE = 60.0                            # its slant on the globe, in degrees from east
 NAME_SCALE = 0.533                           # its size on the globe against the map's: about 225 long, with room at that slant
-TIPS = [(2114, 1920, -43.9, 59.8), (2306, 2299, -31.0, 83.6), (1746, 2273, -73.0, 78.2), (2640, 2276, -11.6, 81.3)]
+# The real tips (south, north, west, east) as longitude and latitude; their pixels are read off the island.
+REAL_TIPS = [(-43.9, 59.8), (-31.0, 83.6), (-73.0, 78.2), (-11.6, 81.3)]
 
 
 def shader_coefficients(text, name):
@@ -40,7 +42,7 @@ def shader_coefficients(text, name):
     rows = []
     for line in re.findall(r'(?:n = 2\.0f \* t \* b1 - b2 \+|return t \* b1 - b2 \+) (.*?);', body):
         terms = dict((n or '1', float(k)) for k, n in re.findall(r'([+-]?\d+\.\d+)(?:\*([cs]\d))?', line.replace('f', '').replace(' ', '')))
-        rows.append([terms['1']] + [terms[p + str(h)] for h in range(1, 9) for p in 'cs'])
+        rows.append([terms['1']] + [terms.get(p + str(h), 0.0) for h in range(1, 9) for p in 'cs'])
     return np.array(rows[::-1])
 
 
@@ -72,7 +74,7 @@ def smoothstep(a, b, x):
 
 def window(x, z):
     return (smoothstep(BOX[0], BOX[0] + FADE, x) * smoothstep(BOX[1], BOX[1] - FADE, x)
-            * smoothstep(BOX[2], BOX[2] + FADE, z) * smoothstep(BOX[3], BOX[3] - FADE, z))
+            * smoothstep(BOX[2], BOX[2] + FADE, z) * smoothstep(TOP[1], TOP[0], z))
 
 
 def basis(x, z):
@@ -136,6 +138,10 @@ def main():
     land = hm >= 95
     labels = ndimage.label(land)[0]
     island = labels == labels[SEED[1], SEED[0]]
+    iz, ix = np.nonzero(island)
+    at = [iz.argmin(), iz.argmax(), ix.argmin(), ix.argmax()]
+    TIPS = [(int(ix[i]), int(iz[i])) + real for i, real in zip(at, REAL_TIPS)]
+    print('// Puntas de la isla en el mapa:', TIPS)
 
     def now(x, z):
         return np.degrees(x / W * 6.28318 + evaluate(c_lon, x, z)), np.degrees(evaluate(c_lat, x, z))
@@ -257,7 +263,7 @@ def main():
     print('\t\tif( x <= %.1ff || x >= %.1ff || z <= %.1ff )' % (BOX[0], BOX[1], BOX[2]))
     print('\t\t\treturn float2( 0.0f, 0.0f );')
     print('\t\tfloat vWindow = smoothstep( %.1ff, %.1ff, x ) * ( 1.0f - smoothstep( %.1ff, %.1ff, x ) ) * smoothstep( %.1ff, %.1ff, z ) * ( 1.0f - smoothstep( %.1ff, %.1ff, z ) );' % (
-        BOX[0], BOX[0] + FADE, BOX[1] - FADE, BOX[1], BOX[2], BOX[2] + FADE, BOX[3] - FADE, BOX[3]))
+        BOX[0], BOX[0] + FADE, BOX[1] - FADE, BOX[1], BOX[2], BOX[2] + FADE, TOP[0], TOP[1]))
     print('\t\tfloat u = ( 2.0f * x - %.1ff ) / %.1ff;' % (BOX[0] + BOX[1], BOX[1] - BOX[0]))
     print('\t\tfloat v = ( 2.0f * z - %.1ff ) / %.1ff;' % (BOX[2] + BOX[3], BOX[3] - BOX[2]))
     print('\t\tfloat cu0 = 1.0f;')

@@ -1,0 +1,55 @@
+# Written by hand. Al-Shabaab and Somalia do not march on Addis Ababa. Millennium Dawn gives both a "conquer Ethiopia" and "conquer Somaliland" of 100
+# (SOM.txt), and in a game Al-Shabaab ended up with Ethiopia, Sudan and South Sudan as puppets. The peace side is in ai_peace/mdr_militias.txt.
+
+mdr_shb_no_conquest = {
+	allowed = { original_tag = SHB }
+	enable = { is_ai = yes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = conquer id = "ETH" value = -200 }
+	ai_strategy = { type = conquer id = "SML" value = -200 }
+	ai_strategy = { type = declare_war id = "ETH" value = -4000 }
+	ai_strategy = { type = declare_war id = "SML" value = -4000 }
+	ai_strategy = { type = declare_war id = "KEN" value = -4000 }
+	ai_strategy = { type = declare_war id = "DJI" value = -4000 }
+	ai_strategy = { type = declare_war id = "ERI" value = -4000 }
+	ai_strategy = { type = declare_war id = "SSU" value = -4000 }
+	ai_strategy = { type = declare_war id = "SUD" value = -4000 }
+}
+
+# Attacked from abroad, it holds the border: it fights for Somali land and does not go beyond it.
+mdr_shb_stay_home = {
+	allowed = { original_tag = SHB }
+	enable = { is_ai = yes has_war = yes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state_trigger = { NOT = { is_core_of = SHB } NOT = { is_core_of = SOM } }
+		ratio = 0.51
+		priority = 900
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+	ai_strategy = {
+		type = front_control
+		priority = 900
+		ordertype = invasion
+		execute_order = no
+	}
+}
+
+# A weaker Somalia does not go for the Ogaden either.
+mdr_som_no_conquest = {
+	allowed = { original_tag = SOM }
+	enable = {
+		is_ai = yes
+		country_exists = ETH
+		NOT = { strength_ratio = { tag = ETH ratio > 1.13 } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = conquer id = "ETH" value = -200 }
+	ai_strategy = { type = declare_war id = "ETH" value = -4000 }
+}

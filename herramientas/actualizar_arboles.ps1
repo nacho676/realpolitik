@@ -34,9 +34,14 @@ $genRefs = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'gen_ramas\referencia
 $patches += @{ file = '00_generic.txt'
    old = "`tshared_focus = BNL_benelux_union_treaty`n"
    new = "`tshared_focus = BNL_benelux_union_treaty`n" + $genRefs }
+# The continuous focus panel goes under the navy: our branches (PLACE in make_generico.py) take its old place.
+$patches += @{ file = '00_generic.txt'
+   old = "`tcontinuous_focus_position = { x = 5 y = 830 }`n"
+   new = "`tcontinuous_focus_position = { x = 3900 y = 830 }`n" }
 # Focus patches: insert one modifier as the first line of a focus's ai_will_do (the focus is found by id, so no long old text is needed).
 # Iran: an AI Iran starts no wars or annexations from these focuses before 2030 (mdr_ai_hist_war_blocked); Myanmar: no handover to the NLD before 2011.
 $focusPatches = @(
+	@{ file = '05_armenia.txt'; mod = 'mdr_ai_hist_war_blocked'; ids = @('ARM_return_to_western_armenia') },
 	@{ file = '05_iran.txt'; mod = 'mdr_ai_hist_war_blocked'; ids = @('PER_descend_on_iraq','PER_liberation_of_the_qods','PER_alawites_in_syria','PER_agitate_shias_in_bahrain','PER_ansar_allah','PER_blood_spilt_over_hormuz','PER_azeri_shias','PER_striking_the_great_satan','PER_a_new_dawn') },
 	@{ file = '05_myanmar.txt'; mod = 'mdr_ai_brm_civil_blocked'; ids = @('BRM_cede_power_to_the_nld') },
 	@{ file = '05_serbia.txt'; mod = 'mdr_formable_ai_blocked'; ids = @('SER_restore_yugoslavia') },
@@ -46,6 +51,13 @@ $focusPatches = @(
 	@{ file = '05_algeria.txt'; mod = 'mdr_formable_ai_blocked'; ids = @('ALG_maghreb_joint_defense_pact') },
 	@{ file = '05_india.txt'; mod = 'mdr_ai_bloc_blocked'; ids = @('RAJ_BRICS_as_polit_alliance','RAJ_sino_indian_alliance') },
 	@{ file = '05_china.txt'; mod = 'mdr_ai_bloc_blocked'; ids = @('CHI_A_New_Alliance','CHI_Split_CSTO','CHI_Merge_with_CSTO') }
+)
+
+# Word for word in the whole file: without the DLC "No Compromise, No Surrender" the game knows no faction template (mdr_factions.txt).
+$swaps = @(
+	@{ file = '05_serbia.txt'; old = 'has_faction_template = faction_template_nato'; new = 'mdr_in_nato = yes' },
+	@{ file = '05_serbia.txt'; old = 'has_faction_template = faction_template_csto'; new = 'mdr_in_csto = yes' },
+	@{ file = '05_iraq.txt'; old = 'has_faction_template = faction_template_fao'; new = 'mdr_in_fao = yes' }
 )
 
 Add-Type -TypeDefinition @"
@@ -180,7 +192,13 @@ foreach ($f in $files) {
 		if (([regex]::Matches($new, [regex]::Escape($p.old))).Count -ne 1) { throw "Patch for $($f.Name) no longer matches Millennium Dawn exactly once" }
 		$new = $new.Replace($p.old, $p.new)
 	}
+	$words = @($swaps | Where-Object { $_.file -eq $f.Name })
+	foreach ($s in $words) {
+		if (-not $new.Contains($s.old)) { throw "Swap for $($f.Name) no longer found in Millennium Dawn" }
+		$new = $new.Replace($s.old, $s.new)
+	}
 	$check = $new.Replace("$insert`n", '')
+	foreach ($s in $words) { $check = $check.Replace($s.new, $s.old) }
 	foreach ($p in $mine) { $check = $check.Replace($p.new, $p.old) }
 	if ($check -ne $orig) { throw "Copy of $($f.Name) would differ from Millennium Dawn in more than the inserted line and the listed patches" }
 	[IO.File]::WriteAllText((Join-Path $dst $f.Name), $new, $utf8)
@@ -195,6 +213,7 @@ $text = [regex]::Replace($text, '(?s)(\t\t# BEGIN offsets\n).*?(\t\t# END offset
 "$copied files copied, $([MdrFocusScan]::TreeFocuses.Count) trees, $($offsets.Count) offsets"
 
 # Keep the scroll area of every tree tight: the branch goes right of narrow trees and below wide ones.
+python "$PSScriptRoot\bajar_conjuntas.py"
 python "$PSScriptRoot\make_generico.py" --gancho
 python "$PSScriptRoot\demografia_offsets.py"
 python "$PSScriptRoot\panel_continuo.py"

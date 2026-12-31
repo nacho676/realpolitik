@@ -1,5 +1,5 @@
 # Branch M: what is under the ground, and who keeps it.
-shortcut("mineria", "M1", "Minería y recursos", "Mining and Resources")
+shortcut("mineria", "M2", "Minería y recursos", "Mining and Resources")
 idea_def("mina_abierta", "economic_motivated_mining", {"receiving_investment_cost_modifier": -0.06, "resource_export_multiplier_modifier": 0.03, "foreign_influence_defense_modifier": -0.05}, "Puertas abiertas", "Open Doors",
          "Entra quien traiga taladro.", "Anyone with a drill may enter.")
 idea_def("mina_socia", "generic_partnership", {"resource_export_multiplier_modifier": 0.05, "corruption_cost_factor": 0.05}, "Socio del subsuelo", "Partner Underground",
@@ -23,11 +23,9 @@ idea_def("cartel", "entrepot_trade", {"resource_export_multiplier_modifier": 0.0
 idea_def("tierra_sana", "sustainable_development", {"mdr_pollution_factor": -0.05, "stability_factor": 0.01}, "La tierra que queda", "The Land That Remains",
          "Donde estaba la escombrera pastan ovejas. Las analizan cada mes.", "Sheep graze where the slag heap was. They are tested every month.")
 
-N("M1", "", "mining_research", [RSC, ECO], [money(-0.02), pp(17)], "El mapa del subsuelo", "The Map Underground",
-  "El último mapa geológico lo hizo una expedición extranjera que se llevó el original.", "The last geological map was drawn by a foreign expedition, which took the original home.",
+N("M2", "", "dangerous_laws", [RSC, POL], [money(-0.02), stab(0.01)], "Un código minero", "A Mining Code",
+  "La ley vigente habla de mulas. La nueva habla de porcentajes.", "The law in force speaks of mules. The new one speaks of percentages.",
   avail=gen("build_roads", "increase_resource_production"), ai=aim(1, (2.3, deposit("oil", "iron", "aluminium", "tungsten"))))
-N("M2", "M1", "dangerous_laws", [RSC, POL], [pp(-13), stab(0.01)], "Un código minero", "A Mining Code",
-  "La ley vigente habla de mulas. La nueva habla de porcentajes.", "The law in force speaks of mules. The new one speaks of percentages.")
 N("M3", "M2", "economic_privatisation", [RSC, ECO], [law("inv", 1), law("res", 1), idea("mina_abierta"), money(0.23), opin("CAN", "good_15"), opin("AST", "good_15"), fire(13, 420)], "Puertas abiertas", "Open Doors",
   "Regalías del 2% y estabilidad fiscal por treinta años. En la conferencia de Toronto hay fila.", "Royalties of 2% and fiscal stability for thirty years. At the Toronto conference there is a queue.",
   ai=aim(1, (2.1, POOR), (0.2, LEFT), (1.7, BROKE)))
@@ -50,7 +48,7 @@ N("M8", "M10", "uranium_production", [RSC, DIP], [build("mdr_uranium_mine", "", 
 N("M9", "M10", "uranium_processing", [RSC, RES], [build("mdr_uranium_mine", "", 1, "mdr_uranium_grant_tech = yes"), money(-0.19), bonus("CAT_nuclear_reactors", 0.29), opin("USA", "bad_15"), home(2.3)], "Uranio para nosotros", "Uranium for Ourselves",
   "El ingeniero jura que es para una central. Lo jura demasiado rápido.", "The engineer swears it is for a power plant. He swears it too quickly.",
   avail=tt("uran", "any_owned_state = { mdr_uranium_mine > 0 }", "Ya tenemos una mina de uranio (o la perforadora encontró una).", "We already have a uranium mine (or the drill found one)."), ai=aim(1, (2.3, "has_nuclear_reactors = yes"), (1.7, "has_government = nationalist")))
-N("M10", "M1", "mining_truck", [RSC, RES], [money(-0.07), fire(11, 120)], "La perforadora", "The Drill",
+N("M10", "M2", "mining_truck", [RSC, RES], [money(-0.07), fire(11, 120)], "La perforadora", "The Drill",
   "Mil doscientos metros por un tubo del ancho de un plato. Abajo puede haber cualquier cosa, y casi siempre hay nada.",
   "Twelve hundred metres through a pipe as wide as a plate. There may be anything down there, and there is nearly always nothing.", ai=aim(1.3))
 N("M11", "M10", "randallite_mining", [RSC, IND], [build("mdr_rare_earth_complex", "", 1, "mdr_rare_grant_tech = yes"), money(-0.27), bonus("CAT_microchips", 0.23), opin("CHI", "bad_15")], "Separar acá las tierras raras", "Refine the Rare Earths Here",
@@ -75,11 +73,9 @@ N("M17", "M15|M16", "land_mine_issue", [STA, ENV], [stab(0.02), unrest(-6), fac(
   "The consultation is compulsory and comes first. In the first village the no wins by eleven votes, and the company discovers another hill.", ai=aim(1, (1.9, VOTES)))
 N("M18", "M15|M16", "cubmining", [RSC, ENV], [idea("tajo"), money(0.13), unrest(4), fire(15, 200)], "Abrir el gran tajo", "Dig the Great Pit",
   "Primero se quita el cerro. Después se ve qué había abajo.", "First the hill is taken away. Then one sees what was under it.", ai=aim(1, (1.7, NOVOTES), (1.5, BROKE)))
-N("M19", "M7", "steel_production2", [IND, RSC], [works("industrial_complex"), money(-0.41), fac("industrial_conglomerates", 7)], "Fundir en casa", "Smelt It at Home",
-  "Exportar piedra e importar cuchillos era un negocio, pero de otros.", "Exporting stone and importing knives was a business, but someone else's.", ai=aim(1, (1.7, MID)), cost=9)
 N("M20", "M13|M14", "eurasian_economic_forum", [DIP, RSC], [idea("cartel"), opin("USA", "bad_15"), pp(13)], "Club de productores", "The Producers' Club",
   "Los que venden lo mismo cenan juntos. Los que compran lo llaman de otra manera.", "Those who sell the same thing dine together. Those who buy it have another word for it.", ai=aim(1, (0.4, WEST)))
-N("M21", "M17|M18 & M19|M20", "economic_recultivation", [ENV, STA], [idea("tierra_sana"), rmidea("tajo"), rmidea("a_destajo"), money(-0.15), unrest(-5)], "La tierra que queda", "The Land That Remains",
+N("M21", "M17|M18 & M13|M14", "economic_recultivation", [ENV, STA], [idea("tierra_sana"), rmidea("tajo"), rmidea("a_destajo"), money(-0.15), unrest(-5)], "La tierra que queda", "The Land That Remains",
   "Tapar el pozo cuesta más que abrirlo. Se tapa igual, con dos generaciones de atraso.", "Filling the hole costs more than digging it. It is filled anyway, two generations late.", cost=9)
 mx("M3", "M4", "M5")
 mx("M8", "M9")

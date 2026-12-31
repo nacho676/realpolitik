@@ -12,6 +12,14 @@ scripted_gui = {
 			mdr_mer_leave_visible = { mdr_mer_member = yes NOT = { has_country_flag = mdr_mer_leave_ask } }
 			mdr_mer_leave2_visible = { mdr_mer_member = yes has_country_flag = mdr_mer_leave_ask }
 			mdr_mer_leave_click_enabled = { has_political_power > 99.9 has_war = no }
+			mdr_mer_back_ask_visible = { mdr_mer_was_member = yes NOT = { mdr_mer_member = yes } }
+			mdr_mer_back_ask_click_enabled = {
+				has_political_power > 74.9
+				has_elections = yes
+				is_subject = no
+				custom_trigger_tooltip = { tooltip = mdr_mer_no_vote_tt NOT = { mdr_mer_vote_running = yes } }
+				custom_trigger_tooltip = { tooltip = mdr_mer_back_cd_tt NOT = { has_country_flag = mdr_mer_ex_cd } }
+			}
 		}
 		effects = {
 			mdr_mer_tab_1_click = {
@@ -51,6 +59,7 @@ scripted_gui = {
 			}
 			mdr_mer_leave_click = { set_country_flag = mdr_mer_leave_ask mdr_mer_touch = yes }
 			mdr_mer_leave2_click = { clr_country_flag = mdr_mer_leave_ask mdr_mer_leave = yes }
+			mdr_mer_back_ask_click = { mdr_mer_ask_back = yes }
 		}
 	}
 	mdr_mer_offices_gui = {

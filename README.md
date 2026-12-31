@@ -27,6 +27,8 @@ You need one of these mods installed and enabled:
 - Millennium Dawn: Developer Version
 - Millennium Dawn: A Modern Day Mod
 
+**Optional:** [MD: Semiconductor Industry Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3849743730) is supported; its research tab shows up only when it is enabled. Use it with "A Modern Day Mod" and start a new game.
+
 ## Installation
 
 Realpolitik is distributed through the Steam Workshop.
@@ -68,7 +70,9 @@ Eight countries have their own tree, with historical paths, alternative ones and
 | Vietnam | 411 |
 | Philippines | 377 |
 
-Every country without its own tree shares Millennium Dawn's generic tree, which grows from 158 to 326 focuses. The eight new branches cover security, health and housing, mining, food and the environment, debt, science, diplomacy, and sport and culture. What you can pick depends on your coast, deposits, debt and wars, and 57 new events bring the consequences later. The AI takes the road each country really took, around its real date, and in the 2020 start what had already happened is done.
+Each of the eight also has three decisions of its own, tied to real problems (dredging the Paraná, load shedding, dengue and so on), with a cost and a trade-off. Not yet tested in game.
+
+Every country without its own tree shares Millennium Dawn's generic tree, which grows from 158 to 300 focuses. The nine new branches sit under Millennium Dawn's own and cover security, health and housing, mining, food, the environment, debt, science, diplomacy, and sport and culture. What you can pick depends on your coast, deposits, debt and wars, and 53 new events bring the consequences later. The AI takes the road each country really took, around its real date, and in the 2020 start what had already happened is done.
 
 All other trees get a small demographic reform branch.
 
@@ -78,15 +82,14 @@ Under the **Realpolitik** rule group you can choose:
 
 | Rule | Options |
 |---|---|
-| Artificial intelligence | Normal, Improved (default) or Expert. None of them cheats |
+| World: historical or dynamic | Historical (default: treaties, crises and market shocks on their real dates) or dynamic (decisions and chance) |
 | COVID | Historical (default), dynamic, original Millennium Dawn, or disabled |
 | Natural disasters | Historical, dynamic, or disabled |
-| International events | Historical (real dates) or dynamic (decisions and chance) |
-| Market shocks | Historical or dynamic |
-| Ammunition, food, climate, straits, protests, ship sales | Enabled (default) or disabled |
-| AI paths (one rule for each of the eight countries with their own tree) | Historical (default), alternative paths or random. Only affects the AI |
 | World news | On (default) or off |
-| Diagnostic mode | Off (default) or on. The game tests itself, with nothing to press, and writes to `game.log` |
+| Food, climate, ammunition, straits | Enabled (default) or disabled |
+| Diagnostic mode (testing only) | Off (default) or on. The game tests itself, with nothing to press, and writes to `game.log` |
+
+A second group, **Realpolitik: AI paths**, has one rule for each of the eight countries with their own tree (historical by default, alternative paths or random) and one for the US election of 2000. They only affect the AI.
 
 ## Settings
 
@@ -113,13 +116,14 @@ To change one, close the game, edit and save `SETTINGS.txt`, double-click `SETTI
 | **Rare earths** | An eleventh resource. Microchip plants, and weapons and electronics in the military factories, consume it. Complexes in any state, up to 20 levels. Historical context: China's 2010 export quotas, Mountain Pass, Mount Weld. China starts with about 58% of production |
 | **Economy** | Situation in 2000, a stabilization fund, fuel subsidies, capital controls, price freezes, industrial subsidies, and oil booms and crises (Dutch disease). GDP and debt are calibrated to real 2000 data for about 180 countries |
 | **Multinationals** | 61 real companies (28 from 2000, such as ExxonMobil, Shell, BP, Rio Tinto, Nestlé, Toyota, Intel and Foxconn, plus 33 that appear later or from other regions) with headquarters and presence levels in other countries. Host countries get royalties and taxes. A dedicated tab in International systems lets you nationalize or invite companies. The AI nationalizes extractive firms under communist or nationalist governments |
-| **Market shocks** | Oil, grain, uranium, and rare earths with price multipliers that rise and fall. Historical (2007, 2008, 2010…) or dynamic |
+| **Market shocks** | Oil, grain, uranium, and rare earths with price multipliers that rise and fall. Historical (2007, 2008, 2010…) or dynamic, following the World rule |
 | **Public debt** | A spirit with four levels (healthy, heavy, risky, crisis) that compares the weight of the debt with the confidence in the country. Austerity, IMF, debt swap or default, with dated crises such as Argentina 2001 and Greece 2009 |
 | **Debt contagion** | A debt crisis or default spreads to indebted neighbours and trade partners, with limits so it never cascades. Seven ways to defend, each with its price, some felt years later |
+| **Aid and loans** | Right-click a country to donate money, offer or ask for a loan paid back in 48 instalments, or forgive a debt. Amounts depend on both economies and giving brings influence. The AI helps friends in trouble when it has money to spare. Not yet tested in game |
 | **Dot-com bubble** | 2000 start: the euphoria, the 3G licence sales, the crash and what each tech economy does with the wreckage |
 | **World summits** | 22 real meetings on their real dates (Millennium Summit, G8, G20, NATO, climate). The host picks how to stage it and may face riots; every participant answers and the result has consequences: debt relief, stimulus, defence pledges, a membership plan for Ukraine and Georgia. The AI follows history by default |
 | **Trade laws** | Isolated Economy (nothing is exported) and Protectionism (MD's "Closed Economy", renamed) |
-| **Integrating states** | A button in the state view turns an owned state into a core for political power, with 80% compliance and at peace |
+| **Integrating states** | A button in the state view turns an owned state into a core for political power, for 1,500 political power (player), with 50% compliance and at peace; it takes from 67 days to 3 years depending on population |
 | **Building slots** | Each state gets half its base slots once (×1.5), and the cap rises from 80 to 104 |
 | **Wells and mines** | Oil wells and iron, aluminum and tungsten mines in states that already have the resource |
 | **Human Development Index** | An index from 0 to 1 for each country, with its own map mode. Raising or cutting health, education and income changes corruption costs, resistance to ideology drift and training time; the level affects population growth |
@@ -148,11 +152,14 @@ To change one, close the game, edit and save `SETTINGS.txt`, double-click `SETTI
 | **Gas cut-offs** | 32 supplier and buyer pairs. Buyers can pay, give in, hold out or invest in another source |
 | **Ultimatums** | When a country attacks another or starts a nuclear program, the five powers can answer with an ultimatum, the Security Council, a condemnation or nothing. Any country can also send one from the right-click menu: end a war, hand over a claimed state, give up a nuclear program, lift an embargo, reopen a strait, change the government or cut the army, with the chance of acceptance shown first. For a player, a refusal gives a war goal only to a large power, a far stronger country or a claim on its own core; government and army demands need the same strength, and every acceptance makes the next ultimatum less likely. Not yet tested in game |
 | **United Nations** | Crises such as Kosovo, Crimea, Ukraine, Gaza, Iran and North Korea are voted in Millennium Dawn's United Nations, and so is any invasion. You choose your vote; permanent members can veto. Sanctions reach multinationals, reserves, SWIFT and exports |
-| **World news** | Debt crises, defaults, nationalizations and lifted sanctions in the countries that matter to you, at most one every 23 days. A game rule turns them off |
+| **World news** | Debt crises, defaults, nationalizations, lifted sanctions and powers that rise or fall in the countries that matter to you, at most one every 23 days. A game rule turns them off |
 | **UN votes** | Crises such as Crimea, Ukraine, Syria, Gaza, Iran or North Korea, and any other invasion that lasts, are voted on in the General Assembly or the Security Council. You vote, permanent members can veto, and with historical events on the AI votes as each country really did |
 | **Expropriation reprisals** | Nationalizing a company can bring protests, tariffs or frozen funds. Compensation is possible |
 | **NATO Article 5** | Members are only called when the attack touches Europe or North America, and each one decides how to help |
 | **Historical ultimatums** | Ten real ones on their date, from the Taliban in 2001 to Ukraine, Venezuela and Cuba. Both sides choose, and giving in can stop a war. The AI follows history. Not yet tested in game |
+| **Taking sides** | When an ultimatum is rejected, neighbours, guarantors and the big powers choose: stay out, back the threatened country, condemn the threat, go on alert or side with the one threatening. The threatened country chooses too, and decisions let you go further while the crisis lasts. If war comes, whoever promised support is asked to keep its word. Not yet tested in game |
+| **Closing ranks** | A country that has just been sanctioned gains some war support for a few months, less where the press is free. Not yet tested in game |
+| **Dependent states** | Support a subject's budget, audit its ministries or train its police. Not yet tested in game |
 | **Election disinformation** | While another country is campaigning, help one of its parties with your own media, account farms or leaked documents, with the risk of being caught. It decides a close race, never a lopsided one. The target can answer and protect itself, and whoever is caught loses relations and may be sanctioned. The AI does it in the known cases (USA 2016, France 2017, Moldova and Romania among others). Not yet tested in game |
 | **Regional organizations** | One button (Shift + I) opens your own organization, and arrows lead to the others: the EU, MERCOSUR, BRICS, the African Union, the Gulf Cooperation Council, the Shanghai Cooperation Organization, ASEAN and the Arab League. Each has offices, a rotating chair, joint actions, a fund and its own voting rule. Non-members can look but not vote. Not yet tested in game |
 | **MERCOSUR** | Offices, parliament, council, bank and 41 laws to vote on |
@@ -167,7 +174,9 @@ To change one, close the game, edit and save `SETTINGS.txt`, double-click `SETTI
 | System | What it does |
 |---|---|
 | **Military** | Reserves frozen by sanctions, recruitment crises, reservist mobilization, recruitment campaigns, desertion and military courts. Wounded return based on MD's health law |
-| **War exhaustion** | From 0 to 30%, always visible in the top bar. It rises with casualties, occupied territory, shortages, and war duration. It drops slowly in peace. Above 15% it adds hidden discontent |
+| **Helicopters and drones** | Each helicopter engine generation is 2.4% faster on top of Millennium Dawn's values and the cheap piston engine is more reliable. Drone research of 2005, 2025 and 2045 lowers supply use |
+| **War exhaustion** | From 0 to 30%, always visible in the top bar. It rises with casualties, occupied territory, bombed industry, shortages, and war duration. It drops slowly in peace. Above 15% it adds hidden discontent |
+| **Area bombing** | A new raid for bombers in open war: far more damage than a precision strike, thousands of dead civilians and worldwide condemnation. Not yet tested in game |
 | **Nuclear** | World reactions, embargoes, and radiation. Each bomb kills part of the target state's population and adds long-term radiation that damages resources and construction. The Politics window shows how many nuclear missiles you have, and real nuclear powers start with approximate real arsenals. |
 | **Ship sales** | A window to sell or give ships, trade them in bulk, refit them with export designs, build new ones, buy from another fleet, and manage contracts. The AI sells to friends and offers to buy |
 | **Captured generals** | Real generals from other countries can be captured when capitals or large states fall, or when their armies are destroyed. They can be used, put on public trial, executed, or exiled |
@@ -192,10 +201,10 @@ To change one, close the game, edit and save `SETTINGS.txt`, double-click `SETTI
 
 | System | What it does |
 |---|---|
-| **Arctic map** | Map expanded to 85° N and to Antarctica, with 30 new polar states and Arctic terrain |
+| **Arctic map** | Map expanded to 85° N and to Antarctica, with 33 new polar states and Arctic terrain |
 | **Globe (in development)** | Zooming far out curves the map into a sphere. It can be turned off in `SETTINGS.txt` |
 | **Alerts** | Six alerts in MD's system: ammunition, food, discontent, straits, uranium, and rare earths |
-| **AI** | Normal, Improved (default), and Expert difficulty, with no cheats. Improved AI adapts its stance to enemy strength, avoids attacking without ammunition, and asks for peace when losing |
+| **AI** | One improved AI for every game, with no cheats. It weighs its allies' strength before attacking, concentrates its offensives, holds back without ammunition or weapons, defends its own land first, helps allies that are losing, and asks for peace when losing. Neighbors band together against a country that conquers too much |
 | **Automation** | Automatic counter-terrorism, and an automatic plan that launches every type of satellite |
 
 ## Buildings
@@ -228,10 +237,11 @@ To change one, close the game, edit and save `SETTINGS.txt`, double-click `SETTI
 - **State view:** wider, with more building and slot space, and the area in km².
 - **Trade and economy:** new resources, a resource price row, and an automatic import panel.
 - **Top bar:** ammunition, food, and war exhaustion boxes.
-- **Politics:** "Society and Information" and "Economy and Security" law categories.
+- **Politics:** "Society and Information" and "Economy and Security" law categories, and a pencil to rename the faction you lead (not yet tested in game).
 - **Welcome window:** on the first day, with where everything is.
+- **Music player:** two new radio stations, marches and anthems, and instrumental rock (not yet tested in game).
 - **International systems:** tabs for treaties and multinational companies.
-- **Map:** country colors, lakes, softer borders, and map modes for pollution, climate, soils and human development.
+- **Map:** country colors, lakes, softer borders, and map modes for pollution, climate, soils, human development, sanctions, war exhaustion, debt risk, radiation, guarantees, dependent states, air bases and air defence.
 
 ## Testing and bug reports
 
@@ -258,8 +268,10 @@ The first one looks for errors without opening the game. The second one runs Mil
 ## Credits
 
 - **Millennium Dawn team:** this submod is based on their work and uses their art.
+- **MD: Semiconductor Industry Expanded:** the semiconductor research tab layout in `interface/countrytechtreeview.gui` is adapted from [that mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3849743730) by its author, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); the adapted part stays under the same license. Changed: tab position and button art.
 - **2020 portraits:** photos from Wikimedia Commons, credited in [MDR_CREDITOS_2020.txt](gfx/leaders/MDR_CREDITOS_2020.txt).
 - **World Cup and Olympics photos:** credited in [CREDITOS.txt](gfx/event_pictures/mdr_sport/CREDITOS.txt).
+- **Radio music:** two stations, "Realpolitik: Marches" and "Realpolitik: Rock". Every track, performer and license is listed in [CREDITOS_MUSICA.txt](CREDITOS_MUSICA.txt). Rock by Kevin MacLeod (incompetech.com) and "Legionnaire" by Scott Buckley, both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the rest is public domain. All converted to OGG and volume-normalised.
 - **Ideas and settings** from other mods: Core With Compliance (cores), Better Zoom Performance and MD Optimization (performance).
 
 This submod is not an official product of Paradox Interactive or of the Millennium Dawn team.

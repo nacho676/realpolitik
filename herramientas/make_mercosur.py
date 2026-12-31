@@ -78,6 +78,8 @@ def triggers():
     # Latin American countries: this window is the first one they see, and only they can campaign for or against the bloc.
     mdr_mer_latam = {{ {tags(LATAM)} }}
     mdr_mer_member = {{ is_in_array = {{ array = {MEMBERS} value = THIS }} }}
+    # It was in and is out: it left, the clause expelled it, or it is a founder. Only these ask to come back; the rest petition Millennium Dawn's way.
+    mdr_mer_was_member = {{ OR = {{ has_country_flag = mdr_mer_ex has_country_flag = mdr_mer_suspended original_tag = ARG original_tag = BRA original_tag = PAR original_tag = URG }} }}
     # Government families by Millennium Dawn's ruling party slot (left: 3-7 and 17-19; right: 0-2, 14-16 and 20-23).
     mdr_mer_left = {{ OR = {{ AND = {{ check_variable = {{ ruling_party > 2 }} check_variable = {{ ruling_party < 8 }} }} AND = {{ check_variable = {{ ruling_party > 16 }} check_variable = {{ ruling_party < 20 }} }} }} }}
     mdr_mer_right = {{ OR = {{ check_variable = {{ ruling_party < 3 }} AND = {{ check_variable = {{ ruling_party > 13 }} check_variable = {{ ruling_party < 17 }} }} check_variable = {{ ruling_party > 19 }} }} }}
@@ -273,9 +275,13 @@ def effects():
             mdr_mer_init_country = yes
             if = {{ limit = {{ NOT = {{ has_dynamic_modifier = {{ modifier = mdr_mercosur_modifier }} }} }} add_dynamic_modifier = {{ modifier = mdr_mercosur_modifier }} }}
             if = {{ limit = {{ has_country_flag = mdr_mer_suspended }} mdr_mer_unmark_suspended = yes }}
+            if = {{ limit = {{ has_country_flag = mdr_mer_ex }} clr_country_flag = mdr_mer_ex }}
         }}
         for_each_scope_loop = {{ array = global.mdr_mer_ever
-            if = {{ limit = {{ has_dynamic_modifier = {{ modifier = mdr_mercosur_modifier }} NOT = {{ mdr_mer_member = yes }} }} mdr_mer_drop_perks = yes }}
+            if = {{ limit = {{ has_dynamic_modifier = {{ modifier = mdr_mercosur_modifier }} NOT = {{ mdr_mer_member = yes }} }}
+                mdr_mer_drop_perks = yes
+                if = {{ limit = {{ NOT = {{ has_country_flag = mdr_mer_suspended }} }} set_country_flag = mdr_mer_ex }}
+            }}
         }}
         mdr_mer_shares = yes
     }}
@@ -487,10 +493,18 @@ def effects():
                 if = {{ limit = {{ NOT = {{ check_variable = {{ mdr_mer_w < mdr_mer_r }} }} }} set_global_flag = mdr_mer_last_passed }}
             }}
             else_if = {{ limit = {{ check_variable = {{ global.mdr_mer_no^num = 0 }} check_variable = {{ global.mdr_mer_yes^num > 1 }} }} set_global_flag = mdr_mer_last_passed }}
+            # A return only needs somebody to say yes: the partners left may be one.
+            else_if = {{ limit = {{ check_variable = {{ global.mdr_mer_no^num = 0 }} check_variable = {{ global.mdr_mer_yes^num > 0 }} check_variable = {{ global.mdr_mer_vote = 91 }} }} set_global_flag = mdr_mer_last_passed }}
             set_temp_variable = {{ mdr_mer_v = global.mdr_mer_vote }}
             set_variable = {{ global.mdr_mer_vote = 0 }}
             if = {{ limit = {{ has_global_flag = mdr_mer_last_passed }} mdr_mer_enact = yes }}
-            else = {{ mdr_mer_reject = yes }}
+            else = {{
+                mdr_mer_reject = yes
+                # The country that asked to come back is not a member: it gets the answer here.
+                if = {{ limit = {{ check_variable = {{ mdr_mer_v = 91 }} }}
+                    var:global.mdr_mer_target = {{ if = {{ limit = {{ is_ai = no NOT = {{ mdr_mer_member = yes }} }} country_event = {{ id = mdr_mer.3 }} }} }}
+                }}
+            }}
             log = "[GetDateText]: MDR MERCOSUR vote [?global.mdr_mer_last] closed: yes [?global.mdr_mer_last_yes], no [?global.mdr_mer_last_no]"
             for_each_scope_loop = {{ array = {MEMBERS} if = {{ limit = {{ is_ai = no }} country_event = {{ id = mdr_mer.3 }} }} }}
             clear_array = global.mdr_mer_yes
@@ -544,19 +558,33 @@ def effects():
     }}
     # Millennium Dawn's accession event (mercosur.92) puts it back with the current values of the other members.
     mdr_mer_readmit = {{
-        if = {{ limit = {{ has_country_flag = mdr_mer_suspended }}
+        if = {{ limit = {{ mdr_mer_was_member = yes NOT = {{ mdr_mer_member = yes }} }}
+            if = {{ limit = {{ NOT = {{ has_country_flag = mdr_mer_suspended }} }} set_country_flag = {{ flag = mdr_mer_was_ex days = 30 value = 1 }} }}
             mdr_mer_unmark_suspended = yes
+            clr_country_flag = mdr_mer_ex
             country_event = {{ id = mercosur.92 }}
             country_event = {{ id = mdr_mer.11 days = 1 }}
         }}
     }}
-    # Leaving for good. It stays an associate, so Millennium Dawn's petition for full membership is the way back.
+    # Former or suspended member: asks to come back. The partners vote it like any readmission; if nobody is left, it walks in.
+    mdr_mer_ask_back = {{
+        add_political_power = -75
+        set_country_flag = {{ flag = mdr_mer_ex_cd days = 180 value = 1 }}
+        set_country_flag = mdr_mer_wants_back
+        set_variable = {{ global.mdr_mer_target = THIS.id }}
+        if = {{ limit = {{ check_variable = {{ {MEMBERS}^num < 1 }} }} mdr_mer_readmit = yes }}
+        else = {{ set_temp_variable = {{ mdr_mer_id = 91 }} mdr_mer_open_vote = yes }}
+        mdr_mer_touch = yes
+    }}
+    # Leaving. It stays an associate. The way back is mdr_mer_ask_back: Millennium Dawn's petition needs a law or a Brazilian focus.
     mdr_mer_leave = {{
         add_political_power = -100
         add_stability = -0.031
         for_each_scope_loop = {{ array = {MEMBERS} if = {{ limit = {{ NOT = {{ tag = ROOT }} }} add_opinion_modifier = {{ target = ROOT modifier = mdr_mer_insulted }} set_temp_variable = {{ mdr_mer_add = -3 }} mdr_mer_integ_add = yes }} }}
         MER_suspend_mercosur_member_effect = yes
         mdr_mer_drop_perks = yes
+        set_country_flag = mdr_mer_ex
+        set_country_flag = {{ flag = mdr_mer_ex_cd days = 180 value = 1 }}
         if = {{ limit = {{ NOT = {{ has_idea = BRA_idea_associate_states }} }} add_ideas = BRA_idea_associate_states }}
         random_other_country = {{ limit = {{ mdr_mer_member = yes }} news_event = {{ id = mdr_mer.6 days = 1 }} }}
         mdr_mer_sync = yes
@@ -798,6 +826,16 @@ def effects():
                 }}
             }}
         }}
+        # An AI that left or was expelled asks to come back about once a year, unless its government does not believe in the bloc.
+        for_each_scope_loop = {{ array = global.mdr_mer_ever
+            if = {{ limit = {{ check_variable = {{ mdr_mer_id = 0 }} is_ai = yes exists = yes has_country_flag = mdr_mer_ex NOT = {{ mdr_mer_member = yes }} NOT = {{ has_country_flag = mdr_mer_ex_cd }}
+                    has_elections = yes is_subject = no has_war = no check_variable = {{ mdr_mer_integ > 39 }} }}
+                set_country_flag = {{ flag = mdr_mer_ex_cd days = 410 value = 1 }}
+                set_country_flag = mdr_mer_wants_back
+                set_variable = {{ global.mdr_mer_target = THIS.id }}
+                set_temp_variable = {{ mdr_mer_id = 91 }}
+            }}
+        }}
         # Somebody without elections for well over a year.
         if = {{ limit = {{ check_variable = {{ mdr_mer_id = 0 }} NOT = {{ has_global_flag = mdr_mer_susp_cd }} }}
             for_each_scope_loop = {{ array = {MEMBERS}
@@ -958,8 +996,10 @@ def texts():
         ("MDR_MER_C_HM", "En contra (país)", "Against (country)"), ("MDR_MER_C_HM_TT", "Campaña soberanista en nuestro país: entre 3 y 8 puntos menos. Cuesta 31 de poder político; una cada 120 días.", "Sovereigntist campaign at home: 3 to 8 points less. Costs 31 political power; one every 120 days."),
         ("MDR_MER_C_BP", "A favor (bloque)", "For (bloc)"), ("MDR_MER_C_BP_TT", "Campaña en todos los países del bloque: entre 1 y 5 puntos más. Cuesta 91 (61 si presidimos la Comisión de Representantes). Los gobiernos desconfiados se molestan.", "Campaign across the bloc: 1 to 5 points more. Costs 91 (61 if we chair the Representatives Committee). Wary governments take offence."),
         ("MDR_MER_C_BM", "En contra (bloque)", "Against (bloc)"), ("MDR_MER_C_BM_TT", "Campaña contra la integración en todo el bloque: entre 1 y 5 puntos menos. Cuesta 91 (61 si presidimos la Comisión de Representantes). Los integracionistas no lo perdonan.", "Campaign against integration across the bloc: 1 to 5 points less. Costs 91 (61 if we chair the Representatives Committee). Integrationists do not forgive it."),
-        ("MDR_MER_LEAVE", "Salir del bloque", "Leave the bloc"), ("MDR_MER_LEAVE_TT", "§RAbandonar el MERCOSUR.§! Cuesta 100 de poder político y 3,1% de estabilidad. Perdemos las leyes, los cargos y la moneda del bloque, y quedamos como asociado. El primer clic pregunta; el segundo firma.", "§RLeave MERCOSUR.§! Costs 100 political power and 3.1% stability. We lose the bloc's laws, offices and currency, and stay as an associate. The first click asks; the second signs."),
+        ("MDR_MER_LEAVE", "Salir del bloque", "Leave the bloc"), ("MDR_MER_LEAVE_TT", "§RAbandonar el MERCOSUR.§! Cuesta 100 de poder político y 3,1% de estabilidad. Perdemos las leyes, los cargos y la moneda del bloque, y quedamos como asociado. A los 180 días podemos pedir el reingreso. El primer clic pregunta; el segundo firma.", "§RLeave MERCOSUR.§! Costs 100 political power and 3.1% stability. We lose the bloc's laws, offices and currency, and stay as an associate. After 180 days we can ask to come back. The first click asks; the second signs."),
         ("MDR_MER_LEAVE2", "¿Seguro? Firmar", "Sure? Sign"),
+        ("MDR_MER_BACK_ASK", "Pedir el reingreso", "Ask to come back"), ("MDR_MER_BACK_ASK_TT", "Pedir a los socios que nos dejen volver. Cuesta 75 de poder político y se vota durante 30 días. Un gobierno sin elecciones no puede pedirlo; los socios ofendidos pueden decir que no.", "Ask the partners to let us back in. Costs 75 political power and the vote lasts 30 days. A government without elections cannot ask; offended partners may say no."),
+        ("mdr_mer_back_cd_tt", "No salimos del bloque ni pedimos volver en los últimos 180 días.", "We have not left the bloc or asked to return in the last 180 days."),
         ("MDR_MER_PARL_T", "Parlamento del MERCOSUR: [?global.mdr_mer_seats_all|0] bancas", "Parliament of MERCOSUR: [?global.mdr_mer_seats_all|0] seats"),
         ("MDR_MER_BL1", "§GIntegracionistas§!: §Y[?global.mdr_mer_bl_1|0]§!", "§GIntegrationists§!: §Y[?global.mdr_mer_bl_1|0]§!"), ("MDR_MER_BL2", "§RSoberanistas§!: §Y[?global.mdr_mer_bl_2|0]§!", "§RSovereigntists§!: §Y[?global.mdr_mer_bl_2|0]§!"), ("MDR_MER_BL3", "§CLiberales§!: §Y[?global.mdr_mer_bl_3|0]§!", "§CLiberals§!: §Y[?global.mdr_mer_bl_3|0]§!"),
         ("MDR_MER_H_SEATS", "Bancas", "Seats"), ("MDR_MER_ROW_SEATS", "[?THIS.mdr_mer_seats|Y0]", "[?THIS.mdr_mer_seats|Y0]"),
@@ -1033,11 +1073,16 @@ def scripted_gui():
         ai_enabled = {{ always = no }}
         triggers = {{ mdr_mer_leave_visible = {{ mdr_mer_member = yes NOT = {{ has_country_flag = mdr_mer_leave_ask }} }}
             mdr_mer_leave2_visible = {{ mdr_mer_member = yes has_country_flag = mdr_mer_leave_ask }}
-            mdr_mer_leave_click_enabled = {{ has_political_power > 99.9 has_war = no }} }}
+            mdr_mer_leave_click_enabled = {{ has_political_power > 99.9 has_war = no }}
+            mdr_mer_back_ask_visible = {{ mdr_mer_was_member = yes NOT = {{ mdr_mer_member = yes }} }}
+            mdr_mer_back_ask_click_enabled = {{ has_political_power > 74.9 has_elections = yes is_subject = no
+                custom_trigger_tooltip = {{ tooltip = mdr_mer_no_vote_tt NOT = {{ mdr_mer_vote_running = yes }} }}
+                custom_trigger_tooltip = {{ tooltip = mdr_mer_back_cd_tt NOT = {{ has_country_flag = mdr_mer_ex_cd }} }} }} }}
         effects = {{
             {tabs}
             mdr_mer_leave_click = {{ set_country_flag = mdr_mer_leave_ask mdr_mer_touch = yes }}
             mdr_mer_leave2_click = {{ clr_country_flag = mdr_mer_leave_ask mdr_mer_leave = yes }}
+            mdr_mer_back_ask_click = {{ mdr_mer_ask_back = yes }}
         }}
     }}
     mdr_mer_offices_gui = {{ window_name = mdr_mer_tab1 {sub(1)}
@@ -1167,7 +1212,7 @@ def interface():
     main += btn("mdr_mer_map_btn_en", 545, 21, "MDR_MER_LIST_EN", "MDR_MER_LIST_EN_TT", "GFX_tiled_window_transparent", extra=f'size = {{ x = 28 y = 22 }} web_link = "{LINK.format("en")}"')
     for n in range(1, 6):
         main += btn(f"mdr_mer_tab_{n}", 15 + (n - 1) * 125, 105, f"MDR_MER_TAB_{n}", f"MDR_MER_TAB_{n}_TT", font="hoi_18mbs")
-    main += btn("mdr_mer_leave", 18, 600, "MDR_MER_LEAVE", "MDR_MER_LEAVE_TT") + btn("mdr_mer_leave2", 18, 600, "MDR_MER_LEAVE2", "MDR_MER_LEAVE_TT")
+    main += btn("mdr_mer_leave", 18, 600, "MDR_MER_LEAVE", "MDR_MER_LEAVE_TT") + btn("mdr_mer_leave2", 18, 600, "MDR_MER_LEAVE2", "MDR_MER_LEAVE_TT") + btn("mdr_mer_back_ask", 18, 600, "MDR_MER_BACK_ASK", "MDR_MER_BACK_ASK_TT")
     main += txt("mdr_mer_foot", 160, 612, 480, "MDR_MER_LAWS_N", align="right")
     o.append(win("mdr_mer_window", main))       # a page of mdr_org_window (make_orgs.py), that has the background, the close button and the dragging
     # tab 1: offices, 3 x 3 on the grid of the European Union window

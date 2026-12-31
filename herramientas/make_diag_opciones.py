@@ -66,6 +66,8 @@ for p in sorted((ROOT / "events").glob("mdr_*events.txt")):
             pre = " ".join(f"{a} = {{ save_event_target_as = {x} }}" for x, a in zip(need, [z for z in ("USA", "FRA", "ENG", "CHI", "JAP") if z != who]))
             if name == "disaster":   # its effects read the victim, not the event
                 pre += " BAN = { save_event_target_as = mdr_disaster_victim }"
+            if name == "aid":        # its windows read who and how much from variables
+                pre += " set_variable = { mdr_aid_to = FRA.id } set_variable = { mdr_aid_from = FRA.id } set_variable = { mdr_aid_kind = 1 } set_variable = { mdr_aid_amt = 0.13 } set_variable = { mdr_aid_gift = 0.13 } set_variable = { mdr_aid_lend = 0.13 } set_variable = { mdr_aid_ask = 0.13 }"
             run = f'log = "MDR OPCION {key}" {pre} {body}'
             if trig:
                 run = f'if = {{ limit = {{ {trig} }} {run} }} else = {{ log = "MDR OPCION {key} no corresponde" }}'

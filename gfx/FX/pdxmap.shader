@@ -175,6 +175,7 @@ VertexStruct VS_OUTPUT_TERRAIN
 	float4 vShadowProj		: TEXCOORD3;
 	float4 vScreenCoord		: TEXCOORD4;
 	float3 vMdrSpread		: TEXCOORD5; // Realpolitik: globe, MdrGlobeSpreadShare, the width of uv2 and the arc from the camera's column
+	float3 vMdrGlobe		: TEXCOORD6; // where the globe puts it: a long calculation, too much for every pixel
 };
 
 
@@ -198,11 +199,11 @@ VertexShader =
 
 			// Realpolitik: globe, the mesh spreads to cover what the game does not draw
 			float vMdrShare = MdrGlobeSpreadShare();
-			float vMdrWidth = MdrGlobeSpreadWidth( vMdrShare );
+			float3 vMdrSize = MdrGlobeSpread( vMdrShare );
 			float vMdrArc = MdrGlobeArc( pos.x );
-			VertexOut.vMdrSpread = float3( vMdrShare, MAP_POW2_X, vMdrArc * vMdrWidth );
-			pos.x += vMdrArc * ( vMdrWidth - 1.0f );
-			pos.y = MdrGlobeSpreadZ( pos.y, vMdrShare );
+			VertexOut.vMdrSpread = float3( vMdrShare, MAP_POW2_X, vMdrArc * vMdrSize.x );
+			pos.x += vMdrArc * ( vMdrSize.x - 1.0f );
+			pos.y = MdrGlobeSpreadZ( pos.y, vMdrSize );
 
 			VertexOut.uv = float2( ( pos.x + 0.5f ) / MAP_SIZE_X,  ( pos.y + 0.5f ) / MAP_SIZE_Y );
 			VertexOut.uv2.x = ( pos.x + 0.5f ) / MAP_SIZE_X;
@@ -214,7 +215,8 @@ VertexShader =
 			vHeight = lerp( vHeight, MDR_GLOBE_SPREAD_LEVEL, saturate( VertexOut.vMdrSpread.x / 0.15f ) ); // Realpolitik: globe, the height comes with the vertex and no longer matches once it moves
 
 			VertexOut.prepos = float3( pos.x, vHeight, pos.y );
-			VertexOut.position = mul( ViewProjectionMatrix, float4( MdrGlobeRoll( VertexOut.prepos, VertexOut.vMdrSpread.z ), 1.0f ) ); // Realpolitik: globe
+			VertexOut.vMdrGlobe = MdrGlobeRoll( VertexOut.prepos, VertexOut.vMdrSpread.z ); // Realpolitik: globe
+			VertexOut.position = mul( ViewProjectionMatrix, float4( VertexOut.vMdrGlobe, 1.0f ) );
 			VertexOut.position.z = min( VertexOut.position.z, VertexOut.position.w * 0.9999f ); // Realpolitik: globe, the far side of the sphere must not be cut by the far plane
 			
 			VertexOut.vShadowProj = mul( ShadowMapTextureMatrix, float4( VertexOut.prepos, 1.0f ) );
@@ -250,6 +252,12 @@ PixelShader =
 				Input.uv2.x -= vMdrWrap * Input.vMdrSpread.y;
 				Input.prepos.x -= vMdrWrap * MAP_SIZE_X;
 			}
+			// Realpolitik: the textures repeat, so the Arctic's last row mixed with Antarctica's white: a pale line along the map's edge
+			float vMdrMargin = min( max( 1.5f, fwidth( Input.prepos.z ) * 1.5f ), 30.0f );
+			float vMdrInside = clamp( Input.prepos.z, vMdrMargin, MAP_SIZE_Y - vMdrMargin ) - Input.prepos.z;
+			Input.uv.y += vMdrInside / MAP_SIZE_Y;
+			Input.uv2.y -= vMdrInside / MAP_SIZE_Y * MAP_POW2_Y;
+			Input.prepos.z += vMdrInside;
 
 			float2 vOffsets = float2( -0.5f / MAP_SIZE_X, -0.5f / MAP_SIZE_Y );
 			
@@ -342,7 +350,20 @@ PixelShader =
 							
 			// Realpolitik: globe, the terrain paints the sea
 			float vGlobeSea = MdrGlobeSea( TerrainColor.b - TerrainColor.r ); // not the height: it stops matching once the mesh spreads
-			diffuse.rgb = lerp( diffuse.rgb, MDR_GLOBE_SEA_COLOR, vGlobeSea );
+			if( vGlobeSea > 0.0f )
+			{
+				// Lighter next to the coast: the share of land among eight points around, by turns 7 and 17 pixels of the map away.
+				float2 vMdrPixel = float2( Input.vMdrSpread.y / MAP_SIZE_X, MAP_POW2_Y / MAP_SIZE_Y );
+				float vMdrCoast = 0.0f;
+				for( int i = 0; i < 8; ++i )
+				{
+					float vMdrA = i * 0.785398f;
+					float2 vMdrAt = Input.uv2 + float2( cos( vMdrA ), sin( vMdrA ) ) * vMdrPixel * ( i % 2 == 0 ? 7.0f : 17.0f );
+					float3 vMdrNear = tex2Dlod( TerrainColorTint, float4( vMdrAt, 0.0f, 0.0f ) ).rgb;
+					vMdrCoast += 1.0f - saturate( ( vMdrNear.b - vMdrNear.r - MDR_GLOBE_SEA_BLUE ) * 20.0f );
+				}
+				diffuse.rgb = lerp( diffuse.rgb, lerp( MDR_GLOBE_SEA_COLOR, MDR_GLOBE_SEA_SHALLOW, saturate( vMdrCoast / 4.6f ) ), vGlobeSea );
+			}
 			normal = normalize( lerp( normal, float3( 0.0f, 1.0f, 0.0f ), vGlobeSea ) );
 			vSpec *= 1.0f - vGlobeSea;
 			vSnowAlpha = lerp( vSnowAlpha, 1.0f, vGlobeSea );
@@ -423,8 +444,13 @@ PixelShader =
 			vOut = ApplyDistanceFog( vOut, Input.prepos );
 		#endif
 			
+			float vMdrBend = MdrGlobeBend(); // Realpolitik: globe
 			vOut = DayNightWithBlend( vOut, vGlobeNormal, lerp(BORDER_NIGHT_DESATURATION_MAX, 1.0f, vBloomAlpha) );
-			vOut = lerp( vOut, MDR_GLOBE_AIR_COLOR, MdrGlobeAtmosphere( Input.prepos ) ); // Realpolitik: globe
+			if( vMdrBend > 0.0f ) // Realpolitik: globe, the sun on the sea and the air over everything
+			{
+				vOut += float3( 1.0f, 0.91f, 0.77f ) * MDR_GLOBE_GLINT * vGlobeSea * MdrGlobeGlint( Input.vMdrGlobe );
+				vOut = lerp( vOut, MDR_GLOBE_AIR_COLOR, MdrGlobeAtmosphere( Input.vMdrGlobe ) );
+			}
 			
 			DebugReturn(vOut, lightingProperties, fShadowTerm);
 

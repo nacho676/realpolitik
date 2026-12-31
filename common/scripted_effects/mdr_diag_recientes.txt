@@ -448,6 +448,422 @@ mdr_dq_daily = {
 		else = { log = "MDR DIAG INFO Recientes: no existe CUB, prueba salteada [GetDateText]" }
 	}
 	if = {
+		limit = { check_variable = { global.mdr_diag_days = 12 } }
+		if = {
+			limit = { country_exists = ARG }
+			ARG = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_arg_river = yes
+				if = {
+					limit = { has_idea = mdr_cds_arg_river }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision arg_river de ARG: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision arg_river de ARG: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe ARG, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = ARG }
+			ARG = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_arg_mile = yes
+				if = {
+					limit = { has_idea = mdr_cds_arg_mile }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision arg_mile de ARG: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision arg_mile de ARG: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe ARG, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = ARG }
+			ARG = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_arg_dengue = yes
+				if = {
+					limit = { has_idea = mdr_cds_arg_dengue }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision arg_dengue de ARG: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision arg_dengue de ARG: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe ARG, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = MON }
+			MON = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_mon_coal = yes
+				if = {
+					limit = { has_idea = mdr_cds_mon_coal }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision mon_coal de MON: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision mon_coal de MON: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe MON, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = MON }
+			MON = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_mon_fuel = yes
+				if = {
+					limit = { has_idea = mdr_cds_mon_fuel }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision mon_fuel de MON: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision mon_fuel de MON: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe MON, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = MON }
+			MON = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_mon_corridor = yes
+				if = {
+					limit = { has_idea = mdr_cds_mon_corridor }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision mon_corridor de MON: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision mon_corridor de MON: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe MON, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = PAK }
+			PAK = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_pak_polio = yes
+				if = {
+					limit = { NOT = { check_variable = { treasury = mdr_dq_t } } }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision pak_polio de PAK: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision pak_polio de PAK: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe PAK, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = PAK }
+			PAK = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_pak_hawala = yes
+				if = {
+					limit = { NOT = { check_variable = { treasury = mdr_dq_t } } }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision pak_hawala de PAK: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision pak_hawala de PAK: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe PAK, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = PAK }
+			PAK = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_pak_donors = yes
+				if = {
+					limit = { NOT = { check_variable = { treasury = mdr_dq_t } } }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision pak_donors de PAK: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision pak_donors de PAK: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe PAK, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = MEX }
+			MEX = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_mex_sargassum = yes
+				if = {
+					limit = { has_idea = mdr_cds_mex_sargassum }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision mex_sargassum de MEX: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision mex_sargassum de MEX: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe MEX, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = MEX }
+			MEX = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_mex_screwworm = yes
+				if = {
+					limit = { has_idea = mdr_cds_mex_screwworm }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision mex_screwworm de MEX: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision mex_screwworm de MEX: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe MEX, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = MEX }
+			MEX = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_mex_monterrey = yes
+				if = {
+					limit = { has_idea = mdr_cds_mex_monterrey has_idea = mdr_cds_mex_dry_fields }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision mex_monterrey de MEX: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision mex_monterrey de MEX: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe MEX, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = TAI }
+			TAI = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_tai_fruit = yes
+				if = {
+					limit = { NOT = { check_variable = { treasury = mdr_dq_t } } }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision tai_fruit de TAI: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision tai_fruit de TAI: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe TAI, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = TAI }
+			TAI = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_tai_spies = yes
+				if = {
+					limit = { has_idea = mdr_cds_tai_spies }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision tai_spies de TAI: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision tai_spies de TAI: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe TAI, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = TAI }
+			TAI = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_tai_power = yes
+				if = {
+					limit = { has_idea = mdr_cds_tai_power }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision tai_power de TAI: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision tai_power de TAI: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe TAI, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = SAF }
+			SAF = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_saf_diesel = yes
+				if = {
+					limit = { has_idea = mdr_cds_saf_diesel }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision saf_diesel de SAF: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision saf_diesel de SAF: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe SAF, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = SAF }
+			SAF = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_saf_cables = yes
+				if = {
+					limit = { has_idea = mdr_cds_saf_cables }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision saf_cables de SAF: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision saf_cables de SAF: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe SAF, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = SAF }
+			SAF = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_saf_grey = yes
+				if = {
+					limit = { NOT = { check_variable = { treasury = mdr_dq_t } } }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision saf_grey de SAF: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision saf_grey de SAF: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe SAF, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = VIE }
+			VIE = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_vie_salt = yes
+				if = {
+					limit = { has_idea = mdr_cds_vie_salt has_idea = mdr_cds_vie_shrimp }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision vie_salt de VIE: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision vie_salt de VIE: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe VIE, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = VIE }
+			VIE = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_vie_ration = yes
+				if = {
+					limit = { has_idea = mdr_cds_vie_ration }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision vie_ration de VIE: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision vie_ration de VIE: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe VIE, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = VIE }
+			VIE = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_vie_sign = yes
+				if = {
+					limit = { has_idea = mdr_cds_vie_sign }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision vie_sign de VIE: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision vie_sign de VIE: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe VIE, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = PHI }
+			PHI = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_phi_ofw = yes
+				if = {
+					limit = { has_idea = mdr_cds_phi_ofw }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision phi_ofw de PHI: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision phi_ofw de PHI: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe PHI, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = PHI }
+			PHI = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_phi_swine = yes
+				if = {
+					limit = { has_idea = mdr_cds_phi_swine }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision phi_swine de PHI: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision phi_swine de PHI: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe PHI, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = PHI }
+			PHI = {
+				set_temp_variable = { mdr_dq_t = treasury }
+				mdr_cd_fx_phi_barges = yes
+				if = {
+					limit = { has_idea = mdr_cds_phi_barges }
+					add_to_variable = { global.mdr_dq_ok = 1 }
+					log = "MDR DIAG OK Recientes: decision phi_barges de PHI: se aplica [GetDateText]"
+				}
+				else = {
+					add_to_variable = { global.mdr_dq_bad = 1 }
+					log = "MDR DIAG FALLA Recientes: decision phi_barges de PHI: se aplica [GetDateText]"
+				}
+			}
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe PHI, prueba salteada [GetDateText]" }
+		if = {
+			limit = { country_exists = SAF }
+			SAF = { set_temp_variable = { mdr_dq_t = treasury } mdr_cd_fx_saf_grey_end = yes }
+		}
+		else = { log = "MDR DIAG INFO Recientes: no existe SAF, prueba salteada [GetDateText]" }
+	}
+	if = {
 		limit = { check_variable = { global.mdr_diag_days = 14 } }
 		if = {
 			limit = { country_exists = IRQ }
@@ -933,7 +1349,7 @@ mdr_dq_russia = {
 			if = {
 				limit = { country_exists = RAJ }
 				if = {
-					limit = { RAJ = { NOT = { has_faction_template = faction_template_brics } } }
+					limit = { RAJ = { is_faction_leader = no } }
 					add_to_variable = { global.mdr_dq_ok = 1 }
 					log = "MDR DIAG OK Rusia: los BRICS no son una faccion [GetDateText]"
 				}

@@ -2,7 +2,7 @@
 
 Writes: common/scripted_effects/mdr_worldnews.txt, common/scripted_triggers/mdr_worldnews_triggers.txt, events/mdr_worldnews_events.txt,
 common/on_actions/mdr_worldnews_on_actions.txt, common/scripted_localisation/mdr_worldnews_loc.txt,
-common/game_rules/mdr_worldnews_rules.txt and the texts. Company names come from make_mnc.py: run this after it.
+the texts (the rule itself is in common/game_rules/mdr_game_rules.txt). Company names come from make_mnc.py: run this after it.
 
 One entry, mdr_wn_report. The other systems call the small wrappers (mdr_wn_debt, mdr_wn_nationalized, ...) with one line each:
 make_debt.py, make_mnc.py, mdr_reprisals.txt, mdr_swift.txt, mdr_sanctions.txt, mdr_mongolia.txt.
@@ -18,7 +18,7 @@ WAIT_DAYS = 5        # the most important of what arrives in these days is the o
 BIG, HUGE = 930, 1900  # gdp_total (billions): large economy; so large that its crises are news for everybody
 
 A, B = "[mdr_wn_a.GetName]", "[mdr_wn_b.GetName]"
-CO, NUM = "[Root.mdr_wn_co_name]", "[?Root.mdr_wn_num|0]"
+CO, NUM, RANK = "[Root.mdr_wn_co_name]", "[?Root.mdr_wn_num|0]", "[Root.mdr_wn_rank_name]"
 
 # type: (weight, a crisis of a very large country is news for everybody, picture, title (es, en), three texts (es, en))
 NEWS = {
@@ -85,14 +85,31 @@ NEWS = {
          f"{A} regains access to the chips and advanced machinery that {B} had been denying it."),
         (f"Se levanta el embargo: los proveedores de {B} ya pueden tomar pedidos de {A}.",
          f"The embargo is lifted: suppliers in {B} can take orders from {A} again.")]),
+    10: (5, True, "GFX_news_press_conference", (f"{A} sube de rango", f"{A} rises"), [
+        (f"Nadie lo anunció, pero el trato ya cambió: {A} es ahora {RANK}.",
+         f"Nobody announced it, but it is already being treated differently: {A} is now {RANK}."),
+        (f"En las cumbres, a {A} le cambiaron el lugar en la mesa. Para los analistas ya es {RANK}.",
+         f"At summits {A} has been given another seat at the table. Analysts now count it as {RANK}."),
+        (f"El peso de {A} en la economía mundial ya es el de {RANK}.",
+         f"The weight of {A} in the world economy makes it {RANK}.")]),
+    11: (5, True, "GFX_news_market_crash", (f"{A} pierde peso en el mundo", f"{A} loses weight in the world"), [
+        (f"{A} ya no pesa lo que pesaba. Para los analistas ahora es {RANK}.",
+         f"{A} does not weigh what it used to. Analysts now count it as {RANK}."),
+        (f"Fue lento y nadie quiso decirlo primero: {A} hoy es {RANK}.",
+         f"It was slow, and nobody wanted to say it first: today {A} is {RANK}."),
+        (f"Las embajadas en {A} reciben menos personal y menos visitas. Hoy es {RANK}.",
+         f"Embassies in {A} are getting fewer staff and fewer visits. Today it is {RANK}.")]),
 }
 # Fixtures of the diagnostic control: (subject, other party) per type.
 FIX = {1: ("ARG", None), 2: ("ARG", None), 3: ("ARG", None), 4: ("VEN", "USA"), 5: ("ARG", "SPR"),
-       6: ("VEN", "USA"), 7: ("PER", "USA"), 8: ("PER", "USA"), 9: ("SOV", "USA")}
+       6: ("VEN", "USA"), 7: ("PER", "USA"), 8: ("PER", "USA"), 9: ("SOV", "USA"),
+       10: ("CHI", None), 11: ("SOV", None)}
 
 
 # What is at stake, added to every wording of the type.
 STAKES = {
+    10: ("Sus vecinos van a consultar antes de decidir, y sus rivales van a mirar qué compra su ejército.", "Its neighbours will consult it before deciding, and its rivals will watch what its army buys."),
+    11: ("Sus aliados empiezan a buscar otras garantías, y sus rivales, a probar hasta dónde llega.", "Its allies are starting to look for other guarantees, and its rivals to test how far it reaches."),
     1: ("Si nadie presta, quedan dos caminos: un recorte brutal o dejar de pagar.", "If nobody lends, two roads remain: brutal cuts or default."),
     2: ("El país queda fuera del crédito por años, y sus bancos y sus socios cargan con las pérdidas.", "The country is shut out of credit for years, and its banks and partners bear the losses."),
     3: ("Vuelve a haber margen para gastar, pero los acreedores no olvidan rápido.", "There is room to spend again, but creditors do not forget quickly."),
@@ -192,7 +209,7 @@ def effects():
             set_variable = {{ mdr_wn_ok = 1 }}
         }}
         if = {{ limit = {{ check_variable = {{ mdr_wn_oth > 0 }} }} var:mdr_wn_oth = {{ save_event_target_as = mdr_wn_b }} }}
-        else_if = {{ limit = {{ check_variable = {{ mdr_wn_type > 3 }} }} set_variable = {{ mdr_wn_ok = 0 }} }}
+        else_if = {{ limit = {{ check_variable = {{ mdr_wn_type > 3 }} check_variable = {{ mdr_wn_type < 10 }} }} set_variable = {{ mdr_wn_ok = 0 }} }}
         if = {{ limit = {{ check_variable = {{ mdr_wn_type > 3 }} check_variable = {{ mdr_wn_type < 7 }} OR = {{ check_variable = {{ mdr_wn_co < 1 }} check_variable = {{ mdr_wn_co > {len(COMPANIES)} }} }} }} set_variable = {{ mdr_wn_ok = 0 }} }}
         random_list = {{ 1 = {{ set_variable = {{ mdr_wn_var = 0 }} }} 1 = {{ set_variable = {{ mdr_wn_var = 1 }} }} 1 = {{ set_variable = {{ mdr_wn_var = 2 }} }} }}
     }}
@@ -269,6 +286,38 @@ def effects():
     mdr_wn_sec_lifted = {{ set_temp_variable = {{ mdr_wn_in_type = 8 }} set_temp_variable = {{ mdr_wn_in_other = mdr_sec_imposer }} mdr_wn_lifted = yes }}
     mdr_wn_te_lifted = {{ set_temp_variable = {{ mdr_wn_in_type = 9 }} set_temp_variable = {{ mdr_wn_in_other = mdr_te_imposer }} mdr_wn_lifted = yes }}
 
+    # Country scope, monthly (mdr_on_actions.txt). Millennium Dawn's rank (power_ranking_name_var, worked out every quarter) as steps: 4 superpower,
+    # 3 great, 2 large, 1 the rest. A change counts when it has lasted four months, so a country on the edge does not go up and down in the news.
+    mdr_rank_monthly = {{
+        if = {{ limit = {{ has_variable = power_ranking_name_var }}
+            set_temp_variable = {{ mdr_rk = 1 }}
+            if = {{ limit = {{ check_variable = {{ power_ranking_name_var = 2 }} }} set_temp_variable = {{ mdr_rk = 4 }} }}
+            else_if = {{ limit = {{ check_variable = {{ power_ranking_name_var = 3 }} }} set_temp_variable = {{ mdr_rk = 3 }} }}
+            else_if = {{ limit = {{ check_variable = {{ power_ranking_name_var = 4 }} }} set_temp_variable = {{ mdr_rk = 2 }} }}
+            if = {{ limit = {{ NOT = {{ has_variable = mdr_rank_told }} }} set_variable = {{ mdr_rank_told = mdr_rk }} }}
+            else_if = {{ limit = {{ NOT = {{ check_variable = {{ mdr_rank_told = mdr_rk }} }} }}
+                add_to_variable = {{ mdr_rank_wait = 1 }}
+                if = {{ limit = {{ check_variable = {{ mdr_rank_wait > 3 }} }}
+                    set_temp_variable = {{ mdr_wn_in_type = 11 }}
+                    if = {{ limit = {{ check_variable = {{ mdr_rk > mdr_rank_told }} }} set_temp_variable = {{ mdr_wn_in_type = 10 }} }}
+                    set_variable = {{ mdr_rank_told = mdr_rk }}
+                    set_variable = {{ mdr_rank_wait = 0 }}
+                    set_temp_variable = {{ mdr_wn_in_other = 0 }}
+                    set_temp_variable = {{ mdr_wn_in_co = 0 }}
+                    set_temp_variable = {{ mdr_wn_in_num = mdr_rk }}
+                    # A player's own country is told directly.
+                    if = {{ limit = {{ is_ai = no mdr_wn_on = yes }}
+                        set_variable = {{ mdr_wn_num = mdr_rk }}
+                        if = {{ limit = {{ check_variable = {{ mdr_wn_in_type = 10 }} }} country_event = {{ id = mdr_wn.30 }} }}
+                        else = {{ country_event = {{ id = mdr_wn.31 }} }}
+                    }}
+                    mdr_wn_report = yes
+                }}
+            }}
+            else = {{ set_variable = {{ mdr_rank_wait = 0 }} }}
+        }}
+    }}
+
     # Diagnostic control, player scope: one news of each type is put together, nothing is shown.
     mdr_wn_check = {{
         {control}
@@ -290,6 +339,8 @@ def events():
         eid = f"mdr_wn.{10 + t}"
         descs = " ".join(f"desc = {{ text = {eid}.d{i} trigger = {{ check_variable = {{ mdr_wn_var = {i} }} }} }}" for i in range(len(texts)))
         out.append(f"news_event = {{ id = {eid} title = {eid}.t {descs} picture = {pic} is_triggered_only = yes option = {{ name = {eid}.a }} }}")
+    for n in (30, 31):
+        out.append(f"country_event = {{ id = mdr_wn.{n} title = mdr_wn.{n}.t desc = mdr_wn.{n}.d picture = {'GFX_politics_talks' if n == 30 else 'GFX_politics_demands'} is_triggered_only = yes option = {{ name = mdr_wn.{n}.a }} }}")
     return "add_namespace = mdr_wn\n" + "\n".join(out)
 
 
@@ -305,20 +356,20 @@ def main():
     } } }""")
     names = " ".join(f"text = {{ trigger = {{ check_variable = {{ mdr_wn_co = {i} }} }} localization_key = mdr_wn_co_{i} }}" for i in range(1, len(COMPANIES) + 1))
     m.write("common/scripted_localisation/mdr_worldnews_loc.txt",
-            f"defined_text = {{ name = mdr_wn_co_name {names} text = {{ localization_key = mdr_wn_co_0 }} }}")
-    m.write("common/game_rules/mdr_worldnews_rules.txt", """mdr_rule_worldnews = {
-        name = "MDR_RULE_WORLDNEWS"
-        group = "MDR_RULES"
-        icon = "GFX_production_licenses"
-        default = { name = enabled text = "MDR_RULE_WORLDNEWS_ON" desc = "MDR_RULE_WORLDNEWS_ON_DESC" }
-        option = { name = disabled text = "MDR_RULE_WORLDNEWS_OFF" desc = "MDR_RULE_WORLDNEWS_OFF_DESC" allow_achievements = yes }
-    }""")
-
+            f"defined_text = {{ name = mdr_wn_co_name {names} text = {{ localization_key = mdr_wn_co_0 }} }} "
+            "defined_text = { name = mdr_wn_rank_name " + " ".join(f"text = {{ trigger = {{ check_variable = {{ mdr_wn_num = {i} }} }} localization_key = mdr_wn_rank_{i} }}" for i in (4, 3, 2)) + " text = { localization_key = mdr_wn_rank_1 } }")
+    for i, es, en in ((4, "una superpotencia", "a superpower"), (3, "una gran potencia", "a great power"), (2, "una potencia grande", "a large power"), (1, "un país de peso menor", "a country of lesser weight")):
+        m.loc(f"mdr_wn_rank_{i}", es, en)
+    own = "[Root.mdr_wn_rank_name]"
+    m.loc("mdr_wn.30.t", "Otro lugar en la mesa", "Another Seat at the Table")
+    m.loc("mdr_wn.30.d", f"Hace meses que nos llaman antes de anunciar las cosas. Los demás gobiernos ya nos tratan como a {own}.", f"For months now they have been calling us before announcing things. Other governments already treat us as {own}.")
+    m.loc("mdr_wn.30.a", "Ya era hora.", "About time.")
+    m.loc("mdr_wn.31.t", "Nadie avisó", "Nobody Told Us")
+    m.loc("mdr_wn.31.d", f"Nos enteramos de la reunión por los diarios. Para los demás gobiernos, hoy somos {own}.", f"We found out about the meeting from the papers. To other governments, today we are {own}.")
+    m.loc("mdr_wn.31.a", "Que se guarden la silla.", "They can keep the chair.")
     m.loc("MDR_RULE_WORLDNEWS", "Noticias del mundo", "World news")
     m.loc("MDR_RULE_WORLDNEWS_ON", "Activadas", "Enabled")
-    m.loc("MDR_RULE_WORLDNEWS_ON_DESC",
-          f"Noticias breves sobre crisis de deuda, nacionalizaciones y sanciones levantadas en países que te importan. Como mucho una cada {CAP_DAYS} días.",
-          f"Short news about debt crises, nationalisations and lifted sanctions in countries that matter to you. At most one every {CAP_DAYS} days.")
+    m.loc("MDR_RULE_WORLDNEWS_ON_DESC", "Noticias breves sobre deudas, nacionalizaciones y sanciones en países que te importan.", "Short news about debts, nationalisations and sanctions in countries that matter to you.")
     m.loc("MDR_RULE_WORLDNEWS_OFF", "Desactivadas", "Disabled")
     m.loc("MDR_RULE_WORLDNEWS_OFF_DESC", "No llegan estas noticias.", "These news items are not shown.")
     m.loc("mdr_wn_co_0", "una empresa extranjera", "a foreign company")
@@ -326,7 +377,8 @@ def main():
         m.loc(f"mdr_wn_co_{i}", c[1], c[1])
     closers = {1: ("Malas noticias", "Bad news"), 2: ("Se veía venir", "It was coming"), 3: ("Menos mal", "Just as well"),
                4: ("Tomamos nota", "Noted"), 5: ("Esto recién empieza", "This is only the beginning"), 6: ("Fuerte", "Heavy-handed"),
-               7: ("Vuelven los negocios", "Back to business"), 8: ("Cambian los vientos", "The wind has changed"), 9: ("Interesante", "Interesting")}
+               7: ("Vuelven los negocios", "Back to business"), 8: ("Cambian los vientos", "The wind has changed"), 9: ("Interesante", "Interesting"),
+               10: ("Habrá que acostumbrarse", "We will have to get used to it"), 11: ("Todo pasa", "Everything passes")}
     for t, (_w, _wide, pic, title, texts) in NEWS.items():
         eid = f"mdr_wn.{10 + t}"
         m.used.add(pic)

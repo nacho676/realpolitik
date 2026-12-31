@@ -225,7 +225,13 @@ class Org:
         }
         @_has_office = { OR = { <<offices>> } }
         @_candidate = { exists = yes is_subject = no <<cands>> NOT = { <<member>> } NOT = { has_country_flag = @_declined } NOT = { has_country_flag = @_suspended } }
-        """, member=D.MEMBER, susp="NOT = { has_country_flag = @_suspended }" if D.SUSP else "",
+        # It was in and is out: it left, Millennium Dawn took it out, or it is suspended. These may ask to come back.
+        @_was_member = { OR = { has_country_flag = @_ex <<was_susp>> } NOT = { @_member = yes } }
+        # A suspended one, only once the cause is over.
+        @_may_ask = { <<cause>> }
+        """, was_susp="has_country_flag = %s_suspended" % o.K if D.SUSP else "",
+            cause="OR = { NOT = { has_country_flag = %s_suspended } AND = { %s } }" % (o.K, D.SUSP["back"]) if D.SUSP else "always = yes",
+            member=D.MEMBER, susp="NOT = { has_country_flag = @_suspended }" if D.SUSP else "",
             breach="custom_trigger_tooltip = { tooltip = mdr_org_breach_tt check_variable = { @_b < 7 } }" if D.BREACH else "NOT = { has_country_flag = @_defaulted }",
             offices=" ".join(f"check_variable = {{ global.@_off_{i} = THIS.id }}" for i in o.offs), cands=tag_or(D.CANDS))
         if not D.SUSP:
@@ -406,6 +412,8 @@ class Org:
                     @_init_country = yes
                     <<back_in>>
                     clr_country_flag = @_declined
+                    clr_country_flag = @_ex
+                    clr_country_flag = @_left_for_good
                     if = { limit = { NOT = { has_dynamic_modifier = { modifier = @_modifier } } } add_dynamic_modifier = { modifier = @_modifier } }
                 }
             }
@@ -414,6 +422,7 @@ class Org:
                     remove_from_array = { array = global.@_mem value = THIS }
                     @_drop_perks = yes
                     <<auto>>
+                    if = { limit = { exists = yes <<not_susp>> } set_country_flag = @_ex }
                 }
             }
             @_shares = yes
@@ -601,7 +610,13 @@ class Org:
                 set_temp_variable = { @_v = global.@_vote }
                 set_variable = { global.@_vote = 0 }
                 if = { limit = { has_global_flag = @_last_passed } @_enact = yes }
-                else = { @_reject = yes }
+                else = {
+                    @_reject = yes
+                    # Who asked to come back is not a member: it gets the answer here.
+                    if = { limit = { check_variable = { @_v > 90 } check_variable = { @_v < 93 } }
+                        var:global.@_target = { if = { limit = { is_ai = no @_was_member = yes } country_event = { id = @.3 } } }
+                    }
+                }
                 log = "[GetDateText]: MDR ORG <<file>> vote [?global.@_last] closed: yes [?global.@_last_yes], no [?global.@_last_no]"
                 for_each_scope_loop = { array = global.@_mem if = { limit = { is_ai = no } country_event = { id = @.3 } } }
                 clear_array = global.@_yes
@@ -637,12 +652,23 @@ class Org:
             @_touch = yes
             log = "[GetDateText]: [THIS.GetName]: MDR ORG <<file>>: new member"
         }
-        # Leaving for good.
+        # Former or suspended member: asks to come back. It is voted like any admission; if nobody is left, it walks in.
+        @_ask_back = {
+            add_political_power = -75
+            set_country_flag = { flag = @_ex_cd days = 180 value = 1 }
+            clr_country_flag = @_declined
+            set_variable = { global.@_target = THIS.id }
+            <<ask>>
+            @_touch = yes
+        }
+        # Leaving. The way back is @_ask_back.
         @_leave = {
             add_political_power = -100
             add_stability = -0.031
             for_each_scope_loop = { array = global.@_mem if = { limit = { NOT = { tag = ROOT } } add_opinion_modifier = { target = ROOT modifier = mdr_org_insulted } set_temp_variable = { @_add = -2 } @_c_add = yes } }
             <<leave>>
+            set_country_flag = @_ex
+            set_country_flag = { flag = @_ex_cd days = 180 value = 1 }
             random_scope_in_array = { array = global.@_mem limit = { NOT = { tag = ROOT } } news_event = { id = @.6 days = 1 } }
             @_sync = yes
             @_touch = yes
@@ -702,7 +728,9 @@ class Org:
         for a, b in (("lean", chain("@_v", lean)), ("ai90", ai90), ("en90", en90), ("joins_vote", joins_vote), ("rule", o.rule_block()), ("leave_off", leave_off),
                      ("rej", chain("@_v", [(i, f"set_global_flag = {{ flag = @_rej_{i} days = 730 value = 1 }}") for i in IDS if LAWS[i]["hist"] != "start"])
                       + ("if = { limit = { check_variable = { @_v = 92 } } " + chain("global.@_target", [(tg + ".id", f"set_global_flag = {{ flag = @_rejt_{tg} days = 730 value = 1 }}") for tg in sorted({j[1] for j in D.JOINS})]) + " }" if D.JOINS else "")),
-                     ("enact", chain("@_v", enact)), ("repeal", chain("@_v", repeal)), ("join", D.JOIN), ("leave", ("set_country_flag = @_left_for_good " if auto else "") + D.LEAVE), ("file", D.FILE),
+                     ("enact", chain("@_v", enact)), ("repeal", chain("@_v", repeal)), ("join", D.JOIN),
+                     ("ask", "if = { limit = { check_variable = { global.@_mem^num < 1 } } @_admit = yes }\n" + ("else_if = { limit = { has_country_flag = @_suspended } set_temp_variable = { @_id = 91 } @_open_vote = yes }\n" if D.SUSP else "") + "else = { set_temp_variable = { @_id = 92 } @_open_vote = yes }"),
+                     ("not_susp", "NOT = { has_country_flag = @_suspended }" if D.SUSP else ""), ("leave", ("set_country_flag = @_left_for_good " if auto else "") + D.LEAVE), ("file", D.FILE),
                      ("big", ("if = { limit = { OR = { " + " ".join(f"check_variable = {{ @_v = {i} }}" for i in big) + " } } random_scope_in_array = { array = global.@_mem news_event = { id = @.4 days = 1 } } }") if big else "")):
             t = t.replace(f"<<{a}>>", str(b))
 
@@ -887,6 +915,14 @@ class Org:
         @_ai_table = {
             set_temp_variable = { @_id = 0 }
             <<ai_susp>>
+            # An AI that left or was taken out asks to come back about once a year, unless its government does not believe in this.
+            for_each_scope_loop = { array = global.@_ever
+                if = { limit = { check_variable = { @_id = 0 } exists = yes is_ai = yes has_country_flag = @_ex NOT = { @_member = yes } NOT = { has_country_flag = @_ex_cd } NOT = { has_country_flag = @_declined } is_subject = no has_war = no check_variable = { @_c > 39 } }
+                    set_country_flag = { flag = @_ex_cd days = 410 value = 1 }
+                    set_variable = { global.@_target = THIS.id }
+                    set_temp_variable = { @_id = 92 }
+                }
+            }
             if = { limit = { <<hist>> }
                 <<hist_joins>>
                 <<hist_laws>>
@@ -1159,7 +1195,7 @@ class Org:
             "LAWS_N": "Normas vigentes: §Y[?global.@_laws^num|0]§!|Decisions in force: §Y[?global.@_laws^num|0]§!",
             "C_BP_TT": "Campaña en todos los países {of}: entre 1 y 5 puntos más. Cuesta 91 de poder político; una cada 270 días. Los gobiernos desconfiados se molestan.|Campaign in every country {of}: 1 to 5 points more. Costs 91 political power; one every 270 days. Wary governments take offence.",
             "C_BM_TT": "Campaña en contra en todos los países {of}: entre 1 y 5 puntos menos. Cuesta 91 de poder político; una cada 270 días. Los convencidos no lo perdonan.|Campaign against it in every country {of}: 1 to 5 points less. Costs 91 political power; one every 270 days. Believers do not forgive it.",
-            "LEAVE_TT": "§RSalir {of}.§! Cuesta 100 de poder político y 3,1% de estabilidad. Perdemos las normas, los cargos y el voto. El primer clic pregunta; el segundo firma.|§RLeave: no longer a member {of}.§! Costs 100 political power and 3.1% stability. We lose its decisions, offices and vote. The first click asks; the second signs.",
+            "LEAVE_TT": "§RSalir {of}.§! Cuesta 100 de poder político y 3,1% de estabilidad. Perdemos las normas, los cargos y el voto. A los 180 días podemos pedir el reingreso. El primer clic pregunta; el segundo firma.|§RLeave: no longer a member {of}.§! Costs 100 political power and 3.1% stability. We lose its decisions, offices and vote. After 180 days we can ask to come back. The first click asks; the second signs.",
             "PAR_T": D.PARTNER_LIST, "ACT_T": D.ACT_TITLE,
             "ACT_NOTE": "Apoyo de hoy: §Y[?@_sup|0]%§! de los miembros|Support today: §Y[?@_sup|0]%§! of the members",
             "VOTE_NAME": "§Y[<C>VoteName]§!|§Y[<C>VoteName]§!", "V0": "Nada en la mesa|Nothing on the table",
@@ -1236,10 +1272,16 @@ class Org:
                 @_foot_visible = {{ @_on = yes }}
                 @_leave_visible = {{ @_on = yes @_member = yes NOT = {{ has_country_flag = mdr_org_leave_ask }} }}
                 @_leave2_visible = {{ @_on = yes @_member = yes has_country_flag = mdr_org_leave_ask }}
+                @_back_ask_visible = {{ @_on = yes @_was_member = yes }}
+                @_back_ask_click_enabled = {{ has_political_power > 74.9 is_subject = no
+                    custom_trigger_tooltip = {{ tooltip = mdr_org_back_cause_tt @_may_ask = yes }}
+                    custom_trigger_tooltip = {{ tooltip = mdr_org_no_vote_tt NOT = {{ @_vote_running = yes }} }}
+                    custom_trigger_tooltip = {{ tooltip = mdr_org_back_cd_tt NOT = {{ has_country_flag = @_ex_cd }} }} }}
                 @_leave_click_enabled = {{ has_political_power > 99.9 has_war = no }} {'@_unborn_visible = { NOT = { @_on = yes } }' if D.BORN else ''} }}
             effects = {{ {" ".join(f"@_tab_{n}_click = {{ {o.tab(n)} }}" for n in range(1, 6))}
                 @_leave_click = {{ set_country_flag = mdr_org_leave_ask mdr_org_touch = yes }}
-                @_leave2_click = {{ clr_country_flag = mdr_org_leave_ask @_leave = yes }} }}
+                @_leave2_click = {{ clr_country_flag = mdr_org_leave_ask @_leave = yes }}
+                @_back_ask_click = {{ @_ask_back = yes }} }}
         }}
         {sub("offices", tabv(1), "tab1")}
             properties = {{ {" ".join(f'@_off_{i}_flag = {{ image = "[?global.@_off_{i}.GetFlag]" }}' for i in D.OFFICES)} }}
@@ -1313,7 +1355,7 @@ class Org:
         h += btn("@_map_btn_en", 545, 21, "MDR_ORG_LIST_EN", "MDR_ORG_LIST_EN_TT", "GFX_tiled_window_transparent", extra=f'size = {{ x = 28 y = 22 }} web_link = "{LINK.format(D.FILE, "en")}"')
         for n in range(1, 6):
             h += btn(f"@_tab_{n}", 15 + (n - 1) * 125, 105, f"{U}_TAB_{n}", f"{U}_TAB_{n}_TT", font="hoi_18mbs")
-        h += btn("@_leave", 18, 600, "MDR_ORG_LEAVE", f"{U}_LEAVE_TT") + btn("@_leave2", 18, 600, "MDR_ORG_LEAVE2", f"{U}_LEAVE_TT")
+        h += btn("@_leave", 18, 600, "MDR_ORG_LEAVE", f"{U}_LEAVE_TT") + btn("@_leave2", 18, 600, "MDR_ORG_LEAVE2", f"{U}_LEAVE_TT") + btn("@_back_ask", 18, 600, "MDR_ORG_BACK_ASK", "MDR_ORG_BACK_ASK_TT")
         h += txt("@_foot", 160, 612, 480, f"{U}_LAWS_N", align="right")
         if D.BORN:
             h += txt("@_unborn", 60, 250, 540, f"{U}_UNBORN", "hoi_20b", "center", 200)

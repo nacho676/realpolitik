@@ -323,7 +323,7 @@ def loc(lang):
         if award:
             t[f"mdr_bid_{eid}"] = (f"Candidatura: {kn} {y}" if es else "", "" if es else f"Bid: {kn} {y}")
             t[f"mdr_bid_{eid}_desc"] = (f"Competimos contra {pes} por organizar {kn} de {y}.", f"We compete against {pen} to host {kn} of {y}.")
-            t[f"mdr_sport.{100 + i}.t"] = (f"Sede de {kn} {y}", f"Host of {kn} {y}")
+            t[f"mdr_sport.{100 + i}.t"] = (f"Sede de {kn} {y}".replace("de el ", "del "), f"Host of {kn} {y}")
             t[f"mdr_sport.{100 + i}.d"] = (f"[mdr_sp_{eid}_t.GetNameDefCap] organizará {kn} de {y}.",
                                            f"[mdr_sp_{eid}_t.GetNameDefCap] will host {kn} of {y}.")
         t[f"mdr_sport.{200 + i}.t"] = (f"Empiezan {kn} {y}" if kind != "cup" else f"Empieza el Mundial {y}",

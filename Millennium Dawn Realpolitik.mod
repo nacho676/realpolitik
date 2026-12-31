@@ -1,4 +1,4 @@
-version="1.2.8"
+version="1.2.9"
 tags={
 	"Gameplay"
 	"Balance"
@@ -8,6 +8,7 @@ picture="thumbnail.png"
 dependencies={
 	"Millennium Dawn: Developer Version"
 	"Millennium Dawn: A Modern Day Mod"
+	"MD: Semiconductor Industry Expanded"
 }
 supported_version="1.20.*"
 path="mod/Millennium Dawn Realpolitik"

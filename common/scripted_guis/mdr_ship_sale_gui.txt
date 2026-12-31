@@ -118,7 +118,7 @@ scripted_gui = {
 			mdr_sale_c5_cancel_click = { set_temp_variable = { mdr_sale_i = 4 } if = { limit = { check_variable = { mdr_sc_buyer^num > mdr_sale_i } } mdr_sale_close_order = yes } mdr_sale_ui_refresh = yes }
 			mdr_sale_c6_cancel_click = { set_temp_variable = { mdr_sale_i = 5 } if = { limit = { check_variable = { mdr_sc_buyer^num > mdr_sale_i } } mdr_sale_close_order = yes } mdr_sale_ui_refresh = yes }
 			mdr_sale_c7_cancel_click = { set_temp_variable = { mdr_sale_i = 6 } if = { limit = { check_variable = { mdr_sc_buyer^num > mdr_sale_i } } mdr_sale_close_order = yes } mdr_sale_ui_refresh = yes }
-			mdr_sale_send_click = { mdr_sale_ui_refresh = yes clr_country_flag = mdr_sale_open }
+			mdr_sale_send_click = { if = { limit = { check_variable = { mdr_sale_buying = 1 } } mdr_buy_send_offer = yes } else = { mdr_sale_send_offer = yes } clr_country_flag = mdr_sale_open }
 		}
 
 		triggers = {
@@ -385,7 +385,7 @@ scripted_gui = {
 			mdr_sale_val_gen_visible = { OR = { check_variable = { mdr_sale_mode = 0 } check_variable = { mdr_sale_mode = 5 } } }
 			mdr_sale_val_qty_visible = { OR = { check_variable = { mdr_sale_mode = 0 } check_variable = { mdr_sale_mode = 5 } } }
 			mdr_sale_val_type_visible = { OR = { check_variable = { mdr_sale_mode = 0 } check_variable = { mdr_sale_mode = 5 } } }
-			mdr_sale_send_click_enabled = { check_variable = { mdr_sale_valid = 1 } check_variable = { mdr_sale_prob > 0 } NOT = { has_country_flag = mdr_sale_pending } }
+			mdr_sale_send_click_enabled = { check_variable = { mdr_sale_valid = 1 } check_variable = { mdr_sale_prob > 0 } OR = { AND = { check_variable = { mdr_sale_buying = 0 } NOT = { has_country_flag = mdr_sale_pending } } AND = { check_variable = { mdr_sale_buying = 1 } NOT = { has_country_flag = mdr_buy_pending } } } }
 		}
 	}
 }

@@ -2571,7 +2571,8 @@ trigger_year_2025_events = {
 		JAP_corporate_history_2025 = yes
 		country_event = { id = JAP_ai.4 days = 294 }
 	}
-	PER = { country_event = { id = PER_election_events.71 days = 90 } }
+	# Realpolitik: Raisi died in May 2024 and the election was brought forward (herramientas/guerras_2026.py, make_scenario_2020.py)
+	if = { limit = { NOT = { has_global_flag = mdr_aft_ok_rai } } PER = { country_event = { id = PER_election_events.71 days = 90 } } }
 	SIA = {
 		country_event = { id = thailand.315 days = 182 }
 		country_event = { id = thailand.320 days = 213 }

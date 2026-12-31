@@ -73,6 +73,15 @@ def governs(when): return "".join(need([target[i]], f"{target[i]} = {{\n" + test
 out[11] = governs("cambio de partido y de lider") + need(["CUB"], test("CUB = { NOT = { has_idea = mdr_hul_oil } }", "Cuba firma y termina el bloqueo petrolero"))
 # A vote the next day: the table of real winners must not bring the old party back.
 out[11] += "".join(need([t], f"{t} = {{ " + test("has_country_flag = mdr_hul_new_gov", f"{t} queda fuera de la tabla de ganadores reales") + "}\n") for t in ("IRQ", "VEN", "CUB"))
+# ---- day 12: the 24 decisions of the countries with a tree of our own (make_country_decisions.py), forced: spirit, or money that moves
+cds = (ROOT / "common/scripted_effects/mdr_country_decisions.txt").read_text(encoding="utf-8")
+FX = re.findall(r"(?ms)^mdr_cd_fx_(\w+) = \{(.*?)^\}", cds); assert len(FX) == 25, len(FX)
+CT = dict(re.findall(r"mdr_cd_(\w+)_category = \{ .*?original_tag = (\w+)", re.sub(r"\s+", " ", (ROOT / "common/decisions/categories/mdr_country_categories.txt").read_text(encoding="utf-8"))))
+out[12] = ""
+for i, b in FX:
+    t = CT[i[:3]]; spirits = re.findall(r"idea = (mdr_cds_\w+)", b)
+    look = " ".join(f"has_idea = {x}" for x in spirits) or "NOT = { check_variable = { treasury = mdr_dq_t } }"
+    out[12] += need([t], f"{t} = {{ set_temp_variable = {{ mdr_dq_t = treasury }} mdr_cd_fx_{i} = yes " + ("" if i == "saf_grey_end" else test(look, f"decision {i} de {t}: se aplica")) + "}\n")
 out[14] = governs("sigue con el gobierno nuevo a los cinco dias") + """log = "MDR DIAG RECIENTES FIN: [?global.mdr_dq_bad|0] fallas, [?global.mdr_dq_ok|0] bien [GetDateText]"
 """
 
@@ -90,7 +99,7 @@ russia = (on("0", "2021.11.3", "2021.12.10", f"SOV = {{ {count} {LOGN} }}")
     + on("1", "2021.12.21", "2022.1.20", R(flag("mdr_aft_ok_ukr_dr"), "publico sus exigencias en diciembre") + f"SOV = {{ {count} {LOGN} }}")
     + on("2", "2022.1.30", "2022.2.18", R("SOV = { has_wargoal_against = UKR }", "tiene la justificacion de guerra en enero") + f"SOV = {{ {count} {LOGN} }}")
     + on("3", "2022.2.19", "2022.2.23", f"SOV = {{ {count} {LOGN} }}" + R("check_variable = { global.mdr_dq_div > 69 }", "junto el ejercito en la frontera (mas de [?global.mdr_dq_div|0])")
-         + need(["BLR"], R("SOV = { is_in_faction_with = BLR }", "la OTSC sigue viva con Bielorrusia")) + need(["RAJ"], R("RAJ = { NOT = { has_faction_template = faction_template_brics } }", "los BRICS no son una faccion")))
+         + need(["BLR"], R("SOV = { is_in_faction_with = BLR }", "la OTSC sigue viva con Bielorrusia")) + need(["RAJ"], R("RAJ = { is_faction_leader = no }", "los BRICS no son una faccion")))
     + on("4", "2022.2.26", "2022.3.20", R("SOV = { has_war_with = UKR }", "empezo la guerra en su fecha") + R("NOT = { SOV = { has_war_with = USA } }", "la OTAN no entro")
          + R("UKR = { SOV = { has_country_flag = mdr_aft_rail@PREV } }", "el freno de la guerra se puede leer"))
     + on("5", "2022.3.14", "2022.3.28", WHERE + R("UKR = { controls_province = 525 } " + OURS("695", "333", "1087", "699"), "a las tres semanas Kiev, Odesa, Dnipro y Vinnytsia son ucranianas") + R("UKR = { num_divisions > 47 }", "Ucrania conserva mas de 47 divisiones ([?global.mdr_dq_div|0])"))

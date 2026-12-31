@@ -2117,6 +2117,28 @@ mdr_aft_rail_rename = {
 	}
 }
 
+mdr_aft_riyadh_go = {
+	SAU = {
+		if = { limit = { NOT = { has_guaranteed = PAK } } give_guarantee = PAK }
+		add_ideas = mdr_aft_riyadh_pact
+		set_temp_variable = { percent_change = 2.3 }
+		set_temp_variable = { tag_index = SAU.id }
+		set_temp_variable = { influence_target = PAK.id }
+		change_influence_percentage = yes
+	}
+	PAK = {
+		if = { limit = { NOT = { has_guaranteed = SAU } } give_guarantee = SAU }
+		add_ideas = mdr_aft_riyadh_pact
+	}
+	SAU = { add_opinion_modifier = { target = PAK modifier = diplomatic_support } }
+	PAK = { add_opinion_modifier = { target = SAU modifier = diplomatic_support } }
+	if = {
+		limit = { country_exists = RAJ }
+		RAJ = { add_opinion_modifier = { target = SAU modifier = usa_fp_diplomatic_protest } }
+	}
+	set_global_flag = mdr_aft_ok_rpk
+}
+
 # World, once a day (from on_daily_USA), with the historical rule; ends for good after the last event. The 2000 start gets here in August 2020.
 mdr_2020_after_daily = {
 	# 2020.8.18 MAL: Motin en Kati
@@ -5829,6 +5851,148 @@ mdr_2020_after_daily = {
 			}
 		}
 	}
+	# 2024.5.19 Muere el presidente Raisi
+	if = {
+		limit = { NOT = { has_global_flag = mdr_aft_s_rai } date > 2024.5.19 }
+		set_global_flag = mdr_aft_s_rai
+		if = {
+			limit = {
+				country_exists = PER
+				PER = { has_civil_war = no has_capitulated = no }
+				PER = {
+					has_government = communism
+					NOT = { has_country_flag = PER_presidency_abolished }
+					NOT = { has_country_flag = PER_turn_off_IR_stuff }
+				}
+				PER = { has_idea = PER_raisi_idea }
+			}
+			PER = { country_event = { id = mdr_aft.217 hours = 2 } }
+			news_event = { id = mdr_aft.149 hours = 10 }
+		}
+		else = {
+			set_global_flag = mdr_aft_x_rai
+			if = {
+				limit = { mdr_diag_on = yes }
+				if = {
+					limit = { NOT = { AND = { country_exists = PER } } }
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: rai, no se cumple: existe PER"
+				}
+				if = {
+					limit = {
+						NOT = { AND = { PER = { has_civil_war = no has_capitulated = no } } }
+					}
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: rai, no se cumple: PER sin guerra civil ni capitulacion"
+				}
+				if = {
+					limit = {
+						NOT = {
+							AND = {
+								PER = {
+									has_government = communism
+									NOT = { has_country_flag = PER_presidency_abolished }
+									NOT = { has_country_flag = PER_turn_off_IR_stuff }
+								}
+							}
+						}
+					}
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: rai, no se cumple: sigue la republica islamica con presidente"
+				}
+				if = {
+					limit = {
+						NOT = { AND = { PER = { has_idea = PER_raisi_idea } } }
+					}
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: rai, no se cumple: Raisi es el presidente"
+				}
+			}
+		}
+	}
+	if = {
+		limit = { has_global_flag = mdr_aft_s_rai NOT = { has_global_flag = mdr_aft_c_rai } date > 2024.6.8 }
+		set_global_flag = mdr_aft_c_rai
+		if = {
+			limit = { mdr_diag_on = yes NOT = { has_global_flag = mdr_aft_x_rai } }
+			if = {
+				limit = { has_global_flag = mdr_aft_ok_rai PER = { NOT = { has_idea = PER_raisi_idea } } }
+				log = "[GetDateText]: MDR 2020 SUC OK: rai, Muere el presidente Raisi"
+			}
+			else = {
+				add_to_variable = { global.mdr_aft_bad = 1 }
+				log = "[GetDateText]: MDR 2020 SUC FALLA: rai, Muere el presidente Raisi, no quedo como debia"
+			}
+		}
+	}
+	# 2024.7.5 Iran elige a Pezeshkian
+	if = {
+		limit = { NOT = { has_global_flag = mdr_aft_s_pez } date > 2024.7.5 }
+		set_global_flag = mdr_aft_s_pez
+		if = {
+			limit = {
+				country_exists = PER
+				PER = { has_civil_war = no has_capitulated = no }
+				PER = {
+					has_government = communism
+					NOT = { has_country_flag = PER_presidency_abolished }
+					NOT = { has_country_flag = PER_turn_off_IR_stuff }
+				}
+				has_global_flag = mdr_aft_ok_rai
+			}
+			PER = { country_event = { id = mdr_aft.218 hours = 2 } }
+			news_event = { id = mdr_aft.150 hours = 10 }
+		}
+		else = {
+			set_global_flag = mdr_aft_x_pez
+			if = {
+				limit = { mdr_diag_on = yes }
+				if = {
+					limit = { NOT = { AND = { country_exists = PER } } }
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: pez, no se cumple: existe PER"
+				}
+				if = {
+					limit = {
+						NOT = { AND = { PER = { has_civil_war = no has_capitulated = no } } }
+					}
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: pez, no se cumple: PER sin guerra civil ni capitulacion"
+				}
+				if = {
+					limit = {
+						NOT = {
+							AND = {
+								PER = {
+									has_government = communism
+									NOT = { has_country_flag = PER_presidency_abolished }
+									NOT = { has_country_flag = PER_turn_off_IR_stuff }
+								}
+							}
+						}
+					}
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: pez, no se cumple: sigue la republica islamica con presidente"
+				}
+				if = {
+					limit = { NOT = { AND = { has_global_flag = mdr_aft_ok_rai } } }
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: pez, no se cumple: murio Raisi"
+				}
+			}
+		}
+	}
+	if = {
+		limit = { has_global_flag = mdr_aft_s_pez NOT = { has_global_flag = mdr_aft_c_pez } date > 2024.7.25 }
+		set_global_flag = mdr_aft_c_pez
+		if = {
+			limit = { mdr_diag_on = yes NOT = { has_global_flag = mdr_aft_x_pez } }
+			if = {
+				limit = { has_global_flag = mdr_aft_ok_pez PER = { has_idea = PER_pezeshkian_idea } }
+				log = "[GetDateText]: MDR 2020 SUC OK: pez, Iran elige a Pezeshkian"
+			}
+			else_if = {
+				limit = { has_global_flag = mdr_aft_no_pez }
+				log = "[GetDateText]: MDR 2020 SUC ELEGIDO: pez, se tomo otro camino"
+			}
+			else = {
+				add_to_variable = { global.mdr_aft_bad = 1 }
+				log = "[GetDateText]: MDR 2020 SUC FALLA: pez, Iran elige a Pezeshkian, no quedo como debia"
+			}
+		}
+	}
 	# 2024.10.1 Libano: Flechas del Norte
 	if = {
 		limit = { NOT = { has_global_flag = mdr_aft_s_heb1 } date > 2024.10.1 }
@@ -6667,6 +6831,96 @@ mdr_2020_after_daily = {
 			else = {
 				add_to_variable = { global.mdr_aft_bad = 1 }
 				log = "[GetDateText]: MDR 2020 SUC FALLA: tha1_t, Tailandia y Camboya: cinco dias: alto el fuego, no quedo como debia"
+			}
+		}
+	}
+	# 2025.9.17 Pacto de defensa saudi-pakistani
+	if = {
+		limit = { NOT = { has_global_flag = mdr_aft_s_rpk } date > 2025.9.17 }
+		set_global_flag = mdr_aft_s_rpk
+		if = {
+			limit = {
+				country_exists = SAU
+				country_exists = PAK
+				NOT = { SAU = { has_war_with = PAK } }
+				SAU = { has_civil_war = no has_capitulated = no }
+				PAK = { has_civil_war = no has_capitulated = no }
+				SAU = { is_subject = no }
+				PAK = { is_subject = no }
+				NOT = { SAU = { is_in_faction_with = PAK } }
+			}
+			if = {
+				limit = { SAU = { is_ai = yes } PAK = { is_ai = no } }
+				PAK = { country_event = { id = mdr_aft.219 hours = 2 } }
+			}
+			else = { SAU = { country_event = { id = mdr_aft.219 hours = 2 } } }
+			news_event = { id = mdr_aft.151 hours = 10 }
+		}
+		else = {
+			set_global_flag = mdr_aft_x_rpk
+			if = {
+				limit = { mdr_diag_on = yes }
+				if = {
+					limit = { NOT = { AND = { country_exists = SAU } } }
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: rpk, no se cumple: existe SAU"
+				}
+				if = {
+					limit = { NOT = { AND = { country_exists = PAK } } }
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: rpk, no se cumple: existe PAK"
+				}
+				if = {
+					limit = {
+						NOT = {
+							AND = { NOT = { SAU = { has_war_with = PAK } } }
+						}
+					}
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: rpk, no se cumple: SAU y PAK en paz"
+				}
+				if = {
+					limit = {
+						NOT = { AND = { SAU = { has_civil_war = no has_capitulated = no } } }
+					}
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: rpk, no se cumple: SAU sin guerra civil ni capitulacion"
+				}
+				if = {
+					limit = {
+						NOT = { AND = { PAK = { has_civil_war = no has_capitulated = no } } }
+					}
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: rpk, no se cumple: PAK sin guerra civil ni capitulacion"
+				}
+				if = {
+					limit = {
+						NOT = { AND = { SAU = { is_subject = no } PAK = { is_subject = no } } }
+					}
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: rpk, no se cumple: ninguno es subdito"
+				}
+				if = {
+					limit = {
+						NOT = {
+							AND = { NOT = { SAU = { is_in_faction_with = PAK } } }
+						}
+					}
+					log = "[GetDateText]: MDR 2020 SUC SALTEADO: rpk, no se cumple: no son ya aliados"
+				}
+			}
+		}
+	}
+	if = {
+		limit = { has_global_flag = mdr_aft_s_rpk NOT = { has_global_flag = mdr_aft_c_rpk } date > 2025.10.7 }
+		set_global_flag = mdr_aft_c_rpk
+		if = {
+			limit = { mdr_diag_on = yes NOT = { has_global_flag = mdr_aft_x_rpk } }
+			if = {
+				limit = { has_global_flag = mdr_aft_ok_rpk SAU = { has_idea = mdr_aft_riyadh_pact } }
+				log = "[GetDateText]: MDR 2020 SUC OK: rpk, Pacto de defensa saudi-pakistani"
+			}
+			else_if = {
+				limit = { has_global_flag = mdr_aft_no_rpk }
+				log = "[GetDateText]: MDR 2020 SUC ELEGIDO: rpk, se tomo otro camino"
+			}
+			else = {
+				add_to_variable = { global.mdr_aft_bad = 1 }
+				log = "[GetDateText]: MDR 2020 SUC FALLA: rpk, Pacto de defensa saudi-pakistani, no quedo como debia"
 			}
 		}
 	}

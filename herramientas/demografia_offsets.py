@@ -7,6 +7,7 @@ gets the branch right of its last column (as before); a wider tree gets it below
 Run after actualizar_arboles.ps1 and after any generator of a national tree.
 """
 import re, pathlib, sys
+from bajar_conjuntas import MOVE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FOC = ROOT / "common/national_focus"
@@ -87,7 +88,7 @@ def scan(text):
                     px, py = sab(f['rel'], n + 1); x += px; y += py
                 return x, y
             live = {r for r in refs if r != 'mdr_demo_root'}
-            # our branches of the generic tree (mdr_generico.txt) start right of the demography branch: they do not push it
+            # our branches of the generic tree (mdr_generico.txt) sit under Millennium Dawn's own focuses, left of the demography branch: they do not push it
             pts += [sab(k) for k in SHARED if k != 'mdr_demo_root' and root(k) in live and not k.startswith(('mdr_demo', 'mdr_gen_'))]
             named.update({k: sab(k) for k in SHARED if k != 'mdr_demo_root' and root(k) in live and not k.startswith('mdr_demo')})
             if tid and pts: POINTS[tid] = named; res[tid] = (max(p[0] for p in pts), max(p[1] for p in pts))
@@ -98,7 +99,8 @@ def scan(text):
 def main():
     trees = {}
     for f in sorted(FOC.glob('*.txt')):
-        if f.name != 'mdr_demography.txt': scan_shared(f.read_text(encoding='utf-8', errors='replace'))
+        # the copies of bajar_conjuntas.py are measured by nobody, as before they were copied: they only matter to a few countries
+        if f.name != 'mdr_demography.txt' and f.name not in MOVE: scan_shared(f.read_text(encoding='utf-8', errors='replace'))
     for f in sorted(FOC.glob('*.txt')):
         if f.name == 'mdr_demography.txt': continue
         t = f.read_text(encoding='utf-8', errors='replace')

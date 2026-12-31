@@ -91,7 +91,7 @@ f("I21", [["I8"], ["I10"]], 10, "focus_generic_democratic_asia", [STA, DIP], [st
   "El faro de la democracia en Asia", "Asia's Democratic Beacon",
   "Elecciones libres, prensa libre y derechos: el contraste con Pekín es su mejor argumento.", "Free elections, free press and rights: the contrast with Beijing is its best argument.")
 f("I22", [["I3"], ["I4"]], 10, "TAI_np", [STA, INT], [stab(0.03), pp(19)],
-  "Pasado asumido", "A Past Faced",
+  "Pasado asumido", "Confront the Past",
   "La memoria de la ley marcial se enseña y se discute abiertamente.", "Memory of martial law is taught and openly discussed.")
 f("I23", [["I16"], ["I17"]], 10, "Generic_Cult_of_Reason", [STA, INT], [stab(0.03), pp(23)],
   "Un espacio público sano", "A Healthy Public Sphere",

@@ -1,0 +1,34 @@
+# Tooltips of the map modes. Country scope.
+defined_text = {
+	name = mdr_sn_state
+	text = { trigger = { mdr_sn_heavy = yes } localization_key = MDR_SN_HEAVY }
+	text = { trigger = { mdr_sn_general = yes } localization_key = MDR_SN_GENERAL }
+	text = { trigger = { mdr_sn_partial = yes } localization_key = MDR_SN_PARTIAL }
+	text = { trigger = { mdr_swift_is_power = yes } localization_key = MDR_SN_POWER }
+	text = { localization_key = MDR_SN_NONE }
+}
+defined_text = {
+	name = mdr_debt_state
+	text = { trigger = { NOT = { has_variable = mdr_debt_risk } } localization_key = MDR_DEBT_STATE_UNKNOWN }
+	text = { trigger = { check_variable = { mdr_debt_level = 3 } } localization_key = MDR_DEBT_STATE_3 }
+	text = { trigger = { check_variable = { mdr_debt_level = 2 } } localization_key = MDR_DEBT_STATE_2 }
+	text = { trigger = { check_variable = { mdr_debt_level = 1 } } localization_key = MDR_DEBT_STATE_1 }
+	text = { localization_key = MDR_DEBT_STATE_0 }
+}
+# ROOT is the player looking at the map.
+defined_text = {
+	name = mdr_guarantee_state
+	text = { trigger = { tag = ROOT } localization_key = MDR_GUA_SELF }
+	text = { trigger = { is_in_faction_with = ROOT } localization_key = MDR_GUA_ALLY }
+	text = { trigger = { has_guaranteed = ROOT ROOT = { has_guaranteed = PREV } } localization_key = MDR_GUA_BOTH }
+	text = { trigger = { ROOT = { has_guaranteed = PREV } } localization_key = MDR_GUA_OURS }
+	text = { trigger = { has_guaranteed = ROOT } localization_key = MDR_GUA_THEIRS }
+	text = { trigger = { any_other_country = { has_guaranteed = PREV } } localization_key = MDR_GUA_OTHER }
+	text = { localization_key = MDR_GUA_NONE }
+}
+defined_text = {
+	name = mdr_subject_state
+	text = { trigger = { is_subject = yes } localization_key = MDR_SUBJ_YES }
+	text = { trigger = { num_subjects > 0 } localization_key = MDR_SUBJ_OVERLORD }
+	text = { localization_key = MDR_SUBJ_NONE }
+}

@@ -13,8 +13,8 @@ DEST = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT.parent / "Real
 LAUNCHER = DEST.parent / (DEST.name + ".mod")
 MARK = ".built_by_preparar_workshop"
 
-FOLDERS = ["common", "events", "gfx", "history", "interface", "localisation", "map"]
-FILES = ["descriptor.mod", "thumbnail.png", "SETTINGS.txt", "SETTINGS_APPLY.bat", "herramientas/settings_apply.ps1"]
+FOLDERS = ["common", "events", "gfx", "history", "interface", "localisation", "map", "music"]
+FILES = ["descriptor.mod", "thumbnail.png", "SETTINGS.txt", "SETTINGS_APPLY.bat", "CREDITOS_MUSICA.txt", "herramientas/settings_apply.ps1"]
 # Epic Graphics textures (another author, no permission): same as .gitignore
 BANNED = ["map/terrain/border_country_0.dds", "map/terrain/citylights_rgb_snowmask_a_*.dds"]
 JUNK = shutil.ignore_patterns("__pycache__", "*.pyc", "*.log", "*.bak", "*.orig", "*.psd", "desktop.ini", "Thumbs.db")

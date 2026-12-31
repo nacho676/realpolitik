@@ -413,6 +413,8 @@ focus_tree = {
 
 	focus = {
 		id = NRY_ekofisk_oil_field
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = oil_production2
 
 		x = 1
@@ -531,7 +533,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
 
-		available = {
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+
 			OR = {
 				32 = {
 					is_owned_and_controlled_by = NRY
@@ -540,9 +543,12 @@ focus_tree = {
 					is_owned_and_controlled_by = NRY
 				}
 			}
+		
+			} # end 2020 available
 		}
 
-		bypass = {
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = {
 			NOT = {
 				OR = {
 					32 = {
@@ -553,7 +559,7 @@ focus_tree = {
 					}
 				}
 			}
-		}
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus NRY_scan_wind"
@@ -630,6 +636,8 @@ focus_tree = {
 
 	focus = {
 		id = NRY_electric_vehicle_incentives
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = gen_coins_n
 
 		x = 0
@@ -1051,6 +1059,8 @@ focus_tree = {
 
 	focus = {
 		id = NRY_ministry_of_transport_communication
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = Generic_Train
 
 		x = 8
@@ -1073,6 +1083,8 @@ focus_tree = {
 
 	focus = {
 		id = NRY_avinor
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = focus_airline
 
 		x = 1
@@ -1095,6 +1107,8 @@ focus_tree = {
 
 	focus = {
 		id = NRY_oslo_airport_expansion
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = air_industry
 
 		x = 2
@@ -1107,7 +1121,10 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_AIRCRAFT }
 
-		available = { 32 = { is_owned_and_controlled_by = NRY } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 32 = { is_owned_and_controlled_by = NRY } 
+			} # end 2020 available
+		}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus NRY_oslo_airport_expansion"
@@ -1152,9 +1169,14 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
 
-		available = { 32 = { is_owned_and_controlled_by = NRY } }
+		available = { if = { limit = { NOT = { mdr_start_2020 = yes } } # Realpolitik: only counts in the 2000 start (make_scenario_2020.py)
+ 32 = { is_owned_and_controlled_by = NRY } 
+			} # end 2020 available
+		}
 
-		bypass = { NOT = { 32 = { is_owned_and_controlled_by = NRY } } }
+		bypass = { OR = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+			AND = { NOT = { 32 = { is_owned_and_controlled_by = NRY } }
+		} } } # end 2020
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus NRY_statens_vangsen"
@@ -1234,6 +1256,8 @@ focus_tree = {
 
 	focus = {
 		id = NRY_baneservice
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = railways_or_roadways
 
 		x = 0
@@ -1394,6 +1418,8 @@ focus_tree = {
 	# Industrial sector
 	focus = {
 		id = NRY_norsk_industri # Translates to Norweigan industry
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = construction3
 
 		x = -6
@@ -1429,7 +1455,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_INDUSTRY }
 
-		available = { 30 = { is_owned_and_controlled_by = NRY } }
+		available = { mdr_2020_open_road = yes 30 = { is_owned_and_controlled_by = NRY } }
 
 		bypass = { NOT = { 30 = { is_owned_and_controlled_by = NRY } } }
 
@@ -1476,6 +1502,8 @@ focus_tree = {
 
 	focus = {
 		id = NRY_bergen_engines_rolls_royce # Engine company
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = construction4 # TODO: Logo focus icon
 
 		x = 1
@@ -1499,6 +1527,8 @@ focus_tree = {
 
 	focus = {
 		id = NRY_shipbuilding_investments
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = naval_industry
 
 		x = -2
@@ -1522,6 +1552,8 @@ focus_tree = {
 
 	focus = {
 		id = NRY_aker_yards #Company
+		bypass = { mdr_start_2020 = yes # Realpolitik: over before 2020 (make_scenario_2020.py)
+		}
 		icon = develop_polish_shipbuilding
 
 		x = -3

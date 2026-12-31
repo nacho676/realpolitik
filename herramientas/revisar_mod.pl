@@ -85,6 +85,7 @@ for my $f (@txt, @gui) { my $t = $body{$f};
 		add('ERROR','Efectos o condiciones sin definir',"$n, llamado en ".short($f)) unless $eff{$n} || $trig{$n}; }
 }
 { my $x = slurp('./common/national_focus/00_generic.txt'); $called{$1}++ while $x =~ /\b(mdr_gen_\w+) = yes/g; }   # the AI roads that make_generico.py puts in our copy
+for my $f (qw(05_serbia 05_iraq)) { my $x = slurp("./common/national_focus/$f.txt"); $called{$1}++ while $x =~ /\b(mdr_in_\w+) = yes/g; }   # $swaps of actualizar_arboles.ps1
 for my $n (sort keys %my_eff) { next unless $n =~ /^mdr_/; add('AVISO','Efectos que nadie usa',$n) unless $called{$n}; }
 for my $n (sort keys %my_trig) { next unless $n =~ /^mdr_/; add('AVISO','Condiciones que nadie usa',$n) unless $called{$n}; }
 
@@ -166,7 +167,7 @@ my %word = map { $_ => 1 } qw(NOT AND);
 add('ERROR','Etiquetas de pais',"no se pudo leer $MD/common/country_tags") unless %tag;
 if (%tag) { for my $f (grep { m{/mdr_} && m{^\./(?:common|events)/} } @txt) { my $n = 0;
 	for my $l (split /\n/, $body{$f}) { $n++; $l =~ s/"[^"]*"//g;
-		while ($l =~ /(?<![\w.:\@\^])([A-Z][A-Z0-9]{2})\s*=\s*\{|\b(?!(?:icon|picture|name)\s*=)[a-z]\w*\s*=\s*([A-Z][A-Z0-9]{2})(?![\w.:\@\^])/g) { my $t = $1 // $2; next if $tag{$t} || $word{$t}; add('ERROR','Etiquetas de pais',"$t no existe en Millennium Dawn, ".short($f).":$n"); } } } }
+		while ($l =~ /(?<![\w.:\@\^])([A-Z][A-Z0-9]{2})\s*=\s*\{|\b(?!(?:icon|picture|name|\w+_global_flag)\s*=)[a-z]\w*\s*=\s*([A-Z][A-Z0-9]{2})(?![\w.:\@\^])/g) { my $t = $1 // $2; next if $tag{$t} || $word{$t}; add('ERROR','Etiquetas de pais',"$t no existe en Millennium Dawn, ".short($f).":$n"); } } } }
 # Blocks with their path: returns [line, path, inner text] for each block called $want.
 sub inner { my ($t,$want) = @_; my @r; while ($t =~ /\b$want\s*=\s*\{/g) { my $s = pos $t; my ($i,$d) = ($s,1); while ($d && $i < length $t) { my $c = substr($t,$i++,1); $d++ if $c eq '{'; $d-- if $c eq '}'; } push @r, [1 + (substr($t,0,$s) =~ tr/\n//), substr($t,$s,$i-$s-1)]; } @r }
 # "allowed" of a decision or its category is read while the countries are created, when the game rules do not exist yet: has_game_rule closes the game

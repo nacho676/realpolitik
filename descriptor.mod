@@ -1,4 +1,4 @@
-version="1.2.8"
+version="1.2.9"
 tags={
 	"Gameplay"
 	"Balance"
@@ -9,5 +9,6 @@ supported_version="1.20.*"
 dependencies={
 	"Millennium Dawn: Developer Version"
 	"Millennium Dawn: A Modern Day Mod"
+	"MD: Semiconductor Industry Expanded"
 }
 remote_file_id="3865171287"

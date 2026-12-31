@@ -35,12 +35,12 @@ estado; yamal_gydan; SOV; state_00; 9000; Northern Yamal and Gydan; Yamal y Gyd�
 estado; severnaya_zemlya; SOV; state_00; 10; Severnaya Zemlya; Severnaya Zemlya; 88 77.8 108 81.5
 estado; taimyr; SOV; state_00; 6000; Northern Taymyr; Taimyr Septentrional; 80.5 68 115 78
 estado; nueva_siberia; SOV; state_00; 10; New Siberian Islands; Islas de Nueva Siberia; 135 73 160 77.5
-estado; laptev; SOV; state_00; 5000; Laptev Coast; Costa del Láptev; 115 68 155 73.5; anexo
+estado; laptev; SOV; state_00; 5000; Laptev Coast; Costa del Láptev; 115 66 157 74.5
 estado; wrangel; SOV; state_00; 10; Wrangel Island; Isla de Wrangel; 177 70.3 184 71.8
 estado; chukotka_norte; SOV; state_00; 5000; Northern Chukotka; Chukotka Septentrional; 155 66 191 72 | -169 65 -168 70; anexo
 
 # Estados Unidos
-estado; alaska_norte; USA; state_00; 9800; North Slope; Vertiente Norte de Alaska; -168 66 -141 72.5; núcleos=ASK
+estado; alaska_norte; USA; state_00; 9800; North Slope; Vertiente Norte de Alaska; -168.9 60 -141 72.5; núcleos=ASK
 
 # Groenlandia
 estado; groenlandia_noroeste; GRN; state_00; 750; Avannaata North; Avannaata Septentrional; -75 70 -50 80; masa=-40,75 costa=18:casquete_groenlandia
@@ -49,7 +49,7 @@ estado; tierra_peary; GRN; state_00; 10; Peary Land; Tierra de Peary; -45 81.5 -
 estado; casquete_groenlandia; GRN; state_00; 10; Greenland Ice Sheet; Casquete de Groenlandia; -75 60 -10 84.5; masa=-40,75
 
 # Canadá
-estado; ellesmere; CAN; state_00; 150; Ellesmere Island; Isla de Ellesmere; -95 76.2 -60 83.5
+estado; ellesmere; CAN; state_00; 150; Ellesmere Island; Isla de Ellesmere; -95 76.2 -60 83.5 | -98 80 -95 83.5
 estado; reina_isabel; CAN; state_00; 10; Western Queen Elizabeth Islands; Islas de la Reina Isabel Occidentales; -125 74.4 -95 80
 estado; resolute; CAN; state_00; 400; Devon and Cornwallis; Devon y Cornwallis; -95 74.4 -79 76.2
 estado; banks_victoria; CAN; state_00; 2500; Banks and Victoria Islands; Islas Banks y Victoria; -126 68.9 -100.5 74.4
@@ -132,9 +132,11 @@ vp; kerguelen; Port-aux-Français; Port-aux-Français; 70.22 -49.35; 1
 vp; macquarie; Macquarie Station; Estación Macquarie; 158.94 -54.50; 1
 vp; principe_eduardo; Marion Base; Base Marion; 37.86 -46.88; 1
 
-region; islas_subantarticas; Subantarctic Islands; Islas Subantárticas; georgias_sur kerguelen heard bouvet macquarie islas_subantarticas_nz principe_eduardo
+region; islas_subantarticas; South Atlantic Islands; Islas del Atlántico Sur; georgias_sur bouvet
 region; antartida_occidental; West Antarctica; Antártida Occidental; tierra_coats peninsula_antartica tierra_ohiggins tierra_marie_byrd dependencia_ross
 region; antartida_oriental; East Antarctica; Antártida Oriental; reina_maud enderby tierra_wilkes tierra_adelia tierra_victoria
+# Una región con islas en puntas opuestas del mapa cierra el juego al cargar (ver guia/mapa.md). Va al final para no correr números.
+region; islas_indico_sur; Southern Indian Ocean Islands; Islas del Índico Sur; kerguelen heard macquarie islas_subantarticas_nz principe_eduardo
 
 mar; mar_escocia; water_littoral; Scotia Sea; Mar de Escocia; -70 -63 -20 -50
 mar; weddell; water_littoral; Weddell Sea; Mar de Weddell; -60 -90 -10 -63

@@ -1,18 +1,17 @@
-# General war AI for every country (MEJORAR IA.md, stages 2 and 3). Only with the AI rule on Improved or Expert.
-# Low priorities on purpose: Millennium Dawn's per-country front_control (priority 5 to 100) always wins.
-# enemies_strength_ratio grows as our enemies get stronger than us.
+# General war AI for every country. One level for everybody, no cheats (30 December 2026: the Normal / Improved / Expert rule was removed).
+# mdr_ai_side_ratio (mdr_ai_side_weekly in mdr_ai.txt) = our divisions plus those of everyone fighting on our side / divisions of all
+# our enemies: higher is better for us. enemies_strength_ratio is the other way round and ignores allies.
+# Priority -90 on purpose: any front_control of Millennium Dawn (many have no priority, which is 0) or of ours (Ukraine, militias, 2020) wins.
+# execute_order is left out unless we mean it: setting it overrides the engine's front by front decision and its pause to refuel.
 
-### Stage 2: stance by balance of forces
+### Stance by balance of forces
 
-# Clearly stronger: push, with a balanced (not rushed) plan. Expert attacks with a smaller edge.
-mdr_ai_war_offensive = {
-	allowed = { mdr_ai_improved = yes }
+# Alone we are clearly stronger than all our enemies together, and there is fuel: push.
+mdr_ai_war_overwhelming = {
 	enable = {
 		has_war = yes
-		OR = {
-			enemies_strength_ratio < 0.63
-			AND = { mdr_ai_expert = yes enemies_strength_ratio < 0.77 }
-		}
+		enemies_strength_ratio < 0.63
+		fuel_ratio > 0.2
 		NOT = { has_idea = mdr_ammo_shortage_2 }
 		NOT = { has_idea = mdr_ammo_shortage_3 }
 		surrender_progress < 0.33
@@ -22,23 +21,22 @@ mdr_ai_war_offensive = {
 	ai_strategy = {
 		type = front_control
 		country_trigger = { has_war_with = FROM }
-		priority = 1
+		priority = -89
 		ordertype = front
 		execution_type = balanced
 		execute_order = yes
 		manual_attack = yes
 	}
-	ai_strategy = { type = force_concentration_factor value = 23 }
 }
 
-# Even fight: attack only after preparing.
-mdr_ai_war_careful = {
-	allowed = { mdr_ai_improved = yes }
+# Alone we are somewhat stronger: the attack is ordered too, but careful. Left to the engine, these countries never moved
+# (game of 30 December 2026: attack orders fell from a quarter to an eighth of the months at war).
+mdr_ai_war_edge = {
 	enable = {
 		has_war = yes
-		enemies_strength_ratio < 1.17
 		NOT = { enemies_strength_ratio < 0.63 }
-		NOT = { AND = { mdr_ai_expert = yes enemies_strength_ratio < 0.77 } }
+		enemies_strength_ratio < 0.87
+		fuel_ratio > 0.2
 		NOT = { has_idea = mdr_ammo_shortage_2 }
 		NOT = { has_idea = mdr_ammo_shortage_3 }
 		surrender_progress < 0.33
@@ -48,7 +46,7 @@ mdr_ai_war_careful = {
 	ai_strategy = {
 		type = front_control
 		country_trigger = { has_war_with = FROM }
-		priority = 1
+		priority = -89
 		ordertype = front
 		execution_type = careful
 		execute_order = yes
@@ -56,14 +54,61 @@ mdr_ai_war_careful = {
 	}
 }
 
-# Losing, short of ammo or close to surrender: hold the line, local counterattacks only.
-mdr_ai_war_defensive = {
-	allowed = { mdr_ai_improved = yes }
+# Our side is clearly stronger: balanced plans where the engine sees a chance, bigger concentrated pushes.
+mdr_ai_war_advantage = {
+	enable = {
+		has_war = yes
+		has_variable = mdr_ai_side_ratio
+		check_variable = { mdr_ai_side_ratio > 1.43 }
+		NOT = { has_idea = mdr_ammo_shortage_2 }
+		NOT = { has_idea = mdr_ammo_shortage_3 }
+		surrender_progress < 0.33
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = { has_war_with = FROM }
+		priority = -90
+		ordertype = front
+		execution_type = balanced
+	}
+	ai_strategy = { type = force_concentration_factor value = 29 }
+}
+
+# Even fight: careful plans, the engine picks where and when.
+mdr_ai_war_even = {
+	enable = {
+		has_war = yes
+		has_variable = mdr_ai_side_ratio
+		NOT = { check_variable = { mdr_ai_side_ratio > 1.43 } }
+		NOT = { check_variable = { mdr_ai_side_ratio < 0.57 } }
+		NOT = { has_idea = mdr_ammo_shortage_2 }
+		NOT = { has_idea = mdr_ammo_shortage_3 }
+		surrender_progress < 0.33
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = { has_war_with = FROM }
+		priority = -90
+		ordertype = front
+		execution_type = careful
+	}
+	ai_strategy = { type = force_concentration_factor value = 11 }
+}
+
+# Our side is much weaker, short of ammo or close to surrender: hold the line, local counterattacks only.
+mdr_ai_war_hold = {
 	enable = {
 		has_war = yes
 		NOT = { has_idea = mdr_ammo_shortage_3 }
 		OR = {
-			NOT = { enemies_strength_ratio < 1.17 }
+			AND = {
+				has_variable = mdr_ai_side_ratio
+				check_variable = { mdr_ai_side_ratio < 0.57 }
+			}
 			has_idea = mdr_ammo_shortage_2
 			NOT = { surrender_progress < 0.33 }
 		}
@@ -73,7 +118,7 @@ mdr_ai_war_defensive = {
 	ai_strategy = {
 		type = front_control
 		country_trigger = { has_war_with = FROM }
-		priority = 1
+		priority = -90
 		ordertype = front
 		execute_order = no
 		manual_attack = yes
@@ -82,7 +127,6 @@ mdr_ai_war_defensive = {
 
 # Out of ammo: no attacks at all until supply comes back.
 mdr_ai_war_no_ammo = {
-	allowed = { mdr_ai_improved = yes }
 	enable = {
 		has_war = yes
 		has_idea = mdr_ammo_shortage_3
@@ -92,16 +136,140 @@ mdr_ai_war_no_ammo = {
 	ai_strategy = {
 		type = front_control
 		country_trigger = { has_war_with = FROM }
-		priority = 2
+		priority = 3
 		ordertype = front
 		execute_order = no
 		manual_attack = no
 	}
 }
 
+### Exceptions to the stance (-89 and below). Higher number wins: first blow -70, no weapons -75, undefended front -80.
+
+# Attacked by someone stronger (mdr_ai_first_blow, on_war_relation_added): hold for the first 60 days, unless our side is the stronger one.
+mdr_ai_war_first_blow = {
+	enable = {
+		has_war = yes
+		has_country_flag = mdr_ai_attacked
+		NOT = {
+			AND = {
+				has_variable = mdr_ai_side_ratio
+				check_variable = { mdr_ai_side_ratio > 1.43 }
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = { has_country_flag = mdr_ai_hit_@FROM }
+		priority = -70
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# The army lacks small arms and there is nothing in stock: no offensives until the factories catch up.
+mdr_ai_war_no_weapons = {
+	enable = {
+		has_war = yes
+		has_variable = mdr_ai_equip_fill
+		check_variable = { mdr_ai_equip_fill < 57 }
+		has_equipment = { infantry_weapons_type < 1 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = { has_war_with = FROM }
+		priority = -75
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# The enemy left most of a front without a single division: walk in through the weak points.
+mdr_ai_war_undefended = {
+	enable = {
+		has_war = yes
+		NOT = { has_idea = mdr_ammo_shortage_2 }
+		NOT = { has_idea = mdr_ammo_shortage_3 }
+		surrender_progress < 0.33
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state_trigger = {
+			FROM = {
+				has_war_with = FROM.FROM
+				divisions_in_state = { state = PREV size < 1 }
+			}
+		}
+		ratio = 0.57
+		priority = -80
+		ordertype = front
+		execution_type = rush_weak
+		execute_order = yes
+	}
+}
+
+### Where the divisions go
+
+# Losing our own land: divisions go to the fronts at home and leave the distant ones. Stays on until almost everything is back.
+mdr_ai_war_home_first = {
+	enable = {
+		has_war = yes
+		surrender_progress > 0.07
+	}
+	abort = {
+		OR = {
+			has_war = no
+			surrender_progress < 0.03
+		}
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = { is_core_of = FROM.FROM }
+		value = 31
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			NOT = { is_core_of = FROM.FROM }
+			NOT = { any_neighbor_state = { is_core_of = FROM.FROM } }
+		}
+		value = -23
+	}
+}
+
+# An ally in the same war is losing its land (mdr_ai_aid_monthly): more divisions on its fronts. The equipment goes by lend-lease from there.
+mdr_ai_war_help_ally = {
+	enable = {
+		has_war = yes
+		has_country_flag = mdr_ai_helping
+		surrender_progress < 0.07
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			owner = {
+				has_war_together_with = FROM.FROM
+				surrender_progress > 0.07
+			}
+		}
+		value = 19
+	}
+}
+
 # Enemy next to the capital: more units on the fronts that touch it.
 mdr_ai_war_capital = {
-	allowed = { mdr_ai_improved = yes }
 	enable = {
 		has_war = yes
 		capital_scope = {
@@ -125,24 +293,41 @@ mdr_ai_war_capital = {
 	}
 }
 
-# Expert: bigger concentrated pushes in any war it is not losing.
-mdr_ai_war_expert_concentration = {
-	allowed = { mdr_ai_expert = yes }
+### Navy. naval_mission_threshold is added to the score a region needs: negative means more missions, positive fewer.
+# alliance_naval_strength_ratio counts allies, higher is better for us (Millennium Dawn reads it the same way in halt_sub_missions).
+
+# Clearly stronger at sea: patrol and send the strike forces out.
+mdr_ai_navy_strong = {
 	enable = {
 		has_war = yes
-		enemies_strength_ratio < 1.17
+		has_navy_size = { size > 4 }
+		alliance_naval_strength_ratio > 1.7
+		fuel_ratio > 0.2
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = force_concentration_factor value = 14 }
+	ai_strategy = { type = naval_mission_threshold id = "MISSION_PATROL" value = -130 }
+	ai_strategy = { type = naval_mission_threshold id = "MISSION_STRIKE_FORCE" value = -700 }
 }
 
-### Stage 3: production
+# Hopelessly weaker: the fleet is not thrown away one ship at a time. Escorts, mines and raiders are left alone.
+mdr_ai_navy_weak = {
+	enable = {
+		has_war = yes
+		has_navy_size = { size > 4 }
+		alliance_naval_strength_ratio < 0.43
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = naval_mission_threshold id = "MISSION_PATROL" value = 20000 }
+	ai_strategy = { type = naval_mission_threshold id = "MISSION_STRIKE_FORCE" value = 50000 }
+}
+
+### Production
 
 # Divisions in the field lack small arms: equip them before raising new infantry (same ids as MD's division_limiter).
 # mdr_ai_equip_fill (% of needed small arms present in armies) is cached monthly by mdr_ai_monthly.
 mdr_ai_equip_first = {
-	allowed = { mdr_ai_improved = yes }
 	enable = {
 		has_variable = mdr_ai_equip_fill
 		check_variable = { mdr_ai_equip_fill < 83 }
@@ -156,7 +341,6 @@ mdr_ai_equip_first = {
 
 # Ammunition running out (our ammo system): shift new factories to military.
 mdr_ai_ammo_factories = {
-	allowed = { mdr_ai_improved = yes }
 	enable = {
 		mdr_ammo_on = yes
 		OR = {
@@ -180,7 +364,6 @@ mdr_ai_ammo_factories = {
 
 # Threatened and with factories to spare: a few bunkers, never a fortress program.
 mdr_ai_border_bunkers = {
-	allowed = { mdr_ai_improved = yes }
 	enable = {
 		ai_is_threatened = yes
 		num_of_civilian_factories > 19

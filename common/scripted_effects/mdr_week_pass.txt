@@ -33,7 +33,8 @@ mdr_country_weekly = {
 	if = { limit = { NOT = { check_variable = { mdr_area_states = num_owned_states } } } mdr_area_recalc = yes }
 	# Media law, military checks, radiation, pandemic relief, buildings and the panels: the ones SETTINGS.txt sets to weekly (mdr_cadence.txt).
 	mdr_cad_weekly = yes
-	if = { limit = { is_ai = yes } mdr_factions_weekly = yes }
+	if = { limit = { is_ai = yes } mdr_factions_weekly = yes mdr_ai_side_weekly = yes }
+	mdr_split_remember = yes
 	if = { limit = { mdr_split_locked = yes } mdr_partition_weekly = yes }
 	if = { limit = { tag = ARG } mdr_arg_dated_weekly = yes }
 	mdr_civil_laws_weekly = yes
@@ -47,9 +48,10 @@ mdr_country_weekly = {
 	if = { limit = { is_ai = yes } mdr_buildings_ai_tick = yes }
 	if = { limit = { mdr_climate_on = yes } mdr_climate_weekly = yes }
 	mdr_war_exhaustion_weekly = yes
+	mdr_rally_weekly = yes
 	mdr_desertion_weekly = yes
 	mdr_pow_weekly = yes
-	if = { limit = { mdr_ships_on = yes } mdr_sale_weekly_ai = yes }
+	mdr_sale_weekly_ai = yes
 	mdr_space_weekly = yes
 	if = { limit = { original_tag = USA } mdr_911_weekly = yes }
 	if = { limit = { original_tag = USA is_ai = yes date < 2003.12.1 } mdr_wot_push = yes }

@@ -162,12 +162,17 @@ mdr_ammo_on = { NOT = { has_game_rule = { rule = mdr_rule_ammo option = disabled
 mdr_food_on = { NOT = { has_game_rule = { rule = mdr_rule_food option = disabled } } }
 mdr_climate_on = { NOT = { has_game_rule = { rule = mdr_rule_climate option = disabled } } }
 mdr_straits_on = { NOT = { has_game_rule = { rule = mdr_rule_straits option = disabled } } }
-mdr_ships_on = { NOT = { has_game_rule = { rule = mdr_rule_ships option = disabled } } }
-mdr_society_on = { NOT = { has_game_rule = { rule = mdr_rule_society option = disabled } } }
 mdr_diag_on = { has_game_rule = { rule = mdr_rule_diagnostics option = yes } }
-# AI level rule (MEJORAR IA.md): Improved is the default; Expert includes everything Improved does.
-mdr_ai_improved = { NOT = { has_game_rule = { rule = mdr_rule_ai option = normal } } }
-mdr_ai_expert = { has_game_rule = { rule = mdr_rule_ai option = expert } }
+
+# THIS = AI that could help, PREV = ally that is losing its land (mdr_ai_aid_monthly): same war, not in trouble itself.
+mdr_ai_can_help_prev = {
+	is_ai = yes
+	exists = yes
+	has_war_together_with = PREV
+	has_capitulated = no
+	surrender_progress < 0.07
+	NOT = { AND = { has_variable = mdr_ai_equip_fill check_variable = { mdr_ai_equip_fill < 83 } } }
+}
 
 mdr_space_can_create = {
 	has_tech = mdr_sp_foundations
@@ -185,9 +190,10 @@ mdr_sale_is_rival = {
 	}
 }
 
-# Country scope: owns at least one naval base.
+# Country scope: owns at least one naval base on the coast (Millennium Dawn puts one in Badakhshan).
 mdr_sale_has_port = {
 	any_owned_state = {
+		is_coastal = yes
 		any_province_building_level = {
 			province = { all_provinces = yes }
 			building = naval_base
@@ -318,5 +324,75 @@ mdr_swift_can_target = {
 	OR = {
 		has_offensive_war = yes
 		mdr_is_under_western_sanctions = yes
+	}
+}
+
+# Country scope: may this AI country start a nuclear weapon (nuclear_projects.txt)? Millennium Dawn let every large power do it.
+mdr_nuke_ai_may = {
+	OR = {
+		# The nine of 2000, and whoever already finished the bomb.
+		original_tag = USA
+		original_tag = SOV
+		original_tag = CHI
+		original_tag = ENG
+		original_tag = FRA
+		original_tag = ISR
+		original_tag = RAJ
+		original_tag = PAK
+		original_tag = NKO
+		is_special_project_completed = sp:sp_nuclear_bomb
+		# Iran, once the United States left the 2015 deal and with no agreement in force.
+		AND = {
+			original_tag = PER
+			date > 2018.5.8
+			NOT = {
+				OR = {
+					has_country_flag = no_more_nuke
+					has_country_flag = PER_no_nuclear
+					has_country_flag = PER_nuclear_negotiations
+					has_country_flag = PER_its_joever_nukes
+				}
+			}
+		}
+		# Saudi Arabia said it would follow Iran.
+		AND = {
+			original_tag = SAU
+			PER = { is_special_project_completed = sp:sp_nuclear_bomb }
+		}
+		# Focus trees of Millennium Dawn that choose it.
+		AND = { original_tag = GER has_completed_focus = GER_nuclear_rearmarment }
+		AND = { original_tag = SIA has_completed_focus = SIA_dual_use_threshold }
+		# Threshold countries: only at war with a nuclear power and with no nuclear ally.
+		AND = {
+			OR = {
+				original_tag = KOR
+				original_tag = JAP
+				original_tag = TAI
+				original_tag = TUR
+				original_tag = EGY
+			}
+			has_war = yes
+			any_enemy_country = { is_special_project_completed = sp:sp_nuclear_bomb }
+			NOT = { any_allied_country = { is_special_project_completed = sp:sp_nuclear_bomb } }
+		}
+	}
+}
+
+# Armed groups that do not run other countries (ai_peace/mdr_militias.txt). Al-Shabaab loses non_state_actor when it takes Somalia.
+mdr_is_jihadist = {
+	OR = {
+		original_tag = SHB
+		original_tag = AIA
+		original_tag = AQY
+		original_tag = NUS
+		original_tag = TTP
+		original_tag = TAL
+	}
+}
+mdr_is_militia = {
+	OR = {
+		mdr_is_jihadist = yes
+		original_tag = ISI
+		AND = { has_idea = non_state_actor NOT = { original_tag = TAI } }
 	}
 }

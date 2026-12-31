@@ -405,6 +405,11 @@ mdr_disaster_strike = {
 		set_country_flag = { flag = mdr_disaster_cooldown days = 365 value = 1 }
 	}
 
+	# Intermediate or worse: for a year the country can ask donors for help (mdr_cd_pak_donors).
+	if = { limit = { check_variable = { mdr_dis_tier > 1 } }
+		set_country_flag = { flag = mdr_disaster_grave days = 365 value = 1 }
+	}
+
 	event_target:mdr_disaster_state = { mdr_disaster_damage = yes }
 
 	# Lost lives and displaced workers.

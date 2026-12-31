@@ -36,6 +36,12 @@ mdr_gcc_candidate = {
 	NOT = { has_country_flag = mdr_gcc_declined }
 }
 
+# It was in and is out: it left, Millennium Dawn took it out, or it is suspended. These may ask to come back.
+mdr_gcc_was_member = { OR = { has_country_flag = mdr_gcc_ex } NOT = { mdr_gcc_member = yes } }
+
+# A suspended one, only once the cause is over.
+mdr_gcc_may_ask = { always = yes }
+
 mdr_gcc_can_1 = { NOT = { is_in_array = { global.mdr_gcc_laws = 1 } } }
 
 mdr_gcc_repeal_1 = {

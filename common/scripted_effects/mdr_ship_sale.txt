@@ -284,6 +284,12 @@ mdr_sale_ui_refresh = {
 		set_variable = { mdr_sale_prob = 0 }
 		set_variable = { mdr_sale_prob_frame = 1 }
 	}
+	# A pending offer is said where the reason lines go.
+	if = { limit = { check_variable = { mdr_sale_valid = 1 } OR = {
+		AND = { check_variable = { mdr_sale_buying = 0 } has_country_flag = mdr_sale_pending }
+		AND = { check_variable = { mdr_sale_buying = 1 } has_country_flag = mdr_buy_pending } } }
+		set_variable = { mdr_sale_reason = 16 }
+	}
 	mdr_sale_rows_refresh = yes
 	add_to_variable = { global.mdr_sale_dirty = 1 }
 }
@@ -405,10 +411,10 @@ mdr_buy_open_for = {
 	}
 }
 
-# Seller scope: the player presses Send. The buyer answers at once, against the chance shown.
+# Seller scope (the player, ROOT): Send in the window. The buyer answers a day later, with the chance shown.
 mdr_sale_send_offer = {
 	mdr_sale_ui_refresh = yes
-	if = { limit = { check_variable = { mdr_sale_valid = 1 } check_variable = { mdr_sale_prob > 0 } has_variable = mdr_sale_target var:mdr_sale_target = { exists = yes } }
+	if = { limit = { NOT = { has_country_flag = mdr_sale_pending } check_variable = { mdr_sale_valid = 1 } check_variable = { mdr_sale_prob > 0 } has_variable = mdr_sale_target var:mdr_sale_target = { exists = yes } }
 		# The offer always reaches the buyer as an event: a player answers it (also after switching country while paused), and the
 		# AI answers with the chance shown in the window (mdr_sale_p_prob).
 		mdr_sale_pending_save = yes
@@ -454,7 +460,7 @@ mdr_sale_pending_save = {
 	set_variable = { mdr_sale_pl_18 = mdr_sale_lot_18 }
 }
 
-# Seller scope, when the player buyer accepts: the frozen offer goes back into the window's variables and is carried out.
+# Seller scope as ROOT (event mdr_ship_sale.5), when the buyer accepts: the frozen offer goes back into the window's variables and is carried out.
 mdr_sale_pending_accept = {
 	set_variable = { mdr_sale_mode = mdr_sale_p_mode }
 	set_variable = { mdr_sale_type = mdr_sale_p_type }
@@ -686,8 +692,8 @@ mdr_sale_process = {
 		value = mdr_sale_i
 		set_variable = { global.mdr_sale_to = mdr_sc_buyer^mdr_sale_i }
 		set_temp_variable = { mdr_sale_cur_type = mdr_sc_type^mdr_sale_i }
-		# The buyer is gone or at war with us: the order is off, with the money back.
-		if = { limit = { OR = { NOT = { var:global.mdr_sale_to = { exists = yes } } var:global.mdr_sale_to = { has_war_with = PREV } } }
+		# The buyer is gone, at war with us or without a port left: the order is off, with the money back.
+		if = { limit = { OR = { NOT = { var:global.mdr_sale_to = { exists = yes mdr_sale_has_port = yes } } var:global.mdr_sale_to = { has_war_with = PREV } } }
 			mdr_sale_close_order = yes
 		}
 		else_if = { limit = { check_variable = { mdr_sc_kind^mdr_sale_i > 0 } }
@@ -768,7 +774,7 @@ mdr_sale_monthly = {
 				mdr_sale_ai_sell = yes
 			}
 		}
-		else_if = { limit = { check_variable = { treasury > 1 } has_war = no }
+		else_if = { limit = { check_variable = { treasury > 1 } has_war = no mdr_sale_has_port = yes }
 			random = {
 				chance = 1
 				random_country = {
@@ -779,6 +785,12 @@ mdr_sale_monthly = {
 						NOT = { has_war_with = ROOT }
 						ROOT = { has_opinion = { target = PREV value > -50 } }
 						check_variable = { num_ships > 3 }
+						# Something mdr_sale_offer_prepare can ask for.
+						OR = {
+							check_variable = { num_ships_with_type@corvette > 0 }
+							check_variable = { num_ships_with_type@frigate > 0 }
+							check_variable = { num_ships_with_type@destroyer > 2 }
+						}
 					}
 					set_country_flag = { flag = mdr_sale_offer_cd days = 180 value = 1 }
 					country_event = { id = mdr_ship_sale.1 }

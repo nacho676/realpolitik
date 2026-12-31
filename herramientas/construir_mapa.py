@@ -21,43 +21,56 @@ import re
 import shutil
 import sys
 import tempfile
+import time
 import unicodedata
 
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.cluster.vq import kmeans2
-from scipy.interpolate import RBFInterpolator
+from scipy.interpolate import RBFInterpolator, RegularGridInterpolator
 from scipy.ndimage import (binary_dilation, binary_erosion, binary_opening, distance_transform_edt, find_objects,
                            gaussian_filter, gaussian_filter1d, label, map_coordinates, zoom)
+from scipy.spatial import cKDTree
 from shapely.geometry import box, shape
+
+import angostar_md
+import bajar_america
+from bajar_america import DROP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.dirname(HERE)
 GAME = __import__("os").environ.get("HOI4_DIR", "C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV").replace("\\", "/").rstrip("/")
 DATA = os.path.join(HERE, 'artico', 'datos')
-W, H = 5632, 2048   # MD's map, checked on load
-# HOI4 builds a 4-byte-per-pixel terrain texture in a fixed 50 MB buffer (pdxmaptexturegeneration.cpp): with MD's
-# width the map can be at most 2327 rows tall, or the game crashes while loading. The height must also be a multiple
-# of 64 ("Topology texture width and height must both be factors of 64"), so 2048 + 256 = 2304 is the largest.
-NORTH, SOUTH = 184, 72  # rows added above and below MD's map
+W, H = 4864, 2048   # our width and MD's height: MD's map is narrowed to it first (angostar_md.py)
+# HOI4 builds a 4-byte-per-pixel terrain texture in a fixed 50 MB buffer (pdxmaptexturegeneration.cpp) and uses some
+# of it already: 5120 x 2560 is the whole buffer and does not fit. Width and height must also be multiples of 256: the
+# game keeps its border lines in cells of 256 pixels, and what falls in a partial last cell crashes it while loading the
+# menu's map (29 December 2026, with 5120 x 2496). MD's 5632 columns left room for only 2304 rows and the poles came out
+# flattened; 4864 columns leave room for 2560.
+# The map is built on a canvas with DROP more rows at the top; bajar_america.py takes them out again (FINAL rows).
+NORTH, SOUTH = 256 + DROP, 256  # rows added above and below MD's map
 TOP = H + NORTH     # MD-coordinate z of the top row + 1 (the north canvas)
 TOTAL = TOP + SOUTH
-LAT_TOP = 85.0      # latitude that reaches the top row (some sea above the tips of Greenland and Ellesmere)
-LAT_BOTTOM = -90.0  # latitude of the bottom row
+FINAL = TOTAL - DROP  # height of the map the game gets
+LAT_TOP = 84.0      # latitude that reaches the top row (some sea above the tips of Greenland and Ellesmere)
+LAT_BOTTOM = -75.9  # latitude of the bottom row: cut before the pole, or Antarctica is squeezed into a strip
 MAX_TERRAIN_BUFFER = 50 * 1024 * 1024
 Z0 = 1500           # lowest MD row used to fit the coasts
-SEAM = 16           # rows above the edge where MD's last row turns into the real coast
+SEAM = 24           # rows above the edge where MD's last row turns into the real coast
 DECAY = 90.0        # rows over which the coast fit fades out north of the edge
 LON_CUT = -169.0    # MD's map wraps in the Bering Strait: longitudes west of it go to the east end
 RUSSIA_LON = 30.0   # east of it the new rows follow the real coast and MD land that is really sea is carved out
 CARVE_ROWS, CARVE_OPEN, CARVE_KEEP = 220, 4, 0.35
-FILL_COLS, FILL_ROWS = 100, 60  # near the Bering wrap, MD sea that is really land (MD splits Chukotka) becomes land
+ICE_SHEET = ('antartida_occidental', 'antartida_oriental', 'groenlandia_norte')   # land regions always under snow
+ALASKA = 814        # MD's state
+FILL_COLS, FILL_ROWS = 143, 104  # near the Bering wrap, MD sea that is really land (MD splits Chukotka) becomes land
 FILL_KEEP = 40      # smaller pieces of sea the fill leaves of an MD sea province are filled too
 COAST_STRIP = 40    # in the Russian sector, new land at most this tall above MD's edge goes to MD's province below
 NORMAL_K = 5.47     # MD's world_normal: R = 127 - k * dh/dx, G = 127 + k * dh/dy (half-size heights)
 EDGE_TAPER = 6      # MD's land heights slope down in its last rows at the north edge: they keep the height below
 EDGE_NORMAL_ROWS = 4  # MD's last normal rows at the north edge are tilted by that slope: drawn again
 BRIDGE_GAP, BRIDGE_ROWS = 40, 8  # MD sea runs this short between land of one MD state get land this tall above
+LATE_STATES = ['resolute', 'yamal_gydan', 'laptev']                     # states that got land after the others were numbered
 MIN_ISLAND = 40     # smaller islands are left out (too small for a province)
 MIN_LAKE = 300      # smaller enclosed water becomes land
 ICE_FROM_EDGE = 40                        # rows next to MD's edge that never turn to ice (MD's tundra goes on there)
@@ -65,8 +78,13 @@ LAND_SIZE, ICE_SIZE = 900, 2500           # target province area in pixels
 ANTARCTIC_SIZE = 9000                     # Antarctica's ice: few, big provinces
 SEA_SIZE, OCEAN_SIZE, OCEAN_DIST = 2500, 6000, 60  # MD's sea provinces near the north edge: about 2500 to 2900
 EDGE_CAP = 24       # rows at most that an MD province on the edge grows into the new band
+# Where each longitude and latitude goes near the poles: a grid of columns and rows of the final map in
+# artico/datos/proporciones.npz, about 14 pixels a degree both ways. The fit through MD's cities alone flattens the
+# coasts against MD's edges. The grid takes over between these latitudes, and past NORTH_TOP it goes on straight.
+NORTH_JOIN, NORTH_TOP = (61.0, 64.0), 83.8
 ARCTIC_TERRAIN = 'mdr_arctic'             # terrain of new land provinces in definition.csv
 WHOLE_ISLAND = 15000                      # islands smaller than this go whole to the state holding most of them
+SCRAP = 1500  # pixels: a smaller piece of a country stuck to another country's polar land goes to that country
 # Tundra and ice: slow, narrow fronts, high attrition, no deep fortifications. Icon: interface/mdr_arctic.gfx.
 ARCTIC_CATEGORY = '''
 	mdr_arctic = {
@@ -103,7 +121,7 @@ SECTORS = [(-169, -100, 'Alaska y oeste de Canadá'), (-100, -60, 'este de Canad
            (-10, 60, 'Escandinavia y Barents'), (60, 120, 'Siberia occidental y Taimyr'),
            (120, 191, 'Siberia oriental y Chukotka')]
 CROPS = [(0, 1000, 'alaska'), (900, 1900, 'canada'), (1850, 2850, 'groenlandia'), (2800, 3800, 'barents'),
-         (3700, 4700, 'taimyr'), (4600, 5632, 'chukotka')]
+         (3700, 4700, 'taimyr'), (3864, 4864, 'chukotka')]
 LAND_STACKS = (0, 1, 2, 3, 4, 5, 9, 10, 21, 22, 23, 24, 25, 26, 38)
 SEA_STACKS = (0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 15, 21, 22, 23, 24, 25, 26, 30, 31, 32, 33, 34, 38)
 STATE_BUILDINGS = ['industrial_complex'] * 6 + ['arms_factory'] * 6 + [
@@ -381,9 +399,8 @@ def choose_transform(P, Q, rep, south):
 
 
 class Projection:
-    """The calibrated transform inside MD's map. Past MD's edge each longitude starts at MD's own vertical scale and
-    squeezes little by little towards the pole, so the last latitude (LAT_TOP in the north, LAT_BOTTOM in the south)
-    still lands inside the new rows and the coasts next to the edge are not flattened."""
+    """(lon, lat) -> (x, z) on the canvas: the calibrated transform inside MD's map and the grid of proporciones.npz
+    towards the pole. In the south the sea down to 62 S takes few rows, fewer still over the Antarctic Peninsula."""
 
     def __init__(self, f, south):
         self.f, self.south = f, south
@@ -395,33 +412,45 @@ class Projection:
             past = np.nonzero(z <= 0 if south else z >= H - 1)[0]
             lat_e[i] = lats[past[0]] if len(past) else lats[-1]
         self.lat_e = gaussian_filter1d(lat_e, 8, mode='wrap')
-        step = 3.0 if south else -3.0
-        a = f(np.column_stack([self.lons, self.lat_e + step]))
-        b = f(np.column_stack([self.lons, self.lat_e]))
-        g = (b - a) / -step
-        total = (SOUTH if south else NORTH) - 4
-        self.span = np.maximum(np.abs((LAT_BOTTOM if south else LAT_TOP) - self.lat_e), 1.0)
-        self.gx = np.clip(gaussian_filter1d(g[:, 0], 8, mode='wrap'), -10, 10)
-        # z(d) = g0 d - k d^2 over the span d (degrees past the edge): MD's slope at the edge, all rows used at the end,
-        # never folding back (g0 is capped so the slope at the end stays positive)
-        self.g0 = np.clip(np.minimum(gaussian_filter1d(g[:, 1], 8, mode='wrap'), 1.9 * total / self.span), 1, 35)
-        self.k = np.maximum(self.g0 * self.span - total, 0) / self.span ** 2
+        d = np.load(bajar_america.PROPORTIONS)
+        name = 'south' if south else 'north'
+        self.shift = bajar_america.shift(NORTH, TOTAL)
+        self.grid = RegularGridInterpolator((d[name + '_lat'], d['lon']), d[name].astype(float), bounds_error=False,
+                                            fill_value=None)
+
+    def polar(self, lon, lat):
+        """The grid's place, on the canvas."""
+        lo, hi = (-79.8, -61.0) if self.south else (61.0, NORTH_TOP)
+        inside = np.clip(lat, lo, hi)
+        p = self.grid(np.column_stack([inside, lon]))
+        row = p[:, 1] - (lat - inside) * (14.0 if self.south else 4.0)
+        x = p[:, 0] * W / bajar_america.GRID_W
+        return np.column_stack([x, TOP - 1 - bajar_america.to_canvas(self.shift, x, row)])
 
     def __call__(self, ll):
         ll = np.asarray(ll, float)
+        lon, lat = ll[:, 0], ll[:, 1]
         out = self.f(ll)
-        le = np.interp(ll[:, 0], self.lons, self.lat_e, period=360)
-        past = ll[:, 1] < le if self.south else ll[:, 1] > le
-        if past.any():
-            lon = ll[past, 0]
-            d = np.abs(ll[past, 1] - le[past])
-            span, g0, k = (np.interp(lon, self.lons, v, period=360) for v in (self.span, self.g0, self.k))
-            inside = np.minimum(d, span)
-            dz = g0 * inside - k * inside ** 2 + np.maximum(d - span, 0) * np.maximum(g0 - 2 * k * span, 0.5)
-            base = self.f(np.column_stack([lon, le[past]]))
-            sign = -1.0 if self.south else 1.0
-            out[past, 0] = base[:, 0] + sign * d * np.interp(lon, self.lons, self.gx, period=360)
-            out[past, 1] = base[:, 1] + sign * dz
+        if not self.south:
+            m = lat > NORTH_JOIN[0]
+            if m.any():
+                k = np.clip((lat[m] - NORTH_JOIN[0]) / (NORTH_JOIN[1] - NORTH_JOIN[0]), 0, 1)
+                k = (k * k * (3 - 2 * k))[:, None]
+                out[m] = out[m] * (1 - k) + self.polar(lon[m], lat[m]) * k
+            return out
+        le = np.interp(lon, self.lons, self.lat_e, period=360)
+        m = lat < le
+        if m.any():
+            lon, lat, le = lon[m], lat[m], le[m]
+            w = np.interp(lon, [-85, -70, -52, -40], [0, 1, 1, 0])        # the Peninsula
+            join = -66.0 + 3.0 * w                                        # the grid alone from here to the pole
+            knot = -(41.0 - 37.0 * w)                                     # z at 62 S
+            edge = self.f(np.column_stack([lon, le]))
+            ice = self.polar(lon, np.minimum(lat, join))
+            t = np.clip((le - lat) / np.maximum(le + 62.0, 1.0), 0, 1)
+            u = np.clip((-62.0 - lat) / (-62.0 - join), 0, 1)
+            z = np.where(lat > -62.0, t * knot, knot + u * (ice[:, 1] - knot))
+            out[m] = np.column_stack([edge[:, 0] * (1 - t) + ice[:, 0] * t, z])
         return out
 
 
@@ -549,46 +578,6 @@ def load_blue_marble():
 
 # ---------------------------------------------------------------- Coast fit against MD's own coasts (north)
 
-def register(A, B, rep):
-    """Smooth displacement u so that A(p + u(p)) matches B(p) where MD has rows (demons, coarse to fine).
-    North of the edge u fades out over DECAY rows, so the far Arctic keeps its real shape."""
-    known = np.zeros(A.shape, bool)
-    known[NORTH:] = True
-    pad = 128
-
-    def padx(a):
-        return np.concatenate([a[:, -pad:], a, a[:, :pad]], axis=1).astype(np.float32)
-
-    a_full, b_full, k_full = padx(A), padx(B), padx(known)
-    u = None
-    for lev, sig_img, sig_u, iters in [(32, 2.0, 2.0, 80), (16, 1.5, 2.5, 80), (8, 1.0, 3.0, 80), (4, 1.0, 3.0, 60)]:
-        a = gaussian_filter(zoom(a_full, 1 / lev, order=1), sig_img)
-        b = gaussian_filter(zoom(b_full, 1 / lev, order=1), sig_img)
-        k = zoom(k_full, 1 / lev, order=0)
-        h, w = a.shape
-        u = np.zeros((2, h, w), np.float32) if u is None else \
-            np.stack([zoom(c, (h / c.shape[0], w / c.shape[1]), order=1) for c in u]) * 2
-        rr, cc = np.mgrid[0:h, 0:w].astype(np.float32)
-        gb = np.stack(np.gradient(b))
-        for _ in range(iters):
-            aw = map_coordinates(a, [rr + u[0], cc + u[1]], order=1, mode='nearest')
-            g = (np.stack(np.gradient(aw)) + gb) / 2
-            diff = (aw - b) * k
-            u -= diff * g / ((g ** 2).sum(0) + diff ** 2 + 1e-4)
-            u = np.stack([gaussian_filter(c, sig_u) for c in u])
-    u = np.stack([zoom(c, (a_full.shape[0] / c.shape[0], a_full.shape[1] / c.shape[1]), order=1) for c in u]) * 4
-    u = u[:, :, pad:-pad]
-    u[:, :NORTH] = u[:, NORTH:NORTH + 1] * np.exp(-(NORTH - np.arange(NORTH)) / DECAY)[:, None]
-    rr, cc = np.mgrid[0:A.shape[0], 0:W].astype(np.float32)
-    sr, sc = rr + u[0], cc + u[1]
-    det = np.gradient(sr)[0] * np.gradient(sc)[1] - np.gradient(sr)[1] * np.gradient(sc)[0]
-    rep.append('Ajuste de costas del norte: desplazamiento máximo %.0f píxeles; jacobiano mínimo %.2f (mayor que 0: '
-               'la deformación no se pliega).' % (np.abs(u).max(), det.min()))
-    if det.min() <= 0:
-        raise SystemExit('El ajuste de costas se pliega: revisar la calibración.')
-    return np.stack([np.clip(sr, 0, A.shape[0] - 1), sc % W])
-
-
 class Geo:
     """Everything that turns longitude and latitude into pixels of the enlarged map."""
 
@@ -602,16 +591,11 @@ class Geo:
         self.A = rasterize(load_polygons(['ne_10m_land', 'ne_10m_minor_islands'], 38, 90), self.proj)
         self.B = np.zeros(self.A.shape, bool)
         self.B[NORTH:] = md.land[:TOP - Z0 - NORTH]
-        self.coords = register(self.A, self.B, rep)
-
-    def warp(self, img, rows=None):
-        c = self.coords if rows is None else self.coords[:, :rows]
-        return map_coordinates(img, c, order=0, mode='grid-wrap')
 
     def raster_north(self, polys, values=None):
-        """North rows only, fitted to MD's coasts (row r is the map's row r)."""
+        """North rows only (row r is the map's row r)."""
         a = rasterize(polys, self.proj, values)
-        return self.warp(a.astype(np.uint8), NORTH) > 0 if values is None else self.warp(a, NORTH)
+        return a[:NORTH]
 
     def raster_south(self, polys, values=None):
         """South rows only (row s is the map's row NORTH + H + s)."""
@@ -621,9 +605,7 @@ class Geo:
         """A gridded field on the north rows and MD's rows below them down to Z0 (row r is the map's row r), fitted
         to MD's coasts like the coastlines."""
         keep = lat > 40
-        a = splat(self.proj, lon, lat[keep], values[keep], TOP - 1, TOP - Z0)
-        return np.stack([map_coordinates(a[..., k], self.coords, order=1, mode='grid-wrap')
-                         for k in range(a.shape[2])], -1)
+        return splat(self.proj, lon, lat[keep], values[keep], TOP - 1, TOP - Z0)
 
     def field_south(self, lon, lat, values, md_rows):
         """The same on MD's last md_rows rows and the south rows (row s is the map's row NORTH + H - md_rows + s)."""
@@ -636,36 +618,7 @@ class Geo:
             x, z = self.proj_s(np.array([[float(unwrap(lon)), lat]]))[0]
             return int(round(TOTAL - 1 - (z + SOUTH))), int(round(x)) % W
         x, z = self.proj(np.array([[float(unwrap(lon)), lat]]))[0]
-        p0 = np.array([TOP - 1 - z, x % W])
-        p = p0.copy()
-        for _ in range(30):
-            s = np.array([map_coordinates(self.coords[0], [[p[0]], [p[1]]], order=1)[0],
-                          map_coordinates(self.coords[1], [[p[0]], [p[1]]], order=1)[0]])
-            d = s - p0
-            d[1] = (d[1] + W / 2) % W - W / 2
-            p = p - d
-            p[0] = np.clip(p[0], 0, self.coords.shape[1] - 1)
-            p[1] %= W
-        return int(round(p[0])), int(round(p[1])) % W
-
-
-def soften_coast(land, ice, rng):
-    """Antarctica's coast is squeezed into few rows (about 8 columns per row), so it comes out in long straight
-    steps. Near the big land masses the coast moves up to about a row, in short waves along it, which breaks them.
-    Small islands are left as they are."""
-    parts, _ = label(land)
-    sizes = np.bincount(parts.ravel())
-    sizes[0] = 0
-    near = binary_dilation(sizes[parts] >= WHOLE_ISLAND, iterations=3)
-    near[-6:] = False                      # the last rows (the pole) are a thin strip: kept whole
-    waves = []
-    for sigma, amp in (((1.0, 8.0), 1.0), ((1.0, 8.0), 3.0)):
-        n = gaussian_filter(rng.standard_normal(land.shape), sigma, mode=('nearest', 'wrap'))
-        waves.append(n / n.std() * amp)
-    rr, cc = np.mgrid[0:land.shape[0], 0:land.shape[1]].astype(np.float32)
-    at = [rr + waves[0], cc + waves[1]]
-    moved = lambda m: map_coordinates(m.astype(np.float32), at, order=1, mode='nearest') > 0.5
-    return np.where(near, moved(land), land), np.where(near, moved(ice), ice)
+        return int(round(TOP - 1 - z)), int(round(x)) % W
 
 
 def seam_morph(new_land, md_top):
@@ -696,9 +649,11 @@ def carve_siberia(md, A, russia):
     parts, _ = label(cut)
     touch = np.unique(parts[0][cut[0]])
     cut = np.isin(parts, touch[touch > 0])
+    md_state = md.states_of_provinces()
     for p in np.unique(md.idmap[cut]):
         rr, cc = np.nonzero(md.idmap == p)
-        keep = rr >= np.quantile(rr, 1 - CARVE_KEEP)
+        north = md_state.get(int(p)) == ALASKA          # joined to Seward, not a strip in the middle of the sound
+        keep = rr <= np.quantile(rr, CARVE_KEEP) if north else rr >= np.quantile(rr, 1 - CARVE_KEEP)
         cut[rr[keep], cc[keep]] = False
     return cut
 
@@ -710,7 +665,7 @@ def wrap_nearest(src, pad=256):
     return idx[0][:, pad:-pad], (idx[1][:, pad:-pad] - pad) % src.shape[1]
 
 
-def fill_bering(md, A, russia):
+def fill_bering(md, A, russia, keep_off):
     """MD sea that is land in reality next to the Bering wrap, within FILL_ROWS of the north edge: MD cuts the tip of
     Chukotka off there, so it looks like an island. Only pieces that touch MD land. What the fill leaves of an MD sea
     province in pieces smaller than FILL_KEEP is filled too (no specks of sea in the land, no channels cut through
@@ -721,6 +676,7 @@ def fill_bering(md, A, russia):
     f[:, FILL_COLS:W - FILL_COLS] = False
     f[:, ~russia] = False
     f[FILL_ROWS:] = False
+    f &= ~keep_off                       # Alaska's islands stay islands
     f = binary_opening(f, iterations=2)
     pad = FILL_COLS
     wrapped = lambda a: np.concatenate([a[:, -pad:], a, a[:, :pad]], 1)
@@ -859,7 +815,7 @@ def remove_x_crossings(ids, cls, editable):
 
 
 def build_band(land, ice, state_zone, sea_zone, edge, md_near, states, seas, seam, rng, first_label, ice_size,
-               strip=None):
+               strip=None, hidden=None):
     """Provinces of one new band, drawn as if MD's map lay right below it (the south band arrives flipped).
     edge: MD's row next to the band (ids, land, landtype, sea). md_near: MD's land rows next to the band.
     strip: columns where a thin coast (land at most COAST_STRIP tall above the edge) goes wholly to MD's provinces,
@@ -889,6 +845,7 @@ def build_band(land, ice, state_zone, sea_zone, edge, md_near, states, seas, sea
                     break
                 run += alive
             cols = strip & (run > 0) & (run <= COAST_STRIP)
+            cols = binary_opening(cols, np.ones(25, bool))      # no slits a few columns wide through the new provinces
             ext |= (np.arange(R)[:, None] >= R - run[None, :]) & cols[None, :] & land
             # small bits of new land left next to that coast join it too
             bits, _ = label(land & ~ext)
@@ -955,6 +912,21 @@ def build_band(land, ice, state_zone, sea_zone, edge, md_near, states, seas, sea
         if pi not in attached and m.sum() < WHOLE_ISLAND and len(counts) and counts.max() >= 0.5 * m.sum():
             state_zone[sl][m] = counts.argmax()
 
+    # a scrap of one country inside another's land mass goes to its neighbour (fjords cut a wedge of Greenland off its
+    # mass before the coast was closed, and it fell in Ellesmere's zone)
+    owner = np.array([''] + [s['owner'] or '-' for s in states])
+    held = np.where(newland, state_zone, 0)
+    for tag in set(owner[held[held > 0]]) - {'-'}:
+        scraps, n = label(newland & (owner[held] == tag))
+        for pi, sl in enumerate(find_objects(scraps), 1):
+            sl = tuple(slice(max(0, x.start - 2), x.stop + 2) for x in sl)
+            m = scraps[sl] == pi
+            ring = binary_dilation(m) & ~m
+            beside = held[sl][ring & (held[sl] > 0)]
+            beside = beside[(owner[beside] != tag) & (owner[beside] != '-')]
+            if m.sum() < SCRAP and beside.size and not (ring & ext[sl]).any():
+                state_zone[sl][m] = np.bincount(beside).argmax()
+
     # "anexo" states form no state: their land joins the nearest MD land province on the edge (a coast that came
     # out in loose strips, or the half of an island MD already has)
     # Each piece takes the MD province it touches most along the coast it shares with MD's land (the rest of its
@@ -998,7 +970,9 @@ def build_band(land, ice, state_zone, sea_zone, edge, md_near, states, seas, sea
     far = distance_transform_edt(~np.vstack([land, md_near]))[:R] > OCEAN_DIST
     bodies, n = label(water)
     for bi in range(1, n + 1):
-        pts = np.argwhere(bodies == bi)
+        pts = np.argwhere((bodies == bi) & ~hidden if hidden is not None else bodies == bi)
+        if not len(pts):
+            continue
         is_far = far[pts[:, 0], pts[:, 1]]
         seeds = np.vstack([seeds_of(p, t, rng) for p, t in ((pts[~is_far], SEA_SIZE), (pts[is_far], OCEAN_SIZE))
                            if len(p)])
@@ -1031,6 +1005,10 @@ def build_band(land, ice, state_zone, sea_zone, edge, md_near, states, seas, sea
                 if ring.size:
                     lab[m] = -np.bincount(-ring).argmax()
     cls = land.copy()
+    if hidden is not None:               # rows no column keeps: the first kept one, carried up
+        first = np.minimum((~hidden).argmax(0), R - 1)
+        lab = np.where(hidden, lab[first, np.arange(W)][None], lab)
+        cls = np.where(hidden, cls[first, np.arange(W)][None], cls)
     fix_fragments(lab, cls)
     for _ in range(2):
         sizes = np.bincount(np.where(lab > 0, lab, 0).ravel(), minlength=next_label)
@@ -1060,16 +1038,23 @@ class World:
         south_sea = [i for i, s in enumerate(seas) if s['south']]
 
         # ---- north: real coast fitted to MD's, east of RUSSIA_LON the real coast as it is and MD carved to it
-        self.Aw = geo.warp(geo.A.astype(np.uint8)) > 0
+        self.Aw = geo.A
         russia = self.russian_columns(geo)
-        self.carve = carve_siberia(md, geo.A, russia)
+        west = np.arange(W)                     # and the Bering coast of Alaska: MD has no Norton Sound
+        self.carve = carve_siberia(md, geo.A, russia | ((west > 147) & (west < 285)))
         # Chukotka joined across the Bering wrap: the filled sea goes to the nearest MD land province on its own side
         # of the wrap (a province with pixels at both ends of the map crashes the game)
-        self.fill, self.gone = fill_bering(md, geo.A, russia)
+        md_states = md.states_of_provinces()
+        alaska = np.isin(md.idmap, [p for p, st in md_states.items() if st == ALASKA])
+        self.fill, self.gone = fill_bering(md, geo.A, russia, binary_dilation(alaska, iterations=5))
         self.lost = self.carve | self.fill              # MD pixels that change province
         self.md_ids = md.idmap.copy()
-        _, (nr, nc) = distance_transform_edt(~(md.landtype & ~self.carve), return_indices=True)
+        _, (nr, nc) = distance_transform_edt(~(md.landtype & ~self.carve & ~alaska), return_indices=True)
         self.md_ids[self.fill] = md.idmap[nr[self.fill], nc[self.fill]]
+        # Norton Sound opens onto MD's Bering Sea, not onto the new sea north of Seward
+        self.norton = self.carve & alaska
+        _, (nr, nc) = distance_transform_edt(~md.sea, return_indices=True)
+        self.md_ids[self.norton] = md.idmap[nr[self.norton], nc[self.norton]]
         # MD's lakes cut off at the edge (gulfs of the Ob, Taz, Yenisei) become sea
         self.lakes = edge_lakes(md, russia)
         self.lake = np.isin(md.idmap, self.lakes)
@@ -1077,14 +1062,7 @@ class World:
         md_landtype = (md.landtype & ~self.carve) | self.fill
         md_sea = (md.sea & ~self.fill) | self.carve | self.lake
         land_n = seam_morph(self.Aw[:NORTH], md_land[0])
-        land_n[:, russia] = geo.A[:NORTH, russia]
         land_n[NORTH - BRIDGE_ROWS:] |= self.bridges(md, russia, md.sea[0] & ~self.fill[0])
-        # each lake mouth opens onto the new sea: no land between it and open water
-        for c in np.nonzero(self.lake[0])[0]:
-            r = NORTH - 1
-            while r >= NORTH - 40 and land_n[r, c]:
-                land_n[r, c] = False
-                r -= 1
         edge_n = dict(ids=self.md_ids[0], land=md_land[0], landtype=md_landtype[0], sea=md_sea[0],
                       own_sea=((md.sea & ~self.fill) | self.lake)[0])    # MD's own sea provinces on the edge
         ice_n = geo.raster_north(load_polygons(['ne_10m_glaciated_areas'], 38, 90))
@@ -1104,14 +1082,18 @@ class World:
         zones_sea = self.zones(seas, north_sea, geo.raster_north)
         lab_n, cls_n, ext_n, ps_n, pz_n, nl = build_band(
             land_n, ice_n, zones_st, zones_sea, edge_n, md_land[:64], [states[i] for i in north_st],
-            [seas[i] for i in north_sea], SEAM, rng, 1, ICE_SIZE, strip=russia)
+            [seas[i] for i in north_sea], SEAM, rng, 1, ICE_SIZE, strip=russia,
+            hidden=(np.arange(TOTAL)[:, None] - DROP + bajar_america.shift(NORTH, TOTAL) < -1)[:NORTH])
+        # land no state's zone covers becomes sea, with straight edges: that is a hole in estados.txt
+        lost = binary_opening(land_n & ~cls_n, iterations=3)
+        self.holes = [('norte', sl[1].start, sl[1].stop, int(m)) for sl, m in
+                      zip(find_objects(label(lost)[0]), np.bincount(label(lost)[0].ravel())[1:]) if m > 150]
         ps_n = {k: north_st[v] for k, v in ps_n.items()}
         pz_n = {k: north_sea[v] for k, v in pz_n.items()}
 
         # ---- south: the real coast as it is, drawn flipped so MD's map lies right below it like in the north
         land_s = geo.raster_south(load_polygons(['ne_10m_land', 'ne_10m_minor_islands'], -90, -25))
         ice_s = geo.raster_south(load_polygons(['ne_10m_glaciated_areas'], -90, -25)) > 0
-        land_s, ice_s = soften_coast(land_s, ice_s, rng)
         zst_s = self.zones(states, south_st, geo.raster_south)
         zsea_s = self.zones(seas, south_sea, geo.raster_south)
         edge_s = dict(ids=md.idmap[-1], land=md.land[-1], landtype=md.landtype[-1], sea=md.sea[-1])
@@ -1143,11 +1125,21 @@ class World:
         for l, i in self.new_ids.items():
             lut[l] = i
         ids[labs > 0] = lut[labs[labs > 0]]
+        # the tip of Chukotka, west of the strait, is Russian even where the nearest MD coast is Alaska's
+        tip = np.zeros((TOTAL, W), bool)
+        tip[:NORTH, :145] = np.isin(ids[:NORTH, :145], np.unique(md.idmap[alaska])) & land[:NORTH, :145]
+        if tip.any():
+            coast = land.copy()
+            coast[NORTH:NORTH + H] &= ~alaska
+            coast &= ~tip & ~np.isin(ids, np.unique(md.idmap[alaska]))
+            _, (nr, nc) = distance_transform_edt(~coast[:NORTH + 120, :400], return_indices=True)
+            rr, cc = np.nonzero(tip)
+            ids[rr, cc] = ids[nr[rr, cc], nc[rr, cc]]
 
         # carved MD land joins the new sea province right above it
         rows = NORTH + CARVE_ROWS
         carve_full = np.zeros((TOTAL, W), bool)
-        carve_full[NORTH:NORTH + H] = self.carve
+        carve_full[NORTH:NORTH + H] = self.carve & ~self.norton
         src = np.zeros((rows, W), bool)
         src[:NORTH] = (ids[:NORTH] > md.max_province) & ~land[:NORTH]
         _, near = distance_transform_edt(~src, return_indices=True)
@@ -1420,6 +1412,17 @@ def shift_number(text, delta):
     return '%.*f' % (dec, float(text) + delta)
 
 
+def ice_sheet(weather, colder):
+    """Siberia's weather made an ice sheet's: colder all year (summers there reach 17 degrees), snow instead of rain and
+    the ground always white."""
+    out = re.sub(r'(?m)^(\s*temperature=\{ )([-\d.]+) ([-\d.]+)', lambda m: '%s%.1f %.1f' % (
+        m.group(1), max(float(m.group(2)) - colder, -45.0), max(float(m.group(3)) - colder, -39.0)), weather)
+    for name, value in (('no_phenomenon', 0.61), ('rain_light', 0), ('rain_heavy', 0), ('snow', 0.27), ('blizzard', 0.12),
+                        ('mud', 0), ('min_snow_level', 0.9)):
+        out = re.sub(r'(?m)^(\s*%s=)[\d.]+' % name, lambda m: '%s%.3f' % (m.group(1), value), out)
+    return out
+
+
 def rotate_periods(weather, months):
     """The 12 monthly weather periods with their contents moved `months` ahead (southern seasons); each period keeps
     its dates. `weather` is the whole weather={ ... } block."""
@@ -1447,7 +1450,7 @@ class Writer:
         self.objs = w.objects()
         self.colors = dict(zip(sorted(self.objs), new_colors(md, len(self.objs), rng)))
         # states whose land all went into MD's edge provinces get no id; the rest are numbered without gaps
-        used = sorted(set(w.state_of.values()))
+        used = sorted(set(w.state_of.values()), key=lambda si: (LATE_STATES.index(w.states[si]['name']) + 1 if w.states[si]['name'] in LATE_STATES else 0, si))
         skipped = [s['name'] for i, s in enumerate(w.states) if i not in used]
         if skipped:
             self.rep.append('Estados sin tierra nueva (su costa ya es parte de MD), se omiten: ' + ', '.join(skipped))
@@ -1493,7 +1496,7 @@ class Writer:
 
     def relocate(self, x, z_md):
         """(x, z) in MD's coordinates moved onto what is left of its province if it fell in a lost pixel."""
-        r, c = H - 1 - int(round(z_md)), int(round(x)) % W
+        r, c = H - 1 - int(z_md), int(x) % W
         if not (0 <= r < H) or not self.w.lost[r, c]:
             return None
         p = int(self.md.idmap[r, c])
@@ -1517,9 +1520,12 @@ class Writer:
         ice = ice & (d >= ICE_FROM_EDGE)[:, None]
         # MD's difference at the edge fades out to the north, so the land goes on at MD's height there
         hm = height(e) + offset[None] * np.exp(-d / 40.0)[:, None]
+        if edge_row != 0:                    # Antarctica: a smooth, high dome (rough and low it looked like bare rock)
+            dome = gaussian_filter(112 + 122 * (1 - np.exp(-np.maximum(e, 0) / 1700.0)), 3.0)
+            hm = np.where(ice, dome, hm)
         hm = gaussian_filter(np.where(land, hm, SEA_HEIGHT).astype(np.float32), 1.0)
         bumps = gaussian_filter(np.random.default_rng(2).standard_normal(land.shape), 0.7)
-        hm += np.where(land, bumps / bumps.std() * grain, 0)
+        hm += np.where(land & ~ice, bumps / bumps.std() * grain, 0)
         # the first rows blend into MD's edge row, so there is no step (a cliff in 3D, a line of light)
         k = np.exp(-d / 10.0)[:, None]
         hm = k * md_hm[edge_row][None].astype(np.float32) + (1 - k) * hm
@@ -1633,7 +1639,13 @@ class Writer:
             cm[:] = cm_md[edge][sea_h[edge]].mean(0)
             cm[..., :3][lnd] = colour(col[lnd])
             ic = half(w.ice[rows] & w.land[rows]) & (d >= ICE_FROM_EDGE // 2)[:, None]
-            cm[..., :3][ic] = colour_ice(col[ic])
+            # the colour map tints the terrain and MD's ice tint is olive: far from MD's edge the ice goes to a neutral
+            # one (BGR), all of it in Antarctica
+            tint = colour_ice(col[ic])
+            pale = np.array([240.0, 238.0, 234.0]) + 0.6 * (tint - tint.mean(0))
+            much = np.ones(n) if rows is S else 0.85 * np.clip((d - 20) / 70.0, 0, 1)
+            much = np.broadcast_to(much[:, None], ic.shape)[ic][:, None]
+            cm[..., :3][ic] = tint * (1 - much) + pale * much
             # MD's own difference from the styled colours next to the edge fades out away from it (no step)
             styled = colour(md_col.reshape(-1, 3)).reshape(md_col.shape)
             fade = np.exp(-d / 20.0)[:, None]
@@ -1645,7 +1657,13 @@ class Writer:
             # the very first rows blend from MD's edge row, column by column, so neither the land nor the water
             # shows a line where MD ends
             k = np.exp(-d / 10.0)[:, None, None]
-            cm = k * cm_md[near][None].astype(np.float32) + (1 - k) * cm
+            # (smoothed along the edge: column by column it drew long streaks)
+            row, on = cm_md[near].astype(np.float32), md.landtype[::2, ::2][near].astype(np.float32)[:, None]
+            soft = gaussian_filter1d(row * on, 14, axis=0, mode='wrap') / np.maximum(
+                gaussian_filter1d(on, 14, axis=0, mode='wrap'), 1e-3)
+            sharp = np.exp(-d / 1.5)[:, None, None]
+            cm = np.where(lnd[..., None], sharp * row[None] + (1 - sharp) * (k * soft[None] + (1 - k) * cm),
+                          k * row[None] + (1 - k) * cm)
             cm[..., 3] = 0
             k = np.exp(-d / 16.0)[:, None, None]
             wm = k * wm_md[near][None].astype(np.float32) + (1 - k) * wm
@@ -1917,6 +1935,8 @@ class Writer:
             provs = sorted(p for p, st in w.state_of.items() if w.states[st]['name'] in reg['states'])
             south = w.states[w.state_of[provs[0]]]['south']
             text = rotate_periods(weather(land_src), 6) if south else weather(land_src)
+            if reg['name'] in ICE_SHEET:
+                text = ice_sheet(text, 27.0 if south else 9.0)
             body = ['strategic_region={', '\tid=%d' % rid, '\tname="STRATEGICREGION_%d"' % rid, '\tprovinces={',
                     '\t\t' + ' '.join(map(str, provs)) + ' ', '\t}', text, '}', '']
             self.put('map/strategicregions/%d-%s.txt' % (rid, reg['en']), '\n'.join(body).encode('utf-8'))
@@ -1962,16 +1982,7 @@ class Writer:
             last = b
         out.append(re.sub(pos, lambda m: m.group(1) + shift_number(m.group(2), SOUTH), src[last:]))
         text = ''.join(out)
-        # The camera can go about 1300 past the map (the globe needs it): six more frames each way cover that. Each is 210 tall.
-        for frame, positions in (('frame_border_entity', (2651.0, 2856.0, 3061.0, 3266.0, 3471.0, 3676.0)),
-                                 ('frame_border_bottom_entity', (-345.0, -550.0, -755.0, -960.0, -1165.0, -1370.0))):
-            m = re.search(r'(type=\{\s*type="%s".*?)(\r?\n\}\r?\n)' % frame, text, re.S)
-            o = re.search(r'\r?\n\tobject=\{.*\}', m.group(1), re.S)
-            extra = ''
-            for k, z in enumerate(positions):
-                copy = re.sub(r'(position=\{\s*[-\d.]+\s+[-\d.]+\s+)([-\d.]+)', lambda q: q.group(1) + '%.3f' % z, o.group(0))
-                extra += re.sub(r'name="([^"]+)"', lambda q: 'name="%s_%d"' % (q.group(1), k + 2), copy)
-            text = text[:m.end(1)] + extra + text[m.end(1):]
+        # One frame each way, as in MD: the camera stops 193 past the map (zz_mdr_defines.lua) and each frame is 210 tall.
         self.put('map/ambient_object.txt', text.encode('latin-1'))
 
     def adjacencies(self):
@@ -2028,7 +2039,7 @@ class Writer:
         template = self.md.file('map', 'terrain', COLORMAPS[1] + '.dds')
         water = Image.fromarray(self.images[COLORMAPS[1]][..., [2, 1, 0, 3]], 'RGBA')
         for i, name in ((1, 'colormap_water_1'), (2, 'colormap_water_2')):
-            im = water.resize((W // 2 >> i, TOTAL // 2 >> i), Image.BOX)
+            im = water.resize((W // 2 >> i, water.height >> i), Image.BOX)
             write_dds_levels(template, [np.asarray(im)], os.path.join(folder, 'map', 'terrain', name + '.dds'))
 
 
@@ -2081,11 +2092,13 @@ def check(md, wr, folder, rep):
     w = wr.w
     rep.append('')
     rep.append('Comprobaciones:')
-    if W * TOTAL * 4 > MAX_TERRAIN_BUFFER - (64 << 10):    # the game had 26 KB of that buffer in use already
-        errors.append('el mapa de %d x %d no entra en el búfer de terreno del juego (50 MB)' % (W, TOTAL))
-    if TOTAL % 64:
-        errors.append('el alto del mapa (%d) no es múltiplo de 64' % TOTAL)
+    if W * FINAL * 4 > MAX_TERRAIN_BUFFER - (64 << 10):    # the game had 26 KB of that buffer in use already
+        errors.append('el mapa de %d x %d no entra en el búfer de terreno del juego (50 MB)' % (W, FINAL))
+    if FINAL % 256 or W % 256:
+        errors.append('el mapa (%d x %d) no es múltiplo de 256 en los dos lados: el juego se cierra' % (W, FINAL))
 
+    for h in w.holes:
+        errors.append('tierra sin zona de estado (%s, columnas %d a %d, %d píxeles): ampliar estados.txt' % h)
     changed = w.carve | w.fill | w.lake          # the only MD pixels a build may change
     carve_h = changed.reshape(H // 2, 2, W // 2, 2).any((1, 3))
     for name in IMAGES:
@@ -2273,6 +2286,164 @@ def check(md, wr, folder, rep):
     return errors
 
 
+def finish(wr, rep):
+    """From the checked canvas to the map the game gets."""
+    number = {}
+    for line in wr.files['map/definition.csv'].decode('latin-1').splitlines():
+        p = line.split(';')
+        if len(p) > 7 and p[0].isdigit() and p[4] == 'sea':
+            number[int(p[0])] = (int(p[1]) << 16) | (int(p[2]) << 8) | int(p[3])
+    folder, regions = wr.md.file('map', 'strategicregions'), []
+    ours = {r.split('/')[-1]: d for r, d in wr.files.items() if r.startswith('map/strategicregions/')}
+    for name in sorted(set(os.listdir(folder)) | set(ours)):
+        m = re.search(rb'provinces\s*=\s*\{([^}]*)\}', ours.get(name) or read_bytes(os.path.join(folder, name)))
+        ids = [int(i) for i in m.group(1).split()] if m else []
+        if ids and all(i in number for i in ids):
+            regions.append({number[i] for i in ids})
+    key, before = bajar_america.apply(wr, NORTH, SOUTH, remove_x_crossings, rep, regions)
+    rep.append('  Costas que recibieron puerto o mar nuevo: %d.' % ports(wr, key))
+    return check_final(wr, key, before, rep)
+
+
+def coast_of(wr, key):
+    """Of the final map: land provinces that touch the sea with the seas each one touches, rows of definition.csv by id,
+    and the province the game finds under a line of buildings.txt."""
+    rows = {}
+    for line in wr.files['map/definition.csv'].decode('latin-1').splitlines():
+        p = line.split(';')
+        if len(p) > 7 and p[0].isdigit():
+            rows[(int(p[1]) << 16) | (int(p[2]) << 8) | int(p[3])] = p
+    wet = {}
+    for code in bajar_america.pairs_of(key).tolist():
+        for a, b in ((code >> 24, code & 0xffffff), (code & 0xffffff, code >> 24)):
+            if rows[a][4] == 'land' and rows[b][4] == 'sea':
+                wet.setdefault(int(rows[a][0]), set()).add(int(rows[b][0]))
+    under = lambda p: int(rows[int(key[FINAL - 1 - int(float(p[4])), int(float(p[2])) % W])][0])
+    return wet, rows, under
+
+
+def ports(wr, key):
+    """Every land province by the sea needs a naval_base_spawn inside it that faces one of its seas, or the game crashes
+    entering a match (its port has no sea). Fixes the sea of those that lost theirs, adds the missing ones and marks as
+    coastal what touches the sea. Returns how many changed."""
+    wet, rows, under = coast_of(wr, key)
+    state = wr.md.states_of_provinces()
+    for rel, data in wr.files.items():
+        if rel.startswith('history/states/'):
+            t = data.decode('utf-8', 'ignore')
+            m = re.search(r'\bid\s*=\s*(\d+)', t)
+            for p in re.search(r'provinces\s*=\s*\{([^}]*)\}', t).group(1).split():
+                state[int(p)] = int(m.group(1))
+    data = wr.files['map/buildings.txt']
+    nl = newline_of(data)
+    out, have, changed = [], set(), 0
+    for raw in data.rstrip(b'\r\n').split(nl):
+        p = raw.decode('utf-8').split(';')
+        if len(p) > 6 and p[1] in ('naval_base_spawn', 'floating_harbor'):
+            q = under(p)
+            if q in wet:
+                if int(p[6]) not in wet[q]:
+                    p[6] = str(min(wet[q]))
+                    changed += 1
+                if p[1] == 'naval_base_spawn':
+                    have.add(q)
+        out.append(';'.join(p).encode('utf-8'))
+    colour = {int(p[0]): k for k, p in rows.items()}
+    for q in sorted(set(wet) - have):
+        sea = min(wet[q])
+        land, water = np.argwhere(key == colour[q]), np.argwhere(key == colour[sea])
+        d, _ = cKDTree(water).query(land)
+        r, c = land[d.argmin()]
+        for b in COAST_BUILDINGS:
+            out.append(('%d;%s;%.2f;9.50;%.2f;0.00;%d' % (state[q], b, c + 0.5, FINAL - 1 - r + 0.5,
+                                                          sea if b in ('naval_base_spawn', 'floating_harbor') else 0)).encode())
+        changed += 1
+    wr.files['map/buildings.txt'] = nl.join(out) + nl
+    data = wr.files['map/definition.csv']
+    nl, out = newline_of(data), []
+    for raw in data.split(nl):
+        p = raw.decode('latin-1').split(';')
+        if len(p) > 7 and p[0].isdigit() and p[4] == 'land' and int(p[0]) in wet:
+            p[5] = 'true'
+        out.append(';'.join(p).encode('latin-1'))
+    wr.files['map/definition.csv'] = nl.join(out)
+    return changed
+
+
+def check_final(wr, key, before, rep):
+    """The map after bajar_america: nothing in pieces that was whole, positions inside their provinces."""
+    errors = []
+    number, seas = {}, set()
+    for line in wr.files['map/definition.csv'].decode('latin-1').splitlines():
+        p = line.split(';')
+        if len(p) > 7 and p[0].isdigit():
+            number[(int(p[1]) << 16) | (int(p[2]) << 8) | int(p[3])] = int(p[0])
+            if p[4] == 'sea':
+                seas.add(int(p[0]))
+    if key.shape != (FINAL, W) or any(wr.images[n].shape[0] != (FINAL // 2 if n in HALF or n in COLORMAPS else FINAL)
+                                      for n in list(IMAGES) + list(COLORMAPS)):
+        errors.append('alguna imagen no mide %d x %d' % (W, FINAL))
+    if four_way(key).any():
+        errors.append('quedaron cruces de cuatro provincias después de bajar América')
+    graphs = []
+    for k in (before, key):
+        g = {}
+        for code in bajar_america.pairs_of(k).tolist():
+            a, b = number.get(code >> 24, 0), number.get(code & 0xffffff, 0)
+            g.setdefault(a, set()).add(b)
+            g.setdefault(b, set()).add(a)
+        graphs.append(g)
+
+    def pieces(g, provs):
+        left, n = set(provs), 0
+        while left:
+            todo = [left.pop()]
+            n += 1
+            while todo:
+                for q in g.get(todo.pop(), ()):
+                    if q in left:
+                        left.discard(q)
+                        todo.append(q)
+        return n
+    wet, _, under = coast_of(wr, key)
+    good = set()
+    for line in wr.files['map/buildings.txt'].decode('utf-8').splitlines():
+        p = line.split(';')
+        if len(p) > 6 and p[1] == 'naval_base_spawn' and int(p[6]) in wet.get(under(p), ()):
+            good.add(under(p))
+    if set(wet) - good:
+        errors.append('costas sin puerto (el juego se cierra al entrar a la partida): %d %s'
+                      % (len(set(wet) - good), sorted(set(wet) - good)[:10]))
+    rows = [l.split(';') for l in wr.files['map/definition.csv'].decode('latin-1').splitlines()]
+    rows = [(p, (int(p[1]) << 16) | (int(p[2]) << 8) | int(p[3])) for p in rows if len(p) > 7 and p[0].isdigit()]
+    u, inv = np.unique(key, return_inverse=True)
+    boxes = {number[int(u[i])]: (s[1].start, FINAL - s[0].stop, s[1].stop - s[1].start, s[0].stop - s[0].start)
+             for i, s in enumerate(find_objects(inv.reshape(key.shape) + 1)) if s}
+    dry = bajar_america.landlocked(key, [k for p, k in rows if p[4] == 'land' and p[5] == 'true'],
+                                   [k for p, k in rows if p[4] != 'sea'])
+    if dry:
+        errors.append('provincias costeras sin mar (el juego se cierra al entrar a la partida): %s'
+                      % [number[k] for k in dry][:10])
+    folder = wr.md.file('map', 'strategicregions')
+    for name in sorted(set(os.listdir(folder)) | {r.split('/')[-1] for r in wr.files if r.startswith('map/strategicregions/')}):
+        data = wr.files.get('map/strategicregions/' + name) or read_bytes(os.path.join(folder, name))
+        m = re.search(rb'provinces\s*=\s*\{([^}]*)\}', data)
+        provs = {int(i) for i in m.group(1).split()} if m else set()
+        if bajar_america.zero_line([boxes[p] for p in provs if p in boxes]):
+            errors.append('la región %s divide por cero (el juego se cierra al cargar)' % name)
+        if provs and provs <= seas and pieces(graphs[1], provs) > pieces(graphs[0], provs):
+            errors.append('la región de mar %s quedó partida al bajar América' % name)
+    bad = 0
+    for line in wr.files['map/unitstacks.txt'].decode('utf-8').splitlines():
+        p = line.split(';')
+        if len(p) > 4:
+            r, c = FINAL - 1 - int(float(p[4])), int(float(p[2])) % W
+            bad += not 0 <= r < FINAL or number.get(int(key[r, c])) != int(p[0])
+    rep.append('  Posiciones de tropas fuera de su provincia en el mapa final: %d.' % bad)
+    rep += ['  ERROR: ' + e for e in errors]
+    return errors
+
+
 # ---------------------------------------------------------------- Report and previews
 
 def band_fit(Aw, B, rep):
@@ -2352,7 +2523,14 @@ def install(staging, rep):
     for rel in new:
         dst = os.path.join(MOD, rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copy2(os.path.join(built, rel), dst)
+        for turn in range(40):              # another program may have the file open: wait, never leave half a map
+            try:
+                shutil.copy2(os.path.join(built, rel), dst)
+                break
+            except OSError:
+                if turn == 39:
+                    raise
+                time.sleep(1.5)
     with open(manifest, 'w', encoding='utf-8') as f:
         f.write('\n'.join(sorted(new)) + '\n')
     rep.append('')
@@ -2369,9 +2547,11 @@ def main():
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding='utf-8')
     os.makedirs(args.salida, exist_ok=True)
-    md = MD(os.path.abspath(args.md))
+    narrowed, narrow_rep = angostar_md.narrow(os.path.abspath(args.md), os.path.join(args.salida, 'md_angosto'), W)
+    md = MD(narrowed)
     rep = ['Construcción del Ártico y la Antártida para Realpolitik', 'MD: ' + md.path,
            'Mapa: %d x %d (norte %d filas, MD %d, sur %d).' % (W, TOTAL, NORTH, H, SOUTH), '']
+    rep += narrow_rep
     data = load_data()
     geo = Geo(md, rep)
     world = World(md, geo, data, rep)
@@ -2382,11 +2562,14 @@ def main():
     else:
         wr = Writer(md, world, rep, args.salida, args.juego)
         wr.build()
-        built = os.path.join(args.salida, 'mod')
-        if os.path.isdir(built):
-            shutil.rmtree(built)
+        built, canvas = os.path.join(args.salida, 'mod'), os.path.join(args.salida, 'lienzo')
+        for folder in (built, canvas):
+            if os.path.isdir(folder):
+                shutil.rmtree(folder)
+        wr.save(canvas)
+        errors = check(md, wr, canvas, rep)
+        errors += finish(wr, rep)
         wr.save(built)
-        errors = check(md, wr, built, rep)
         paths = previews(args.salida, md, world.land, world.ids, world.carve)
         if args.paso == 'instalar':
             if errors:

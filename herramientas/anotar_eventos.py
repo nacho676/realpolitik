@@ -53,3 +53,7 @@ print(f'{total} lineas de registro agregadas')
 # Regenerating brings back the wide pictures: put the right size again.
 import imagenes_eventos
 imagenes_eventos.fix()
+# English texts written with Spanish quotation marks (« »).
+for f in glob.glob(MOD + '/localisation/english/mdr_*.yml'):
+	s = open(f, encoding='utf-8-sig', newline='').read()
+	if '«' in s or '»' in s: open(f, 'w', encoding='utf-8-sig', newline='').write(s.replace('«', "'").replace('»', "'"))

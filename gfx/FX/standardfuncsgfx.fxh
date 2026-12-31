@@ -81,17 +81,17 @@ Code
 	float MdrGlobeLatitude( float z )
 	{
 		float v = z / MAP_SIZE_Y;
-		float vLat = -1.57080f;
-		vLat += 0.75960f * saturate( ( v - 0.00000f ) / 0.03125f );
-		vLat += 0.28224f * saturate( ( v - 0.03125f ) / 0.11111f );
-		vLat += 0.35052f * saturate( ( v - 0.14236f ) / 0.11111f );
-		vLat += 0.29992f * saturate( ( v - 0.25347f ) / 0.11111f );
-		vLat += 0.27639f * saturate( ( v - 0.36458f ) / 0.11111f );
-		vLat += 0.25764f * saturate( ( v - 0.47569f ) / 0.11111f );
-		vLat += 0.21513f * saturate( ( v - 0.58681f ) / 0.11111f );
-		vLat += 0.20082f * saturate( ( v - 0.69792f ) / 0.11111f );
-		vLat += 0.11833f * saturate( ( v - 0.80903f ) / 0.11111f );
-		vLat += 0.38101f * saturate( ( v - 0.92014f ) / 0.07986f );
+		float vLat = -1.32470f;
+		vLat += 0.41100f * saturate( ( v - 0.00000f ) / 0.10000f );
+		vLat += 0.40344f * saturate( ( v - 0.10000f ) / 0.10000f );
+		vLat += 0.30808f * saturate( ( v - 0.20000f ) / 0.10000f );
+		vLat += 0.30924f * saturate( ( v - 0.30000f ) / 0.10000f );
+		vLat += 0.25705f * saturate( ( v - 0.40000f ) / 0.10000f );
+		vLat += 0.25373f * saturate( ( v - 0.50000f ) / 0.10000f );
+		vLat += 0.22462f * saturate( ( v - 0.60000f ) / 0.10000f );
+		vLat += 0.22265f * saturate( ( v - 0.70000f ) / 0.10000f );
+		vLat += 0.18113f * saturate( ( v - 0.80000f ) / 0.10000f );
+		vLat += 0.32456f * saturate( ( v - 0.90000f ) / 0.10000f );
 		return vLat;
 	}
 
@@ -110,56 +110,50 @@ Code
 		float s4 = s3 * c1 + c3 * s1;
 		float c5 = c4 * c1 - s4 * s1;
 		float s5 = s4 * c1 + c4 * s1;
-		float c6 = c5 * c1 - s5 * s1;
-		float s6 = s5 * c1 + c5 * s1;
-		float c7 = c6 * c1 - s6 * s1;
-		float s7 = s6 * c1 + c6 * s1;
-		float c8 = c7 * c1 - s7 * s1;
-		float s8 = s7 * c1 + c7 * s1;
 		float t = 2.0f * v - 1.0f;
 		float b1 = 0.0f;
 		float b2 = 0.0f;
 		float n = 0.0f;
-		n = 2.0f * t * b1 - b2 + 0.010486f - 0.000042f * c1 - 0.000202f * s1 - 0.000305f * c2 + 0.001219f * s2 - 0.001628f * c3 - 0.000536f * s3 - 0.001042f * c4 - 0.000017f * s4 - 0.001616f * c5 - 0.001015f * s5 - 0.000919f * c6 - 0.000165f * s6 - 0.001250f * c7 - 0.000091f * s7 + 0.000141f * c8 - 0.000711f * s8;
+		n = 2.0f * t * b1 - b2 + 0.009904f + 0.000368f * c1 - 0.006137f * s1 + 0.000744f * c2 - 0.000850f * s2 + 0.000557f * c3 + 0.000219f * s3 + 0.002502f * c4 - 0.000010f * s4 - 0.001789f * c5 + 0.002024f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + -0.015074f - 0.000814f * c1 - 0.000568f * s1 + 0.001322f * c2 - 0.001528f * s2 - 0.000259f * c3 + 0.000263f * s3 - 0.001177f * c4 - 0.000403f * s4 + 0.002496f * c5 - 0.000099f * s5 - 0.000233f * c6 + 0.000634f * s6 - 0.000121f * c7 - 0.001911f * s7 + 0.001725f * c8 - 0.000476f * s8;
+		n = 2.0f * t * b1 - b2 + -0.008722f + 0.000391f * c1 + 0.003937f * s1 + 0.000077f * c2 - 0.002801f * s2 + 0.000948f * c3 + 0.002162f * s3 + 0.000482f * c4 + 0.001909f * s4 + 0.001758f * c5 + 0.001681f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + 0.022099f + 0.000418f * c1 - 0.003031f * s1 + 0.001514f * c2 - 0.000387f * s2 + 0.001454f * c3 - 0.000351f * s3 + 0.001687f * c4 - 0.000242f * s4 + 0.001063f * c5 + 0.000975f * s5 + 0.001593f * c6 + 0.000998f * s6 + 0.001143f * c7 + 0.002195f * s7 - 0.001504f * c8 + 0.000698f * s8;
+		n = 2.0f * t * b1 - b2 + 0.006674f - 0.004311f * c1 - 0.005059f * s1 - 0.001944f * c2 + 0.003047f * s2 - 0.002413f * c3 + 0.000127f * s3 - 0.002707f * c4 + 0.000968f * s4 - 0.002596f * c5 - 0.001687f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + -0.020972f + 0.005580f * c1 + 0.010869f * s1 - 0.002261f * c2 + 0.003023f * s2 - 0.001845f * c3 + 0.001310f * s3 - 0.001095f * c4 - 0.000232f * s4 - 0.001685f * c5 + 0.000814f * s5 - 0.000750f * c6 + 0.001506f * s6 - 0.002287f * c7 + 0.001612f * s7 - 0.000650f * c8 - 0.001349f * s8;
+		n = 2.0f * t * b1 - b2 + 0.000370f + 0.005609f * c1 - 0.000336f * s1 - 0.002814f * c2 - 0.001208f * s2 - 0.000172f * c3 + 0.004049f * s3 - 0.000409f * c4 - 0.005801f * s4 + 0.001400f * c5 - 0.000719f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + 0.033703f - 0.002089f * c1 - 0.006890f * s1 + 0.001326f * c2 - 0.001652f * s2 + 0.000769f * c3 - 0.002018f * s3 - 0.002127f * c4 + 0.001729f * s4 - 0.000876f * c5 - 0.002248f * s5 - 0.001057f * c6 - 0.002401f * s6 + 0.000545f * c7 - 0.004143f * s7 + 0.002448f * c8 + 0.000209f * s8;
+		n = 2.0f * t * b1 - b2 + -0.010133f - 0.001153f * c1 + 0.001002f * s1 + 0.003094f * c2 + 0.000341f * s2 + 0.001820f * c3 - 0.004050f * s3 + 0.003806f * c4 + 0.001807f * s4 + 0.004928f * c5 - 0.001649f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + -0.036341f - 0.002986f * c1 + 0.010039f * s1 - 0.003241f * c2 - 0.008143f * s2 + 0.006694f * c3 + 0.000032f * s3 + 0.002158f * c4 + 0.000904f * s4 + 0.000070f * c5 - 0.000118f * s5 + 0.001646f * c6 - 0.002579f * s6 + 0.004395f * c7 + 0.000860f * s7 - 0.000917f * c8 + 0.002396f * s8;
+		n = 2.0f * t * b1 - b2 + 0.014362f - 0.007571f * c1 - 0.011146f * s1 - 0.004978f * c2 - 0.002824f * s2 + 0.003220f * c3 + 0.002470f * s3 - 0.002009f * c4 + 0.001151f * s4 - 0.003076f * c5 + 0.001428f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + 0.058005f + 0.006370f * c1 - 0.002973f * s1 + 0.003998f * c2 + 0.009355f * s2 - 0.006401f * c3 + 0.000593f * s3 + 0.000811f * c4 - 0.001982f * s4 + 0.002071f * c5 + 0.003819f * s5 - 0.000895f * c6 + 0.005319f * s6 - 0.002184f * c7 + 0.004158f * s7 - 0.002021f * c8 - 0.000346f * s8;
+		n = 2.0f * t * b1 - b2 + -0.012127f + 0.011735f * c1 + 0.010541f * s1 + 0.000030f * c2 + 0.007760f * s2 - 0.001467f * c3 + 0.007194f * s3 - 0.002390f * c4 + 0.001038f * s4 - 0.000088f * c5 + 0.001996f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + -0.042961f + 0.013784f * c1 + 0.019892f * s1 - 0.003162f * c2 + 0.004214f * s2 + 0.000600f * c3 - 0.000926f * s3 - 0.001440f * c4 + 0.002051f * s4 - 0.000827f * c5 - 0.000342f * s5 + 0.001293f * c6 - 0.001107f * s6 - 0.001946f * c7 - 0.001198f * s7 + 0.000519f * c8 - 0.001447f * s8;
+		n = 2.0f * t * b1 - b2 + 0.014515f + 0.004972f * c1 - 0.007648f * s1 - 0.000190f * c2 + 0.002202f * s2 + 0.001613f * c3 - 0.006413f * s3 + 0.003642f * c4 + 0.003269f * s4 - 0.001214f * c5 - 0.000488f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + 0.069119f - 0.017509f * c1 - 0.015705f * s1 - 0.004196f * c2 - 0.009628f * s2 + 0.000947f * c3 - 0.006308f * s3 - 0.003220f * c4 - 0.001351f * s4 - 0.002477f * c5 - 0.004609f * s5 - 0.001317f * c6 - 0.003810f * s6 + 0.003485f * c7 - 0.004087f * s7 + 0.003012f * c8 + 0.000892f * s8;
+		n = 2.0f * t * b1 - b2 + -0.001991f - 0.018391f * c1 - 0.013638f * s1 - 0.006193f * c2 - 0.013909f * s2 - 0.000127f * c3 - 0.004580f * s3 - 0.000283f * c4 - 0.004975f * s4 - 0.002378f * c5 + 0.000675f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + -0.044501f + 0.009082f * c1 + 0.021723f * s1 + 0.002186f * c2 + 0.000522f * s2 - 0.000543f * c3 + 0.005851f * s3 + 0.001827f * c4 - 0.002824f * s4 + 0.003691f * c5 + 0.006104f * s5 - 0.000701f * c6 + 0.004187f * s6 + 0.000560f * c7 + 0.004178f * s7 - 0.001060f * c8 + 0.000545f * s8;
+		n = 2.0f * t * b1 - b2 + -0.002899f + 0.001399f * c1 + 0.006772f * s1 + 0.009128f * c2 + 0.010220f * s2 - 0.011434f * c3 - 0.001005f * s3 - 0.003275f * c4 - 0.001355f * s4 + 0.002100f * c5 - 0.002294f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + 0.097845f + 0.032752f * c1 + 0.012719f * s1 + 0.006467f * c2 + 0.022406f * s2 + 0.002454f * c3 + 0.004053f * s3 + 0.003932f * c4 + 0.009631f * s4 - 0.001807f * c5 + 0.003269f * s5 + 0.002176f * c6 + 0.002789f * s6 - 0.003131f * c7 + 0.004728f * s7 - 0.004461f * c8 + 0.001534f * s8;
+		n = 2.0f * t * b1 - b2 + 0.032929f + 0.024659f * c1 + 0.000560f * s1 - 0.001693f * c2 - 0.000541f * s2 + 0.007466f * c3 + 0.006750f * s3 - 0.001747f * c4 - 0.000923f * s4 - 0.000349f * c5 - 0.000137f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + -0.152781f - 0.016742f * c1 + 0.023888f * s1 - 0.020569f * c2 - 0.009009f * s2 + 0.007121f * c3 - 0.004925f * s3 - 0.004996f * c4 + 0.001836f * s4 - 0.002352f * c5 - 0.008585f * s5 - 0.001192f * c6 - 0.004780f * s6 + 0.002969f * c7 - 0.007094f * s7 + 0.003640f * c8 + 0.000097f * s8;
+		n = 2.0f * t * b1 - b2 + -0.161639f - 0.010375f * c1 + 0.028077f * s1 + 0.001115f * c2 - 0.007749f * s2 + 0.009789f * c3 - 0.003180f * s3 + 0.002191f * c4 + 0.004051f * s4 + 0.004107f * c5 - 0.000310f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + 1.235913f - 0.019900f * c1 + 0.016081f * s1 - 0.008807f * c2 - 0.021310f * s2 + 0.002406f * c3 + 0.004569f * s3 - 0.000040f * c4 - 0.007768f * s4 + 0.003642f * c5 - 0.000191f * s5 + 0.000421f * c6 - 0.002731f * s6 + 0.001392f * c7 - 0.002759f * s7 + 0.002384f * c8 - 0.002278f * s8;
+		n = 2.0f * t * b1 - b2 + 1.370140f - 0.012909f * c1 + 0.012731f * s1 + 0.005963f * c2 + 0.004154f * s2 - 0.005838f * c3 - 0.005662f * s3 + 0.000819f * c4 + 0.002096f * s4 + 0.002271f * c5 - 0.001222f * s5;
 		b2 = b1;
 		b1 = n;
-		return t * b1 - b2 + 0.268990f - 0.007905f * c1 - 0.085845f * s1 + 0.025727f * c2 + 0.010921f * s2 - 0.011771f * c3 - 0.001606f * s3 + 0.004721f * c4 - 0.001333f * s4 - 0.001392f * c5 + 0.002225f * s5 - 0.000065f * c6 + 0.002142f * s6 - 0.003572f * c7 + 0.003551f * s7 - 0.003257f * c8 + 0.000234f * s8;
+		return t * b1 - b2 + 0.214698f + 0.005577f * c1 - 0.019655f * s1 - 0.002337f * c2 + 0.002157f * s2 - 0.003964f * c3 + 0.001920f * s3 - 0.000625f * c4 - 0.003226f * s4 - 0.005073f * c5 + 0.000701f * s5;
 	}
 
 	// Generated by herramientas/globo_latitudes.py: what the map adds to the longitude of its column (radians).
@@ -177,67 +171,61 @@ Code
 		float s4 = s3 * c1 + c3 * s1;
 		float c5 = c4 * c1 - s4 * s1;
 		float s5 = s4 * c1 + c4 * s1;
-		float c6 = c5 * c1 - s5 * s1;
-		float s6 = s5 * c1 + c5 * s1;
-		float c7 = c6 * c1 - s6 * s1;
-		float s7 = s6 * c1 + c6 * s1;
-		float c8 = c7 * c1 - s7 * s1;
-		float s8 = s7 * c1 + c7 * s1;
 		float t = 2.0f * v - 1.0f;
 		float b1 = 0.0f;
 		float b2 = 0.0f;
 		float n = 0.0f;
-		n = 2.0f * t * b1 - b2 + 0.000224f + 0.000030f * c1 + 0.000857f * s1 + 0.000352f * c2 + 0.000210f * s2 + 0.000658f * c3 + 0.000114f * s3 - 0.000640f * c4 - 0.000192f * s4 - 0.000044f * c5 + 0.000414f * s5 + 0.000329f * c6 - 0.000170f * s6 - 0.000247f * c7 + 0.000419f * s7 + 0.000639f * c8 + 0.000350f * s8;
+		n = 2.0f * t * b1 - b2 + 0.000239f + 0.001234f * c1 - 0.001374f * s1 - 0.000045f * c2 - 0.001690f * s2 + 0.000000f * c3 - 0.000165f * s3 - 0.002109f * c4 + 0.000935f * s4 + 0.000772f * c5 + 0.001531f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + 0.000231f + 0.000130f * c1 - 0.001080f * s1 - 0.001049f * c2 - 0.000036f * s2 - 0.000769f * c3 + 0.000146f * s3 + 0.000270f * c4 + 0.001071f * s4 + 0.000023f * c5 + 0.001277f * s5 + 0.000250f * c6 + 0.000148f * s6 - 0.000557f * c7 - 0.000004f * s7 - 0.000505f * c8 + 0.000112f * s8;
+		n = 2.0f * t * b1 - b2 + 0.004967f + 0.002565f * c1 - 0.001410f * s1 + 0.000966f * c2 - 0.001116f * s2 - 0.003530f * c3 + 0.002034f * s3 - 0.001216f * c4 - 0.001151f * s4 + 0.001495f * c5 + 0.000779f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + -0.000628f - 0.000008f * c1 + 0.000072f * s1 + 0.001056f * c2 - 0.000193f * s2 + 0.001402f * c3 - 0.001192f * s3 + 0.000550f * c4 - 0.001232f * s4 - 0.000121f * c5 - 0.001094f * s5 - 0.000539f * c6 - 0.000032f * s6 + 0.000086f * c7 - 0.000361f * s7 - 0.000080f * c8 - 0.000395f * s8;
+		n = 2.0f * t * b1 - b2 + 0.000149f - 0.001473f * c1 - 0.001841f * s1 + 0.000956f * c2 - 0.002919f * s2 + 0.001248f * c3 - 0.002569f * s3 - 0.000910f * c4 - 0.001109f * s4 - 0.000606f * c5 + 0.000691f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + -0.000392f - 0.001013f * c1 - 0.000552f * s1 - 0.000931f * c2 - 0.000146f * s2 - 0.001433f * c3 + 0.001155f * s3 - 0.000632f * c4 + 0.000120f * s4 - 0.000054f * c5 - 0.000269f * s5 + 0.000501f * c6 - 0.000640f * s6 + 0.000764f * c7 - 0.000351f * s7 + 0.000890f * c8 + 0.000111f * s8;
+		n = 2.0f * t * b1 - b2 + -0.001049f - 0.001301f * c1 - 0.002972f * s1 - 0.001145f * c2 - 0.000738f * s2 + 0.000162f * c3 - 0.002632f * s3 - 0.001489f * c4 + 0.002989f * s4 - 0.001237f * c5 + 0.000583f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + 0.000947f + 0.002105f * c1 + 0.000974f * s1 + 0.001136f * c2 + 0.001793f * s2 + 0.000327f * c3 + 0.000885f * s3 - 0.000799f * c4 + 0.000731f * s4 + 0.000595f * c5 + 0.001147f * s5 + 0.000241f * c6 + 0.000206f * s6 - 0.000656f * c7 + 0.000220f * s7 - 0.000170f * c8 + 0.000543f * s8;
+		n = 2.0f * t * b1 - b2 + 0.004239f - 0.000021f * c1 + 0.000084f * s1 + 0.000627f * c2 + 0.004508f * s2 - 0.002522f * c3 + 0.001910f * s3 - 0.002598f * c4 + 0.001414f * s4 + 0.000202f * c5 - 0.001288f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + -0.000854f - 0.000078f * c1 - 0.000959f * s1 + 0.000311f * c2 - 0.000389f * s2 + 0.000217f * c3 - 0.000756f * s3 + 0.001033f * c4 - 0.000854f * s4 - 0.000189f * c5 - 0.000404f * s5 - 0.000764f * c6 + 0.000591f * s6 - 0.000405f * c7 + 0.000537f * s7 - 0.000227f * c8 + 0.000075f * s8;
+		n = 2.0f * t * b1 - b2 + 0.002331f - 0.002387f * c1 - 0.006120f * s1 + 0.001659f * c2 - 0.001353f * s2 - 0.002203f * c3 - 0.002375f * s3 - 0.001606f * c4 - 0.001011f * s4 - 0.001661f * c5 - 0.001064f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + -0.000717f - 0.001473f * c1 - 0.001183f * s1 - 0.000811f * c2 - 0.001250f * s2 - 0.000021f * c3 - 0.001147f * s3 + 0.000241f * c4 - 0.000904f * s4 - 0.000455f * c5 - 0.001625f * s5 - 0.000075f * c6 - 0.001000f * s6 + 0.000901f * c7 + 0.000049f * s7 + 0.000483f * c8 - 0.000180f * s8;
+		n = 2.0f * t * b1 - b2 + 0.004282f + 0.002240f * c1 - 0.009603f * s1 - 0.001602f * c2 - 0.004560f * s2 - 0.002106f * c3 - 0.007472f * s3 + 0.000085f * c4 + 0.000916f * s4 - 0.001715f * c5 - 0.000199f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + 0.000748f + 0.000397f * c1 - 0.000907f * s1 - 0.001302f * c2 + 0.000551f * s2 - 0.001598f * c3 + 0.002088f * s3 - 0.000150f * c4 + 0.002644f * s4 + 0.000124f * c5 + 0.001965f * s5 + 0.001204f * c6 - 0.000788f * s6 + 0.000064f * c7 - 0.000116f * s7 + 0.000582f * c8 + 0.000723f * s8;
+		n = 2.0f * t * b1 - b2 + 0.009181f + 0.003438f * c1 - 0.009934f * s1 + 0.003339f * c2 - 0.002968f * s2 - 0.002789f * c3 - 0.004307f * s3 - 0.001809f * c4 + 0.000986f * s4 - 0.001562f * c5 - 0.000436f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + 0.000081f + 0.002376f * c1 + 0.003507f * s1 + 0.005838f * c2 + 0.001536f * s2 + 0.004757f * c3 - 0.000942f * s3 - 0.001753f * c4 - 0.002154f * s4 - 0.000152f * c5 + 0.000312f * s5 - 0.001284f * c6 + 0.001988f * s6 - 0.002614f * c7 - 0.000229f * s7 - 0.000692f * c8 - 0.000595f * s8;
+		n = 2.0f * t * b1 - b2 + 0.004885f - 0.003359f * c1 + 0.004651f * s1 + 0.007209f * c2 + 0.003812f * s2 - 0.000888f * c3 + 0.003799f * s3 - 0.005827f * c4 - 0.004636f * s4 + 0.001372f * c5 - 0.000247f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + -0.002312f - 0.003097f * c1 - 0.005330f * s1 - 0.005876f * c2 - 0.001671f * s2 - 0.005813f * c3 + 0.001153f * s3 + 0.001595f * c4 + 0.001459f * s4 + 0.000091f * c5 + 0.001301f * s5 + 0.000761f * c6 - 0.000805f * s6 + 0.001192f * c7 - 0.002611f * s7 + 0.000151f * c8 - 0.000765f * s8;
+		n = 2.0f * t * b1 - b2 + -0.003298f - 0.007624f * c1 + 0.009583f * s1 + 0.004951f * c2 + 0.002986f * s2 + 0.001391f * c3 - 0.003343f * s3 - 0.001625f * c4 - 0.001393f * s4 + 0.004580f * c5 + 0.002487f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + -0.003847f + 0.002197f * c1 - 0.002608f * s1 + 0.003987f * c2 + 0.001399f * s2 + 0.003125f * c3 - 0.001384f * s3 - 0.000211f * c4 - 0.001686f * s4 + 0.000424f * c5 - 0.002378f * s5 - 0.000279f * c6 - 0.002539f * s6 + 0.001204f * c7 - 0.000990f * s7 + 0.000593f * c8 + 0.000629f * s8;
+		n = 2.0f * t * b1 - b2 + -0.001756f + 0.005432f * c1 - 0.016057f * s1 - 0.004401f * c2 - 0.008838f * s2 + 0.005530f * c3 - 0.018099f * s3 - 0.002476f * c4 + 0.005630f * s4 - 0.001908f * c5 + 0.002021f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + -0.006595f + 0.001777f * c1 - 0.009751f * s1 + 0.005850f * c2 + 0.000629f * s2 - 0.003370f * c3 + 0.004402f * s3 - 0.003446f * c4 - 0.001772f * s4 - 0.001221f * c5 - 0.000099f * s5 - 0.001327f * c6 + 0.001338f * s6 + 0.000338f * c7 + 0.001146f * s7 + 0.001769f * c8 + 0.001045f * s8;
+		n = 2.0f * t * b1 - b2 + 0.009280f + 0.025705f * c1 - 0.022413f * s1 - 0.020923f * c2 - 0.001592f * s2 - 0.003502f * c3 + 0.000375f * s3 - 0.014247f * c4 - 0.000833f * s4 - 0.001082f * c5 - 0.006977f * s5;
 		b2 = b1;
 		b1 = n;
-		n = 2.0f * t * b1 - b2 + 0.010974f + 0.019846f * c1 - 0.000566f * s1 - 0.002138f * c2 + 0.013880f * s2 - 0.003698f * c3 + 0.006404f * s3 + 0.005776f * c4 - 0.000924f * s4 + 0.003469f * c5 - 0.002088f * s5 + 0.000074f * c6 - 0.001146f * s6 + 0.002327f * c7 - 0.000298f * s7 + 0.003194f * c8 + 0.000240f * s8;
+		n = 2.0f * t * b1 - b2 + 0.008680f - 0.001367f * c1 + 0.002967f * s1 + 0.003780f * c2 + 0.006551f * s2 - 0.002894f * c3 + 0.003923f * s3 - 0.003038f * c4 - 0.001821f * s4 + 0.002372f * c5 + 0.000022f * s5;
 		b2 = b1;
 		b1 = n;
-		return t * b1 - b2 + 0.002034f - 0.001502f * c1 - 0.016146f * s1 + 0.010840f * c2 - 0.010088f * s2 + 0.004063f * c3 - 0.002745f * s3 - 0.001181f * c4 - 0.003416f * s4 + 0.001188f * c5 - 0.003059f * s5 - 0.000590f * c6 - 0.000962f * s6 + 0.001199f * c7 + 0.000921f * s7 + 0.002013f * c8 + 0.001008f * s8;
+		return t * b1 - b2 + 0.001182f - 0.018745f * c1 + 0.007133f * s1 + 0.016217f * c2 - 0.000657f * s2 + 0.001204f * c3 - 0.007099f * s3 + 0.007721f * c4 + 0.000766f * s4 + 0.000641f * c5 + 0.005180f * s5;
 	}
 
 	// Generated by herramientas/globo_groenlandia.py: what Greenland needs on top of those two (radians): latitude, longitude.
 	float2 MdrGlobeGreenland( float x, float z )
 	{
 		x = fmod_loop( x / MAP_SIZE_X, 1.0f ) * MAP_SIZE_X;
-		if( x <= 1640.0f || x >= 2740.0f || z <= 1860.0f )
+		if( x <= 1416.0f || x >= 2366.0f || z <= 1964.0f )
 			return float2( 0.0f, 0.0f );
-		float vWindow = smoothstep( 1640.0f, 1720.0f, x ) * ( 1.0f - smoothstep( 2660.0f, 2740.0f, x ) ) * smoothstep( 1860.0f, 1940.0f, z ) * ( 1.0f - smoothstep( 2320.0f, 2400.0f, z ) );
-		float u = ( 2.0f * x - 4380.0f ) / 1100.0f;
-		float v = ( 2.0f * z - 4260.0f ) / 540.0f;
+		float vWindow = smoothstep( 1416.0f, 1496.0f, x ) * ( 1.0f - smoothstep( 2286.0f, 2366.0f, x ) ) * smoothstep( 1964.0f, 2044.0f, z ) * ( 1.0f - smoothstep( 2515.0f, 2560.0f, z ) );
+		float u = ( 2.0f * x - 3782.0f ) / 950.0f;
+		float v = ( 2.0f * z - 4620.0f ) / 692.0f;
 		float cu0 = 1.0f;
 		float cv0 = 1.0f;
 		float cu1 = u;
@@ -254,8 +242,8 @@ Code
 		float cv6 = 2.0f * v * cv5 - cv4;
 		float cu7 = 2.0f * u * cu6 - cu5;
 		float cv7 = 2.0f * v * cv6 - cv5;
-		float vLat = 0.01189f * cu0 * cv0 + 0.03650f * cu0 * cv1 + 0.02319f * cu0 * cv2 + 0.02359f * cu0 * cv3 + 0.00942f * cu0 * cv4 + 0.01038f * cu0 * cv5 + 0.00585f * cu0 * cv6 + 0.00284f * cu0 * cv7 - 0.02185f * cu1 * cv0 + 0.00159f * cu1 * cv1 - 0.03142f * cu1 * cv2 - 0.01230f * cu1 * cv3 - 0.01495f * cu1 * cv4 - 0.00487f * cu1 * cv5 + 0.00021f * cu1 * cv6 + 0.01221f * cu2 * cv0 + 0.06979f * cu2 * cv1 + 0.01763f * cu2 * cv2 + 0.02804f * cu2 * cv3 + 0.00995f * cu2 * cv4 + 0.00699f * cu2 * cv5 + 0.00299f * cu3 * cv0 + 0.02267f * cu3 * cv1 - 0.00326f * cu3 * cv2 + 0.00757f * cu3 * cv3 - 0.00086f * cu3 * cv4 + 0.00784f * cu4 * cv0 + 0.01424f * cu4 * cv1 + 0.01057f * cu4 * cv2 + 0.00352f * cu4 * cv3 - 0.00050f * cu5 * cv0 + 0.01304f * cu5 * cv1 + 0.00144f * cu5 * cv2 + 0.00049f * cu6 * cv0 + 0.00376f * cu6 * cv1 + 0.00231f * cu7 * cv0;
-		float vLon = 0.03570f * cu0 * cv0 + 0.02535f * cu0 * cv1 + 0.04302f * cu0 * cv2 + 0.02096f * cu0 * cv3 + 0.03611f * cu0 * cv4 + 0.01359f * cu0 * cv5 + 0.01414f * cu0 * cv6 + 0.00245f * cu0 * cv7 - 0.23679f * cu1 * cv0 - 0.44425f * cu1 * cv1 - 0.40542f * cu1 * cv2 - 0.27224f * cu1 * cv3 - 0.16711f * cu1 * cv4 - 0.07447f * cu1 * cv5 - 0.02265f * cu1 * cv6 - 0.05161f * cu2 * cv0 - 0.14129f * cu2 * cv1 - 0.10603f * cu2 * cv2 - 0.08544f * cu2 * cv3 - 0.03696f * cu2 * cv4 - 0.02137f * cu2 * cv5 - 0.04433f * cu3 * cv0 - 0.06304f * cu3 * cv1 - 0.11133f * cu3 * cv2 - 0.04570f * cu3 * cv3 - 0.04301f * cu3 * cv4 - 0.00614f * cu4 * cv0 - 0.03344f * cu4 * cv1 - 0.03587f * cu4 * cv2 - 0.02002f * cu4 * cv3 + 0.00249f * cu5 * cv0 + 0.01222f * cu5 * cv1 - 0.01753f * cu5 * cv2 + 0.00881f * cu6 * cv0 - 0.00461f * cu6 * cv1 + 0.00548f * cu7 * cv0;
+		float vLat = 0.00975f * cu0 * cv0 + 0.02064f * cu0 * cv1 + 0.01365f * cu0 * cv2 + 0.01320f * cu0 * cv3 - 0.00033f * cu0 * cv4 + 0.00434f * cu0 * cv5 - 0.00168f * cu0 * cv6 + 0.00052f * cu0 * cv7 + 0.00177f * cu1 * cv0 + 0.02396f * cu1 * cv1 + 0.00396f * cu1 * cv2 + 0.01033f * cu1 * cv3 - 0.00640f * cu1 * cv4 + 0.00193f * cu1 * cv5 - 0.00445f * cu1 * cv6 + 0.01120f * cu2 * cv0 + 0.03170f * cu2 * cv1 + 0.02200f * cu2 * cv2 + 0.01421f * cu2 * cv3 + 0.00785f * cu2 * cv4 + 0.00324f * cu2 * cv5 + 0.00585f * cu3 * cv0 + 0.00784f * cu3 * cv1 + 0.01168f * cu3 * cv2 + 0.00436f * cu3 * cv3 + 0.00132f * cu3 * cv4 + 0.00427f * cu4 * cv0 - 0.00039f * cu4 * cv1 + 0.00800f * cu4 * cv2 + 0.00008f * cu4 * cv3 - 0.00249f * cu5 * cv0 + 0.00418f * cu5 * cv1 - 0.00070f * cu5 * cv2 - 0.00060f * cu6 * cv0 + 0.00157f * cu6 * cv1 - 0.00005f * cu7 * cv0;
+		float vLon = -0.15168f * cu0 * cv0 - 0.32395f * cu0 * cv1 - 0.22623f * cu0 * cv2 - 0.19475f * cu0 * cv3 - 0.08688f * cu0 * cv4 - 0.07009f * cu0 * cv5 - 0.01796f * cu0 * cv6 - 0.00860f * cu0 * cv7 - 0.20351f * cu1 * cv0 - 0.44319f * cu1 * cv1 - 0.33316f * cu1 * cv2 - 0.24999f * cu1 * cv3 - 0.06612f * cu1 * cv4 - 0.04834f * cu1 * cv5 + 0.00856f * cu1 * cv6 - 0.10107f * cu2 * cv0 - 0.28331f * cu2 * cv1 - 0.20823f * cu2 * cv2 - 0.16277f * cu2 * cv3 - 0.03562f * cu2 * cv4 - 0.03139f * cu2 * cv5 - 0.06918f * cu3 * cv0 - 0.16009f * cu3 * cv1 - 0.13203f * cu3 * cv2 - 0.08316f * cu3 * cv3 - 0.01332f * cu3 * cv4 - 0.01894f * cu4 * cv0 - 0.04984f * cu4 * cv1 - 0.03884f * cu4 * cv2 - 0.02783f * cu4 * cv3 - 0.00941f * cu5 * cv0 - 0.00845f * cu5 * cv1 - 0.02688f * cu5 * cv2 + 0.00530f * cu6 * cv0 - 0.01206f * cu6 * cv1 + 0.00031f * cu7 * cv0;
 		return float2( vLat, vLon ) * vWindow;
 	}
 // Nombre: margen hasta la costa en el mejor lugar: 16.
@@ -266,7 +254,7 @@ Code
 	float MdrGlobeInGreenlandName( float x, float z )
 	{
 		x = fmod_loop( x / MAP_SIZE_X, 1.0f ) * MAP_SIZE_X;
-		return ( x > 1800.0f && x < 2600.0f && z > 2000.0f && z < 2300.0f ) ? 1.0f : 0.0f;
+		return ( x > 1554.0f && x < 2246.0f && z > 2134.0f && z < 2484.0f ) ? 1.0f : 0.0f;
 	}
 
 	// Generated by herramientas/globo_groenlandia.py: undoes what the globe does to the letters of that text. vShare is 0 on the flat map.
@@ -275,14 +263,16 @@ Code
 		if( vShare <= 0.0f || MdrGlobeInGreenlandName( vPos.x, vPos.y ) < 0.5f )
 			return vPos;
 		float vX = fmod_loop( vPos.x / MAP_SIZE_X, 1.0f ) * MAP_SIZE_X;
-		float2 d = float2( vX - 2265.3f, vPos.y - 2147.2f );
-		float2 g = float2( 0.34727f * d.x + -0.40434f * d.y, 0.40434f * d.x + 0.34727f * d.y );
+		float2 d = float2( vX - 1947.0f, vPos.y - 2299.0f );
+		float2 g = float2( 0.35867f * d.x + -0.39427f * d.y, 0.39427f * d.x + 0.35867f * d.y );
 		float u = g.x / 150.0f;
 		float v = g.y / 150.0f;
-		float vNewX = 2168.3638f - 30.1293f * v + 30.9968f * v * v + 1.5031f * v * v * v - 15.7626f * v * v * v * v + 388.6420f * u + 200.1350f * u * v + 162.0788f * u * v * v - 12.1710f * u * v * v * v + 65.6959f * u * u + 71.8768f * u * u * v - 132.5931f * u * u * v * v - 35.1940f * u * u * u + 115.4489f * u * u * u * v - 76.2544f * u * u * u * u;
-		float vNewZ = 2142.5222f + 192.8482f * v - 77.4000f * v * v - 0.3238f * v * v * v + 20.0979f * v * v * v * v - 4.9697f * u - 12.4223f * u * v - 36.2608f * u * v * v + 14.0923f * u * v * v * v - 57.0511f * u * u - 11.7004f * u * u * v + 77.9748f * u * u * v * v - 51.3737f * u * u * u - 57.4226f * u * u * u * v + 10.3049f * u * u * u * u;
+		float vNewX = 1904.0449f + 38.8100f * v - 13.4957f * v * v + 16.2507f * v * v * v + 7.4706f * v * v * v * v + 419.8634f * u + 328.4418f * u * v + 195.1075f * u * v * v - 36.0727f * u * v * v * v - 122.5271f * u * u - 108.0179f * u * u * v - 71.4758f * u * u * v * v - 27.6494f * u * u * u - 181.1323f * u * u * u * v + 73.8889f * u * u * u * u;
+		float vNewZ = 2267.3005f + 213.1486f * v - 23.1615f * v * v + 19.1231f * v * v * v + 15.4010f * v * v * v * v - 1.0514f * u - 20.5977f * u * v - 40.2705f * u * v * v - 41.2293f * u * v * v * v - 70.4642f * u * u + 23.7417f * u * u * v - 13.2879f * u * u * v * v - 5.5516f * u * u * u + 5.6906f * u * u * u * v + 16.0002f * u * u * u * u;
 		return vPos + vShare * float2( vNewX - vX, vNewZ - vPos.y );
 	}
+
+	#define GMT_OFFSET ( 0.4958f * MAP_SIZE_X ) // X position on map, of Greenwich GMT+0. Realpolitik: was a fixed 2793, only right on a map 5632 wide
 
 	float MdrGlobeBend()
 	{
@@ -301,39 +291,65 @@ Code
 	}
 
 	// The latitude at the top of the globe: the one of the row the camera looks at, so zooming out leaves the same place in
-	// front. MdrGlobeLatitude goes from pole to pole, and the margin in zz_mdr_defines.lua lets the camera look at both ends of
-	// the map from its top. The camera does not look straight down: the atan2 is that angle, and it puts the pole in the middle
-	// of the disc. It does not depend on the column, so moving sideways there only spins the globe.
+	// front. MdrGlobeLatitude goes from pole to pole, and the margin in zz_mdr_defines.lua keeps the camera away from them. The camera does not look straight down: MdrGlobeLatC adds that angle, which puts the pole in the
+	// middle of the disc. It does not depend on the column, so moving sideways there only spins the globe.
 	float MdrGlobeLat0( float2 vLook )
 	{
 		// The last rows of the south span many degrees, which would spin the globe all at once: there it turns evenly.
 		float vTurn = lerp( MdrGlobeLatitude( max( vLook.y, MDR_GLOBE_SOUTH_FROM ) ), -1.5708f, saturate( ( MDR_GLOBE_SOUTH_FROM - vLook.y ) / ( MDR_GLOBE_SOUTH_FROM - MDR_GLOBE_SOUTH_POLE ) ) );
 		vTurn += MDR_GLOBE_PAST_POLE * ( max( vLook.y - MAP_SIZE_Y, 0.0f ) + min( vLook.y - MDR_GLOBE_SOUTH_POLE, 0.0f ) );
-		vTurn += atan2( vLook.y - vCamPos.z, vCamPos.y - WATER_HEIGHT + MAP_SIZE_X / 6.28318f );
-		return lerp( MdrGlobeLat( vLook.x, vLook.y ), vTurn, MdrGlobeBend() );
+		// Performance: only the cheap latitude by row. This runs for every vertex, and the camera's own MdrGlobeLat cost as much as the vertex's.
+		return vTurn;
 	}
 
-	// How far the terrain's mesh spreads, 0 to 1. The game does not draw the part of the map furthest from the camera: it stays
-	// behind the globe except near a pole, where all longitudes show.
+	// How much of the terrain's spread is on, 0 to 1. The game only draws the part of the map its flat view shows. Rolled up, the
+	// same view shows more: the map curves away and its far parts come in at the edge of the globe.
 	float MdrGlobeSpreadShare()
 	{
 		// Performance: on the flat map skip the latitude polynomials, which every terrain vertex would run for a 0.
 		if( MdrGlobeBend() <= 0.0f )
 			return 0.0f;
-		return smoothstep( 0.1f, 0.5f, abs( MdrGlobeLat0( MdrGlobeLook() ) ) ) * MdrGlobeBend();
+		return smoothstep( 0.02f, 0.2f, MdrGlobeBend() );
 	}
 
-	// How much wider the mesh gets. Its vertices move away from the column the camera looks at and their textures follow, so
-	// nothing stretches: each place stays where it belongs, and the mesh reaches the columns the game did not draw.
-	float MdrGlobeSpreadWidth( float vShare )
+	// How far from its top the sphere shows, along its surface, to a view this many radians away from straight down.
+	float MdrGlobeArcSeen( float vAngle )
 	{
-		return 1.0f + ( MDR_GLOBE_SPREAD * MDR_GLOBE_CAM_TOP / max( vCamPos.y, 1.0f ) - 1.0f ) * vShare * vShare; // it is only needed late in the roll
+		float vRadius = MAP_SIZE_X / 6.28318f / max( MdrGlobeBend(), MDR_GLOBE_MIN_ROLL );
+		float vFar = ( vRadius + max( vCamPos.y - WATER_HEIGHT, 1.0f ) ) / vRadius;
+		float vSin = sin( vAngle ) * vFar;
+		return vRadius * ( vSin < 1.0f ? asin( min( vSin, 1.0f ) ) - vAngle : acos( 1.0f / vFar ) ); // past 1 the view misses the globe: up to its edge
 	}
 
-	// The same for the rows behind the camera: looking north, the game does not draw the south that shows at the globe's edge.
-	float MdrGlobeSpreadZ( float z, float vShare )
+	// How much wider the mesh gets: columns, rows ahead of the camera and rows behind it. Its vertices move away and their
+	// textures follow, so nothing stretches: each place stays where it belongs, and the mesh reaches what the game did not draw.
+	float3 MdrGlobeSpread( float vShare )
 	{
-		return max( z - max( vCamPos.z - z, 0.0f ) * ( MDR_GLOBE_SPREAD_ROWS - 1.0f ) * vShare * vShare, 0.0f );
+		if( vShare <= 0.0f )
+			return float3( 1.0f, 1.0f, 1.0f );
+		// Half the view's angles, from the projection: they change with the shape of the window.
+		float vHalfX = atan( 1.0f / length( float3( GetMatrixData( ViewProjectionMatrix, 0, 0 ), GetMatrixData( ViewProjectionMatrix, 0, 1 ), GetMatrixData( ViewProjectionMatrix, 0, 2 ) ) ) );
+		float vHalfY = atan( 1.0f / length( float3( GetMatrixData( ViewProjectionMatrix, 1, 0 ), GetMatrixData( ViewProjectionMatrix, 1, 1 ), GetMatrixData( ViewProjectionMatrix, 1, 2 ) ) ) );
+		float vTilt = atan2( vCamLookAtDir.z, max( -vCamLookAtDir.y, 0.1f ) );
+		float vAhead = clamp( vTilt + vHalfY, 0.1f, 1.2f );
+		float vBehind = clamp( vHalfY - vTilt, 0.1f, 1.2f );
+		float vBend = MdrGlobeBend();
+		float vHeight = max( vCamPos.y - WATER_HEIGHT, 1.0f );
+
+		// With a pole in view all longitudes show. A row is less than its share of latitude in the north, more in the south.
+		float3 vNeed;
+		vNeed.x = lerp( MdrGlobeArcSeen( vHalfX ), MAP_SIZE_X * 0.5f, vBend * smoothstep( 0.1f, 0.35f, abs( MdrGlobeLat0( MdrGlobeLook() ) ) ) );
+		vNeed.y = MdrGlobeArcSeen( vAhead ) / lerp( 1.0f, 0.66f, vBend ) + vHeight * tan( vTilt );
+		vNeed.z = MdrGlobeArcSeen( vBehind ) / lerp( 1.0f, 0.75f, vBend );
+		vNeed.yz *= 1.0f + 1.0f * smoothstep( 0.0f, 0.3f, vBend ) * ( 1.0f - smoothstep( 0.7f, 1.0f, vBend ) ); // halfway the sheet curls down at its sides, and more rows show there
+		float3 vDrawn = vHeight * float3( tan( vHalfX ), tan( vAhead ), tan( vBehind ) );
+		return lerp( float3( 1.0f, 1.0f, 1.0f ), max( vNeed * MDR_GLOBE_SPREAD_MARGIN / vDrawn, 1.0f ), vShare );
+	}
+
+	float MdrGlobeSpreadZ( float z, float3 vSpread )
+	{
+		float vFromCamera = z - vCamPos.z;
+		return clamp( vCamPos.z + vFromCamera * ( vFromCamera > 0.0f ? vSpread.y : vSpread.z ), 0.0f, MAP_SIZE_Y );
 	}
 
 	// How far a column is from the one the camera looks at, the short way around the map.
@@ -348,6 +364,22 @@ Code
 		return float3( vLook.x, WATER_HEIGHT - MAP_SIZE_X / 6.28318f / max( MdrGlobeBend(), MDR_GLOBE_MIN_ROLL ), vLook.y );
 	}
 
+	// The latitude a row takes on the sheet, however rolled up it is: its own on the flat map, Earth's on the globe. In between
+	// the two mix as heights of a Mercator map, which shrink with the latitude as much as the columns do, so no country flattens.
+	// It must depend only on the place: with the camera in it, countries slid up and down over the globe as the camera moved.
+	float MdrGlobeSheetHeight( float z, float vLat, float vRoll )
+	{
+		float vSin = sin( clamp( vLat, -1.53f, 1.53f ) );
+		return vRoll * lerp( ( z - MDR_GLOBE_EQUATOR ) / MAP_SIZE_X * 6.28318f, 0.5f * log( ( 1.0f + vSin ) / ( 1.0f - vSin ) ), vRoll );
+	}
+
+	// And the one in the middle of the view.
+	float MdrGlobeLatC( float2 vLook )
+	{
+		float vRoll = max( MdrGlobeBend(), MDR_GLOBE_MIN_ROLL );
+		return asin( tanh( MdrGlobeSheetHeight( vLook.y, MdrGlobeLat0( vLook ), vRoll ) ) ) + vRoll * MdrGlobeBend() * atan2( vLook.y - vCamPos.z, vCamPos.y - WATER_HEIGHT + MAP_SIZE_X / 6.28318f );
+	}
+
 	// Rolls the map up like a sheet: distances along the surface hold, and the radius shrinks from huge to the globe's.
 	// vArcX comes apart because the terrain's mesh goes past the back of the globe: wrapping it there would throw triangles
 	// across the sheet's open back.
@@ -360,20 +392,18 @@ Code
 
 		float2 vLook = MdrGlobeLook();
 		float vRadius0 = MAP_SIZE_X / 6.28318f;
-		float vLat0 = MdrGlobeLat0( vLook );
 		float2 vGreenland = MdrGlobeGreenland( vPos.x, vPos.z );
-		vArcX += vRadius0 * vRoll * ( MdrGlobeLonOffset( vPos.x, vPos.z ) + vGreenland.y - MdrGlobeLonOffset( vLook.x, vLook.y ) );
-		float vArcZ = lerp( vPos.z - vLook.y, vRadius0 * ( MdrGlobeLat( vPos.x, vPos.z ) + vGreenland.x - vLat0 ), vRoll );
+		vArcX += vRadius0 * vRoll * ( MdrGlobeLonOffset( vPos.x, vPos.z ) + vGreenland.y );
+		float vEarthLat = MdrGlobeLat( vPos.x, vPos.z ) + vGreenland.x;
 
 		// Near a pole the sheet's open back shows, so it closes a little before the sphere is done. It grows from nothing with
 		// the roll: going around faster at the start just makes the whole map wider.
 		float vClose = vRoll + MDR_GLOBE_CLOSE * vRoll * vRoll * vRoll * ( 1.0f - vRoll );
-		float vLon = vArcX * lerp( vRoll, saturate( vClose ), smoothstep( 0.1f, 0.5f, abs( vLat0 ) ) ) / vRadius0;
-		float vLat = clamp( ( vLat0 * vRadius0 + vArcZ ) * vRoll / vRadius0, -1.5708f, 1.5708f );
-		float vLatC = vLat0 * vRoll;
+		float vLon = vArcX * lerp( vRoll, saturate( vClose ), smoothstep( MDR_GLOBE_CLOSE_FROM, MDR_GLOBE_CLOSE_FULL, abs( vEarthLat ) ) ) / vRadius0;
+		float vLatC = MdrGlobeLatC( vLook );
 
-		float vSinLat = sin( vLat );
-		float vCosLat = cos( vLat );
+		float vSinLat = tanh( MdrGlobeSheetHeight( vPos.z, vEarthLat, vRoll ) );
+		float vCosLat = sqrt( saturate( 1.0f - vSinLat * vSinLat ) );
 		float vSinLatC = sin( vLatC );
 		float vCosLatC = cos( vLatC );
 		float vFront = vCosLat * cos( vLon );
@@ -387,29 +417,78 @@ Code
 		return lerp( vPos, vGlobe, saturate( vBend / MDR_GLOBE_MIN_ROLL ) );
 	}
 
-	float3 MdrGlobePos( float3 vPos )
+float3 MdrGlobePos( float3 vPos )
 	{
+		// Where the terrain goes flat (MDR_GLOBE_SPREAD_LEVEL), what lies on it stays on top.
+		vPos.y = lerp( vPos.y, max( vPos.y, MDR_GLOBE_SPREAD_LEVEL + 0.3f ), saturate( MdrGlobeSpreadShare() / 0.15f ) );
 		return MdrGlobeRoll( vPos, MdrGlobeArc( vPos.x ) );
 	}
 
-	// 1 for what sits on the far side of the globe. For what the game draws without a depth test, like the country names.
-	float MdrGlobeBehind( float3 vPos )
+	// From here on vGlobe is what MdrGlobePos gave: it is a long calculation, so it is done once per vertex and handed over.
+
+	// How much a point of the globe faces the camera: 1 in the middle, 0 at its edge, less than 0 behind.
+	float MdrGlobeFacing( float3 vGlobe )
 	{
-		if( MdrGlobeBend() < 0.5f )
-			return 0.0f;
-		float3 vGlobe = MdrGlobePos( vPos );
-		return dot( vGlobe - MdrGlobeCenter(), vCamPos - vGlobe ) < 0.0f ? 1.0f : 0.0f;
+		if( MdrGlobeBend() <= 0.0f )
+			return 1.0f;
+		return dot( normalize( vGlobe - MdrGlobeCenter() ), normalize( vCamPos - vGlobe ) );
+	}
+
+	// 1 for what sits on the far side of the globe. For what the game draws without a depth test, like the arrows.
+	float MdrGlobeBehind( float3 vGlobe )
+	{
+		return MdrGlobeBend() >= 0.5f && MdrGlobeFacing( vGlobe ) < 0.0f ? 1.0f : 0.0f;
+	}
+
+	// A direction seen from the globe, turned to the Earth's own axes: y is the north pole, and the map's column is the angle
+	// around it ( sin a, y, cos a ).
+	float3 MdrGlobeEarth( float3 v )
+	{
+		float2 vLook = MdrGlobeLook();
+		float vLat0 = MdrGlobeLatC( vLook );
+		float vLon0 = vLook.x / MAP_SIZE_X * 6.28318f;
+		float vPole = v.y * sin( vLat0 ) + v.z * cos( vLat0 );
+		float vFront = v.y * cos( vLat0 ) - v.z * sin( vLat0 );
+		return float3( v.x * cos( vLon0 ) + vFront * sin( vLon0 ), vPole, vFront * cos( vLon0 ) - v.x * sin( vLon0 ) );
+	}
+
+	float MdrHash( float3 v )
+	{
+		return frac( sin( dot( v, float3( 12.9898f, 78.233f, 37.719f ) ) ) * 43758.5453f );
+	}
+
+	float MdrNoise( float3 v )
+	{
+		float3 i = floor( v );
+		float3 f = frac( v );
+		f = f * f * ( 3.0f - 2.0f * f );
+		return lerp(
+			lerp( lerp( MdrHash( i ), MdrHash( i + float3( 1, 0, 0 ) ), f.x ), lerp( MdrHash( i + float3( 0, 1, 0 ) ), MdrHash( i + float3( 1, 1, 0 ) ), f.x ), f.y ),
+			lerp( lerp( MdrHash( i + float3( 0, 0, 1 ) ), MdrHash( i + float3( 1, 0, 1 ) ), f.x ), lerp( MdrHash( i + float3( 0, 1, 1 ) ), MdrHash( i + float3( 1, 1, 1 ) ), f.x ), f.y ),
+			f.z );
+	}
+
+	// Noise and, in y, how much it grows towards vTo: both for the price of one.
+	float2 MdrNoiseSlope( float3 v, float3 vTo )
+	{
+		float3 i = floor( v );
+		float3 f = frac( v );
+		float3 d = 6.0f * f * ( 1.0f - f );
+		f = f * f * ( 3.0f - 2.0f * f );
+		float4 vLow = float4( MdrHash( i ), MdrHash( i + float3( 0, 1, 0 ) ), MdrHash( i + float3( 0, 0, 1 ) ), MdrHash( i + float3( 0, 1, 1 ) ) );
+		float4 vStep = float4( MdrHash( i + float3( 1, 0, 0 ) ), MdrHash( i + float3( 1, 1, 0 ) ), MdrHash( i + float3( 1, 0, 1 ) ), MdrHash( i + float3( 1, 1, 1 ) ) ) - vLow;
+		float4 vX = vLow + vStep * f.x;
+		float2 vY = lerp( vX.xz, vX.yw, f.y );
+		float2 vStepY = lerp( vStep.xz, vStep.yw, f.y );
+		float3 vGrow = d * float3( lerp( vStepY.x, vStepY.y, f.z ), lerp( vX.y - vX.x, vX.w - vX.z, f.z ), vY.y - vY.x );
+		return float2( lerp( vY.x, vY.y, f.z ), dot( vGrow, vTo ) );
 	}
 
 	// How much atmosphere covers a point of the globe: more towards the edge, where the view goes through more air.
-	float MdrGlobeAtmosphere( float3 vPos )
+	float MdrGlobeAtmosphere( float3 vGlobe )
 	{
-		float vBend = MdrGlobeBend();
-		if( vBend <= 0.0f )
-			return 0.0f;
-		float3 vGlobe = MdrGlobePos( vPos );
-		float vEdge = 1.0f - saturate( dot( normalize( vGlobe - MdrGlobeCenter() ), normalize( vCamPos - vGlobe ) ) );
-		return vBend * vEdge * vEdge * vEdge * MDR_GLOBE_ATMOSPHERE;
+		float vEdge = 1.0f - saturate( MdrGlobeFacing( vGlobe ) );
+		return MdrGlobeBend() * vEdge * vEdge * vEdge * MDR_GLOBE_ATMOSPHERE;
 	}
 
 	// 0 on the flat map, 1 once the names are on the sphere.
@@ -420,27 +499,53 @@ Code
 
 	// 1 where a name stays on the globe. The map is about as wide at 70 degrees as at the equator and the sphere is not, so the
 	// letters squeeze into a band there. Each vertex does not know its letter, so they cannot be widened back and they fade,
-	// except Greenland's: it is one text at a known place, so MdrGlobeGreenlandName straightens it.
-	float MdrGlobeNameShow( float x, float z )
+	// except Greenland's: it is one text at a known place, so MdrGlobeGreenlandName straightens it. vFlat is its place on the map.
+	float MdrGlobeNameShow( float3 vFlat, float3 vGlobe )
 	{
-		// Performance: this runs for every pixel of every name; on the flat map the answer is always 1.
-		if( MdrGlobeNameShare() <= 0.0f )
+		if( MdrGlobeBend() <= 0.0f )
 			return 1.0f;
-		if( MdrGlobeInGreenlandName( x, z ) > 0.5f )
-			return 1.0f;
-		return 1.0f - MdrGlobeNameShare() * smoothstep( MDR_GLOBE_NAME_LAT_FROM, MDR_GLOBE_NAME_LAT_TO, abs( MdrGlobeLat( x, z ) ) );
+		float vShow = smoothstep( MDR_GLOBE_NAME_EDGE_FROM, MDR_GLOBE_NAME_EDGE_TO, MdrGlobeFacing( vGlobe ) );
+		if( MdrGlobeInGreenlandName( vFlat.x, vFlat.z ) > 0.5f )
+			return vShow;
+		float vLat = asin( clamp( MdrGlobeEarth( normalize( vGlobe - MdrGlobeCenter() ) ).y, -1.0f, 1.0f ) );
+		return vShow * ( 1.0f - MdrGlobeNameShare() * smoothstep( MDR_GLOBE_NAME_LAT_FROM, MDR_GLOBE_NAME_LAT_TO, abs( vLat ) ) );
 	}
 
 	// How much of the real water is left. The terrain finishes painting the sea first, so the sea floor never shows through.
 	float MdrGlobeWaterLeft()
 	{
-		return 1.0f - smoothstep( MDR_GLOBE_WATER_FADE * 0.25f, MDR_GLOBE_WATER_FADE, MdrGlobeBend() );
+		return 1.0f - MDR_GLOBE_ON * smoothstep( MDR_GLOBE_SEA_FROM, MDR_GLOBE_SEA_FULL, vCamPos.y );
 	}
 
-	// 1 where the terrain paints the sea on the globe: the real water is a few big flat quads and cannot bend.
+	// 1 where the terrain paints the sea: the real water is a few big flat quads and cannot bend.
 	float MdrGlobeSea( float vBlue )
 	{
-		return saturate( MdrGlobeBend() / ( MDR_GLOBE_WATER_FADE * 0.25f ) ) * saturate( ( vBlue - MDR_GLOBE_SEA_BLUE ) * 20.0f );
+		return MDR_GLOBE_ON * saturate( ( vCamPos.y - MDR_GLOBE_SEA_FROM + 60.0f ) / 60.0f ) * saturate( ( vBlue - MDR_GLOBE_SEA_BLUE ) * 20.0f );
+	}
+
+	// Where the sun is, seen from the globe. The night side faces DayNight_Hour_SunDir.yzw on a globe turned by the hour (see
+	// CalcGlobeNormal), so its opposite goes back to the column and the latitude the camera looks at.
+	float3 MdrGlobeSunDir()
+	{
+		float2 vLook = MdrGlobeLook();
+		float vLat0 = MdrGlobeLatC( vLook );
+		float vTurn = 6.28318f * ( ( vLook.x - GMT_OFFSET ) / MAP_SIZE_X + DayNight_Hour_SunDir.x );
+		float3 vSun = normalize( -DayNight_Hour_SunDir.yzw + float3( 0.0f, 0.00001f, 0.0f ) );
+		float vEast = vSun.x * cos( vTurn ) - vSun.z * sin( vTurn );
+		float vFront = vSun.x * sin( vTurn ) + vSun.z * cos( vTurn );
+		return float3( vEast, vSun.y * sin( vLat0 ) + vFront * cos( vLat0 ), vSun.y * cos( vLat0 ) - vFront * sin( vLat0 ) );
+	}
+
+	// The sun on the sea: a small bright spot inside a wide faint one, only as the map becomes a globe.
+	float MdrGlobeGlint( float3 vGlobe )
+	{
+		float vBend = MdrGlobeBend();
+		if( vBend <= 0.0f )
+			return 0.0f;
+		float3 vNormal = normalize( vGlobe - MdrGlobeCenter() );
+		float3 vSun = MdrGlobeSunDir();
+		float vShine = saturate( dot( vNormal, normalize( vSun + normalize( vCamPos - vGlobe ) + float3( 0.0f, 0.0001f, 0.0f ) ) ) );
+		return vBend * saturate( dot( vNormal, vSun ) * 5.0f ) * ( pow( vShine, 110.0f ) + 0.17f * pow( vShine, 17.0f ) );
 	}
 
 ]]
@@ -687,7 +792,6 @@ PixelShader =
 
 	//#define NO_NIGHT
 
-	static const float GMT_OFFSET = 2793.0f; // X position on map, of Greenwitch GMT+0
 	static const float FEATHER_MIN = -0.01f;
 	static const float FEATHER_MAX = 0.01f;
 	static const float MOON_FEATHER_MIN = -0.01f;

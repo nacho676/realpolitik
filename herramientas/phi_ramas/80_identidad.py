@@ -55,7 +55,7 @@ f("I5", [["I4"]], "focus_generic_childcare", [STA], [idea("mdr_phi_bayanihan"), 
   "Cada barrio tiene un comité para desastres y festividades.", "Each neighbourhood has a committee for disasters and festivals.")
 # Muslim Filipinos and indigenous peoples
 f("I10", [["I1"]], "islam", [STA, INT], [stab(0.02), milf(-1)],
-  "Los moros dentro de la nación", "Moros Inside the Nation",
+  "Los moros dentro de la nación", "Integrate the Moro Minority",
   "Cinco millones de musulmanes viven en Mindanao y Sulu; su historia como sultanatos es previa a la colonia española.", "Five million Muslims live in Mindanao and Sulu; their history as sultanates predates Spanish colonisation.")
 f("I11", [["I10"]], "islam_laws", [STA], [stab(0.02), pp(13)],
   "Cortes de la sharía", "Shari'a Courts",
@@ -109,7 +109,7 @@ f("I41", [["I40"]], "economic_tourism", [ECO, ENV], [idea("mdr_phi_boracay"), mo
   "Boracay cerrada", "Boracay Closed",
   "En 2018 la isla se cierra seis meses por aguas negras y construcciones ilegales.", "In 2018 the island closes for six months over sewage and illegal construction.", avail="date > 2018.4.1")
 f("I42", [["I1"]], "Generic_Ripping_Papers", [STA, POL], [idea("mdr_phi_press_freedom"), pp(11)],
-  "Prensa libre y ruidosa", "A Free and Noisy Press",
+  "Prensa libre y ruidosa", "A Free Press",
   "Filipinas tiene una de las prensas más animadas y peligrosas de Asia.", "The Philippines has one of Asia's liveliest and most dangerous presses.")
 f("I43", [["I42"]], "Generic_Liberty_Calling", [STA, POL], [stab(0.02), "mdr_phi_media_step_down = yes"],
   "El Nobel de la Paz de 2021", "The 2021 Nobel Peace Prize",

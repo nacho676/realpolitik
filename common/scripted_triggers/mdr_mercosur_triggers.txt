@@ -29,6 +29,18 @@ mdr_mer_latam = {
 
 mdr_mer_member = { is_in_array = { array = global.mercosur_member_state value = THIS } }
 
+# It was in and is out: it left, the clause expelled it, or it is a founder. Only these ask to come back; the rest petition Millennium Dawn's way.
+mdr_mer_was_member = {
+	OR = {
+		has_country_flag = mdr_mer_ex
+		has_country_flag = mdr_mer_suspended
+		original_tag = ARG
+		original_tag = BRA
+		original_tag = PAR
+		original_tag = URG
+	}
+}
+
 # Government families by Millennium Dawn's ruling party slot (left: 3-7 and 17-19; right: 0-2, 14-16 and 20-23).
 mdr_mer_left = {
 	OR = {

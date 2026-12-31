@@ -26,9 +26,9 @@ CONTAINERS = {"mdr_week_tick", "mdr_country_weekly", "mdr_country_init", "mdr_in
 MD_BENCH = ["ingame_update_setup", "energy_on_daily", "resource_storage_system", "faction_goal_update_daily_caches", "microchip_update"]
 
 # Solo corren para un pais, con una marca o con otra regla: medirlos en todos los paises no diria nada y podria romper algo.
-NOBENCH = {"mdr_mon_monthly", "mdr_saf_monthly", "mdr_kr_monthly", "mdr_911_weekly", "mdr_arg_dated_weekly", "mdr_twn_history_events_weekly", "mdr_ct_auto_weekly", "mdr_ai_log_monthly", "mdr_ai_track_states", "mdr_ai_world_monthly",
+NOBENCH = {"mdr_mon_monthly", "mdr_saf_monthly", "mdr_kr_monthly", "mdr_911_weekly", "mdr_arg_dated_weekly", "mdr_twn_history_events_weekly", "mdr_ct_auto_weekly", "mdr_ai_log_monthly", "mdr_ai_track_states",
            "mdr_aft_rail_owned"}
-GUARD = {"mdr_ai_monthly": "is_ai = yes", "mdr_factions_weekly": "is_ai = yes", "mdr_buildings_ai_tick": "is_ai = yes", "mdr_eu_ai_monthly": "is_ai = yes has_idea = EU_member", "mdr_partition_weekly": "mdr_split_locked = yes"}
+GUARD = {"mdr_ai_monthly": "is_ai = yes", "mdr_ai_side_weekly": "is_ai = yes", "mdr_factions_weekly": "is_ai = yes", "mdr_buildings_ai_tick": "is_ai = yes", "mdr_eu_ai_monthly": "is_ai = yes has_idea = EU_member", "mdr_partition_weekly": "mdr_split_locked = yes"}
 
 
 def off(x): return f"NOT = {{ has_global_flag = mdr_pf_off_{x} }}"

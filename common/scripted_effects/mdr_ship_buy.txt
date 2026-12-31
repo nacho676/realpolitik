@@ -1,5 +1,5 @@
 # Buying ships from another country. Same window as the sale (mdr_ship_sale.gui, mode 5), opened by the diplomatic action
-# mdr_buy_ship; the offer is sent with mdr_buy_ship_offer (native acceptance). ROOT is the player who buys (the window's
+# mdr_buy_ship; the window's Send button sends the offer (mdr_buy_send_offer). ROOT is the player who buys (the window's
 # country), mdr_sale_target the seller. The seller's stock and the price come from running the sale calculation on the seller
 # with the buyer's choices, then copying the results back; the seller's own menu values are saved and restored around it.
 # A human seller with its sale window open can see its numbers flicker for that moment; the choices are restored.
@@ -154,7 +154,7 @@ mdr_buy_mirror = {
 	mdr_buy_bk_load = yes
 }
 
-# Seller scope (the base scope of the accepted action), ROOT the buyer. Opens the order and charges both sides.
+# Seller scope, ROOT the buyer (event mdr_ship_sale.7). Opens the order and charges both sides; ROOT.mdr_buy_done says it went through.
 mdr_buy_execute = {
 	mdr_buy_bk_save = yes
 	mdr_buy_load_choice = yes
@@ -164,6 +164,42 @@ mdr_buy_execute = {
 	mdr_buy_min_fleet = yes
 	if = { limit = { check_variable = { mdr_sale_valid = 1 } NOT = { ROOT = { check_variable = { treasury < PREV.mdr_sale_total } } } }
 		mdr_sale_accept = yes
+		ROOT = { set_variable = { mdr_buy_done = 1 } }
 	}
 	mdr_buy_bk_load = yes
+}
+
+# Buyer scope (ROOT): Send in the window. The offer is frozen here; the seller answers a day later (mdr_ship_sale.3).
+mdr_buy_send_offer = {
+	mdr_sale_ui_refresh = yes
+	if = { limit = { NOT = { has_country_flag = mdr_buy_pending } check_variable = { mdr_sale_valid = 1 } check_variable = { mdr_sale_prob > 0 } has_variable = mdr_sale_target var:mdr_sale_target = { exists = yes } }
+		set_variable = { mdr_buy_p_prob = mdr_sale_prob }
+		set_variable = { mdr_buy_p_type = mdr_sale_type }
+		set_variable = { mdr_buy_p_gen = mdr_sale_gen }
+		set_variable = { mdr_buy_p_qty = mdr_sale_qty }
+		set_variable = { mdr_buy_p_pct = mdr_sale_pct }
+		set_variable = { mdr_buy_p_total = mdr_sale_total }
+		set_country_flag = { flag = mdr_buy_pending days = 30 value = 1 }
+		var:mdr_sale_target = { country_event = { id = mdr_ship_sale.3 days = 1 } }
+	}
+}
+
+# Buyer scope as ROOT, FROM the seller, who accepted: the frozen terms are carried out and the window keeps its choices.
+mdr_buy_pending_accept = {
+	clr_country_flag = mdr_buy_pending
+	set_variable = { mdr_buy_done = 0 }
+	set_temp_variable = { mdr_buy_w_type = mdr_sale_type }
+	set_temp_variable = { mdr_buy_w_gen = mdr_sale_gen }
+	set_temp_variable = { mdr_buy_w_qty = mdr_sale_qty }
+	set_temp_variable = { mdr_buy_w_pct = mdr_sale_pct }
+	set_variable = { mdr_sale_type = mdr_buy_p_type }
+	set_variable = { mdr_sale_gen = mdr_buy_p_gen }
+	set_variable = { mdr_sale_qty = mdr_buy_p_qty }
+	set_variable = { mdr_sale_pct = mdr_buy_p_pct }
+	FROM = { mdr_buy_execute = yes }
+	set_variable = { mdr_sale_type = mdr_buy_w_type }
+	set_variable = { mdr_sale_gen = mdr_buy_w_gen }
+	set_variable = { mdr_sale_qty = mdr_buy_w_qty }
+	set_variable = { mdr_sale_pct = mdr_buy_w_pct }
+	mdr_sale_ui_refresh = yes
 }

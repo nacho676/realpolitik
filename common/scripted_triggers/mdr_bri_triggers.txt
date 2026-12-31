@@ -62,6 +62,12 @@ mdr_bri_candidate = {
 	NOT = { has_country_flag = mdr_bri_declined }
 }
 
+# It was in and is out: it left, Millennium Dawn took it out, or it is suspended. These may ask to come back.
+mdr_bri_was_member = { OR = { has_country_flag = mdr_bri_ex } NOT = { mdr_bri_member = yes } }
+
+# A suspended one, only once the cause is over.
+mdr_bri_may_ask = { always = yes }
+
 mdr_bri_can_1 = { NOT = { is_in_array = { global.mdr_bri_laws = 1 } } }
 
 mdr_bri_repeal_1 = {

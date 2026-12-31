@@ -24,19 +24,16 @@ mdr_split_human_involved = {
 	}
 }
 
-# In a civil war the REBELS take the real tag and the original government moves to a D0X tag (confirmed in a 2002 Libya save: LBA = rebels, D01 = government).
-# Both sides count as original_tag LBA, so the parent is told apart by NOT carrying the real tag.
-mdr_split_literal_tag = {
+# Which side of a civil war keeps the real tag is not reliable (assuming the rebels did made the AI hand Syria, Turkey and Libya to them),
+# so the government is told apart by ideology: the one recorded in peace by mdr_split_remember. If neither side matches, nothing is annexed.
+mdr_split_is_government = {
 	OR = {
-		tag = PER
-		tag = PAK
-		tag = TUR
-		tag = GRE
-		tag = LBA
-		tag = BRM
-		tag = NEP
-		tag = SYR
+		AND = { has_country_flag = mdr_split_gov_democratic has_government = democratic }
+		AND = { has_country_flag = mdr_split_gov_communism has_government = communism }
+		AND = { has_country_flag = mdr_split_gov_fascism has_government = fascism }
+		AND = { has_country_flag = mdr_split_gov_neutrality has_government = neutrality }
+		AND = { has_country_flag = mdr_split_gov_nationalist has_government = nationalist }
 	}
 }
-mdr_split_parent = { mdr_split_locked = yes NOT = { mdr_split_literal_tag = yes } }
-mdr_split_rebel = { mdr_split_locked = yes mdr_split_literal_tag = yes }
+mdr_split_parent = { mdr_split_locked = yes mdr_split_is_government = yes }
+mdr_split_rebel = { mdr_split_locked = yes NOT = { mdr_split_is_government = yes } }

@@ -9,15 +9,19 @@ that builds the Arctic (construir_mapa.py), and prints the shader functions. Run
 """
 import os
 import sys
+import tempfile
 
 import numpy as np
 from numpy.polynomial.chebyshev import chebvander
+from scipy.ndimage import map_coordinates
 
+import angostar_md
+import bajar_america
 import construir_mapa as cm
 from construir_mapa import Projection, choose_transform, control_points
 
 DEGREE_Z = 13    # Chebyshev polynomials of the row
-HARMONICS = 8    # waves around the map
+HARMONICS = 5    # waves around the map. Performance: these run for every vertex; 8 moved places 0.3 degrees on average
 GRID = 1.5
 
 
@@ -35,10 +39,19 @@ def basis(u, v):
     return np.column_stack(cols)
 
 
+def on_final_map(x, z):
+    """Heights on construir_mapa's canvas (from MD's bottom row) as they end up after bajar_america."""
+    s = bajar_america.shift(cm.NORTH, cm.TOTAL)
+    row = np.clip(cm.TOP - 1 - z, -500, cm.TOTAL + 500)
+    down = map_coordinates(s, [row, x % cm.W], order=1, mode='nearest')
+    row = row - cm.DROP + down
+    return x + bajar_america.widen(x % cm.W, row), cm.FINAL - 1 - row - cm.SOUTH
+
+
 def samples(md):
     rep = []
     x, z, lon, lat = [], [], [], []
-    for south, lats in ((False, np.arange(30.0, cm.LAT_TOP + 0.01, GRID)), (True, np.arange(-20.0, -90.01, -GRID))):
+    for south, lats in ((False, np.arange(30.0, cm.LAT_TOP + 0.01, GRID)), (True, np.arange(-20.0, cm.LAT_BOTTOM - 0.01, -GRID))):
         proj = Projection(choose_transform(*control_points(md, rep, south), rep, south), south)
         lons = np.arange(cm.LON_CUT, cm.LON_CUT + 360.0, GRID)
         ll = np.array([(a, b) for a in lons for b in lats])
@@ -106,24 +119,26 @@ def emit(name, c, comment):
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
-    md = cm.MD(os.path.abspath(os.path.join(cm.MOD, '..', 'Millennium-Dawn-2.0.3')))
+    md_path = os.path.abspath(os.path.join(cm.MOD, '..', 'Millennium-Dawn-2.0.3'))
+    md = cm.MD(angostar_md.narrow(md_path, os.path.join(tempfile.gettempdir(), 'mdr_mapa_globo'), cm.W)[0])
     x, z, lon, lat, cx, cz, clon, clat = samples(md)
-    keep = (z + cm.SOUTH >= 0) & (z + cm.SOUTH <= cm.TOTAL)
+    (x, z), (cx, cz) = on_final_map(x, z), on_final_map(cx, cz)
+    keep = (z + cm.SOUTH >= 0) & (z + cm.SOUTH <= cm.FINAL)
     x, z, lon, lat = x[keep], z[keep], lon[keep], lat[keep]
 
     X = np.concatenate([x, cx])
-    V = (np.concatenate([z, cz]) + cm.SOUTH) / cm.TOTAL
+    V = (np.concatenate([z, cz]) + cm.SOUTH) / cm.FINAL
     U = (X % cm.W) / cm.W
     LON = np.radians(np.concatenate([lon, clon]))
     LAT = np.radians(np.concatenate([lat, clat]))
     W = np.concatenate([np.ones(len(x)), np.full(len(cx), 3.0)])
 
-    # The bottom row closes on the south pole; the top row is 85 N at every longitude (the sphere behind the map, in
+    # The bottom row is LAT_BOTTOM (the sphere behind the map shows the ice cap past it); the top row is LAT_TOP at every longitude (the sphere behind the map, in
     # sky.shader, shows through the rest of the way to the pole).
     ue = np.linspace(0, 1, 200, endpoint=False)
     ends = 60.0
     A = basis(np.concatenate([U, ue, ue]), np.concatenate([V, np.ones(200), np.zeros(200)]))
-    y = np.concatenate([LAT, np.full(200, np.radians(cm.LAT_TOP)), np.full(200, -np.pi / 2)])
+    y = np.concatenate([LAT, np.full(200, np.radians(cm.LAT_TOP)), np.full(200, np.radians(cm.LAT_BOTTOM))])
     w = np.concatenate([W, np.full(400, ends)])
     c_lat = np.linalg.lstsq(A * w[:, None], y * w, rcond=None)[0]
 
@@ -146,7 +161,7 @@ def main():
     print('// Error de latitud al norte de 60: media %.2f, p99 %.2f. De longitud: media %.2f, p99 %.2f.'
           % (err_lat[north].mean(), np.percentile(err_lat[north], 99), err_lon[north].mean(), np.percentile(err_lon[north], 99)))
     for name, (u, r) in {'Canada norte': (0.20, 2100), 'Rusia norte': (0.72, 2100), 'Europa': (0.52, 1650)}.items():
-        print('// %s (fila %d): latitud %.1f' % (name, r, np.degrees((basis(np.array([u]), np.array([r / cm.TOTAL])) @ c_lat)[0])))
+        print('// %s (fila %d): latitud %.1f' % (name, r, np.degrees((basis(np.array([u]), np.array([r / cm.FINAL])) @ c_lat)[0])))
     # What the shader's 32-bit floats do with it (Clenshaw, like the emitted code).
     def shader(u, v, c):
         n = 1 + 2 * HARMONICS
@@ -165,6 +180,20 @@ def main():
           % (max(np.abs(c_lat).max(), np.abs(c_lon).max()),
              np.degrees(np.abs(shader(uu32, vv32, c_lat) - basis(uu.ravel(), vv.ravel()) @ c_lat).max()),
              np.degrees(np.abs(shader(uu32, vv32, c_lon) - basis(uu.ravel(), vv.ravel()) @ c_lon).max())))
+    print()
+    # The row-only table (MdrGlobeLatitude): the mean latitude at the bands' edges and every 256 rows.
+    rows = [0] + list(range(cm.SOUTH, cm.TOP - cm.NORTH + cm.SOUTH + 1, 256)) + [cm.FINAL]
+    mean = [float((basis(uu[0], np.full(64, r / cm.FINAL)) @ c_lat).mean()) for r in rows]
+    mean[0], mean[-1] = float(np.radians(cm.LAT_BOTTOM)), float(np.pi / 2)
+    print('\tfloat MdrGlobeLatitude( float z )')
+    print('\t{')
+    print('\t\tfloat v = z / MAP_SIZE_Y;')
+    print('\t\tfloat vLat = %.5ff;' % mean[0])
+    for i in range(len(rows) - 1):
+        print('\t\tvLat += %.5ff * saturate( ( v - %.5ff ) / %.5ff );'
+              % (mean[i + 1] - mean[i], rows[i] / cm.FINAL, (rows[i + 1] - rows[i]) / cm.FINAL))
+    print('\t\treturn vLat;')
+    print('\t}')
     print()
     emit('MdrGlobeLat', c_lat, 'Generated by herramientas/globo_latitudes.py: map position to latitude (radians).')
     emit('MdrGlobeLonOffset', c_lon, 'Generated by herramientas/globo_latitudes.py: what the map adds to the longitude of its column (radians).')

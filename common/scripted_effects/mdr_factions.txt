@@ -28,9 +28,100 @@ mdr_faction_check_leader = {
 	}
 }
 
+# Same, when the game does not keep Millennium Dawn's templates. Weekly only: right after the creation the marks of the real ones may not be set.
+mdr_faction_check_leader_no_template = {
+	if = {
+		limit = {
+			is_ai = yes
+			is_faction_leader = yes
+			mdr_faction_templates_lost = yes
+			NOT = { mdr_real_faction_leader = yes }
+			NOT = {
+				any_country = {
+					is_ai = no
+					is_in_faction_with = PREV
+				}
+			}
+		}
+		mdr_dissolve_my_faction = yes
+	}
+}
+
+# CSTO without the faction rules (mdr_csto_brake_allowed): it only answers attacks. That was a rule of its template; the AI joins its allies' wars by itself, so a hidden idea holds it back
+# while a member fights a war of its own making. The overlord of the attacker is left free.
+# ROOT the attacker, FROM the attacked, in on_declare_war.
+mdr_csto_on_war = {
+	if = {
+		limit = {
+			has_idea = CSTO_member
+			mdr_csto_brake_allowed = yes
+		}
+		every_other_country = {
+			limit = {
+				has_idea = CSTO_member
+				is_subject = no
+				NOT = { has_idea = mdr_csto_defensive_only }
+				NOT = { ROOT = { is_subject_of = PREV } }
+			}
+			add_ideas = mdr_csto_defensive_only
+		}
+	}
+	# A member is attacked: the others are free to help it at once.
+	else_if = {
+		limit = {
+			NOT = { has_idea = CSTO_member }
+			FROM = {
+				has_idea = CSTO_member
+				is_subject = no
+			}
+			NOT = { UKR = { has_war_with = SOV } }
+		}
+		every_country = {
+			limit = { has_idea = mdr_csto_defensive_only }
+			remove_ideas = mdr_csto_defensive_only
+		}
+	}
+}
+
+# Any scope, at the start and once a week.
+mdr_csto_sync = {
+	if = {
+		limit = {
+			any_country = {
+				has_idea = CSTO_member
+				has_offensive_war = yes
+			}
+			mdr_csto_brake_allowed = yes
+		}
+		every_country = {
+			limit = {
+				has_idea = CSTO_member
+				is_subject = no
+				NOT = { has_idea = mdr_csto_defensive_only }
+				NOT = { any_subject_country = { has_offensive_war = yes } }
+			}
+			add_ideas = mdr_csto_defensive_only
+		}
+		every_country = {
+			limit = {
+				has_idea = mdr_csto_defensive_only
+				NOT = { has_idea = CSTO_member }
+			}
+			remove_ideas = mdr_csto_defensive_only
+		}
+	}
+	else = {
+		every_country = {
+			limit = { has_idea = mdr_csto_defensive_only }
+			remove_ideas = mdr_csto_defensive_only
+		}
+	}
+}
+
 # Runs for every AI country each week.
 mdr_factions_weekly = {
 	mdr_faction_check_leader = yes
+	mdr_faction_check_leader_no_template = yes
 
 	# CSTO: only the real members, whatever focus or event tried to add the others.
 	if = {

@@ -5,12 +5,11 @@ country_event = {
 	id = mdr_ship_sale.1
 	title = mdr_ship_sale.1.t
 	desc = mdr_ship_sale.1.d
-	picture = GFX_treaty_rejected
+	picture = GFX_ship_sailing5
 	is_triggered_only = yes
 
 	trigger = {
-		mdr_ships_on = yes
-		FROM = { exists = yes }
+		FROM = { exists = yes mdr_sale_has_port = yes }
 		NOT = { has_war_with = FROM }
 	}
 
@@ -47,7 +46,7 @@ country_event = {
 	id = mdr_ship_sale.2
 	title = mdr_ship_sale.2.t
 	desc = mdr_ship_sale.2.d
-	picture = GFX_treaty_rejected
+	picture = GFX_naval_base
 	is_triggered_only = yes
 
 	# Copy the offer into this country's own variables: the AI weights below read these, not FROM's.
@@ -63,7 +62,7 @@ country_event = {
 		name = mdr_ship_sale.2.a
 		log = "[GetDateText]: [This.GetName]: mdr_ship_sale.2.a executed"
 		trigger = { NOT = { check_variable = { treasury < mdr_sale_in_total } } }
-		FROM = { mdr_sale_pending_accept = yes }
+		FROM = { country_event = { id = mdr_ship_sale.5 } }
 		# The AI accepts with the chance the seller saw in the window, in steps of 5%.
 		ai_chance = {
 			base = 0
@@ -93,10 +92,7 @@ country_event = {
 	option = {
 		name = mdr_ship_sale.2.b
 		log = "[GetDateText]: [This.GetName]: mdr_ship_sale.2.b executed"
-		FROM = {
-			clr_country_flag = mdr_sale_pending
-			set_country_flag = { flag = mdr_sale_cd@PREV days = 30 value = 1 }
-		}
+		FROM = { country_event = { id = mdr_ship_sale.6 } }
 		ai_chance = {
 			base = 100
 			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 2 } }
@@ -120,5 +116,174 @@ country_event = {
 			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 92 } }
 			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 97 } }
 		}
+	}
+}
+
+# A buyer asks for ships (mdr_buy_send_offer); a player or the AI answers. FROM is the buyer; the offer is in its
+# mdr_buy_p_* variables.
+country_event = {
+	id = mdr_ship_sale.3
+	title = mdr_ship_sale.3.t
+	desc = mdr_ship_sale.3.d
+	picture = GFX_naval_base
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_variable = { mdr_sale_in_prob = FROM.mdr_buy_p_prob }
+			set_variable = { mdr_sale_in_total = FROM.mdr_buy_p_total }
+			log = "[GetDateText]: [This.GetName]: mdr_ship_sale.3 request prob=[?mdr_sale_in_prob] total=[?mdr_sale_in_total]"
+		}
+	}
+
+	option = {
+		name = mdr_ship_sale.3.a
+		log = "[GetDateText]: [This.GetName]: mdr_ship_sale.3.a executed"
+		trigger = { NOT = { has_war_with = FROM } }
+		FROM = { country_event = { id = mdr_ship_sale.7 } }
+		# The AI accepts with the chance the buyer saw in the window, in steps of 5%.
+		ai_chance = {
+			base = 0
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 2 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 7 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 12 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 17 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 22 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 27 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 32 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 37 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 42 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 47 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 52 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 57 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 62 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 67 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 72 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 77 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 82 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 87 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 92 } }
+			modifier = { add = 5 check_variable = { mdr_sale_in_prob > 97 } }
+		}
+	}
+
+	option = {
+		name = mdr_ship_sale.3.b
+		log = "[GetDateText]: [This.GetName]: mdr_ship_sale.3.b executed"
+		FROM = { country_event = { id = mdr_ship_sale.8 } }
+		ai_chance = {
+			base = 100
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 2 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 7 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 12 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 17 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 22 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 27 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 32 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 37 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 42 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 47 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 52 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 57 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 62 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 67 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 72 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 77 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 82 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 87 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 92 } }
+			modifier = { add = -5 check_variable = { mdr_sale_in_prob > 97 } }
+		}
+	}
+}
+
+# Our sale offer was accepted. FROM is the buyer.
+country_event = {
+	id = mdr_ship_sale.5
+	title = mdr_ship_sale.5.t
+	desc = mdr_ship_sale.5.d
+	picture = GFX_naval_base
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			mdr_sale_pending_accept = yes
+		}
+	}
+
+	option = {
+		name = mdr_ship_sale.ok
+		log = "[GetDateText]: [This.GetName]: mdr_ship_sale.5 executed"
+	}
+}
+
+# Our sale offer was rejected. FROM is the buyer.
+country_event = {
+	id = mdr_ship_sale.6
+	title = mdr_ship_sale.6.t
+	desc = mdr_ship_sale.6.d
+	picture = GFX_naval_base
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = mdr_sale_pending
+			set_country_flag = { flag = mdr_sale_cd@FROM days = 30 value = 1 }
+			mdr_sale_ui_refresh = yes
+		}
+	}
+
+	option = {
+		name = mdr_ship_sale.ok
+		log = "[GetDateText]: [This.GetName]: mdr_ship_sale.6 executed"
+	}
+}
+
+# Our purchase offer was accepted. FROM is the seller; the deal can still fall through (fleet or treasury changed).
+country_event = {
+	id = mdr_ship_sale.7
+	title = mdr_ship_sale.7.t
+	desc = {
+		text = mdr_ship_sale.7.d
+		trigger = { check_variable = { mdr_buy_done = 1 } }
+	}
+	desc = {
+		text = mdr_ship_sale.7.fail
+		trigger = { NOT = { check_variable = { mdr_buy_done = 1 } } }
+	}
+	picture = GFX_naval_base
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			mdr_buy_pending_accept = yes
+		}
+	}
+
+	option = {
+		name = mdr_ship_sale.ok
+		log = "[GetDateText]: [This.GetName]: mdr_ship_sale.7 executed"
+	}
+}
+
+# Our purchase offer was rejected. FROM is the seller.
+country_event = {
+	id = mdr_ship_sale.8
+	title = mdr_ship_sale.8.t
+	desc = mdr_ship_sale.8.d
+	picture = GFX_naval_base
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = mdr_buy_pending
+			set_country_flag = { flag = mdr_buy_cd@FROM days = 30 value = 1 }
+			mdr_sale_ui_refresh = yes
+		}
+	}
+
+	option = {
+		name = mdr_ship_sale.ok
+		log = "[GetDateText]: [This.GetName]: mdr_ship_sale.8 executed"
 	}
 }

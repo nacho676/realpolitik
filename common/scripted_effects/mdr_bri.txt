@@ -105,6 +105,8 @@ mdr_bri_sync = {
 			add_to_array = { global.mdr_bri_mem = THIS }
 			mdr_bri_init_country = yes
 			clr_country_flag = mdr_bri_declined
+			clr_country_flag = mdr_bri_ex
+			clr_country_flag = mdr_bri_left_for_good
 			if = {
 				limit = { NOT = { has_dynamic_modifier = { modifier = mdr_bri_modifier } } }
 				add_dynamic_modifier = { modifier = mdr_bri_modifier }
@@ -120,6 +122,7 @@ mdr_bri_sync = {
 			}
 			remove_from_array = { array = global.mdr_bri_mem value = THIS }
 			mdr_bri_drop_perks = yes
+			if = { limit = { exists = yes } set_country_flag = mdr_bri_ex }
 		}
 	}
 	mdr_bri_shares = yes
@@ -1369,7 +1372,16 @@ mdr_bri_resolve = {
 		set_temp_variable = { mdr_bri_v = global.mdr_bri_vote }
 		set_variable = { global.mdr_bri_vote = 0 }
 		if = { limit = { has_global_flag = mdr_bri_last_passed } mdr_bri_enact = yes }
-		else = { mdr_bri_reject = yes }
+		else = {
+			mdr_bri_reject = yes
+			# Who asked to come back is not a member: it gets the answer here.
+			if = {
+				limit = { check_variable = { mdr_bri_v > 90 } check_variable = { mdr_bri_v < 93 } }
+				var:global.mdr_bri_target = {
+					if = { limit = { is_ai = no mdr_bri_was_member = yes } country_event = { id = mdr_bri.3 } }
+				}
+			}
+		}
 		log = "[GetDateText]: MDR ORG brics vote [?global.mdr_bri_last] closed: yes [?global.mdr_bri_last_yes], no [?global.mdr_bri_last_no]"
 		for_each_scope_loop = {
 			array = global.mdr_bri_mem
@@ -1744,7 +1756,18 @@ mdr_bri_admit = {
 	log = "[GetDateText]: [THIS.GetName]: MDR ORG brics: new member"
 }
 
-# Leaving for good.
+# Former or suspended member: asks to come back. It is voted like any admission; if nobody is left, it walks in.
+mdr_bri_ask_back = {
+	add_political_power = -75
+	set_country_flag = { flag = mdr_bri_ex_cd days = 180 value = 1 }
+	clr_country_flag = mdr_bri_declined
+	set_variable = { global.mdr_bri_target = THIS.id }
+	if = { limit = { check_variable = { global.mdr_bri_mem^num < 1 } } mdr_bri_admit = yes }
+	else = { set_temp_variable = { mdr_bri_id = 92 } mdr_bri_open_vote = yes }
+	mdr_bri_touch = yes
+}
+
+# Leaving. The way back is mdr_bri_ask_back.
 mdr_bri_leave = {
 	add_political_power = -100
 	add_stability = -0.031
@@ -1758,6 +1781,8 @@ mdr_bri_leave = {
 		}
 	}
 	if = { limit = { has_idea = RAJ_BRICS } remove_ideas = RAJ_BRICS }
+	set_country_flag = mdr_bri_ex
+	set_country_flag = { flag = mdr_bri_ex_cd days = 180 value = 1 }
 	random_scope_in_array = {
 		array = global.mdr_bri_mem
 		limit = { NOT = { tag = ROOT } }
@@ -2733,6 +2758,27 @@ mdr_bri_ai_monthly = {
 # The president tables it when it is an AI; otherwise any AI member does.
 mdr_bri_ai_table = {
 	set_temp_variable = { mdr_bri_id = 0 }
+	# An AI that left or was taken out asks to come back about once a year, unless its government does not believe in this.
+	for_each_scope_loop = {
+		array = global.mdr_bri_ever
+		if = {
+			limit = {
+				check_variable = { mdr_bri_id = 0 }
+				exists = yes
+				is_ai = yes
+				has_country_flag = mdr_bri_ex
+				NOT = { mdr_bri_member = yes }
+				NOT = { has_country_flag = mdr_bri_ex_cd }
+				NOT = { has_country_flag = mdr_bri_declined }
+				is_subject = no
+				has_war = no
+				check_variable = { mdr_bri_c > 39 }
+			}
+			set_country_flag = { flag = mdr_bri_ex_cd days = 410 value = 1 }
+			set_variable = { global.mdr_bri_target = THIS.id }
+			set_temp_variable = { mdr_bri_id = 92 }
+		}
+	}
 	if = {
 		limit = { has_game_rule = { rule = mdr_rule_world_events option = historical } }
 		if = {

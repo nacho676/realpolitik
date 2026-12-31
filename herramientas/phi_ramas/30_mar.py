@@ -41,7 +41,7 @@ idea_def("sealane_contingency", "tourism", {"stability_factor": 0.02, "consumer_
 
 # ---- Trunk ----
 f("C1", [], "focus_PHI_thats_not_an_island", [DIP, FOR], [pp(29), idea("mdr_phi_sierra_madre")],
-  "Una isla que no es una isla", "An Island That Is Not an Island",
+  "Una isla que no es una isla", "The Sierra Madre Outpost",
   "El Sierra Madre, un transporte de la Segunda Guerra, quedó varado en 1999 en el arrecife Ayungin para impedir la expansión china.",
   "The Sierra Madre, a World War II transport, was grounded in 1999 on Second Thomas Shoal to stop Chinese expansion.", ai=35)
 f("C2", [["C1"]], "Generic_Naval_Treaty", [DIP, FOR], [idea("mdr_phi_doc_2002"), opin("CHI", "mdr_phi_rel_15"), pp(17)],
@@ -87,7 +87,7 @@ f("C11A", [["C10"]], "focus_PHI_beach_defense_strategy", [DIP, FOR], [idea("mdr_
   "Manila publishes every incident, files diplomatic protests and seeks to make the award the base of any deal.",
   mutex=("C11B",), ai=aim(8, (6, "date > 2022.6.30")))
 f("C11B", [["C10"]], "Generic_Austria_Friend", [DIP, FOR], [idea("mdr_phi_duterte_pivot"), opin("CHI", "mdr_phi_rel_50"), money(0.17)],
-  "Dejar el laudo en suspenso", "Park the Award",
+  "Dejar el laudo en suspenso", "Set the Award Aside",
   "Duterte viaja a Pekín en octubre de 2016 y 'se separa' de Estados Unidos; llegan promesas de 24.000 millones de dólares, pero casi nada se concreta.",
   "Duterte visits Beijing in October 2016 and 'separates' from the United States; promises of 24 billion dollars arrive, but little materialises.",
   mutex=("C11A",), ai=aim(30, (0.1, "date > 2022.6.30")))
