@@ -31,11 +31,11 @@ def day(date):
 
 def money(p):
     """Treasury, in % of GDP (negative: spends)."""
-    return f"set_temp_variable = {{ treasury_change = {{ value = gdp_total multiply = {round(p / 100, 5)} }} }} modify_treasury_effect = yes"
+    return f"set_temp_variable = {{ treasury_change = {{ value = gdp_total multiply = {f'{p / 100:.5f}'.rstrip('0')} }} }} modify_treasury_effect = yes"
 
 
 def debt(p):
-    return f"set_temp_variable = {{ debt_change = {{ value = gdp_total multiply = {round(p / 100, 5)} }} }} modify_debt_effect = yes"
+    return f"set_temp_variable = {{ debt_change = {{ value = gdp_total multiply = {f'{p / 100:.5f}'.rstrip('0')} }} }} modify_debt_effect = yes"
 
 
 def idea(k, days):

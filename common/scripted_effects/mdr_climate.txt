@@ -207,17 +207,4 @@ mdr_climate_treaties_world = {
 	}
 }
 
-# Country scope, weekly. Rich members pay for their targets for a time: Kyoto about 0.2% of GDP a year for seven years,
-# Paris about 0.25% a year for ten. Only one cost at a time.
-mdr_climate_weekly = {
-	if = { limit = { check_variable = { gdp_per_capita > 15 } OR = { has_country_flag = mdr_paris_cost has_country_flag = mdr_kyoto_cost } }
-		set_temp_variable = { treasury_change = gdp_total }
-		if = { limit = { has_country_flag = mdr_paris_cost }
-			multiply_temp_variable = { treasury_change = -0.000048 }
-		}
-		else = {
-			multiply_temp_variable = { treasury_change = -0.0000385 }
-		}
-		modify_treasury_effect = yes
-	}
-}
+# What rich members pay (Kyoto, Paris) is in mdr_balance.txt.

@@ -60,12 +60,12 @@ def pop(ideo, v): return f"add_popularity = {{ ideology = {ideo} popularity = {v
 
 def money(p):
     """Treasury, in % of GDP (negative: spends)."""
-    return f"set_temp_variable = {{ treasury_change = {{ value = gdp_total multiply = {round(p / 100, 5)} }} }} modify_treasury_effect = yes"
+    return f"set_temp_variable = {{ treasury_change = {{ value = gdp_total multiply = {f'{p / 100:.5f}'.rstrip('0')} }} }} modify_treasury_effect = yes"
 
 
 def debt(p):
     """Debt, in % of GDP."""
-    return f"set_temp_variable = {{ debt_change = {{ value = gdp_total multiply = {round(p / 100, 5)} }} }} modify_debt_effect = yes"
+    return f"set_temp_variable = {{ debt_change = {{ value = gdp_total multiply = {f'{p / 100:.5f}'.rstrip('0')} }} }} modify_debt_effect = yes"
 
 
 def fac(name, n):

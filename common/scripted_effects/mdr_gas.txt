@@ -449,19 +449,19 @@ mdr_gas_monthly = {
 			set_temp_variable = { mdr_gas_lost = mdr_gas_bcm_sov }
 			multiply_temp_variable = { mdr_gas_lost = -0.0125 }
 			if = { limit = { date > 2021.6.1 } multiply_temp_variable = { mdr_gas_lost = 3 } }
-			SOV = { set_temp_variable = { treasury_change = mdr_gas_lost } modify_treasury_effect = yes }
+			SOV = { set_temp_variable = { treasury_change = mdr_gas_lost } mdr_balance_due_gas = yes }
 		}
 		if = { limit = { has_country_flag = mdr_gas_cut_alg country_exists = ALG }
 			set_temp_variable = { mdr_gas_lost = mdr_gas_bcm_alg }
 			multiply_temp_variable = { mdr_gas_lost = -0.0125 }
 			if = { limit = { date > 2021.6.1 } multiply_temp_variable = { mdr_gas_lost = 3 } }
-			ALG = { set_temp_variable = { treasury_change = mdr_gas_lost } modify_treasury_effect = yes }
+			ALG = { set_temp_variable = { treasury_change = mdr_gas_lost } mdr_balance_due_gas = yes }
 		}
 		if = { limit = { has_country_flag = mdr_gas_cut_bol country_exists = BOL }
 			set_temp_variable = { mdr_gas_lost = mdr_gas_bcm_bol }
 			multiply_temp_variable = { mdr_gas_lost = -0.0125 }
 			if = { limit = { date > 2021.6.1 } multiply_temp_variable = { mdr_gas_lost = 3 } }
-			BOL = { set_temp_variable = { treasury_change = mdr_gas_lost } modify_treasury_effect = yes }
+			BOL = { set_temp_variable = { treasury_change = mdr_gas_lost } mdr_balance_due_gas = yes }
 		}
 	}
 }

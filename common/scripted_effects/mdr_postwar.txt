@@ -92,7 +92,7 @@ mdr_post_aid_month = {
 		var:mdr_post_victor = {
 			set_temp_variable = { treasury_change = mdr_post_cost }
 			multiply_temp_variable = { treasury_change = -1 }
-			modify_treasury_effect = yes
+			mdr_balance_due_abroad = yes
 			if = { limit = { check_variable = { treasury < 0 } NOT = { has_country_flag = mdr_post_dry_cd } }
 				set_country_flag = { flag = mdr_post_dry_cd days = 420 value = 1 }
 				country_event = { id = mdr_post.5 }

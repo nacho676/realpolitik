@@ -2492,6 +2492,7 @@ calculate_additional_income_rate = {
 	}
 	else = { set_variable = { additional_income_mdr_mnc = 0 } }
 	mdr_small_income = yes # Realpolitik: fixed incomes and the aid of small countries, in proportion to their GDP (mdr_small_economies.txt)
+	mdr_balance_income = yes # Realpolitik: grain sold to the world (mdr_balance.txt)
 }
 
 # Effect: update_tension_premium
@@ -4507,6 +4508,7 @@ calculate_additional_expense_rate = {
 	# Realpolitik: laws and policies scale the additional expenses (mdr_additional_spending_factor)
 	set_temp_variable = { mdr_add_factor = { value = 1 add = modifier@mdr_additional_spending_factor clamp = { min = 0.1 max = @math_expressions_max } } }
 	multiply_variable = { additional_expenses_rate = mdr_add_factor }
+	mdr_balance_expenses = yes # Realpolitik: climate treaties, stabilization fund, industrial subsidies and grain (mdr_balance.txt)
 }
 
 # Effect: calculate_int_investments_rate

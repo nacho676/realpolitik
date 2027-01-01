@@ -83,12 +83,18 @@ def is_names(rel):
     return "design_names" in rel
 
 
+# Written for every language by another tool (radio.py), so translators never see them
+GENERATED = ("mdr_radio",)
+
+
 def english_files():
     """Relative names ("mdr_afu", "replace/mdr_replace") of our English files, design names included."""
     out = []
     for p in sorted(LOC.glob("english/*.yml")) + sorted(LOC.glob("english/replace/*.yml")):
         sub = "replace/" if p.parent.name == "replace" else ""
-        out.append(sub + p.name[: -len("_l_english.yml")])
+        rel = sub + p.name[: -len("_l_english.yml")]
+        if rel not in GENERATED:
+            out.append(rel)
     return out
 
 

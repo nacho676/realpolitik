@@ -16,6 +16,8 @@ Al cambiar algo de estos sistemas, anotarlo acá (no en `CLAUDE.md`). Índice en
 
 - TNP, CTBT, START, INF, ABM, FACE, Cielos Abiertos, Ottawa, municiones en racimo, JCPOA, Kioto y París.
 - Pestaña propia en "Sistemas internacionales" de MD
+- El globo de cada nombre y botón dice quién puede firmar, qué da y qué cuesta salir (`MDR_TREATY_INFO_1..12`, en `mdr_phase2`; cambiar un efecto obliga a cambiar ese texto).
+- CTBT: +1,3% de poder político; FACE: -2,3% de costo de personal del ejército; Cielos Abiertos: +3,7% de inteligencia de ejército y aviación (31/12/2026, sin probar). INF y ABM solo +2% de poder político. El TNP no impide fabricar la bomba y el JCPOA no quita sanciones ya puestas.
 - **Archivos:** `mdr_treaties.txt`, `mdr_treaties_gui.txt`, `mdr_treaties.gui`
 
 ## Presión por estrechos

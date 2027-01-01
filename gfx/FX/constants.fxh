@@ -270,6 +270,9 @@ static const float3 BORDER_SUN_DIRECTION = float3(-0.2, 0.9, 0.1);
 // --------------------------------------------------------------
 // MdrGlobePos in standardfuncsgfx.fxh. The camera goes up to CAMERA_MAX_HEIGHT (zz_mdr_defines.lua).
 static const float MDR_GLOBE_ON = 1.0f; // 0 turns the globe off. Do not edit by hand: SETTINGS.txt + SETTINGS_APPLY.bat set it, and the camera margin in zz_mdr_defines.lua
+#ifdef PDX_OPENGL
+#define MDR_GLOBE_ON 0.0f // always off in OpenGL, whatever SETTINGS.txt says: its atan2 (defines_glsl.fxh) takes x and y the other way around
+#endif
 static const float MDR_GLOBE_CAM_START = 1000.0f; // the map starts to roll here
 static const float MDR_GLOBE_SPREAD_MARGIN = 1.13f; // the game draws only what the flat view shows. The terrain's mesh spreads to what the sphere shows (MdrGlobeSpread), and this much more. What passes the back of the globe is clipped
 static const float MDR_GLOBE_PAST_POLE = 0.00207f; // how much the globe keeps turning per row once the camera looks past the map's end (radians), as much as in the last rows: if it stopped at the pole, the camera would go on with nothing moving
@@ -296,8 +299,8 @@ static const float3 MDR_GLOBE_SEA_SHALLOW = float3( 0.031f, 0.17f, 0.26f ); // a
 static const float3 MDR_GLOBE_ICE_COLOR = float3( 0.32f, 0.345f, 0.395f ); // the ice in the holes past the map's last rows. Over 0.45 the screen burns it to plain white and its texture is lost
 static const float3 MDR_GLOBE_ICE_WALL = float3( 0.17f, 0.225f, 0.3f ); // and the cliff around it
 static const float MDR_GLOBE_ICE_HEIGHT = 0.029f; // how high it stands, in globe radii
-static const float MDR_GLOBE_ICE_SHOW = 0.6f; // it rises between these bends: before, the map does not look like a globe yet and the holes are only sea
-static const float MDR_GLOBE_ICE_FULL = 0.9f;
+static const float MDR_GLOBE_ICE_SHOW = 0.02f; // it rises between these bends, as soon as the holes show: later, they were seen as a dark circle of sea
+static const float MDR_GLOBE_ICE_FULL = 0.2f;
 static const float2 MDR_GLOBE_END_NORTH = float2( 2560.0f, 1.466f ); // the map's last rows and their latitudes (84 and -76 degrees)
 static const float2 MDR_GLOBE_END_SOUTH = float2( 0.0f, -1.3247f );
 static const float MDR_GLOBE_GLINT = 0.37f; // the sun on the sea

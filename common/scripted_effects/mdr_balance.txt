@@ -1,0 +1,119 @@
+# Weekly payments of Realpolitik inside Millennium Dawn's budget, so the forecast balance tells the truth (they used to leave the
+# treasury on their own, and the player saw a positive balance and lost money). One line each in the tooltips (mdr_balance_loc.txt).
+
+# Country scope, last step of calculate_additional_expense_rate (00_money_system.txt), after inflation and the laws that scale it.
+mdr_balance_expenses = {
+	set_variable = { additional_expense_mdr_climate = 0 }
+	set_variable = { additional_expense_mdr_fund = 0 }
+	set_variable = { additional_expense_mdr_industry = 0 }
+	set_variable = { additional_expense_mdr_food = 0 }
+
+	# Rich members of the climate treaties: Paris 0.25% of GDP a year for ten years, Kyoto 0.2% for seven. Only one cost at a time.
+	if = { limit = { mdr_climate_on = yes check_variable = { gdp_per_capita > 15 } }
+		if = { limit = { has_country_flag = mdr_paris_cost }
+			set_variable = { additional_expense_mdr_climate = { value = gdp_total multiply = 0.25 divide = 5200 } }
+		}
+		else_if = { limit = { has_country_flag = mdr_kyoto_cost }
+			set_variable = { additional_expense_mdr_climate = { value = gdp_total multiply = 0.2 divide = 5200 } }
+		}
+	}
+	# Stabilization fund: mdr_fund_rate percent of GDP a year. The balance of the fund grows in mdr_fund_weekly.
+	if = { limit = { check_variable = { mdr_fund_rate > 0 } }
+		set_variable = { additional_expense_mdr_fund = { value = gdp_total multiply = mdr_fund_rate divide = 5200 } }
+	}
+	# Industrial subsidies: 0.5% of GDP a year.
+	if = { limit = { has_idea = mdr_industrial_subsidies }
+		set_variable = { additional_expense_mdr_industry = { value = gdp_total multiply = 0.5 divide = 5200 } }
+	}
+	# Grain bought on the world market in the last seven days (mdr_food_weekly).
+	if = { limit = { mdr_food_on = yes check_variable = { mdr_food_cost > 0 } }
+		set_variable = { additional_expense_mdr_food = mdr_food_cost }
+	}
+
+	add_to_variable = { additional_expenses_rate = additional_expense_mdr_climate }
+	add_to_variable = { additional_expenses_rate = additional_expense_mdr_fund }
+	add_to_variable = { additional_expenses_rate = additional_expense_mdr_industry }
+	add_to_variable = { additional_expenses_rate = additional_expense_mdr_food }
+
+	# Monthly payments, a part each week (mdr_balance_dues, already run with the income).
+	set_variable = { additional_expense_mdr_loans = 0 }
+	if = { limit = { check_variable = { mdr_due_loans_week < 0 } }
+		set_variable = { additional_expense_mdr_loans = { value = mdr_due_loans_week multiply = -1 } }
+		add_to_variable = { additional_expenses_rate = additional_expense_mdr_loans }
+	}
+	set_variable = { additional_expense_mdr_abroad = 0 }
+	if = { limit = { check_variable = { mdr_due_abroad_week < 0 } }
+		set_variable = { additional_expense_mdr_abroad = { value = mdr_due_abroad_week multiply = -1 } }
+		add_to_variable = { additional_expenses_rate = additional_expense_mdr_abroad }
+	}
+	set_variable = { additional_expense_mdr_gas = 0 }
+	if = { limit = { check_variable = { mdr_due_gas_week < 0 } }
+		set_variable = { additional_expense_mdr_gas = { value = mdr_due_gas_week multiply = -1 } }
+		add_to_variable = { additional_expenses_rate = additional_expense_mdr_gas }
+	}
+}
+
+# Country scope, last step of calculate_additional_income_rate: grain sold on the world market in the last seven days.
+mdr_balance_income = {
+	set_variable = { additional_income_mdr_food = 0 }
+	if = { limit = { mdr_food_on = yes check_variable = { mdr_food_income > 0 } }
+		set_variable = { additional_income_mdr_food = mdr_food_income }
+		add_to_variable = { additional_income_rate = additional_income_mdr_food }
+	}
+	mdr_balance_dues = yes
+	set_variable = { additional_income_mdr_loans = 0 }
+	if = { limit = { check_variable = { mdr_due_loans_week > 0 } }
+		set_variable = { additional_income_mdr_loans = { value = mdr_due_loans_week } }
+		add_to_variable = { additional_income_rate = additional_income_mdr_loans }
+	}
+	set_variable = { additional_income_mdr_abroad = 0 }
+	if = { limit = { check_variable = { mdr_due_abroad_week > 0 } }
+		set_variable = { additional_income_mdr_abroad = { value = mdr_due_abroad_week } }
+		add_to_variable = { additional_income_rate = additional_income_mdr_abroad }
+	}
+	set_variable = { additional_income_mdr_gas = 0 }
+	if = { limit = { check_variable = { mdr_due_gas_week > 0 } }
+		set_variable = { additional_income_mdr_gas = { value = mdr_due_gas_week } }
+		add_to_variable = { additional_income_rate = additional_income_mdr_gas }
+	}
+}
+
+# Players, on_weekly (MD_on_actions.txt), just before the balance is paid: what the treasury moved since the last payment without going
+# through the balance (purchases, investments, events, loans), whoever took it.
+mdr_balance_outside_read = {
+	set_variable = { mdr_balance_outside = 0 }
+	if = { limit = { has_variable = mdr_balance_last }
+		set_variable = { mdr_balance_outside = { value = treasury subtract = mdr_balance_last } }
+	}
+}
+
+# The same place, after the payment and the automatic loan.
+mdr_balance_outside_mark = {
+	set_variable = { mdr_balance_last = treasury }
+}
+
+# Country scope. Payments that come back every month: instead of leaving the treasury at once they wait here, and the balance pays a part
+# each week. Input: temp variable treasury_change, in billions, negative if we pay. The names tell the line of the tooltip.
+# loan instalments, paid or collected
+mdr_balance_due_loans = { add_to_variable = { mdr_due_loans = treasury_change } }
+# postwar reconstruction, MERCOSUR funds
+mdr_balance_due_abroad = { add_to_variable = { mdr_due_abroad = treasury_change } }
+# gas that a cut pipeline does not sell
+mdr_balance_due_gas = { add_to_variable = { mdr_due_gas = treasury_change } }
+
+# What the balance pays this week: 23% of what is waiting, or all of it when next to nothing is left. Safe to run many times.
+mdr_balance_dues = {
+	set_variable = { mdr_due_loans_week = { value = mdr_due_loans multiply = 0.23 } }
+	if = { limit = { check_variable = { mdr_due_loans < 0.003 } check_variable = { mdr_due_loans > -0.003 } } set_variable = { mdr_due_loans_week = mdr_due_loans } }
+	set_variable = { mdr_due_abroad_week = { value = mdr_due_abroad multiply = 0.23 } }
+	if = { limit = { check_variable = { mdr_due_abroad < 0.003 } check_variable = { mdr_due_abroad > -0.003 } } set_variable = { mdr_due_abroad_week = mdr_due_abroad } }
+	set_variable = { mdr_due_gas_week = { value = mdr_due_gas multiply = 0.23 } }
+	if = { limit = { check_variable = { mdr_due_gas < 0.003 } check_variable = { mdr_due_gas > -0.003 } } set_variable = { mdr_due_gas_week = mdr_due_gas } }
+}
+
+# Every country, once a week, when the balance is paid (MD_on_actions.txt): what was paid stops waiting.
+mdr_balance_dues_paid = {
+	subtract_from_variable = { mdr_due_loans = mdr_due_loans_week }
+	subtract_from_variable = { mdr_due_abroad = mdr_due_abroad_week }
+	subtract_from_variable = { mdr_due_gas = mdr_due_gas_week }
+}

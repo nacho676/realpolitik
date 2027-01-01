@@ -332,7 +332,9 @@ PixelShader =
 			// Faint ones at random, more along the Milky Way, and the real bright ones on top.
 			float vStars = MdrStars( vSky, 210.0f, 0.93f ) * 0.37f + MdrStars( vSky, 340.0f, 0.88f ) * ( 0.13f + 0.47f * vBand );
 			vSpace += float3( 0.95f, 0.97f, 1.0f ) * vStars;
+		#ifndef PDX_DIRECTX_9 // its limit is 224 constants per shader and this table needs more
 			vSpace += MdrBrightStars( vSky, vPixel );
+		#endif
 
 			// The sun and the moon sit in the sky with the stars: moving the map moves them, and they pass behind the globe.
 			float3 vSunDir = MdrSkyDir( MdrNightAngle() + 3.14159f, -DayNight_Hour_SunDir.z ); // over the middle of the day
@@ -366,7 +368,7 @@ PixelShader =
 		{
 			float vShow = smoothstep( MDR_GLOBE_ICE_SHOW, MDR_GLOBE_ICE_FULL, MdrGlobeBend() );
 			float2 vEnd = vBall.y > 0.0f ? MDR_GLOBE_END_NORTH : MDR_GLOBE_END_SOUTH;
-			float vRim = asin( tanh( abs( MdrGlobeSheetHeight( vEnd.x, vEnd.y, max( MdrGlobeBend(), MDR_GLOBE_MIN_ROLL ) ) ) ) );
+			float vRim = asin( MdrTanh( abs( MdrGlobeSheetHeight( vEnd.x, vEnd.y, max( MdrGlobeBend(), MDR_GLOBE_MIN_ROLL ) ) ) ) );
 			float vIn = asin( min( abs( vBall.y ), 1.0f ) ) - vRim;
 			if( vShow <= 0.0f || vIn < -0.01f ) // the sphere also shows where the game does not draw the map
 				return vSea;

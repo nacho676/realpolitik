@@ -274,6 +274,17 @@ Code
 
 	#define GMT_OFFSET ( 0.4958f * MAP_SIZE_X ) // X position on map, of Greenwich GMT+0. Realpolitik: was a fixed 2793, only right on a map 5632 wide
 
+	// OpenGL runs these shaders as GLSL 1.20, which has no tanh: without this every map shader fails there and the map goes black.
+#ifdef PDX_OPENGL
+	float MdrTanh( float v )
+	{
+		float e = exp( 2.0f * clamp( v, -20.0f, 20.0f ) );
+		return ( e - 1.0f ) / ( e + 1.0f );
+	}
+#else
+	#define MdrTanh tanh
+#endif
+
 	float MdrGlobeBend()
 	{
 		// Globe off (SETTINGS.txt): a constant 0, so the compiler drops every globe function that depends on the bend.
@@ -377,7 +388,7 @@ Code
 	float MdrGlobeLatC( float2 vLook )
 	{
 		float vRoll = max( MdrGlobeBend(), MDR_GLOBE_MIN_ROLL );
-		return asin( tanh( MdrGlobeSheetHeight( vLook.y, MdrGlobeLat0( vLook ), vRoll ) ) ) + vRoll * MdrGlobeBend() * atan2( vLook.y - vCamPos.z, vCamPos.y - WATER_HEIGHT + MAP_SIZE_X / 6.28318f );
+		return asin( MdrTanh( MdrGlobeSheetHeight( vLook.y, MdrGlobeLat0( vLook ), vRoll ) ) ) + vRoll * MdrGlobeBend() * atan2( vLook.y - vCamPos.z, vCamPos.y - WATER_HEIGHT + MAP_SIZE_X / 6.28318f );
 	}
 
 	// Rolls the map up like a sheet: distances along the surface hold, and the radius shrinks from huge to the globe's.
@@ -402,7 +413,7 @@ Code
 		float vLon = vArcX * lerp( vRoll, saturate( vClose ), smoothstep( MDR_GLOBE_CLOSE_FROM, MDR_GLOBE_CLOSE_FULL, abs( vEarthLat ) ) ) / vRadius0;
 		float vLatC = MdrGlobeLatC( vLook );
 
-		float vSinLat = tanh( MdrGlobeSheetHeight( vPos.z, vEarthLat, vRoll ) );
+		float vSinLat = MdrTanh( MdrGlobeSheetHeight( vPos.z, vEarthLat, vRoll ) );
 		float vCosLat = sqrt( saturate( 1.0f - vSinLat * vSinLat ) );
 		float vSinLatC = sin( vLatC );
 		float vCosLatC = cos( vLatC );

@@ -24,7 +24,7 @@ Anotar acá los cambios de ventanas.
 | Política, casilla de radiación | Contador de armas nucleares |
 | Equilibrio de fuerzas (`powerbalanceview.gui`) | Título con `maxWidth` 460 en vez de 300 (1.2.9, sin probar) |
 | Menú principal | Logo con "REALPOLITIK" y aviso de versión |
-| Reproductor de música | Estaciones "Realpolitik: Marchas" y "Realpolitik: Rock" (`interface/mdr_radio.gui`, `.gfx` y `music/`), generadas por `herramientas/radio.py` (1.2.9, sin probar) |
+| Reproductor de música | Una estación, "Realpolitik", con icono propio (`interface/mdr_radio.gui`, `.gfx` y `music/`), generada por `herramientas/radio.py` (detalle en `guia/herramientas.md`; sin probar) |
 | Mapa | Colores de país parejos al alejar que tiñen el terreno sin tapar el relieve (`GB_RELIEF` en `constants.fxh`), lagos pintados de agua sobre el color del país (`LAKE_COLOR`), contorno entre países más suave, flechas de planes más vivas, botones y modos de mapa con colores por área |
 | Diseñadores de tanques, barcos y aviones | Solo la casilla extra de recursos (`make_designer_resources.py`). El dibujo en ámbar de las piezas puestas se quitó el 23 de noviembre de 2026 (salía mal puesto); los generadores `make_designer_*.py` siguen en `herramientas/` |
 
@@ -44,3 +44,4 @@ Anotar acá los cambios de ventanas.
 - **Ventanas de MD:** cambiar la altura con un número fijo rompe el armado; mover posiciones de a una fila (37 px en la
   vista de estado) y correr todo lo de abajo.
 - **Pestaña de investigación de un mod opcional:** la carpeta tiene que existir siempre en `technology_folders` y esconderse con `available`; un botón con un sprite que no existe deja `Could not find sprite type` en el log. Detalle en COMPATIBILIDAD, "Semiconductor Industry Expanded".
+- **Texto de versión del menú y de la carga (1.2.9.1):** `VERSION_MD` y `VERSION_MD_LOADING` dejaron de estar en `replace/` (pisaban el de MD con un número viejo: 2.0.0). Ahora se ven los de MD tal cual, y "Realpolitik v1.2.9" va en una caja propia (`version_label_mdr`, clave `MDR_VERSION_REALPOLITIK` en `localisation/*/mdr_version_l_*.yml`) debajo, en `interface/frontendmainview.gui` (y = 507) y `interface/load_screen.gui` (y = 150). Las posiciones no se probaron en el juego: revisar que no tape la línea de MD.

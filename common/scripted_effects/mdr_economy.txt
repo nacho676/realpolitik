@@ -45,14 +45,7 @@ mdr_economy_start = {
 }
 
 mdr_economy_weekly = {
-	# Industrial subsidies cost 0.5% of GDP per year while active.
-	if = { limit = { has_idea = mdr_industrial_subsidies }
-		set_temp_variable = { treasury_change = gdp_total }
-		multiply_temp_variable = { treasury_change = -5 }
-		divide_temp_variable = { treasury_change = 52000 }
-		modify_treasury_effect = yes
-	}
-
+	# The industrial subsidies are paid by the weekly balance (mdr_balance.txt).
 	if = { limit = { has_country_flag = mdr_capital_controls_active }
 		add_to_variable = { mdr_capital_controls_weeks = 1 }
 		if = {
@@ -113,7 +106,7 @@ mdr_economy_weekly = {
 	}
 }
 
-# The fund earns 3% a year and receives mdr_fund_rate percent of GDP a year from the treasury.
+# The fund earns 3% a year and receives mdr_fund_rate percent of GDP a year, paid by the weekly balance (mdr_balance.txt).
 mdr_fund_weekly = {
 	set_temp_variable = { mdr_fund_yield = mdr_fund_balance }
 	multiply_temp_variable = { mdr_fund_yield = 3 }
@@ -125,9 +118,6 @@ mdr_fund_weekly = {
 		multiply_temp_variable = { mdr_fund_contribution = mdr_fund_rate }
 		divide_temp_variable = { mdr_fund_contribution = 5200 }
 		add_to_variable = { mdr_fund_balance = mdr_fund_contribution }
-		set_temp_variable = { treasury_change = mdr_fund_contribution }
-		multiply_temp_variable = { treasury_change = -1 }
-		modify_treasury_effect = yes
 	}
 
 	# Markets lend cheaper to a country whose fund holds at least 5% of GDP.

@@ -1,7 +1,8 @@
 """Before and after picture of the eight national trees: one colour per branch, its name, the demography branch and the
-continuous focus panel. Spanish titles.
+continuous focus panel. Spanish titles, or English with --en.
 Run: python herramientas/vista_ramas.py FOLDER_WITH_THE_OLD_TREES   (copies of common/national_focus/mdr_*.txt)
 Writes herramientas/vista_arboles/<tree>_antes_despues.png
+With four trees after --en: one single picture, herramientas/vista_arboles/four_trees_before_after.png
 """
 import re
 import sys
@@ -13,6 +14,11 @@ ROOT = Path(__file__).resolve().parent.parent
 TREES = dict(filipinas="Filipinas", taiwan="Taiwán", argentina="Argentina", mexico="México", pakistan="Pakistán", mongolia="Mongolia",
              sudafrica="Sudáfrica", vietnam="Vietnam")
 CX, CY, BW, BH, MX, TOP = 42, 78, 78, 44, 70, 150
+EN = "--en" in sys.argv
+LANG = "english" if EN else "spanish"
+say = lambda es, en: en if EN else es
+TREES_EN = dict(filipinas="Philippines", taiwan="Taiwan", argentina="Argentina", mexico="Mexico", pakistan="Pakistan", mongolia="Mongolia",
+                sudafrica="South Africa", vietnam="Vietnam")
 PALETTE = [(40, 120, 160), (170, 120, 24), (150, 62, 62), (84, 130, 52), (136, 76, 160), (40, 128, 104), (176, 84, 126), (86, 86, 176), (146, 102, 44), (96, 112, 128)]
 GREY = (78, 78, 78)
 PRE, ALT, MUT = (165, 170, 175), (222, 176, 72), (225, 62, 50)
@@ -20,7 +26,7 @@ fn = lambda s, b=False: ImageFont.truetype("arialbd.ttf" if b else "arial.ttf", 
 
 
 def loc(name):
-    return dict(re.findall(r'^ (\S+?):\d* "(.*)"', (ROOT / f"localisation/spanish/{name}_l_spanish.yml").read_text(encoding="utf-8-sig"), re.M))
+    return dict(re.findall(r'^ (\S+?):\d* "(.*)"', (ROOT / f"localisation/{LANG}/{name}_l_{LANG}.yml").read_text(encoding="utf-8-sig"), re.M))
 
 
 def blocks(t, key):
@@ -51,11 +57,11 @@ def read(folder, tree):
     for n, target in re.findall(r"name = (\S+)\n\t\ttarget = (\S+)", t):
         cut.setdefault(target, names[n])
     title = {f["br"]: cut.get(i, names.get(i, i)) for i, f in F.items() if not f["pre"]}
-    title["~"] = "Demografía"
+    title["~"] = say("Demografía", "Demography")
     if tree == "filipinas":
-        title["S"] = "Seguridad interna"
+        title["S"] = say("Seguridad interna", "Internal security")
     if tree == "mexico":
-        title["I"] = "Sociedad e identidad"
+        title["I"] = say("Sociedad e identidad", "Society and identity")
     names.update({k: v for k, v in loc("mdr_phase2").items() if k in F})
     panel = tuple(int(v) for v in re.search(r"continuous_focus_position = \{ x = (-?\d+) y = (-?\d+)", t).groups())
     return F, title, names, panel
@@ -73,7 +79,7 @@ def picture(folder, tree, head):
     H = max(Y(max(f["y"] for f in F.values())) + 60, pan[3] + 30)
     im = Image.new("RGB", (W, H), (24, 26, 29))
     d = ImageDraw.Draw(im)
-    d.text((24, 14), f"{head}: {len(own)} enfoques, {cols} columnas x {rows} filas", font=fn(34, True), fill=(240, 236, 220))
+    d.text((24, 14), f"{head}: {len(own)} " + say(f"enfoques, {cols} columnas x {rows} filas", f"focuses, {cols} columns x {rows} rows"), font=fn(34, True), fill=(240, 236, 220))
     order = list(dict.fromkeys(f["br"] for f in own))
     col = {b: PALETTE[i % len(PALETTE)] for i, b in enumerate(sorted(order))} | {"~": GREY}
     for b in col:
@@ -82,7 +88,7 @@ def picture(folder, tree, head):
         d.rectangle(r, fill=tuple(v // 5 + 18 for v in col[b]), outline=col[b], width=2)
         d.text((r[0] + 2, r[1] - 30), title[b], font=fn(23, True), fill=tuple(min(255, v + 85) for v in col[b]))
     d.rectangle(pan, outline=(200, 200, 120), width=3)
-    d.text((pan[0] + 10, pan[1] + 8), "Panel de enfoques continuos", font=fn(17, True), fill=(200, 200, 120))
+    d.text((pan[0] + 10, pan[1] + 8), say("Panel de enfoques continuos", "Continuous focus panel"), font=fn(17, True), fill=(200, 200, 120))
     for f in F.values():
         for g in f["pre"]:
             for p in g:
@@ -128,6 +134,39 @@ def make(a):
     return f"{out.name} {im.size} {out.stat().st_size // 1024} KB"
 
 
-if __name__ == "__main__":
+def half(a):
+    folder, tree, head = a
+    return picture(Path(folder), tree, head)
+
+
+def four(old, trees):
+    """Four trees in a 2 x 2 grid, all at the same scale."""
+    gap, top = 90, 350
     with ProcessPoolExecutor(4) as ex:
-        print(*ex.map(make, [(sys.argv[1], t) for t in TREES]), sep="\n")
+        im = list(ex.map(half, [(f, t, h) for t in trees for f, h in ((old, "Before"), (str(ROOT / "common/national_focus"), "After"))]))
+    pair = [im[i:i + 2] for i in range(0, 8, 2)]
+    w = [max(sum(p.width for p in pair[i]) + gap for i in (c, c + 2)) for c in (0, 1)]
+    h = [max(p.height for i in (r, r + 1) for p in pair[i]) + top for r in (0, 2)]
+    out = Image.new("RGB", (sum(w) + 3 * gap, sum(h) + 3 * gap), (6, 7, 8))
+    d = ImageDraw.Draw(out)
+    for i, (tree, (p, q)) in enumerate(zip(trees, pair)):
+        x, y = gap + (i % 2) * (w[0] + gap), gap + (i // 2) * (h[0] + gap)
+        d.text((x, y), TREES_EN[tree], font=fn(140, True), fill=(250, 246, 230))
+        d.text((x, y + 180), "Before", font=fn(120, True), fill=(235, 120, 105))
+        d.text((x + p.width + gap, y + 180), "After", font=fn(120, True), fill=(125, 215, 140))
+        out.paste(p, (x, y + top))
+        out.paste(q, (x + p.width + gap, y + top))
+    out = out.resize((9000, round(out.height * 9000 / out.width)), Image.LANCZOS)
+    f = ROOT / "herramientas/vista_arboles/four_trees_before_after.png"
+    out.quantize(200, dither=Image.Dither.NONE).save(f, optimize=True)
+    print(f.name, out.size, f.stat().st_size // 1024, "KB")
+
+
+if __name__ == "__main__":
+    args = [a for a in sys.argv[1:] if a != "--en"]
+    if len(args) == 5:
+        assert EN, "the four-tree picture is only in English"
+        four(args[0], args[1:])
+    else:
+        with ProcessPoolExecutor(4) as ex:
+            print(*ex.map(make, [(args[0], t) for t in TREES]), sep="\n")

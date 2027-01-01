@@ -96,7 +96,7 @@ A second group, **Realpolitik: AI paths**, has one rule for each of the eight co
 Some options cannot be game rules because the game loads them only once. They are in `SETTINGS.txt`:
 
 - `performance`: less 3D detail when zoomed out, for more FPS. Off by default.
-- `globe`: the map curves into a sphere when you zoom far out. On by default.
+- `globe`: the map curves into a sphere when you zoom far out. On by default. DirectX only: with the OpenGL renderer the map stays flat.
 - `map`: the map with the Arctic and Antarctica, or Millennium Dawn's own. The globe needs it on.
 - `country_colors`, `borders`, `rivers`, `lakes`, `atmosphere`: map style.
 - How often some checks run: `daily`, `weekly` or `monthly`.
@@ -239,7 +239,7 @@ To change one, close the game, edit and save `SETTINGS.txt`, double-click `SETTI
 - **Top bar:** ammunition, food, and war exhaustion boxes.
 - **Politics:** "Society and Information" and "Economy and Security" law categories, and a pencil to rename the faction you lead (not yet tested in game).
 - **Welcome window:** on the first day, with where everything is.
-- **Music player:** two new radio stations, marches and anthems, and instrumental rock (not yet tested in game).
+- **Music player:** a new Realpolitik radio station with marches, anthems and instrumental rock (not yet tested in game).
 - **International systems:** tabs for treaties and multinational companies.
 - **Map:** country colors, lakes, softer borders, and map modes for pollution, climate, soils, human development, sanctions, war exhaustion, debt risk, radiation, guarantees, dependent states, air bases and air defence.
 
@@ -269,9 +269,9 @@ The first one looks for errors without opening the game. The second one runs Mil
 
 - **Millennium Dawn team:** this submod is based on their work and uses their art.
 - **MD: Semiconductor Industry Expanded:** the semiconductor research tab layout in `interface/countrytechtreeview.gui` is adapted from [that mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3849743730) by its author, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); the adapted part stays under the same license. Changed: tab position and button art.
-- **2020 portraits:** photos from Wikimedia Commons, credited in [MDR_CREDITOS_2020.txt](gfx/leaders/MDR_CREDITOS_2020.txt).
+- **2020 portraits** (and those of Xi Jinping and Kim Jong-un in both start dates): photos from Wikimedia Commons, credited in [MDR_CREDITOS_2020.txt](gfx/leaders/MDR_CREDITOS_2020.txt).
 - **World Cup and Olympics photos:** credited in [CREDITOS.txt](gfx/event_pictures/mdr_sport/CREDITOS.txt).
-- **Radio music:** two stations, "Realpolitik: Marches" and "Realpolitik: Rock". Every track, performer and license is listed in [CREDITOS_MUSICA.txt](CREDITOS_MUSICA.txt). Rock by Kevin MacLeod (incompetech.com) and "Legionnaire" by Scott Buckley, both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the rest is public domain. All converted to OGG and volume-normalised.
+- **Radio music:** one station, "Realpolitik". Every track, performer and license is listed in [CREDITOS_MUSICA.txt](CREDITOS_MUSICA.txt). Rock by Kevin MacLeod (incompetech.com) and "Legionnaire" by Scott Buckley, both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the rest is public domain. All converted to OGG and volume-normalised.
 - **Ideas and settings** from other mods: Core With Compliance (cores), Better Zoom Performance and MD Optimization (performance).
 
 This submod is not an official product of Paradox Interactive or of the Millennium Dawn team.

@@ -191,8 +191,8 @@ mdr_aid_pay_month = {{
         if = {{ limit = {{ check_variable = {{ mdr_t_p > mdr_aid_left }} }} set_temp_variable = {{ mdr_t_p = mdr_aid_left }} }}
         set_temp_variable = {{ mdr_t_neg = mdr_t_p }}
         multiply_temp_variable = {{ mdr_t_neg = -1 }}
-        {money('mdr_t_neg')}
-        var:mdr_aid_lender = {{ {money('mdr_t_p')} }}
+        set_temp_variable = {{ treasury_change = mdr_t_neg }} mdr_balance_due_loans = yes
+        var:mdr_aid_lender = {{ set_temp_variable = {{ treasury_change = mdr_t_p }} mdr_balance_due_loans = yes }}
         subtract_from_variable = {{ mdr_aid_left = mdr_t_p }}
         set_variable = {{ mdr_aid_miss = 0 }}
         if = {{

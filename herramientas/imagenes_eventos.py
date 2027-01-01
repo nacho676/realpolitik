@@ -59,13 +59,24 @@ NEWS_EVENT = {
     "mdr_straits.3": "evergreen", "mdr_straits.6": "evergreen", "mdr_shocks.2": "news_refinery_industry",
     "mdr_hul.83": "event_news_CUB_nato_training", "mdr_hul.84": "news_us_cuba",
     "mdr_hul.93": "miguel_diaz_canel", "mdr_hul.94": "miguel_diaz_canel",
+    # these had a blurred card (NEWS_WIDE) and have a wide picture that fits well enough
+    "mdr_aft.116": "news_SAU_YEM_Missile", "mdr_aft.125": "ukraine_2s22_bohdana_finished",
+    "mdr_aft.126": "news_generic_soldiers", "mdr_aft.131": "lebanon_civil_war", "mdr_aft.132": "great_african_war",
+    "mdr_aft.133": "EAF_event_signing", "mdr_aft.136": "USA_syria_missile_strike",
+    "mdr_aft.141": "ayatollah_dictatorship_world", "mdr_aft.144": "UN_event_global_2",
+    "mdr_aft.147": "news_ukraine_civil_war", "mdr_climate.1": "AST_canberra_fires",
+    "mdr_climate.2": "BRA_amazon_devastated_news", "mdr_disasters.14": "great_east_japan_earthquake_news",
+    "mdr_disasters.16": "AST_canberra_fires", "mdr_disasters.17": "news_rocket_explosion",
+    "mdr_disasters.19": "nigeria_ambazonia_withdraw", "mdr_hul.43": "africans_marching",
+    "mdr_hul.44": "african_meeting_news", "mdr_hul.53": "news_central_african_civil_war",
+    "mdr_hul.54": "african_meeting_news", "mdr_hul.63": "iran_flag", "mdr_hul.64": "news_nuclear_plant",
+    "mdr_hul.73": "venezuelan_civil_war", "mdr_hul.74": "venezuela_heli_attack", "mdr_shocks.1": "aramco_fire_night",
+    "mdr_shocks.3": "world_food_programme_afghan_news", "mdr_straits.5": "iran_closes_strait",
+    "mdr_treaties.4": "UN_emergency_meeting",
 }
-# the rest: the country picture in the middle of a wide card, over its own blurred copy
-NEWS_WIDE = """BRA_event_cyclone_catarina DRC_congo_soldiers UKR_warehouse_explosions_main
-UKR_zelenskyy africa_niger_military african_treaty amazon_rainforest_drought amazon_rainforest_tropical_storm
-armenian_artillery burning_oil_refinery czech_flooding gas_tanker generic_grain_silo grain_deal iranian_american_flag
-khamenei_speaking kyrgyz_soldiers mali_celebration politics_green retaliatory_strike rocket_strike_isr_two
-treaty_rejected un_soldier_lebanon venez_carac""".split()
+# no wide picture fits (hurricane, Panama drought, falling grain prices, Mongol empire): the country picture in the
+# middle of a wide card, over its own blurred copy
+NEWS_WIDE = "BRA_event_cyclone_catarina amazon_rainforest_drought grain_deal mali_celebration".split()
 
 
 def news_picture(name, event_id):

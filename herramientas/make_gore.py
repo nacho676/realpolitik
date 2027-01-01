@@ -39,7 +39,8 @@ def T(rec=0, votes=0, fl=0):
     return f"custom_effect_tooltip = mdr_gore_tip_{TT[0]} hidden_effect = {{ {eff} }} "
 
 
-def money(p): return f"set_temp_variable = {{ treasury_change = {{ value = gdp_total multiply = {round(p / 100, 5)} }} }} modify_treasury_effect = yes "
+# Never in scientific notation: round() wrote -7e-05, and the game may read it as -7.
+def money(p): return f"set_temp_variable = {{ treasury_change = {{ value = gdp_total multiply = {f'{p / 100:.5f}'.rstrip('0')} }} }} modify_treasury_effect = yes "
 def pop(i, v): return f"set_temp_variable = {{ party_index = {i} }} set_temp_variable = {{ party_popularity_increase = {v} }} set_temp_variable = {{ temp_outlook_increase = {v} }} change_relative_party_popularity = yes "
 def op(a, b, k): return f"if = {{ limit = {{ country_exists = {a} country_exists = {b} }} {a} = {{ add_opinion_modifier = {{ target = {b} modifier = mdr_gore_{k} }} }} }} "
 def both(a, b, k): return op(a, b, k) + op(b, a, k)

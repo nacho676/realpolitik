@@ -731,10 +731,10 @@ def effects():
             else_if = {{ limit = {{ original_tag = ARG }} set_temp_variable = {{ treasury_change = -0.016 }} }}
             else_if = {{ limit = {{ original_tag = PAR }} set_temp_variable = {{ treasury_change = 0.029 }} }}
             else_if = {{ limit = {{ original_tag = URG }} set_temp_variable = {{ treasury_change = 0.019 }} }}
-            modify_treasury_effect = yes
+            mdr_balance_due_abroad = yes
         }}
-        if = {{ limit = {{ has_global_flag = mdr_mer_itaipu_fair original_tag = PAR }} {money(0.021)} }}
-        if = {{ limit = {{ has_global_flag = mdr_mer_itaipu_fair original_tag = BRA }} {money(-0.021)} }}
+        if = {{ limit = {{ has_global_flag = mdr_mer_itaipu_fair original_tag = PAR }} set_temp_variable = {{ treasury_change = 0.021 }} mdr_balance_due_abroad = yes }}
+        if = {{ limit = {{ has_global_flag = mdr_mer_itaipu_fair original_tag = BRA }} set_temp_variable = {{ treasury_change = -0.021 }} mdr_balance_due_abroad = yes }}
         # Bank instalments: a thirtieth of the debt a month.
         if = {{ limit = {{ check_variable = {{ mdr_mer_debt > 0.01 }} }}
             if = {{ limit = {{ check_variable = {{ treasury < 0 }} NOT = {{ has_country_flag = mdr_mer_late_cd }} }}
@@ -749,7 +749,7 @@ def effects():
                 add_to_variable = {{ global.mdr_mer_bank = mdr_mer_w }}
                 set_temp_variable = {{ treasury_change = mdr_mer_w }}
                 multiply_temp_variable = {{ treasury_change = -1 }}
-                modify_treasury_effect = yes
+                mdr_balance_due_loans = yes
             }}
         }}
         # The currencies fall with the laws behind them; a partner that goes broke drags the others.

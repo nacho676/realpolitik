@@ -190,9 +190,11 @@ mdr_sale_is_rival = {
 	}
 }
 
-# Country scope: owns at least one naval base on the coast (Millennium Dawn puts one in Badakhshan).
+# Country scope: owns at least one naval base with a way to the ocean. Ports on closed water (the Caspian, Millennium
+# Dawn's fake inland sea in Badakhshan) do not count: mdr_sea_triggers.txt (herramientas/puertos_oceano.py).
 mdr_sale_has_port = {
 	any_owned_state = {
+		NOT = { mdr_state_closed_water = yes }
 		is_coastal = yes
 		any_province_building_level = {
 			province = { all_provinces = yes }

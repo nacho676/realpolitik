@@ -885,7 +885,7 @@ class Org:
                     subtract_from_variable = { @_debt = @_w }
                     add_to_variable = { global.@_bank = @_w }
                     set_temp_variable = { treasury_change = { value = @_w multiply = -1 } }
-                    modify_treasury_effect = yes
+                    mdr_balance_due_loans = yes
                 }
             }
             <<fall>>

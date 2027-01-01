@@ -25,7 +25,7 @@ Desde el 28 de diciembre de 2026 se distribuye por Workshop, no por GitHub (el r
 
 ## Estado (31 de diciembre de 2026)
 
-- **1.2.9:** en `origin/main` y en la release `1.2.9` de GitHub. La subida a Workshop la hace el usuario desde el lanzador. No cambiar la versión sin preguntar.
+- **1.2.9.1:** en `origin/main` y en la release `1.2.9.1` de GitHub (1 de enero de 2027). La subida a Workshop (mod y submod No Globe) la hace el usuario desde el lanzador. No cambiar la versión sin preguntar.
 - **Pruebas:** el usuario dice haber probado casi todo en el juego. Las marcas de "sin probar" de `guia/` no están actualizadas; el detalle anterior está en `guia/pendientes.md`.
 
 ## Reglas de trabajo (pedidas por el usuario)

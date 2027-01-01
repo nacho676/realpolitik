@@ -80,6 +80,7 @@ mdr_food_calc = {
 	}
 }
 
+# mdr_food_cost and mdr_food_income are paid by the weekly balance (mdr_balance.txt).
 mdr_food_weekly = {
 	mdr_food_calc = yes
 	if = { limit = { check_variable = { population_total_m > 0 } }
@@ -116,8 +117,6 @@ mdr_food_weekly = {
 			set_variable = { mdr_food_income = mdr_food_export }
 			divide_variable = { mdr_food_income = 1000 }
 			multiply_variable = { mdr_food_income = global.mdr_food_price }
-			set_temp_variable = { treasury_change = mdr_food_income }
-			modify_treasury_effect = yes
 		}
 		else_if = { limit = { check_variable = { mdr_food_stock < 0 } }
 			# Imports are limited by what exporters offered last week, shared among all buyers.
@@ -139,9 +138,6 @@ mdr_food_weekly = {
 			set_variable = { mdr_food_cost = mdr_food_import }
 			divide_variable = { mdr_food_cost = 1000 }
 			multiply_variable = { mdr_food_cost = global.mdr_food_price }
-			set_temp_variable = { treasury_change = mdr_food_cost }
-			multiply_temp_variable = { treasury_change = -1 }
-			modify_treasury_effect = yes
 			set_variable = { mdr_food_unmet = mdr_food_import_request }
 			subtract_from_variable = { mdr_food_unmet = mdr_food_import }
 			set_variable = { mdr_food_stock = 0 }
@@ -164,8 +160,6 @@ mdr_food_weekly = {
 			set_variable = { mdr_food_income = mdr_food_export }
 			divide_variable = { mdr_food_income = 1000 }
 			multiply_variable = { mdr_food_income = global.mdr_food_price }
-			set_temp_variable = { treasury_change = mdr_food_income }
-			modify_treasury_effect = yes
 		}
 		mdr_food_hunger = yes
 		mdr_food_update_display = yes

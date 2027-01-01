@@ -241,6 +241,35 @@ while ($cmp =~ /^\| `([^`]+)` \| `([0-9a-f]{32})`/mg) { my ($p,$h) = ($1,$2);
 	add('ERROR','Copias de MD',"$p: figura como copia y no esta en el mod") unless -f "./$p";
 }
 
+# 11. Money outside the weekly balance (1 January 2027). What is paid again and again on its own must go through mdr_balance.txt, or the player
+# sees a positive balance and loses money. Here: the effects that daily, weekly and monthly on_actions reach and that touch the treasury.
+# One payment for one thing (a purchase, a loan, a donation, frozen reserves) may use modify_treasury_effect: add its effect to $once.
+{
+	my $once = qr/^(?:mdr_sa_\w+_begin|mdr_space_(?:upgrade_hq|create)|mdr_(?:moon|mars|venus|mercury|asteroids|callisto|titan)_build|mdr_col_\w+_send|mdr_sale_(?:close_order|open_order|ai_sell)|mdr_reserves_monthly|mdr_sp_prepare|mdr_(?:bri|afu|gcc|sco|ase|arl)_(?:fund_(?:give|loan|repay)|act_\d+|enact)|mdr_mer_(?:bank_(?:give|loan|repay)|haiti_go)|mdr_org_money|mdr_dcg_hit_country)$/;
+	my $pay = qr/\bmodify_treasury_effect\s*=\s*yes|\b(?:add_to|subtract_from|set|multiply)_variable\s*=\s*\{\s*(?:\w+\.)?treasury\s*=/;
+	my %e;
+	for my $f (grep { m{/common/scripted_effects/mdr_} && !/diag|2020_/ } @txt) { my $t = strip(slurp($f));
+		while ($t =~ /^(\w+)\s*=\s*\{(.*?)^\}/msg) { $e{$1} = [short($f), $2]; } }
+	my (%went, @todo);
+	for my $f (grep { m{/common/on_actions/mdr_} && !/diag|2020_/ } @txt) { my $t = strip(slurp($f));
+		while ($t =~ /^\ton_(?:daily|weekly|monthly)\w*\s*=\s*\{(.*?)^\t\}/msg) { my $b = $1;
+			add('ERROR','Cobros repetidos fuera del balance','cobro directo en '.short($f)) if $b =~ $pay;
+			push @todo, $b =~ /\b(mdr_\w+)\s*=\s*yes/g; } }
+	while (defined(my $n = shift @todo)) { next if $went{$n}++ || !$e{$n} || $n =~ /_diag/;
+		add('ERROR','Cobros repetidos fuera del balance',"$n en $e{$n}[0]: pasarlo a mdr_balance.txt, o a la lista de pagos unicos de revisar_mod.pl") if $e{$n}[1] =~ $pay && $n !~ $once;
+		push @todo, $e{$n}[1] =~ /\b(mdr_\w+)\s*=\s*yes/g; }
+	add('ERROR','Cobros repetidos fuera del balance','no se encontro ningun efecto periodico: cambio el formato de los on_actions') unless keys %went > 50;
+	# An event that charges and calls itself again.
+	for my $f (grep { m{/events/mdr_} && !/diag/ } @txt) { my $t = strip(slurp($f));
+		while ($t =~ /^(?:country|news|state)_event\s*=\s*\{(.*?)^\}/msg) { my $b = $1; my ($id) = $b =~ /^\tid\s*=\s*([\w.]+)/m or next;
+			add('AVISO','Cobros repetidos fuera del balance',"el evento $id cobra y se vuelve a llamar") if $b =~ $pay && $b =~ /_event\s*=\s*(?:\{\s*id\s*=\s*)?\Q$id\E\b(?!\.)/; } }
+	# Numbers the game cannot hold: scientific notation (Python writes 7e-05) and more than five decimals.
+	for my $f (grep { m{^\./(?:common|events)/} && /mdr_/ } @txt) { my $t = strip(slurp($f)); $t =~ s/"[^"]*"//g; my $n = 0;
+		for my $l (split /\n/, $t) { $n++;
+			add('ERROR','Numeros mal escritos',"$1 en ".short($f).":$n") if $l =~ /[=<>]\s*(-?\d+(?:\.\d+)?[eE][-+]?\d+)\b/;
+			add('ERROR','Numeros mal escritos',"$1 (mas de 5 decimales) en ".short($f).":$n") if $l =~ /_variable\b.*?[=<>]\s*(-?\d*\.\d{6,})\b/ || $l =~ /\b(?:multiply|divide|add|subtract|value)\s*=\s*(-?\d*\.\d{6,})\b/; } }
+}
+
 # Report.
 my @out; my %n = (ERROR => 0, AVISO => 0);
 for my $sev (qw(ERROR AVISO)) { for my $sec (sort keys %{$rep{$sev} // {}}) { my @m = sort @{$rep{$sev}{$sec}}; $n{$sev} += @m;

@@ -162,7 +162,7 @@ def effects():
               f"\t\t\tset_temp_variable = {{ mdr_gas_lost = mdr_gas_bcm_{s} }}",
               "\t\t\tmultiply_temp_variable = { mdr_gas_lost = -0.0125 }",
               "\t\t\tif = { limit = { date > 2021.6.1 } multiply_temp_variable = { mdr_gas_lost = 3 } }",
-              f"\t\t\t{tag} = {{ set_temp_variable = {{ treasury_change = mdr_gas_lost }} modify_treasury_effect = yes }}",
+              f"\t\t\t{tag} = {{ set_temp_variable = {{ treasury_change = mdr_gas_lost }} mdr_balance_due_gas = yes }}",
               "\t\t}"]
     o += ["\t}", "}", ""]
     return "\n".join(o)

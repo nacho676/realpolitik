@@ -99,7 +99,7 @@ def effects():
                   f"\t\tset_variable = {{ global.mdr_sp_{eid}_host = mdr_sp_winner }}",
                   f"\t\tif = {{ limit = {{ has_global_flag = mdr_sp_{eid}_hist }}"]
             for h in hosts:
-                o += [f"\t\t\tif = {{ limit = {{ country_exists = {h} }} {h} = {{ set_temp_variable = {{ mdr_sp_share = {round(cost / len(hosts), 5)} }} mdr_sp_prepare = yes }} }}"]
+                o += [f"\t\t\tif = {{ limit = {{ country_exists = {h} }} {h} = {{ set_temp_variable = {{ mdr_sp_share = {f'{cost / len(hosts):.5f}'.rstrip('0')} }} mdr_sp_prepare = yes }} }}"]
             o += ["\t\t}", "\t\telse = {",
                   f"\t\t\tvar:global.mdr_sp_{eid}_host = {{ set_temp_variable = {{ mdr_sp_share = {cost} }} mdr_sp_prepare = yes }}",
                   "\t\t}",

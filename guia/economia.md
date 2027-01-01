@@ -85,6 +85,18 @@ Al cambiar algo de estos sistemas, anotarlo acá (no en `CLAUDE.md`). Índice en
 - Datos en `herramientas/datos_economia/`, generador `herramientas/make_real_economy.py`
 - **Archivos:** `mdr_economy.txt`, `mdr_economic_policy_*.txt`, `mdr_real_economy.txt`
 
+## Balance semanal (1 de enero de 2027, sin probar en el juego)
+
+- Un jugador informó balance positivo y pérdidas cada semana desde 2005: Kioto (desde el 16 de febrero de 2005), París, el fondo de estabilización, los subsidios industriales y los granos se cobraban aparte con `modify_treasury_effect`.
+- Ahora entran en `additional_expenses_rate` y `additional_income_rate` (`mdr_balance_expenses` y `mdr_balance_income`, últimos pasos de las dos cuentas), con una línea cada uno en los tooltips. Montos iguales. **No volver a cobrarlos aparte.**
+- **Pagos mensuales:** cuotas de préstamos (de las organizaciones y entre Estados; el acreedor también las cobra así), reconstrucción de posguerra, fondos del MERCOSUR y gas que no se vende. Se guardan con `mdr_balance_due_loans`, `_abroad` o `_gas` (misma entrada que `modify_treasury_effect`) y el balance paga 23% de lo pendiente cada semana: el total es el mismo, con unas semanas de demora.
+- **Regla:** todo cobro que se repite solo va acá, no con `modify_treasury_effect`. Ese es para pagos únicos (compras, donaciones, préstamos, reservas congeladas).
+- **Control:** `revisar_mod.pl` da error si un efecto diario, semanal o mensual cobra fuera del balance y no está en su lista de pagos únicos, y si un número tiene notación científica o más de 5 decimales.
+- Tooltip del tesoro (solo jugadores): lo que se movió la última semana fuera del balance, sea de MD o nuestro (`mdr_balance_outside`, medido en `MD_on_actions.txt` antes de pagar el balance). Ahí se ve, por ejemplo, la inversión interna automática de MD.
+- El evento de Kioto y el de París muestran el costo antes de firmar.
+- Sin tocar: el consumo de granos salta 45, 41 y 33% al cruzar 3, 10 y 25 de PIB per cápita (`mdr_food.txt`).
+- **Archivos:** `mdr_balance.txt`, `mdr_balance_loc.txt`, `mdr_balance_l_*.yml`, `replace/mdr_replace_l_*.yml`
+
 ## Deuda pública (24 de diciembre de 2026)
 
 - **Conexión con MD:** el interés alto ya debilita la moneda, trae inflación y suma protestas cada semana en MD, así que eso no se repite;

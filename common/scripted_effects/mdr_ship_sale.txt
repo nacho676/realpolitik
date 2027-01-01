@@ -219,7 +219,7 @@ mdr_sale_refresh = {
 	}
 	if = { limit = { check_variable = { treasury < ROOT.mdr_sale_total } } set_temp_variable = { mdr_sale_p = 0 } ROOT = { set_variable = { mdr_sale_reason = 1 } } }
 	# Can it buy at all, and did it turn us down lately?
-	if = { limit = { OR = { NOT = { exists = yes } tag = ROOT has_war_with = ROOT mdr_sale_is_rival = yes NOT = { mdr_sale_has_port = yes } } }
+	if = { limit = { OR = { NOT = { exists = yes } tag = ROOT has_war_with = ROOT mdr_sale_is_rival = yes NOT = { mdr_sale_has_port = yes } NOT = { ROOT = { mdr_sale_has_port = yes } } } }
 		set_temp_variable = { mdr_sale_p = 0 }
 		ROOT = { set_variable = { mdr_sale_reason = 9 } }
 	}

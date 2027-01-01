@@ -108,7 +108,7 @@ mdr_buy_mirror = {
 	if = { limit = { check_variable = { num_ships > 25 } } add_to_temp_variable = { mdr_buy_p = 7 } }
 	clamp_temp_variable = { var = mdr_buy_p min = 1 max = 99 }
 	# Cannot sell at all.
-	if = { limit = { OR = { tag = ROOT has_war_with = ROOT mdr_sale_is_rival = yes NOT = { mdr_sale_has_port = yes } } }
+	if = { limit = { OR = { tag = ROOT has_war_with = ROOT mdr_sale_is_rival = yes NOT = { mdr_sale_has_port = yes } NOT = { ROOT = { mdr_sale_has_port = yes } } } }
 		set_temp_variable = { mdr_buy_p = 0 }
 		set_variable = { mdr_sale_valid = 0 }
 		set_variable = { mdr_sale_reason = 12 }

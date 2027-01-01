@@ -355,10 +355,10 @@ PixelShader =
 				// Lighter next to the coast: the share of land among eight points around, by turns 7 and 17 pixels of the map away.
 				float2 vMdrPixel = float2( Input.vMdrSpread.y / MAP_SIZE_X, MAP_POW2_Y / MAP_SIZE_Y );
 				float vMdrCoast = 0.0f;
-				for( int i = 0; i < 8; ++i )
+				for( int i = 0; i < 8; ++i ) // mod and not %: OpenGL (GLSL 1.20) has no %
 				{
 					float vMdrA = i * 0.785398f;
-					float2 vMdrAt = Input.uv2 + float2( cos( vMdrA ), sin( vMdrA ) ) * vMdrPixel * ( i % 2 == 0 ? 7.0f : 17.0f );
+					float2 vMdrAt = Input.uv2 + float2( cos( vMdrA ), sin( vMdrA ) ) * vMdrPixel * ( mod( i, 2 ) == 0 ? 7.0f : 17.0f );
 					float3 vMdrNear = tex2Dlod( TerrainColorTint, float4( vMdrAt, 0.0f, 0.0f ) ).rgb;
 					vMdrCoast += 1.0f - saturate( ( vMdrNear.b - vMdrNear.r - MDR_GLOBE_SEA_BLUE ) * 20.0f );
 				}

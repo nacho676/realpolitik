@@ -569,15 +569,13 @@ filter_loc(False)  # second pass picks up keys referenced with $KEY$ by the firs
 
 # Translations of Millennium Dawn texts that MD leaves in English (COVID, welcome, designer cost labels, tooltips): the same lines as
 # Realpolitik's replace file, without what belongs to systems this version lacks and without the Closed Economy rename.
-DROP = ("md_closed_economy", "ADDITIONAL_EXPENSES_TOOLTIP", "PRODUCTION_MATERIALS_URANIUM", "VERSION_MD")
-VERSIONS = {"spanish": [("VERSION_MD", "Millennium Dawn v2.0.3 DEV\\n§YRealpolitik (solo para nacho) v0.1.0 activado§!"),
-                        ("VERSION_MD_LOADING", "Versión: v2.0.3 DEV · Realpolitik (solo para nacho) v0.1.0")],
-            "english": [("VERSION_MD", "Millennium Dawn v2.0.3 DEV\\n§YRealpolitik (nacho only) v0.1.0 enabled§!"),
-                        ("VERSION_MD_LOADING", "Version: v2.0.3 DEV · Realpolitik (nacho only) v0.1.0")]}
+# The version texts (VERSION_MD, VERSION_MD_LOADING) are no longer replaced: the main menu and loading screen
+# show MD's own text, and our label is MDR_VERSION_REALPOLITIK in mdr_version_l_*.yml (see guia/interface.md).
+DROP = ("md_closed_economy", "ADDITIONAL_EXPENSES_TOOLTIP", "PRODUCTION_MATERIALS_URANIUM", "VERSION_MD", "VERSION_MD_LOADING")
 for lang in ("spanish", "english"):
     src = rd(SRC / f"localisation/{lang}/replace/mdr_replace_l_{lang}.yml").split(chr(10))
     keep = [l for l in src[1:] if not l.strip().startswith(DROP)]
-    out = [src[0]] + [" %s: \"%s\"" % kv for kv in VERSIONS[lang]] + keep
+    out = [src[0]] + keep
     wr(f"localisation/{lang}/replace/mdr_replace_l_{lang}.yml", chr(10).join(out), bom=True)
 
 # The treaties panel text talks about climate; this version has no climate system.

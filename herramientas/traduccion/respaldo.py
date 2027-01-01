@@ -125,7 +125,7 @@ def main():
             # Files of ours whose English file no longer exists
             for p in list((L.LOC / lang).glob("mdr_*.yml")) + list((L.LOC / lang / "replace").glob("mdr_*.yml")):
                 sub = "replace/" if p.parent.name == "replace" else ""
-                if sub + p.name[: -len(f"_l_{lang}.yml")] not in files:
+                if sub + p.name[: -len(f"_l_{lang}.yml")] not in files + list(L.GENERATED):
                     print(f"  WARNING: {p.relative_to(L.ROOT)} has no English file any more; delete it")
             print(f"{lang}: {len(files)} files, {new} new keys, {stale} translations with changed English")
 

@@ -64,7 +64,7 @@ def view(h,lz,box,w=560):
         p=v[...,1]*sin(lc)+v[...,2]*cos(lc);fr=v[...,1]*cos(lc)-v[...,2]*sin(lc)
         return np.stack([v[...,0]*cos(lo)+fr*sin(lo),p,fr*cos(lo)-v[...,0]*sin(lo)],-1)
     D=al*al-o@o+1;hit=(D>0)&(al<0);B=earth(o+d*(-al-np.sqrt(np.maximum(D,0)))[...,None])
-    show=float(ss(.6,.9,bend(h)));z,la=(2560,1.466) if lz>1200 else (0,-1.3247);s=1 if lz>1200 else -1
+    show=float(ss(.02,.2,bend(h)));z,la=(2560,1.466) if lz>1200 else (0,-1.3247);s=1 if lz>1200 else -1
     rim=asin(tanh(abs(sheet(z,la,r))));In=np.where(B[...,1]*s>0,np.arcsin(np.clip(abs(B[...,1]),0,1))-rim,-9)
     H=1+.029*show;T=earth((o+d*(-al-np.sqrt(np.maximum(al*al-o@o+H*H,0)))[...,None])/H)
     a=T[...,[0,2]];a=a/np.linalg.norm(a,axis=-1)[...,None]
@@ -133,7 +133,7 @@ def shot(h,lx,lz,sc=.5):
         im=view(h,lz,(-1280,-720,1280,720),w)[:hh].copy()
         if im.shape[0]<hh: im=np.pad(im,((0,hh-im.shape[0]),(0,0),(0,0)))
     else: im=np.zeros((hh,w,3),'uint8')
-    if b<=.6: im[(im.sum(2)>0)]=(10,34,60)
+    if b<=.02: im[(im.sum(2)>0)]=(10,34,60)
     for du,dv in((0,0),(.8,0),(0,.8),(.8,.8),(1.6,0),(0,1.6),(1.6,1.6)) if h<1500 else ((0,0),(.7,0),(0,.7),(.7,.7)):
         ui=np.floor(u+du-.4).astype(int);vi=np.floor(v+dv-.4).astype(int);g=face&(ui>=0)&(ui<w)&(vi>=0)&(vi<hh)&(fw>0);im[vi[g],ui[g]]=C[g]
     return im

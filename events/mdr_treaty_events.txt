@@ -176,6 +176,9 @@ country_event = {
 	option = {
 		name = mdr_treaties.3.a
 		log = "[GetDateText]: [This.GetName]: mdr_treaties.3.a executed"
+		# What the climate treaties cost, before signing.
+		if = { limit = { check_variable = { mdr_hist_action = 17 } } custom_effect_tooltip = MDR_TREATY_INFO_11 }
+		if = { limit = { check_variable = { mdr_hist_action = 19 } } custom_effect_tooltip = MDR_TREATY_INFO_12 }
 		mdr_treaty_hist_apply = yes
 	}
 
@@ -237,7 +240,7 @@ news_event = {
 		text = mdr_treaties.4.d12
 		trigger = { check_variable = { global.mdr_treaty_news_id = 12 } }
 	}
-	picture = GFX_mdr_news_treaty_rejected
+	picture = GFX_UN_emergency_meeting
 	major = yes
 	is_triggered_only = yes
 
